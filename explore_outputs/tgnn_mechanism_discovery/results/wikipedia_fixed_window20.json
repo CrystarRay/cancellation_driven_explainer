@@ -1,0 +1,2449 @@
+{
+  "case_count": 20,
+  "case_rows": [
+    {
+      "backfill_full_excess": 0.14442744054685464,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.1994840559684431,
+      "fixed_window_nonboundary_excess": 0.14925332083534557,
+      "target_event_id": 146256,
+      "unchanged_mean_excess": 0.03289251526196798
+    },
+    {
+      "backfill_full_excess": 0.7051606746506912,
+      "changed_mean_excess": 0.11614513266831636,
+      "fixed_window_full_excess": 0.583170601287593,
+      "fixed_window_nonboundary_excess": 0.5520297869503651,
+      "target_event_id": 135034,
+      "unchanged_mean_excess": 0.23145482642576098
+    },
+    {
+      "backfill_full_excess": 0.31403184424075814,
+      "changed_mean_excess": 0.024391551812489826,
+      "fixed_window_full_excess": 0.23695569832402558,
+      "fixed_window_nonboundary_excess": 0.18402094364998506,
+      "target_event_id": 156109,
+      "unchanged_mean_excess": 0.02508347233136495
+    },
+    {
+      "backfill_full_excess": 0.3171853968686773,
+      "changed_mean_excess": 0.02198351754082574,
+      "fixed_window_full_excess": 0.24325605941342857,
+      "fixed_window_nonboundary_excess": 0.2166321830787366,
+      "target_event_id": 147863,
+      "unchanged_mean_excess": 0.03236219618055555
+    },
+    {
+      "backfill_full_excess": 0.7914388063113926,
+      "changed_mean_excess": 0.013476228713989258,
+      "fixed_window_full_excess": 0.1912820502258467,
+      "fixed_window_nonboundary_excess": 0.07977516729516858,
+      "target_event_id": 141139,
+      "unchanged_mean_excess": 0.011083061878497783
+    },
+    {
+      "backfill_full_excess": 0.06481416706753369,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.12725015437304993,
+      "fixed_window_nonboundary_excess": 0.0948174715129203,
+      "target_event_id": 155218,
+      "unchanged_mean_excess": 0.022669368320041232
+    },
+    {
+      "backfill_full_excess": 0.43297401576158984,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.2566362492368243,
+      "fixed_window_nonboundary_excess": 0.14670329794245407,
+      "target_event_id": 155634,
+      "unchanged_mean_excess": 0.019094467163085938
+    },
+    {
+      "backfill_full_excess": 0.7618425380682713,
+      "changed_mean_excess": 0.040625529629843574,
+      "fixed_window_full_excess": 0.3456841806736847,
+      "fixed_window_nonboundary_excess": 0.2469350129946271,
+      "target_event_id": 148328,
+      "unchanged_mean_excess": 0.058267535133795303
+    },
+    {
+      "backfill_full_excess": 0.08515492596183533,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.04852494092771825,
+      "fixed_window_nonboundary_excess": 0.0375294154458899,
+      "target_event_id": 137341,
+      "unchanged_mean_excess": 0.012015359269248115
+    },
+    {
+      "backfill_full_excess": 0.05559311675774105,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.02163109978310372,
+      "fixed_window_nonboundary_excess": 0.01414758113388071,
+      "target_event_id": 146117,
+      "unchanged_mean_excess": 0.011978838178846572
+    },
+    {
+      "backfill_full_excess": 0.19793583483666002,
+      "changed_mean_excess": 0.03569936752319336,
+      "fixed_window_full_excess": 0.14420846238996235,
+      "fixed_window_nonboundary_excess": 0.15347087069156148,
+      "target_event_id": 154855,
+      "unchanged_mean_excess": 0.01981798807779948
+    },
+    {
+      "backfill_full_excess": 0.2854891051496446,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.13897988071681708,
+      "fixed_window_nonboundary_excess": 0.04189367353812695,
+      "target_event_id": 142219,
+      "unchanged_mean_excess": 0.0031696955362955728
+    },
+    {
+      "backfill_full_excess": 0.19209135839934716,
+      "changed_mean_excess": 0.13989487886428834,
+      "fixed_window_full_excess": 0.329778489474209,
+      "fixed_window_nonboundary_excess": 0.33765591371314857,
+      "target_event_id": 135102,
+      "unchanged_mean_excess": 0.1023055911064148
+    },
+    {
+      "backfill_full_excess": 0.10600828605895156,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.09233266567540822,
+      "fixed_window_nonboundary_excess": 0.039562608155857895,
+      "target_event_id": 141274,
+      "unchanged_mean_excess": 0.01354460252655877
+    },
+    {
+      "backfill_full_excess": 0.05795403783246568,
+      "changed_mean_excess": 0.00974522034327189,
+      "fixed_window_full_excess": 0.15247402851160055,
+      "fixed_window_nonboundary_excess": 0.06256913187801409,
+      "target_event_id": 143450,
+      "unchanged_mean_excess": 0.010414034128189087
+    },
+    {
+      "backfill_full_excess": 0.12470047460460819,
+      "changed_mean_excess": 0.015551090240478516,
+      "fixed_window_full_excess": 0.1650522642126479,
+      "fixed_window_nonboundary_excess": 0.13163940314051648,
+      "target_event_id": 147427,
+      "unchanged_mean_excess": 0.023117899894714355
+    },
+    {
+      "backfill_full_excess": 0.4700777326755913,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.09942952087347107,
+      "fixed_window_nonboundary_excess": 0.0697669401234778,
+      "target_event_id": 155928,
+      "unchanged_mean_excess": 0.02008472548590766
+    },
+    {
+      "backfill_full_excess": 0.05661443904381623,
+      "changed_mean_excess": 0.0073736630953275244,
+      "fixed_window_full_excess": 0.03443920441358909,
+      "fixed_window_nonboundary_excess": 0.01744907941344577,
+      "target_event_id": 157269,
+      "unchanged_mean_excess": 0.007786941528320312
+    },
+    {
+      "backfill_full_excess": 0.4001163093894136,
+      "changed_mean_excess": null,
+      "fixed_window_full_excess": 0.06272936518086702,
+      "fixed_window_nonboundary_excess": 0.034969600046124386,
+      "target_event_id": 135683,
+      "unchanged_mean_excess": 0.010433902343114218
+    },
+    {
+      "backfill_full_excess": 0.6478370560830486,
+      "changed_mean_excess": 0.023146335035562515,
+      "fixed_window_full_excess": 0.5020198892976641,
+      "fixed_window_nonboundary_excess": 0.4355288764432419,
+      "target_event_id": 137714,
+      "unchanged_mean_excess": 0.0649703562259674
+    }
+  ],
+  "deletion_semantics": "mask-after-recent-k-without-backfill",
+  "effect_rows": [
+    {
+      "event_id": 142470,
+      "fixed_window_effect_change_excess": 0.026287078857421875,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 145926,
+      "fixed_window_effect_change_excess": -0.0025867819786071777,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 141962,
+      "fixed_window_effect_change_excess": 0.00018674135208129883,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 141983,
+      "fixed_window_effect_change_excess": -0.0008642077445983887,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142014,
+      "fixed_window_effect_change_excess": 0.00014328956604003906,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142139,
+      "fixed_window_effect_change_excess": -0.000784754753112793,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142148,
+      "fixed_window_effect_change_excess": 0.0006254911422729492,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142156,
+      "fixed_window_effect_change_excess": 0.0012600421905517578,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142435,
+      "fixed_window_effect_change_excess": 0.21921122074127197,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142476,
+      "fixed_window_effect_change_excess": 0.00020229816436767578,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 145949,
+      "fixed_window_effect_change_excess": 0.04019606113433838,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 141918,
+      "fixed_window_effect_change_excess": 0.0031563639640808105,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 141940,
+      "fixed_window_effect_change_excess": 0.036554932594299316,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 141954,
+      "fixed_window_effect_change_excess": 0.0006985664367675781,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142450,
+      "fixed_window_effect_change_excess": 0.22283178567886353,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 142509,
+      "fixed_window_effect_change_excess": 0.0012600421905517578,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 145920,
+      "fixed_window_effect_change_excess": 0.014070630073547363,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 145921,
+      "fixed_window_effect_change_excess": 0.029616475105285645,
+      "structural_group": "unchanged",
+      "target_event_id": 146256
+    },
+    {
+      "event_id": 108284,
+      "fixed_window_effect_change_excess": 0.008676126599311829,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 106949,
+      "fixed_window_effect_change_excess": 0.054439812898635864,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 106982,
+      "fixed_window_effect_change_excess": 0.3668476790189743,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 107548,
+      "fixed_window_effect_change_excess": 0.21560712158679962,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 107550,
+      "fixed_window_effect_change_excess": 0.12323928624391556,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 107555,
+      "fixed_window_effect_change_excess": 0.0371621772646904,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 31142,
+      "fixed_window_effect_change_excess": 1.0913093239068985,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 108884,
+      "fixed_window_effect_change_excess": 0.07481542974710464,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 106947,
+      "fixed_window_effect_change_excess": 0.03599788434803486,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 31277,
+      "fixed_window_effect_change_excess": 0.05121220648288727,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 108903,
+      "fixed_window_effect_change_excess": 0.03795705735683441,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 106943,
+      "fixed_window_effect_change_excess": 0.2101833075284958,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 31283,
+      "fixed_window_effect_change_excess": 0.051272645592689514,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 108790,
+      "fixed_window_effect_change_excess": 0.5314814001321793,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 108905,
+      "fixed_window_effect_change_excess": 0.004914421588182449,
+      "structural_group": "unchanged",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 97905,
+      "fixed_window_effect_change_excess": 0.0017532333731651306,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 97925,
+      "fixed_window_effect_change_excess": 0.020328156650066376,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 97950,
+      "fixed_window_effect_change_excess": 0.09589266777038574,
+      "structural_group": "changed",
+      "target_event_id": 135034
+    },
+    {
+      "event_id": 122490,
+      "fixed_window_effect_change_excess": 0.019876599311828613,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 114930,
+      "fixed_window_effect_change_excess": 0.12074518203735352,
+      "structural_group": "changed",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 115879,
+      "fixed_window_effect_change_excess": -0.0035865306854248047,
+      "structural_group": "changed",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 122505,
+      "fixed_window_effect_change_excess": 0.0721578598022461,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 114891,
+      "fixed_window_effect_change_excess": 0.0029449462890625,
+      "structural_group": "changed",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 119544,
+      "fixed_window_effect_change_excess": 0.001707315444946289,
+      "structural_group": "changed",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 122509,
+      "fixed_window_effect_change_excess": 0.07804906368255615,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 124900,
+      "fixed_window_effect_change_excess": 0.003323197364807129,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 127832,
+      "fixed_window_effect_change_excess": 0.004759788513183594,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 128281,
+      "fixed_window_effect_change_excess": 0.004236459732055664,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 142128,
+      "fixed_window_effect_change_excess": 0.02489757537841797,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 113312,
+      "fixed_window_effect_change_excess": 0.008009076118469238,
+      "structural_group": "changed",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 114847,
+      "fixed_window_effect_change_excess": 0.016529321670532227,
+      "structural_group": "changed",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 122073,
+      "fixed_window_effect_change_excess": 0.008296728134155273,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 130088,
+      "fixed_window_effect_change_excess": -0.003917813301086426,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 130895,
+      "fixed_window_effect_change_excess": 0.002898693084716797,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 136332,
+      "fixed_window_effect_change_excess": 0.030872464179992676,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 146052,
+      "fixed_window_effect_change_excess": 0.05555105209350586,
+      "structural_group": "unchanged",
+      "target_event_id": 156109
+    },
+    {
+      "event_id": 144033,
+      "fixed_window_effect_change_excess": 0.025298118591308594,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 144049,
+      "fixed_window_effect_change_excess": 0.008809566497802734,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143968,
+      "fixed_window_effect_change_excess": 0.05380868911743164,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 144408,
+      "fixed_window_effect_change_excess": 0.005011081695556641,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143966,
+      "fixed_window_effect_change_excess": 0.04102897644042969,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 144427,
+      "fixed_window_effect_change_excess": 0.05116605758666992,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143581,
+      "fixed_window_effect_change_excess": 0.02712726593017578,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 144718,
+      "fixed_window_effect_change_excess": -0.007153511047363281,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143982,
+      "fixed_window_effect_change_excess": 0.018316268920898438,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143506,
+      "fixed_window_effect_change_excess": 0.02315998077392578,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143521,
+      "fixed_window_effect_change_excess": 0.009167194366455078,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 144066,
+      "fixed_window_effect_change_excess": 0.10305976867675781,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 147698,
+      "fixed_window_effect_change_excess": 0.07351922988891602,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143500,
+      "fixed_window_effect_change_excess": 0.000476837158203125,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143785,
+      "fixed_window_effect_change_excess": 0.011439800262451172,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 147723,
+      "fixed_window_effect_change_excess": -0.010029315948486328,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 146362,
+      "fixed_window_effect_change_excess": 0.04157876968383789,
+      "structural_group": "unchanged",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 143480,
+      "fixed_window_effect_change_excess": 0.013326644897460938,
+      "structural_group": "changed",
+      "target_event_id": 147863
+    },
+    {
+      "event_id": 126353,
+      "fixed_window_effect_change_excess": 0.033687055110931396,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 124953,
+      "fixed_window_effect_change_excess": -0.0008518695831298828,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 124954,
+      "fixed_window_effect_change_excess": 0.007977843284606934,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 124960,
+      "fixed_window_effect_change_excess": -0.0022737979888916016,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 126359,
+      "fixed_window_effect_change_excess": 0.020784854888916016,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 111464,
+      "fixed_window_effect_change_excess": 0.011809825897216797,
+      "structural_group": "changed",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 123182,
+      "fixed_window_effect_change_excess": 0.0362735390663147,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 140056,
+      "fixed_window_effect_change_excess": 0.0009291768074035645,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 110746,
+      "fixed_window_effect_change_excess": 0.01119166612625122,
+      "structural_group": "changed",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 123184,
+      "fixed_window_effect_change_excess": 0.020484983921051025,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 133811,
+      "fixed_window_effect_change_excess": 0.0006667375564575195,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 133815,
+      "fixed_window_effect_change_excess": 0.002716660499572754,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 140066,
+      "fixed_window_effect_change_excess": 0.009800076484680176,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 108653,
+      "fixed_window_effect_change_excess": 0.01787775754928589,
+      "structural_group": "changed",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 110423,
+      "fixed_window_effect_change_excess": 0.002856314182281494,
+      "structural_group": "changed",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 110551,
+      "fixed_window_effect_change_excess": 0.02364557981491089,
+      "structural_group": "changed",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 123186,
+      "fixed_window_effect_change_excess": 0.0034233927726745605,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 126610,
+      "fixed_window_effect_change_excess": 0.010461151599884033,
+      "structural_group": "unchanged",
+      "target_event_id": 141139
+    },
+    {
+      "event_id": 151122,
+      "fixed_window_effect_change_excess": 0.022359848022460938,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 153027,
+      "fixed_window_effect_change_excess": 0.04410505294799805,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 153039,
+      "fixed_window_effect_change_excess": 0.01666736602783203,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 153040,
+      "fixed_window_effect_change_excess": 0.021323680877685547,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 154087,
+      "fixed_window_effect_change_excess": 0.011278152465820312,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 154729,
+      "fixed_window_effect_change_excess": 0.009404659271240234,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 155171,
+      "fixed_window_effect_change_excess": 0.033841609954833984,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 151924,
+      "fixed_window_effect_change_excess": 0.002849578857421875,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 151977,
+      "fixed_window_effect_change_excess": 0.0016145706176757812,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 152057,
+      "fixed_window_effect_change_excess": 0.1265583038330078,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 152144,
+      "fixed_window_effect_change_excess": 0.005951881408691406,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 152509,
+      "fixed_window_effect_change_excess": 0.010399341583251953,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 152673,
+      "fixed_window_effect_change_excess": 0.008588790893554688,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 153046,
+      "fixed_window_effect_change_excess": 0.016483306884765625,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 154093,
+      "fixed_window_effect_change_excess": 0.0583338737487793,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 154730,
+      "fixed_window_effect_change_excess": 0.006369590759277344,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 151563,
+      "fixed_window_effect_change_excess": -0.0035028457641601562,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 153055,
+      "fixed_window_effect_change_excess": 0.015421867370605469,
+      "structural_group": "unchanged",
+      "target_event_id": 155218
+    },
+    {
+      "event_id": 146425,
+      "fixed_window_effect_change_excess": 0.04417753219604492,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 126805,
+      "fixed_window_effect_change_excess": 0.01542043685913086,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146164,
+      "fixed_window_effect_change_excess": 0.0012340545654296875,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146588,
+      "fixed_window_effect_change_excess": 0.04520463943481445,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 126580,
+      "fixed_window_effect_change_excess": 0.0075225830078125,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146457,
+      "fixed_window_effect_change_excess": 0.00021219253540039062,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146458,
+      "fixed_window_effect_change_excess": 7.152557373046875e-05,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146481,
+      "fixed_window_effect_change_excess": 0.0021796226501464844,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146590,
+      "fixed_window_effect_change_excess": 0.025248050689697266,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151872,
+      "fixed_window_effect_change_excess": 0.053727149963378906,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 126455,
+      "fixed_window_effect_change_excess": 0.1038351058959961,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 146592,
+      "fixed_window_effect_change_excess": 0.013180732727050781,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151458,
+      "fixed_window_effect_change_excess": -0.0007219314575195312,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151460,
+      "fixed_window_effect_change_excess": -0.0008640289306640625,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151462,
+      "fixed_window_effect_change_excess": 0.0018467903137207031,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151463,
+      "fixed_window_effect_change_excess": 0.0002846717834472656,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151546,
+      "fixed_window_effect_change_excess": 0.005506038665771484,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 151835,
+      "fixed_window_effect_change_excess": 0.025635242462158203,
+      "structural_group": "unchanged",
+      "target_event_id": 155634
+    },
+    {
+      "event_id": 140528,
+      "fixed_window_effect_change_excess": 0.046034395694732666,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 143019,
+      "fixed_window_effect_change_excess": 0.1572757363319397,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 146133,
+      "fixed_window_effect_change_excess": 0.015391349792480469,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 116634,
+      "fixed_window_effect_change_excess": 0.0037825703620910645,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 121344,
+      "fixed_window_effect_change_excess": 0.025333821773529053,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 127746,
+      "fixed_window_effect_change_excess": 0.035697877407073975,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 129736,
+      "fixed_window_effect_change_excess": 0.042903006076812744,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 130309,
+      "fixed_window_effect_change_excess": 0.040386855602264404,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 137511,
+      "fixed_window_effect_change_excess": 0.0560268759727478,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 146191,
+      "fixed_window_effect_change_excess": 0.003960907459259033,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 147218,
+      "fixed_window_effect_change_excess": 0.22803158313035965,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 147668,
+      "fixed_window_effect_change_excess": 0.0643664002418518,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 147881,
+      "fixed_window_effect_change_excess": 0.010175168514251709,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 115457,
+      "fixed_window_effect_change_excess": 0.08024770021438599,
+      "structural_group": "changed",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 140478,
+      "fixed_window_effect_change_excess": 0.000915229320526123,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 140648,
+      "fixed_window_effect_change_excess": 0.006790459156036377,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 143949,
+      "fixed_window_effect_change_excess": 0.09708613902330399,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 146098,
+      "fixed_window_effect_change_excess": 0.010915517807006836,
+      "structural_group": "unchanged",
+      "target_event_id": 148328
+    },
+    {
+      "event_id": 12596,
+      "fixed_window_effect_change_excess": 0.01626002788543701,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 12581,
+      "fixed_window_effect_change_excess": 0.00829470157623291,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 21342,
+      "fixed_window_effect_change_excess": 0.0028589963912963867,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 12578,
+      "fixed_window_effect_change_excess": 0.014882683753967285,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 39044,
+      "fixed_window_effect_change_excess": -0.0021612048149108887,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 104115,
+      "fixed_window_effect_change_excess": 0.0050427913665771484,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 133452,
+      "fixed_window_effect_change_excess": -0.004245281219482422,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 12576,
+      "fixed_window_effect_change_excess": 0.005438566207885742,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 39123,
+      "fixed_window_effect_change_excess": 0.019267022609710693,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 104125,
+      "fixed_window_effect_change_excess": 0.01437687873840332,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 132951,
+      "fixed_window_effect_change_excess": 0.03498721122741699,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 136161,
+      "fixed_window_effect_change_excess": 0.036312222480773926,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 7772,
+      "fixed_window_effect_change_excess": 0.017572522163391113,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 17455,
+      "fixed_window_effect_change_excess": 0.0014537572860717773,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 39131,
+      "fixed_window_effect_change_excess": 0.004194855690002441,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 100366,
+      "fixed_window_effect_change_excess": 0.04074668884277344,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 100831,
+      "fixed_window_effect_change_excess": 0.001901865005493164,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 100851,
+      "fixed_window_effect_change_excess": -0.0009078383445739746,
+      "structural_group": "unchanged",
+      "target_event_id": 137341
+    },
+    {
+      "event_id": 130982,
+      "fixed_window_effect_change_excess": 0.003949165344238281,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 141421,
+      "fixed_window_effect_change_excess": 0.026004314422607422,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 141673,
+      "fixed_window_effect_change_excess": 0.01867818832397461,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 130984,
+      "fixed_window_effect_change_excess": 0.02196502685546875,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 139942,
+      "fixed_window_effect_change_excess": 0.0002727508544921875,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 141497,
+      "fixed_window_effect_change_excess": -0.0005168914794921875,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 129847,
+      "fixed_window_effect_change_excess": 0.005841732025146484,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 130989,
+      "fixed_window_effect_change_excess": 0.003223419189453125,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 133845,
+      "fixed_window_effect_change_excess": 0.0004849433898925781,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 141636,
+      "fixed_window_effect_change_excess": 0.0341639518737793,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 141947,
+      "fixed_window_effect_change_excess": 0.002773284912109375,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 144212,
+      "fixed_window_effect_change_excess": 0.0009613037109375,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 146116,
+      "fixed_window_effect_change_excess": 0.09078598022460938,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 117098,
+      "fixed_window_effect_change_excess": 0.004199981689453125,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 118813,
+      "fixed_window_effect_change_excess": 0.0002923011779785156,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 118930,
+      "fixed_window_effect_change_excess": 0.0004534721374511719,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 118934,
+      "fixed_window_effect_change_excess": 0.0014967918395996094,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 118967,
+      "fixed_window_effect_change_excess": 0.0005893707275390625,
+      "structural_group": "unchanged",
+      "target_event_id": 146117
+    },
+    {
+      "event_id": 121643,
+      "fixed_window_effect_change_excess": 0.01739978790283203,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 121641,
+      "fixed_window_effect_change_excess": 0.015093803405761719,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 121645,
+      "fixed_window_effect_change_excess": 0.008345603942871094,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 121653,
+      "fixed_window_effect_change_excess": 0.010989665985107422,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154820,
+      "fixed_window_effect_change_excess": 0.05744218826293945,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 121639,
+      "fixed_window_effect_change_excess": 0.00821065902709961,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 123022,
+      "fixed_window_effect_change_excess": 0.0018382072448730469,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154821,
+      "fixed_window_effect_change_excess": 0.002773284912109375,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 153506,
+      "fixed_window_effect_change_excess": 0.0055999755859375,
+      "structural_group": "changed",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154224,
+      "fixed_window_effect_change_excess": 0.05976581573486328,
+      "structural_group": "changed",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154617,
+      "fixed_window_effect_change_excess": 0.03747081756591797,
+      "structural_group": "changed",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154669,
+      "fixed_window_effect_change_excess": 0.10363292694091797,
+      "structural_group": "changed",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154708,
+      "fixed_window_effect_change_excess": 0.003383159637451172,
+      "structural_group": "changed",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154710,
+      "fixed_window_effect_change_excess": 0.004343509674072266,
+      "structural_group": "changed",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 121637,
+      "fixed_window_effect_change_excess": 0.014217853546142578,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 123024,
+      "fixed_window_effect_change_excess": 0.022176742553710938,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154822,
+      "fixed_window_effect_change_excess": 0.03046894073486328,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 154824,
+      "fixed_window_effect_change_excess": 0.0488591194152832,
+      "structural_group": "unchanged",
+      "target_event_id": 154855
+    },
+    {
+      "event_id": 135780,
+      "fixed_window_effect_change_excess": 0.007426738739013672,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 136849,
+      "fixed_window_effect_change_excess": 0.006269216537475586,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 30144,
+      "fixed_window_effect_change_excess": 0.005961894989013672,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 30153,
+      "fixed_window_effect_change_excess": 0.005752086639404297,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 59121,
+      "fixed_window_effect_change_excess": -2.8371810913085938e-05,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 62423,
+      "fixed_window_effect_change_excess": 0.004248142242431641,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 62443,
+      "fixed_window_effect_change_excess": 0.0037496089935302734,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 72590,
+      "fixed_window_effect_change_excess": 0.0004863739013671875,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 72602,
+      "fixed_window_effect_change_excess": 0.008372783660888672,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 76022,
+      "fixed_window_effect_change_excess": -0.0011670589447021484,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 77205,
+      "fixed_window_effect_change_excess": 0.0019032955169677734,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 92352,
+      "fixed_window_effect_change_excess": 0.0022199153900146484,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 114789,
+      "fixed_window_effect_change_excess": 0.001703023910522461,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 114798,
+      "fixed_window_effect_change_excess": 3.0040740966796875e-05,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 114851,
+      "fixed_window_effect_change_excess": 0.001476287841796875,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 121155,
+      "fixed_window_effect_change_excess": 0.0031027793884277344,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 131094,
+      "fixed_window_effect_change_excess": 0.0006055831909179688,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 133078,
+      "fixed_window_effect_change_excess": 0.004942178726196289,
+      "structural_group": "unchanged",
+      "target_event_id": 142219
+    },
+    {
+      "event_id": 49709,
+      "fixed_window_effect_change_excess": 0.1483008861541748,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 52043,
+      "fixed_window_effect_change_excess": 0.07337474822998047,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 58134,
+      "fixed_window_effect_change_excess": 0.12843871116638184,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 59333,
+      "fixed_window_effect_change_excess": 0.13164520263671875,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 67959,
+      "fixed_window_effect_change_excess": 0.1571042537689209,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 32186,
+      "fixed_window_effect_change_excess": 0.14666509628295898,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 90057,
+      "fixed_window_effect_change_excess": 0.06841444969177246,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 31746,
+      "fixed_window_effect_change_excess": 0.263643741607666,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 49036,
+      "fixed_window_effect_change_excess": 0.18859338760375977,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 90722,
+      "fixed_window_effect_change_excess": 0.028165578842163086,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 31704,
+      "fixed_window_effect_change_excess": 0.10288262367248535,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 49020,
+      "fixed_window_effect_change_excess": 0.035668373107910156,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 65147,
+      "fixed_window_effect_change_excess": 0.18187546730041504,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 48994,
+      "fixed_window_effect_change_excess": 0.20054030418395996,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 90724,
+      "fixed_window_effect_change_excess": 0.04942631721496582,
+      "structural_group": "unchanged",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 31580,
+      "fixed_window_effect_change_excess": 0.2104259729385376,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 48966,
+      "fixed_window_effect_change_excess": 0.021490097045898438,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 48968,
+      "fixed_window_effect_change_excess": 0.08073830604553223,
+      "structural_group": "changed",
+      "target_event_id": 135102
+    },
+    {
+      "event_id": 130106,
+      "fixed_window_effect_change_excess": -0.005963683128356934,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130097,
+      "fixed_window_effect_change_excess": 0.0016336441040039062,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130136,
+      "fixed_window_effect_change_excess": -0.009778201580047607,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 139343,
+      "fixed_window_effect_change_excess": 0.03882211446762085,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130070,
+      "fixed_window_effect_change_excess": 0.005279481410980225,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130160,
+      "fixed_window_effect_change_excess": 0.005411624908447266,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130066,
+      "fixed_window_effect_change_excess": 0.018526792526245117,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 133228,
+      "fixed_window_effect_change_excess": 0.031190872192382812,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 139766,
+      "fixed_window_effect_change_excess": 0.07318747043609619,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130050,
+      "fixed_window_effect_change_excess": -0.005084812641143799,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 134324,
+      "fixed_window_effect_change_excess": 0.010701775550842285,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 134463,
+      "fixed_window_effect_change_excess": 0.015953004360198975,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 130037,
+      "fixed_window_effect_change_excess": 0.0011712908744812012,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 135730,
+      "fixed_window_effect_change_excess": 0.02059149742126465,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 135756,
+      "fixed_window_effect_change_excess": 0.02229452133178711,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 135778,
+      "fixed_window_effect_change_excess": -0.0030542612075805664,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 138789,
+      "fixed_window_effect_change_excess": 0.017491519451141357,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 138796,
+      "fixed_window_effect_change_excess": 0.005428194999694824,
+      "structural_group": "unchanged",
+      "target_event_id": 141274
+    },
+    {
+      "event_id": 139572,
+      "fixed_window_effect_change_excess": 0.011410713195800781,
+      "structural_group": "changed",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 134979,
+      "fixed_window_effect_change_excess": -0.0016595125198364258,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 135021,
+      "fixed_window_effect_change_excess": 0.0002727508544921875,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 139486,
+      "fixed_window_effect_change_excess": 0.09599828720092773,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 139506,
+      "fixed_window_effect_change_excess": 0.007630586624145508,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 118904,
+      "fixed_window_effect_change_excess": 0.017813682556152344,
+      "structural_group": "changed",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 141447,
+      "fixed_window_effect_change_excess": 0.01962721347808838,
+      "structural_group": "changed",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 127933,
+      "fixed_window_effect_change_excess": 0.0024869441986083984,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 129468,
+      "fixed_window_effect_change_excess": -0.0013282299041748047,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 134946,
+      "fixed_window_effect_change_excess": 7.43865966796875e-05,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 139466,
+      "fixed_window_effect_change_excess": 0.01691436767578125,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 143027,
+      "fixed_window_effect_change_excess": 0.008677005767822266,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 143142,
+      "fixed_window_effect_change_excess": -0.0029647350311279297,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 118918,
+      "fixed_window_effect_change_excess": -0.005381464958190918,
+      "structural_group": "changed",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 136003,
+      "fixed_window_effect_change_excess": 0.004782438278198242,
+      "structural_group": "changed",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 141455,
+      "fixed_window_effect_change_excess": 0.01021873950958252,
+      "structural_group": "changed",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 116562,
+      "fixed_window_effect_change_excess": -0.002601146697998047,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 116570,
+      "fixed_window_effect_change_excess": 0.0014677047729492188,
+      "structural_group": "unchanged",
+      "target_event_id": 143450
+    },
+    {
+      "event_id": 147355,
+      "fixed_window_effect_change_excess": 0.029653072357177734,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134680,
+      "fixed_window_effect_change_excess": 0.007613182067871094,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 129285,
+      "fixed_window_effect_change_excess": 0.0022153854370117188,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134437,
+      "fixed_window_effect_change_excess": 0.02036762237548828,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134712,
+      "fixed_window_effect_change_excess": 0.048357486724853516,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 147363,
+      "fixed_window_effect_change_excess": 0.04575920104980469,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 129302,
+      "fixed_window_effect_change_excess": 0.004441261291503906,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134427,
+      "fixed_window_effect_change_excess": 0.014353275299072266,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134719,
+      "fixed_window_effect_change_excess": 0.0400233268737793,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 122216,
+      "fixed_window_effect_change_excess": -0.003994464874267578,
+      "structural_group": "changed",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 129310,
+      "fixed_window_effect_change_excess": 0.04065370559692383,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134380,
+      "fixed_window_effect_change_excess": -0.0022335052490234375,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134758,
+      "fixed_window_effect_change_excess": 0.05828571319580078,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 147375,
+      "fixed_window_effect_change_excess": 0.024767398834228516,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 122202,
+      "fixed_window_effect_change_excess": 0.03509664535522461,
+      "structural_group": "changed",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 129315,
+      "fixed_window_effect_change_excess": 0.026235580444335938,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134375,
+      "fixed_window_effect_change_excess": -0.0031571388244628906,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 134779,
+      "fixed_window_effect_change_excess": 0.012550830841064453,
+      "structural_group": "unchanged",
+      "target_event_id": 147427
+    },
+    {
+      "event_id": 155860,
+      "fixed_window_effect_change_excess": 0.017679691314697266,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 155863,
+      "fixed_window_effect_change_excess": 0.010670661926269531,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 130866,
+      "fixed_window_effect_change_excess": 0.013917922973632812,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 100549,
+      "fixed_window_effect_change_excess": 0.03961324691772461,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 130872,
+      "fixed_window_effect_change_excess": 0.01818990707397461,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 154892,
+      "fixed_window_effect_change_excess": 0.004620075225830078,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 155519,
+      "fixed_window_effect_change_excess": 0.10919427871704102,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 155868,
+      "fixed_window_effect_change_excess": 0.0028481483459472656,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 100546,
+      "fixed_window_effect_change_excess": 0.04016876220703125,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 100560,
+      "fixed_window_effect_change_excess": -0.00885152816772461,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 130873,
+      "fixed_window_effect_change_excess": 0.01940155029296875,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 154893,
+      "fixed_window_effect_change_excess": 0.038051605224609375,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 155532,
+      "fixed_window_effect_change_excess": 0.035771846771240234,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 100543,
+      "fixed_window_effect_change_excess": -0.00044727325439453125,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 155871,
+      "fixed_window_effect_change_excess": 0.015256404876708984,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 100539,
+      "fixed_window_effect_change_excess": -0.005618572235107422,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 127325,
+      "fixed_window_effect_change_excess": 0.0006685256958007812,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 151527,
+      "fixed_window_effect_change_excess": 0.01038980484008789,
+      "structural_group": "unchanged",
+      "target_event_id": 155928
+    },
+    {
+      "event_id": 149500,
+      "fixed_window_effect_change_excess": 0.0008749961853027344,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 153483,
+      "fixed_window_effect_change_excess": -0.0025658607482910156,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148351,
+      "fixed_window_effect_change_excess": 0.021424293518066406,
+      "structural_group": "unchanged",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 156577,
+      "fixed_window_effect_change_excess": 0.017278671264648438,
+      "structural_group": "unchanged",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148365,
+      "fixed_window_effect_change_excess": 0.014811515808105469,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148367,
+      "fixed_window_effect_change_excess": 0.028090953826904297,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 149369,
+      "fixed_window_effect_change_excess": 0.0020952224731445312,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 154236,
+      "fixed_window_effect_change_excess": 0.020395278930664062,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 154237,
+      "fixed_window_effect_change_excess": 0.002044677734375,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 156552,
+      "fixed_window_effect_change_excess": 0.00846719741821289,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148331,
+      "fixed_window_effect_change_excess": -0.0015058517456054688,
+      "structural_group": "unchanged",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148352,
+      "fixed_window_effect_change_excess": -0.0027685165405273438,
+      "structural_group": "unchanged",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 156579,
+      "fixed_window_effect_change_excess": 0.004506111145019531,
+      "structural_group": "unchanged",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148318,
+      "fixed_window_effect_change_excess": 0.00295257568359375,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 148364,
+      "fixed_window_effect_change_excess": 0.00217437744140625,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 149358,
+      "fixed_window_effect_change_excess": 0.0006685256958007812,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 149366,
+      "fixed_window_effect_change_excess": -0.00029468536376953125,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 153481,
+      "fixed_window_effect_change_excess": 0.016142845153808594,
+      "structural_group": "changed",
+      "target_event_id": 157269
+    },
+    {
+      "event_id": 125521,
+      "fixed_window_effect_change_excess": 0.02952408790588379,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 132015,
+      "fixed_window_effect_change_excess": -0.003675222396850586,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 135265,
+      "fixed_window_effect_change_excess": 0.00045686960220336914,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125452,
+      "fixed_window_effect_change_excess": -9.60230827331543e-05,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125460,
+      "fixed_window_effect_change_excess": 0.00045418739318847656,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125462,
+      "fixed_window_effect_change_excess": 0.006019651889801025,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125523,
+      "fixed_window_effect_change_excess": 0.000822603702545166,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125632,
+      "fixed_window_effect_change_excess": 0.03458142280578613,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125668,
+      "fixed_window_effect_change_excess": 0.07560312747955322,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 130488,
+      "fixed_window_effect_change_excess": 0.0145835280418396,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 135275,
+      "fixed_window_effect_change_excess": 0.02101731300354004,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 62058,
+      "fixed_window_effect_change_excess": -3.7550926208496094e-06,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 62529,
+      "fixed_window_effect_change_excess": -0.00013142824172973633,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 62535,
+      "fixed_window_effect_change_excess": 4.4226646423339844e-05,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 97853,
+      "fixed_window_effect_change_excess": 0.0008059144020080566,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125152,
+      "fixed_window_effect_change_excess": 0.0005243420600891113,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125354,
+      "fixed_window_effect_change_excess": -0.0001863241195678711,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 125538,
+      "fixed_window_effect_change_excess": 0.007465720176696777,
+      "structural_group": "unchanged",
+      "target_event_id": 135683
+    },
+    {
+      "event_id": 123440,
+      "fixed_window_effect_change_excess": 0.16652193665504456,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 134918,
+      "fixed_window_effect_change_excess": 0.0029240846633911133,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 134960,
+      "fixed_window_effect_change_excess": 0.23845210671424866,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 72593,
+      "fixed_window_effect_change_excess": 0.008375018835067749,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 78333,
+      "fixed_window_effect_change_excess": 0.0021783113479614258,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 90728,
+      "fixed_window_effect_change_excess": 0.010826438665390015,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 90731,
+      "fixed_window_effect_change_excess": 0.019961893558502197,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 90810,
+      "fixed_window_effect_change_excess": 0.051569074392318726,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 90816,
+      "fixed_window_effect_change_excess": 0.04157570004463196,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 102527,
+      "fixed_window_effect_change_excess": 0.04983606934547424,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 107760,
+      "fixed_window_effect_change_excess": 0.0008481740951538086,
+      "structural_group": "changed",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 96529,
+      "fixed_window_effect_change_excess": 0.07648268342018127,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 96542,
+      "fixed_window_effect_change_excess": 0.004136472940444946,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 96553,
+      "fixed_window_effect_change_excess": 0.0010599195957183838,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 96594,
+      "fixed_window_effect_change_excess": 0.027107447385787964,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 96599,
+      "fixed_window_effect_change_excess": 0.06496629118919373,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 102381,
+      "fixed_window_effect_change_excess": 0.0026189982891082764,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    },
+    {
+      "event_id": 102400,
+      "fixed_window_effect_change_excess": 0.06543362140655518,
+      "structural_group": "unchanged",
+      "target_event_id": 137714
+    }
+  ],
+  "interpretation": "conditional deletion interaction without deletion-induced backfill; not a chronological history-removal counterfactual",
+  "selection": "first-20-frozen-sha256-manifest-cases",
+  "status": "posthoc_fixed_window_diagnostic",
+  "summary": {
+    "changed_minus_unchanged_mean_excess": {
+      "distribution": {
+        "count": 11,
+        "maximum": 0.03758928775787354,
+        "median": -0.0006919205188751221,
+        "median_bootstrap_95_interval": [
+          -0.01764200550395173,
+          0.002393166835491475
+        ],
+        "minimum": -0.11530969375744463,
+        "q25": -0.014010342071840771,
+        "q75": 0.0009899442012493436
+      },
+      "positive": {
+        "proportion": 0.2727272727272727,
+        "successes": 3,
+        "total": 11,
+        "wilson_95_interval": [
+          0.09746059290024889,
+          0.5656453011761291
+        ]
+      }
+    },
+    "changed_structural_events_mean_excess": {
+      "distribution": {
+        "count": 11,
+        "maximum": 0.13989487886428834,
+        "median": 0.023146335035562515,
+        "median_bootstrap_95_interval": [
+          0.013476228713989258,
+          0.040625529629843574
+        ],
+        "minimum": 0.0073736630953275244,
+        "q25": 0.014513659477233886,
+        "q75": 0.038162448576518467
+      },
+      "positive": {
+        "proportion": 1.0,
+        "successes": 11,
+        "total": 11,
+        "wilson_95_interval": [
+          0.7411670330319684,
+          1.0
+        ]
+      }
+    },
+    "fixed_window_full_excess": {
+      "distribution": {
+        "count": 20,
+        "maximum": 0.583170601287593,
+        "median": 0.15876314636212424,
+        "median_bootstrap_95_interval": [
+          0.1133398376232605,
+          0.24010587886872709
+        ],
+        "minimum": 0.02163109978310372,
+        "q25": 0.09765530707395535,
+        "q75": 0.2466011068692775
+      },
+      "positive": {
+        "proportion": 1.0,
+        "successes": 20,
+        "total": 20,
+        "wilson_95_interval": [
+          0.8388748419471806,
+          1.0
+        ]
+      }
+    },
+    "fixed_window_nonboundary_excess": {
+      "distribution": {
+        "count": 20,
+        "maximum": 0.5520297869503651,
+        "median": 0.11322843732671839,
+        "median_bootstrap_95_interval": [
+          0.05223140270807052,
+          0.16874590717077326
+        ],
+        "minimum": 0.01414758113388071,
+        "q25": 0.041310907192559684,
+        "q75": 0.19217375350717295
+      },
+      "positive": {
+        "proportion": 1.0,
+        "successes": 20,
+        "total": 20,
+        "wilson_95_interval": [
+          0.8388748419471806,
+          1.0
+        ]
+      }
+    },
+    "spearman_backfill_vs_fixed_full_excess": 0.6541353383458646,
+    "unchanged_structural_events_mean_excess": {
+      "distribution": {
+        "count": 20,
+        "maximum": 0.23145482642576098,
+        "median": 0.01995135678185357,
+        "median_bootstrap_95_interval": [
+          0.011997098724047344,
+          0.02872283425596025
+        ],
+        "minimum": 0.0031696955362955728,
+        "q25": 0.011754894103759374,
+        "q75": 0.03249477595090866
+      },
+      "positive": {
+        "proportion": 1.0,
+        "successes": 20,
+        "total": 20,
+        "wilson_95_interval": [
+          0.8388748419471806,
+          1.0
+        ]
+      }
+    }
+  }
+}

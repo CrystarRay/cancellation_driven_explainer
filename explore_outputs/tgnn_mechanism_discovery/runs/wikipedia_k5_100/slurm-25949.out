@@ -1,0 +1,12 @@
+{
+  "status": "candidate_evidence",
+  "valid_case_count": 100,
+  "identity_gate": {
+    "target_event_id": 147362,
+    "logit_absolute_error": 0.0,
+    "trace_exact_match": true
+  },
+  "output_path": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_k5_100.json"
+}
+{"status": "posthoc_mechanism_localization", "output": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_k5_100_localization.json"}
+{"status": "posthoc_fixed_window_diagnostic", "output": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_k5_100_fixed_window.json"}

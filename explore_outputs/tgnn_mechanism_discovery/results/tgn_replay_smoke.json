@@ -1,0 +1,53 @@
+{
+  "assets": {
+    "checkpoint_sha256": "33bb45cbfd1d4f2fd8baefe54815b016819a101229887360a9f289725ce86fcf",
+    "edge_features_sha256": "f601ac36dfaafdd78759d174611204a0660be70c93aa16f30edb56a7bc642b53",
+    "events_sha256": "86f92cf7dc24dc7c89e7863e70e9e330f3b460392beb3fb83c059859af336986",
+    "node_features_sha256": "85f2054b5fe9d76188a5bf014232c81a64b3ffedb5a146ff30e1daa71215278b"
+  },
+  "chronological_vs_original_materialized_state": {
+    "last_update_changed_node_count": 2,
+    "last_update_max_abs": 180.0,
+    "memory_changed_node_count": 2,
+    "memory_l2": 4.19476318359375,
+    "memory_max_abs": 0.6887655854225159
+  },
+  "conditions": {
+    "chronological_replay_deleted_logit": 0.8978126049041748,
+    "frozen_memory_deleted_neighborhood_logit": 0.2930070161819458,
+    "original_replay_logit": 2.6605401039123535
+  },
+  "config": "/home/chenruizhang/projects/new_direction_for_tgnn/configs/tgn_wikipedia_smoke.yaml",
+  "contrasts": {
+    "frozen_neighborhood_effect": -2.3675330877304077,
+    "memory_replay_increment": 0.604805588722229,
+    "total_chronological_deletion_effect": -1.7627274990081787
+  },
+  "created_at": "2026-10-13T23:53:04.837663+00:00",
+  "estimand": {
+    "batch_boundaries": "anchored to original event IDs",
+    "dropped_event_id": 993,
+    "memory_initialization": "all-zero",
+    "replay_batch_size": 200,
+    "target_event_id": 1000,
+    "weights": "frozen final checkpoint parameters"
+  },
+  "identity_gates": {
+    "frozen_materialized_memory_max_error": 0.0,
+    "prediction_memory_mutation_max_error": 0.0,
+    "repeat_logit_absolute_error": 0.0,
+    "repeat_memory_max_error": 0.0,
+    "restore_logit_absolute_error": 0.0
+  },
+  "identity_tolerance": 1e-06,
+  "runtime": {
+    "device": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "torch_deterministic_algorithms": true
+  },
+  "seed": 20261013,
+  "status": "pipeline_smoke_not_scientific_evidence"
+}

@@ -1,0 +1,484 @@
+Preparing baseline query-state anchor before event 134401
+Completed 1/3 target=135034 rank=2
+Completed 2/3 target=146256 rank=1
+Completed 3/3 target=156109 rank=3
+{
+  "case_count": 3,
+  "full_panel": {
+    "dependency_excess": {
+      "count": 3,
+      "maximum": 0.0531943513675803,
+      "median": 0.017189492647464513,
+      "median_bootstrap_95_interval": [
+        0.0,
+        0.0531943513675803
+      ],
+      "minimum": 0.0,
+      "q25": 0.008594746323732257,
+      "q75": 0.03519192200752241
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.0,
+      "successes": 0,
+      "total": 3,
+      "wilson_95_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.6666666666666666,
+      "successes": 2,
+      "total": 3,
+      "wilson_95_interval": [
+        0.2076596008020477,
+        0.9385080552796037
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 3,
+      "maximum": 0.30215680599212646,
+      "median": 0.15543681383132935,
+      "median_bootstrap_95_interval": [
+        0.0,
+        0.30215680599212646
+      ],
+      "minimum": 0.0,
+      "q25": 0.07771840691566467,
+      "q75": 0.2287968099117279
+    }
+  },
+  "maximum_identity_error": 0.0,
+  "nonboundary": {
+    "dependency_excess": {
+      "count": 3,
+      "maximum": 0.04819045811208968,
+      "median": 0.007106634295222543,
+      "median_bootstrap_95_interval": [
+        0.0,
+        0.04819045811208968
+      ],
+      "minimum": 0.0,
+      "q25": 0.0035533171476112716,
+      "q75": 0.027648546203656112
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.0,
+      "successes": 0,
+      "total": 3,
+      "wilson_95_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.6666666666666666,
+      "successes": 2,
+      "total": 3,
+      "wilson_95_interval": [
+        0.2076596008020477,
+        0.9385080552796037
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 3,
+      "maximum": 0.13914453983306885,
+      "median": 0.12365031242370605,
+      "median_bootstrap_95_interval": [
+        0.0,
+        0.13914453983306885
+      ],
+      "minimum": 0.0,
+      "q25": 0.06182515621185303,
+      "q75": 0.13139742612838745
+    }
+  },
+  "primary_gate": {
+    "median_at_least_0_1": false,
+    "passed": false,
+    "readout": "nonboundary",
+    "signal_pass": false
+  },
+  "strictly_retained": {
+    "dependency_excess": {
+      "count": 3,
+      "maximum": 0.04733589437079737,
+      "median": 0.004627146820886588,
+      "median_bootstrap_95_interval": [
+        0.0,
+        0.04733589437079737
+      ],
+      "minimum": 0.0,
+      "q25": 0.002313573410443294,
+      "q75": 0.025981520595841977
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.0,
+      "successes": 0,
+      "total": 3,
+      "wilson_95_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.6666666666666666,
+      "successes": 2,
+      "total": 3,
+      "wilson_95_interval": [
+        0.2076596008020477,
+        0.9385080552796037
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 3,
+      "maximum": 0.13655835390090942,
+      "median": 0.0803154706954956,
+      "median_bootstrap_95_interval": [
+        0.0,
+        0.13655835390090942
+      ],
+      "minimum": 0.0,
+      "q25": 0.0401577353477478,
+      "q75": 0.10843691229820251
+    }
+  },
+  "unchanged_retained": {
+    "dependency_excess": {
+      "count": 3,
+      "maximum": 0.04521214799914683,
+      "median": 0.0,
+      "median_bootstrap_95_interval": [
+        -9.067474171469363e-05,
+        0.04521214799914683
+      ],
+      "minimum": -9.067474171469363e-05,
+      "q25": -4.5337370857346815e-05,
+      "q75": 0.022606073999573414
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.0,
+      "successes": 0,
+      "total": 3,
+      "wilson_95_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.3333333333333333,
+      "successes": 1,
+      "total": 3,
+      "wilson_95_interval": [
+        0.06149194472039621,
+        0.7923403991979522
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 3,
+      "maximum": 0.10768640041351318,
+      "median": 0.0,
+      "median_bootstrap_95_interval": [
+        -0.001559615135192871,
+        0.10768640041351318
+      ],
+      "minimum": -0.001559615135192871,
+      "q25": -0.0007798075675964355,
+      "q75": 0.05384320020675659
+    }
+  }
+}
+Completed 1/100 target=134449 rank=30
+Completed 2/100 target=134614 rank=73
+Completed 3/100 target=134643 rank=98
+Completed 4/100 target=135034 rank=2
+Completed 5/100 target=135102 rank=13
+Completed 6/100 target=135233 rank=74
+Completed 7/100 target=135246 rank=96
+Completed 8/100 target=135380 rank=77
+Completed 9/100 target=135550 rank=61
+Completed 10/100 target=135683 rank=19
+Completed 11/100 target=136061 rank=72
+Completed 12/100 target=136215 rank=51
+Completed 13/100 target=136231 rank=100
+Completed 14/100 target=136457 rank=32
+Completed 15/100 target=136558 rank=52
+Completed 16/100 target=136614 rank=47
+Completed 17/100 target=136792 rank=43
+Completed 18/100 target=136917 rank=53
+Completed 19/100 target=137058 rank=67
+Completed 20/100 target=137097 rank=57
+Completed 21/100 target=137210 rank=21
+Completed 22/100 target=137341 rank=9
+Completed 23/100 target=137714 rank=20
+Completed 24/100 target=137861 rank=35
+Completed 25/100 target=138477 rank=27
+Completed 26/100 target=138598 rank=85
+Completed 27/100 target=138603 rank=70
+Completed 28/100 target=138776 rank=93
+Completed 29/100 target=139192 rank=79
+Completed 30/100 target=139717 rank=33
+Completed 31/100 target=139759 rank=97
+Completed 32/100 target=140261 rank=45
+Completed 33/100 target=140285 rank=44
+Completed 34/100 target=140300 rank=50
+Completed 35/100 target=140580 rank=29
+Completed 36/100 target=140783 rank=55
+Completed 37/100 target=140819 rank=81
+Completed 38/100 target=141048 rank=34
+Completed 39/100 target=141139 rank=5
+Completed 40/100 target=141184 rank=41
+Completed 41/100 target=141274 rank=14
+Completed 42/100 target=141575 rank=39
+Completed 43/100 target=142219 rank=12
+Completed 44/100 target=142222 rank=42
+Completed 45/100 target=142593 rank=25
+Completed 46/100 target=142670 rank=38
+Completed 47/100 target=142855 rank=26
+Completed 48/100 target=143450 rank=15
+Completed 49/100 target=143748 rank=22
+Completed 50/100 target=143967 rank=59
+Completed 51/100 target=144208 rank=40
+Completed 52/100 target=144999 rank=58
+Completed 53/100 target=145051 rank=64
+Completed 54/100 target=145994 rank=24
+Completed 55/100 target=146117 rank=10
+Completed 56/100 target=146118 rank=66
+Completed 57/100 target=146239 rank=36
+Completed 58/100 target=146256 rank=1
+Completed 59/100 target=146922 rank=88
+Completed 60/100 target=147149 rank=91
+Completed 61/100 target=147152 rank=31
+Completed 62/100 target=147427 rank=16
+Completed 63/100 target=147863 rank=4
+Completed 64/100 target=148328 rank=8
+Completed 65/100 target=148362 rank=90
+Completed 66/100 target=148627 rank=54
+Completed 67/100 target=148768 rank=48
+Completed 68/100 target=148956 rank=71
+Completed 69/100 target=149027 rank=83
+Completed 70/100 target=149096 rank=62
+Completed 71/100 target=149258 rank=75
+Completed 72/100 target=149519 rank=82
+Completed 73/100 target=149600 rank=23
+Completed 74/100 target=149854 rank=76
+Completed 75/100 target=149936 rank=65
+Completed 76/100 target=150092 rank=95
+Completed 77/100 target=150299 rank=63
+Completed 78/100 target=150707 rank=68
+Completed 79/100 target=151654 rank=37
+Completed 80/100 target=151791 rank=87
+Completed 81/100 target=151978 rank=99
+Completed 82/100 target=152118 rank=92
+Completed 83/100 target=152280 rank=49
+Completed 84/100 target=152339 rank=46
+Completed 85/100 target=152413 rank=69
+Completed 86/100 target=153188 rank=60
+Completed 87/100 target=153322 rank=28
+Completed 88/100 target=153540 rank=86
+Completed 89/100 target=154463 rank=84
+Completed 90/100 target=154492 rank=80
+Completed 91/100 target=154855 rank=11
+Completed 92/100 target=155126 rank=78
+Completed 93/100 target=155218 rank=6
+Completed 94/100 target=155364 rank=56
+Completed 95/100 target=155634 rank=7
+Completed 96/100 target=155928 rank=17
+Completed 97/100 target=155970 rank=94
+Completed 98/100 target=156109 rank=3
+Completed 99/100 target=156711 rank=89
+Completed 100/100 target=157269 rank=18
+{
+  "case_count": 100,
+  "full_panel": {
+    "dependency_excess": {
+      "count": 100,
+      "maximum": 0.7904382929330618,
+      "median": 0.06744436518091264,
+      "median_bootstrap_95_interval": [
+        0.052747007124165884,
+        0.107143120131688
+      ],
+      "minimum": -0.057635489735261836,
+      "q25": 0.0281015378708837,
+      "q75": 0.1651952023672619
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.42,
+      "successes": 42,
+      "total": 100,
+      "wilson_95_interval": [
+        0.3279838267435473,
+        0.5179351329695703
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.96,
+      "successes": 96,
+      "total": 100,
+      "wilson_95_interval": [
+        0.9016292856411208,
+        0.9843366960084523
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 100,
+      "maximum": 14.464229956269264,
+      "median": 0.697714552283287,
+      "median_bootstrap_95_interval": [
+        0.44871091842651367,
+        0.8756232261657715
+      ],
+      "minimum": -0.35744476318359375,
+      "q25": 0.21371308714151382,
+      "q75": 1.4790152460336685
+    }
+  },
+  "maximum_identity_error": 0.0,
+  "nonboundary": {
+    "dependency_excess": {
+      "count": 100,
+      "maximum": 0.7721521526051648,
+      "median": 0.012336981221201245,
+      "median_bootstrap_95_interval": [
+        0.0019236373584341892,
+        0.04206686086854435
+      ],
+      "minimum": -0.09004177647391828,
+      "q25": 0.0,
+      "q75": 0.14692799381727686
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.32,
+      "successes": 32,
+      "total": 100,
+      "wilson_95_interval": [
+        0.23669147324999093,
+        0.41662618610452384
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.72,
+      "successes": 72,
+      "total": 100,
+      "wilson_95_interval": [
+        0.6251197129007884,
+        0.7986031478881379
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 100,
+      "maximum": 13.910224869847298,
+      "median": 0.107587069272995,
+      "median_bootstrap_95_interval": [
+        0.019441843032836914,
+        0.3191272020339966
+      ],
+      "minimum": -0.6460542678833008,
+      "q25": 0.0,
+      "q75": 0.853153720498085
+    }
+  },
+  "primary_gate": {
+    "median_at_least_0_1": false,
+    "passed": false,
+    "readout": "nonboundary",
+    "signal_pass": true
+  },
+  "strictly_retained": {
+    "dependency_excess": {
+      "count": 100,
+      "maximum": 0.7684319766513596,
+      "median": 0.007066652552155241,
+      "median_bootstrap_95_interval": [
+        0.001316133086893024,
+        0.03835643359569653
+      ],
+      "minimum": -0.12125552494883568,
+      "q25": 0.0,
+      "q75": 0.14247112755463814
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.29,
+      "successes": 29,
+      "total": 100,
+      "wilson_95_interval": [
+        0.2101483574912227,
+        0.3853889117557111
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.69,
+      "successes": 69,
+      "total": 100,
+      "wilson_95_interval": [
+        0.5937394428051057,
+        0.7722030278762395
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 100,
+      "maximum": 13.908883050084114,
+      "median": 0.0578283965587616,
+      "median_bootstrap_95_interval": [
+        0.013556405901908875,
+        0.27978408336639404
+      ],
+      "minimum": -1.9490200877189636,
+      "q25": -7.575750350952148e-05,
+      "q75": 0.7448723167181015
+    }
+  },
+  "unchanged_retained": {
+    "dependency_excess": {
+      "count": 100,
+      "maximum": 0.827090604123751,
+      "median": 0.00695192155776762,
+      "median_bootstrap_95_interval": [
+        0.0008451047711589937,
+        0.03713499455970033
+      ],
+      "minimum": -0.12125552494883568,
+      "q25": -1.0129390315569877e-05,
+      "q75": 0.14257534272765435
+    },
+    "empty_panel_count": 0,
+    "excess_at_least_0_1": {
+      "proportion": 0.29,
+      "successes": 29,
+      "total": 100,
+      "wilson_95_interval": [
+        0.2101483574912227,
+        0.3853889117557111
+      ]
+    },
+    "positive_excess": {
+      "proportion": 0.67,
+      "successes": 67,
+      "total": 100,
+      "wilson_95_interval": [
+        0.5730534379509052,
+        0.7543687726587197
+      ]
+    },
+    "raw_l1_excess": {
+      "count": 100,
+      "maximum": 7.194195553660393,
+      "median": 0.02843177318572998,
+      "median_bootstrap_95_interval": [
+        0.010073646903038025,
+        0.16148996353149414
+      ],
+      "minimum": -1.9490200877189636,
+      "q25": -0.0002707540988922119,
+      "q75": 0.5856640934944153
+    }
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "distinct_valid_context_count": 5353,
+  "method": "sha256-priority-one-side-per-target-one-case-per-context-node",
+  "rejection_counts_by_side_attempt": {
+    "boundary_inside_timestamp_tie": 242,
+    "candidate_boundary_timestamp_tie": 251,
+    "candidate_other_endpoint_collision": 603,
+    "inside_control_membership_changed": 2155,
+    "insufficient_history": 816,
+    "opposite_target_root_changed": 2356,
+    "parallel_candidate_displaced_endpoints": 72456
+  },
+  "screened_target_count": 100868,
+  "seed": 20261013,
+  "selected": [
+    {
+      "context_node": 10056,
+      "displaced_event_id": 584692,
+      "retimed_event_id": 584636,
+      "root_side": "destination",
+      "selection_sha256": "00008bf3b2678ba4128783c4ebf26d466d0cdacb0eab4792496f572136fbdd8e",
+      "target_event_id": 585751
+    },
+    {
+      "context_node": 635,
+      "displaced_event_id": 471752,
+      "retimed_event_id": 453026,
+      "root_side": "source",
+      "selection_sha256": "000091df5ec3c6428885a8ee070af304b6aa9531f3eb407fecb92c765651e540",
+      "target_event_id": 590352
+    },
+    {
+      "context_node": 10033,
+      "displaced_event_id": 592383,
+      "retimed_event_id": 592382,
+      "root_side": "destination",
+      "selection_sha256": "0000d5f183f85357bc4549db908da01294e691c057cc55f3bc7a2f064f55f5e5",
+      "target_event_id": 592440
+    },
+    {
+      "context_node": 325,
+      "displaced_event_id": 666511,
+      "retimed_event_id": 666382,
+      "root_side": "source",
+      "selection_sha256": "0001edada60d57b77bf02304011ff1c080f3e2b1db765adad319d8b7bf22eeb2",
+      "target_event_id": 668219
+    },
+    {
+      "context_node": 9165,
+      "displaced_event_id": 550936,
+      "retimed_event_id": 543714,
+      "root_side": "source",
+      "selection_sha256": "0002f0366bef55f486bca00214b64a8780b9e287d8a0084ab433a89fb9baede8",
+      "target_event_id": 593435
+    },
+    {
+      "context_node": 10032,
+      "displaced_event_id": 654118,
+      "retimed_event_id": 654074,
+      "root_side": "destination",
+      "selection_sha256": "00048ddabca146812ea1581fe5bdf18bbee7b070186c317f290bf0d0bb420712",
+      "target_event_id": 654210
+    },
+    {
+      "context_node": 6541,
+      "displaced_event_id": 452020,
+      "retimed_event_id": 451971,
+      "root_side": "source",
+      "selection_sha256": "00050091f084e57112a751ee7c8d9e559eef975bc27179370b4b21a31fe0df5f",
+      "target_event_id": 639186
+    },
+    {
+      "context_node": 1785,
+      "displaced_event_id": 530356,
+      "retimed_event_id": 529421,
+      "root_side": "source",
+      "selection_sha256": "0006374160225b706cac677d6a1b2ec5cb340c8f39aacd0a3ffe5f69064b358f",
+      "target_event_id": 581956
+    },
+    {
+      "context_node": 10007,
+      "displaced_event_id": 587679,
+      "retimed_event_id": 587676,
+      "root_side": "destination",
+      "selection_sha256": "0006c4fd649492dc03de14ea7a7decd3ad973853827e00962ca1ab1227bbd7f0",
+      "target_event_id": 587779
+    },
+    {
+      "context_node": 10232,
+      "displaced_event_id": 611319,
+      "retimed_event_id": 609240,
+      "root_side": "destination",
+      "selection_sha256": "00076d229d54ad8369c131e2ac05fb101cfa317fe908cbb466488649bb2f0db0",
+      "target_event_id": 615791
+    },
+    {
+      "context_node": 10020,
+      "displaced_event_id": 626295,
+      "retimed_event_id": 626234,
+      "root_side": "destination",
+      "selection_sha256": "00080f6da947fc18b5d228967626dd5defada3859b2f49d3f97a1de015416847",
+      "target_event_id": 626798
+    },
+    {
+      "context_node": 2391,
+      "displaced_event_id": 612124,
+      "retimed_event_id": 611647,
+      "root_side": "source",
+      "selection_sha256": "00097436ae237bb7302f69b233ae4a3503fb00acb4611375a9f1da245bef14cb",
+      "target_event_id": 654597
+    },
+    {
+      "context_node": 5662,
+      "displaced_event_id": 463618,
+      "retimed_event_id": 439866,
+      "root_side": "source",
+      "selection_sha256": "000a957434c386ca37e92ee02f6088000f861ae6add9e653c9f2e6012588bf86",
+      "target_event_id": 577031
+    },
+    {
+      "context_node": 10093,
+      "displaced_event_id": 636512,
+      "retimed_event_id": 636130,
+      "root_side": "destination",
+      "selection_sha256": "000abc609a7dd6aa142439ba279a01d92a0b3ead86fbb494d656b1d2e61ae52a",
+      "target_event_id": 637405
+    },
+    {
+      "context_node": 10091,
+      "displaced_event_id": 617275,
+      "retimed_event_id": 616820,
+      "root_side": "destination",
+      "selection_sha256": "000bac16b3d97f7d1087788111c45be924f05903a245e0054992ca6af68d8e40",
+      "target_event_id": 618696
+    },
+    {
+      "context_node": 4683,
+      "displaced_event_id": 401467,
+      "retimed_event_id": 380481,
+      "root_side": "source",
+      "selection_sha256": "000cd9b53edcb057c6d55d63d4e035e0a8110eb19db3df2d8be969312ff6b34b",
+      "target_event_id": 667278
+    },
+    {
+      "context_node": 10062,
+      "displaced_event_id": 543971,
+      "retimed_event_id": 539013,
+      "root_side": "destination",
+      "selection_sha256": "000cf74e083e46502dd02ae8aed6a41a312b536cc85ca622861a665f2fa3821a",
+      "target_event_id": 575254
+    },
+    {
+      "context_node": 10177,
+      "displaced_event_id": 584685,
+      "retimed_event_id": 584429,
+      "root_side": "destination",
+      "selection_sha256": "000dd2065e9daf6029d2d77117d327a588ff1118916d091732a2f21a48020bf7",
+      "target_event_id": 585971
+    },
+    {
+      "context_node": 10454,
+      "displaced_event_id": 627009,
+      "retimed_event_id": 625401,
+      "root_side": "destination",
+      "selection_sha256": "000f58e7f49f44fbb45a145ba5e4d463ff5cb1e3b2eb93bd892a7f2ed91e7d3f",
+      "target_event_id": 635801
+    },
+    {
+      "context_node": 10267,
+      "displaced_event_id": 570265,
+      "retimed_event_id": 569812,
+      "root_side": "destination",
+      "selection_sha256": "000f65b7cde015d885c4dcfea2468ffd63c9a7dc069b319350cfa870541f1636",
+      "target_event_id": 581974
+    },
+    {
+      "context_node": 2127,
+      "displaced_event_id": 447400,
+      "retimed_event_id": 447201,
+      "root_side": "source",
+      "selection_sha256": "00114873827ba376bf4e1c3264934ab03d99a5aaaf0d6e1f76dda89194322739",
+      "target_event_id": 598467
+    },
+    {
+      "context_node": 10066,
+      "displaced_event_id": 598065,
+      "retimed_event_id": 598016,
+      "root_side": "destination",
+      "selection_sha256": "0011ac91d435e1d5db73b3b161e06ac2e1482681090691852210283fa5b740cd",
+      "target_event_id": 600108
+    },
+    {
+      "context_node": 9604,
+      "displaced_event_id": 560855,
+      "retimed_event_id": 560131,
+      "root_side": "source",
+      "selection_sha256": "0012f276da3f2ebcb4174ee4322360e76fc98ba43ec3825b0e9e43715320eeb2",
+      "target_event_id": 577338
+    },
+    {
+      "context_node": 10681,
+      "displaced_event_id": 477202,
+      "retimed_event_id": 463747,
+      "root_side": "destination",
+      "selection_sha256": "0013d0ff6ff153fdb312ebf62ce9ccb0f91dedf52a1bf119c68e9a83a55a7d96",
+      "target_event_id": 584157
+    },
+    {
+      "context_node": 10004,
+      "displaced_event_id": 568665,
+      "retimed_event_id": 566842,
+      "root_side": "destination",
+      "selection_sha256": "00141325a36304761e4cb401b3c314d1dc452d4136c77c60fe924a6028613f22",
+      "target_event_id": 581688
+    },
+    {
+      "context_node": 10212,
+      "displaced_event_id": 606931,
+      "retimed_event_id": 606547,
+      "root_side": "destination",
+      "selection_sha256": "00141d89e0a808d3a92adc76e26bde2e4e865f0fe24770b043e8d1c02193e6b3",
+      "target_event_id": 611457
+    },
+    {
+      "context_node": 102,
+      "displaced_event_id": 598717,
+      "retimed_event_id": 598662,
+      "root_side": "source",
+      "selection_sha256": "001443a602f6ce587769fb1768ea1014ec0ab851199e9198c61a3659ba7948f8",
+      "target_event_id": 599679
+    },
+    {
+      "context_node": 10071,
+      "displaced_event_id": 620619,
+      "retimed_event_id": 620517,
+      "root_side": "destination",
+      "selection_sha256": "00144bebadf73162968060b8a6e3e91c920f2db3addead42decac77dda2f93ad",
+      "target_event_id": 621701
+    },
+    {
+      "context_node": 10339,
+      "displaced_event_id": 628918,
+      "retimed_event_id": 628771,
+      "root_side": "destination",
+      "selection_sha256": "00146f5c90eeb3fb28e41c5a6e9a3a573068242dc74519e781afba9819e11378",
+      "target_event_id": 634193
+    },
+    {
+      "context_node": 8610,
+      "displaced_event_id": 595859,
+      "retimed_event_id": 595845,
+      "root_side": "source",
+      "selection_sha256": "00148ed9acc2fccd3af942a77520328b5a9fb9d9932c13be90fa76b31fe4d1f6",
+      "target_event_id": 599722
+    },
+    {
+      "context_node": 10089,
+      "displaced_event_id": 650250,
+      "retimed_event_id": 649932,
+      "root_side": "destination",
+      "selection_sha256": "00151a6e3674094b9d442cb8c6587158462784af9f6664f09d854e5a54493715",
+      "target_event_id": 651476
+    },
+    {
+      "context_node": 10077,
+      "displaced_event_id": 621347,
+      "retimed_event_id": 621285,
+      "root_side": "destination",
+      "selection_sha256": "001687e45952caf7ac328ce17a8a3088dbe9de3c90ae825d4144d21a8eb35d7f",
+      "target_event_id": 623683
+    },
+    {
+      "context_node": 5680,
+      "displaced_event_id": 578152,
+      "retimed_event_id": 577356,
+      "root_side": "source",
+      "selection_sha256": "0017327541eeb075e21abda2f642c713a2a44cea0e850b1d11d736730d713f9e",
+      "target_event_id": 637605
+    },
+    {
+      "context_node": 10016,
+      "displaced_event_id": 614974,
+      "retimed_event_id": 614957,
+      "root_side": "destination",
+      "selection_sha256": "001829ef072390c1d343053cb24295b710c41dce5ca7c96e06c87366746442b0",
+      "target_event_id": 615411
+    },
+    {
+      "context_node": 5206,
+      "displaced_event_id": 499094,
+      "retimed_event_id": 496951,
+      "root_side": "source",
+      "selection_sha256": "00190a6904c25d9cc582aa40692587b4c7358e4cf06eca30a952526661da8899",
+      "target_event_id": 598107
+    },
+    {
+      "context_node": 10269,
+      "displaced_event_id": 657178,
+      "retimed_event_id": 656331,
+      "root_side": "destination",
+      "selection_sha256": "0019551ec9fe6d8fc744e51cb4242c80c3f4734740378446b58b354423f51585",
+      "target_event_id": 670391
+    },
+    {
+      "context_node": 9614,
+      "displaced_event_id": 553953,
+      "retimed_event_id": 542786,
+      "root_side": "source",
+      "selection_sha256": "001a86d727fac9f85d10402ffb5aceb512b3b9ace5c1789d2a2ab986c9f59697",
+      "target_event_id": 644292
+    },
+    {
+      "context_node": 10017,
+      "displaced_event_id": 636293,
+      "retimed_event_id": 636145,
+      "root_side": "destination",
+      "selection_sha256": "001ae1e64608dc315b2c859fa5b0c1ca117e10b22c391f7b6bd470a28bc6017d",
+      "target_event_id": 636768
+    },
+    {
+      "context_node": 10025,
+      "displaced_event_id": 605723,
+      "retimed_event_id": 605663,
+      "root_side": "destination",
+      "selection_sha256": "001cf73cd350162e435a20f361ebf0baae247e6efd0e54f03769fe22a4096bce",
+      "target_event_id": 608469
+    },
+    {
+      "context_node": 10151,
+      "displaced_event_id": 549542,
+      "retimed_event_id": 549489,
+      "root_side": "destination",
+      "selection_sha256": "001d97ab1b50e38c8a3d2f8ff4f744419ff33ec9314a489cbcb4dff6151cb261",
+      "target_event_id": 574197
+    },
+    {
+      "context_node": 10711,
+      "displaced_event_id": 525918,
+      "retimed_event_id": 521459,
+      "root_side": "destination",
+      "selection_sha256": "001ecf340076494aae40c60548975a586605da9d0481d92ab3dad1be815ea80b",
+      "target_event_id": 574368
+    },
+    {
+      "context_node": 6963,
+      "displaced_event_id": 370716,
+      "retimed_event_id": 237674,
+      "root_side": "source",
+      "selection_sha256": "002086f2a19931b4c6fb550c6feb89ec2e7622c4d95e04dd1f23620b8e0d99d2",
+      "target_event_id": 572806
+    },
+    {
+      "context_node": 891,
+      "displaced_event_id": 282265,
+      "retimed_event_id": 277683,
+      "root_side": "source",
+      "selection_sha256": "0022aabf2be4635a81ae9f3372f4da3567eb46ed26cfcbec4030c14ec0b7e93c",
+      "target_event_id": 607993
+    },
+    {
+      "context_node": 10392,
+      "displaced_event_id": 620916,
+      "retimed_event_id": 619625,
+      "root_side": "destination",
+      "selection_sha256": "00230bb1c63581a32dd9aaa0bb84491d97d5450be6f0dc9e2ee785ae0f325f47",
+      "target_event_id": 639617
+    },
+    {
+      "context_node": 10115,
+      "displaced_event_id": 640845,
+      "retimed_event_id": 640536,
+      "root_side": "destination",
+      "selection_sha256": "00239e2d73e66d0c9c06ac8a38581d264b6895118830f323d5290b2977b8d475",
+      "target_event_id": 649693
+    },
+    {
+      "context_node": 9840,
+      "displaced_event_id": 649348,
+      "retimed_event_id": 649332,
+      "root_side": "source",
+      "selection_sha256": "0023d0867a136b971a85833ca8c9463a90c34da01e48d2ab5c18307285bda5c2",
+      "target_event_id": 650330
+    },
+    {
+      "context_node": 4603,
+      "displaced_event_id": 546310,
+      "retimed_event_id": 545722,
+      "root_side": "source",
+      "selection_sha256": "0024428b7546c169a93ca6334cc1a9a73c2ac0585f71d9cf753b680d52c4e22f",
+      "target_event_id": 584893
+    },
+    {
+      "context_node": 2166,
+      "displaced_event_id": 579539,
+      "retimed_event_id": 578693,
+      "root_side": "source",
+      "selection_sha256": "002451b5402ce1e191f3a16089d5d7a1ca2d64b5f1ea120d4aba2378780afb31",
+      "target_event_id": 622001
+    },
+    {
+      "context_node": 10472,
+      "displaced_event_id": 645434,
+      "retimed_event_id": 645291,
+      "root_side": "destination",
+      "selection_sha256": "002478920491a959f9c7f421069e057268119c98d37330df0611336e1c80d228",
+      "target_event_id": 663624
+    },
+    {
+      "context_node": 5705,
+      "displaced_event_id": 490282,
+      "retimed_event_id": 490270,
+      "root_side": "source",
+      "selection_sha256": "00256e6b378e2a77f8113e21d417aab6ad5a5a034ac6f1ae79466f1462b0a832",
+      "target_event_id": 660358
+    },
+    {
+      "context_node": 10159,
+      "displaced_event_id": 577746,
+      "retimed_event_id": 577653,
+      "root_side": "destination",
+      "selection_sha256": "0025ffed76cea58650d6bab6e95e845bc2fc1cf3f86ee77bd6332d70c6ddd822",
+      "target_event_id": 581627
+    },
+    {
+      "context_node": 10196,
+      "displaced_event_id": 667922,
+      "retimed_event_id": 667903,
+      "root_side": "destination",
+      "selection_sha256": "0027e6774830dcb4e653d610b868178423f07a74355be2cc523069f5041e43eb",
+      "target_event_id": 668336
+    },
+    {
+      "context_node": 10003,
+      "displaced_event_id": 644647,
+      "retimed_event_id": 644639,
+      "root_side": "destination",
+      "selection_sha256": "0028e482fc65f981f82e3f97ac862699e59935d93ea15e433dbd90f58d8b5115",
+      "target_event_id": 644783
+    },
+    {
+      "context_node": 10826,
+      "displaced_event_id": 561789,
+      "retimed_event_id": 560881,
+      "root_side": "destination",
+      "selection_sha256": "0028eab33be2bc1258b0bd65012c7165aea7505f5face9f25594246c597f2dec",
+      "target_event_id": 619366
+    },
+    {
+      "context_node": 10324,
+      "displaced_event_id": 610327,
+      "retimed_event_id": 597900,
+      "root_side": "destination",
+      "selection_sha256": "002b2f2b4cc6259f3d49a7b3dda60227599021043b10bdbea8a6329bc3fef257",
+      "target_event_id": 646300
+    },
+    {
+      "context_node": 10064,
+      "displaced_event_id": 662682,
+      "retimed_event_id": 662624,
+      "root_side": "destination",
+      "selection_sha256": "002c960003676b5e617b6d0cc1697d5341a8bfdef3a2228cd2d2cfdbbedd686e",
+      "target_event_id": 663664
+    },
+    {
+      "context_node": 10531,
+      "displaced_event_id": 632497,
+      "retimed_event_id": 632113,
+      "root_side": "destination",
+      "selection_sha256": "002cd92e18611f0275953cfae9134bc379cfe5219c09672f4609117ab873a7c0",
+      "target_event_id": 656830
+    },
+    {
+      "context_node": 10577,
+      "displaced_event_id": 615581,
+      "retimed_event_id": 614607,
+      "root_side": "destination",
+      "selection_sha256": "002cf1a0e45cccd88a39a78cf0e3c76e631e953cb207b855f26cacb168fbaf34",
+      "target_event_id": 658802
+    },
+    {
+      "context_node": 6359,
+      "displaced_event_id": 562746,
+      "retimed_event_id": 562725,
+      "root_side": "source",
+      "selection_sha256": "002d666d102de96d3a1af1a82b704128918ded6f804e8f40df17851e9a902b9c",
+      "target_event_id": 580649
+    },
+    {
+      "context_node": 10125,
+      "displaced_event_id": 648411,
+      "retimed_event_id": 647971,
+      "root_side": "destination",
+      "selection_sha256": "00300188e81ee8cdc7b7e527c7a9948b42e5ab97e76f6d2853cb10e3e1e0c872",
+      "target_event_id": 657733
+    },
+    {
+      "context_node": 555,
+      "displaced_event_id": 594855,
+      "retimed_event_id": 594846,
+      "root_side": "source",
+      "selection_sha256": "003066e3e04f9fcd4ae7cc9c433165e040fc106e075d7cce5c04ecdc12d5a45f",
+      "target_event_id": 595417
+    },
+    {
+      "context_node": 4585,
+      "displaced_event_id": 307747,
+      "retimed_event_id": 293232,
+      "root_side": "source",
+      "selection_sha256": "0030798e43169dfd488ff9ab94ee50155f4f2aaec99279c7428a5cf13564776e",
+      "target_event_id": 584881
+    },
+    {
+      "context_node": 1156,
+      "displaced_event_id": 630739,
+      "retimed_event_id": 630729,
+      "root_side": "source",
+      "selection_sha256": "0031527f3be2a0726a9eb5a0c0fe6eda8bc0df8b5045938d1643d415e95287b8",
+      "target_event_id": 668894
+    },
+    {
+      "context_node": 10047,
+      "displaced_event_id": 577288,
+      "retimed_event_id": 577070,
+      "root_side": "destination",
+      "selection_sha256": "0031f0a5a33bb3788028fa79d8a3f1a621a549e99a9865ebad5af5a21c4a6993",
+      "target_event_id": 578330
+    },
+    {
+      "context_node": 1,
+      "displaced_event_id": 615386,
+      "retimed_event_id": 615127,
+      "root_side": "source",
+      "selection_sha256": "0031f289d54ed3602b7ab5c6ab35bc4906444a270f844ba3f07ba98c15557120",
+      "target_event_id": 620647
+    },
+    {
+      "context_node": 10318,
+      "displaced_event_id": 657047,
+      "retimed_event_id": 657007,
+      "root_side": "destination",
+      "selection_sha256": "0033eadeef04c361c114c399edda273c21b2fa9d44f1f4078912abdd26289b33",
+      "target_event_id": 671867
+    },
+    {
+      "context_node": 10275,
+      "displaced_event_id": 590051,
+      "retimed_event_id": 589747,
+      "root_side": "destination",
+      "selection_sha256": "00357f600fbf538b3223b0d0bcc8065565b10743632a9ba369485ea6a6ed6b76",
+      "target_event_id": 595724
+    },
+    {
+      "context_node": 7450,
+      "displaced_event_id": 554336,
+      "retimed_event_id": 554144,
+      "root_side": "source",
+      "selection_sha256": "00385030864d975bf879a40d37efbe41e58f75f9187d72371ba95d6313a65967",
+      "target_event_id": 636784
+    },
+    {
+      "context_node": 5015,
+      "displaced_event_id": 484527,
+      "retimed_event_id": 464372,
+      "root_side": "source",
+      "selection_sha256": "00386130d426ea9355e015ddf6c04721241ca9a2a14044a0d21cba8be4f29684",
+      "target_event_id": 599736
+    },
+    {
+      "context_node": 1730,
+      "displaced_event_id": 504801,
+      "retimed_event_id": 501090,
+      "root_side": "source",
+      "selection_sha256": "003a30dcfe328e5d6f175ec9c26c7c880f34ee2a38ccdbdf5397755b253bfe31",
+      "target_event_id": 644835
+    },
+    {
+      "context_node": 4486,
+      "displaced_event_id": 554823,
+      "retimed_event_id": 553333,
+      "root_side": "source",
+      "selection_sha256": "003a4c08e6283914cd80ab3968412d1198f5b5ddf164c989e629a744f3d3a441",
+      "target_event_id": 610463
+    },
+    {
+      "context_node": 10215,
+      "displaced_event_id": 647551,
+      "retimed_event_id": 645603,
+      "root_side": "destination",
+      "selection_sha256": "003a76931382dd0d443ca99f481b57826200a66b2b24836d7f560c980d302a92",
+      "target_event_id": 652902
+    },
+    {
+      "context_node": 10087,
+      "displaced_event_id": 578178,
+      "retimed_event_id": 578063,
+      "root_side": "destination",
+      "selection_sha256": "003b3bd4fe5d88fcc4420af05276e26b910708dd475df1dbbae6f7d757a31748",
+      "target_event_id": 581303
+    },
+    {
+      "context_node": 10070,
+      "displaced_event_id": 622906,
+      "retimed_event_id": 621725,
+      "root_side": "destination",
+      "selection_sha256": "003b56fa77eb37e4ab9a4737482cc376187f85edd900e0a2607fd2ab5f85d084",
+      "target_event_id": 627838
+    },
+    {
+      "context_node": 9192,
+      "displaced_event_id": 542277,
+      "retimed_event_id": 542066,
+      "root_side": "source",
+      "selection_sha256": "003e64cd5aa1f981185f2e08960c08865b41c5871ec6306b2c311e1324447b7f",
+      "target_event_id": 657792
+    },
+    {
+      "context_node": 10034,
+      "displaced_event_id": 642914,
+      "retimed_event_id": 642896,
+      "root_side": "destination",
+      "selection_sha256": "0040ad804e912c16973e8201857d23db91c3e7a08aff68c0b194e2a3badd5449",
+      "target_event_id": 643100
+    },
+    {
+      "context_node": 10149,
+      "displaced_event_id": 658731,
+      "retimed_event_id": 658722,
+      "root_side": "destination",
+      "selection_sha256": "004126207165992b0c178c44ac549a5fc25b808a600a91f605e18089ddf24048",
+      "target_event_id": 658905
+    },
+    {
+      "context_node": 10684,
+      "displaced_event_id": 298432,
+      "retimed_event_id": 280292,
+      "root_side": "destination",
+      "selection_sha256": "0043e938980d5379458b6713402ae8ca092b8b0a477d807bd31add9f4e7d02a9",
+      "target_event_id": 575976
+    },
+    {
+      "context_node": 577,
+      "displaced_event_id": 612295,
+      "retimed_event_id": 611926,
+      "root_side": "source",
+      "selection_sha256": "0045564c0e04f850aff51f3222898cd7268715bbd86268b298b638e77b934408",
+      "target_event_id": 615452
+    },
+    {
+      "context_node": 6367,
+      "displaced_event_id": 488450,
+      "retimed_event_id": 466111,
+      "root_side": "source",
+      "selection_sha256": "00457f645e5a1716a31d6f0ca496161400ac4df98fd09a0f99da6b0ec392a8ac",
+      "target_event_id": 663647
+    },
+    {
+      "context_node": 10009,
+      "displaced_event_id": 603000,
+      "retimed_event_id": 602634,
+      "root_side": "destination",
+      "selection_sha256": "0045e44e72db80cc88a033e7fbf646e995b270750f964e658ed011683b2efba8",
+      "target_event_id": 607314
+    },
+    {
+      "context_node": 10241,
+      "displaced_event_id": 646298,
+      "retimed_event_id": 645389,
+      "root_side": "destination",
+      "selection_sha256": "00461f778af05db8fa2101bf4c085b8a3fd5e190bef791a7bc5bda6c3a877a51",
+      "target_event_id": 659972
+    },
+    {
+      "context_node": 10027,
+      "displaced_event_id": 651862,
+      "retimed_event_id": 648900,
+      "root_side": "destination",
+      "selection_sha256": "0046e00a057cdd3df3effbb7348d2676631a7e9bda21d27b7c882dd7c55cb1a4",
+      "target_event_id": 666053
+    },
+    {
+      "context_node": 4098,
+      "displaced_event_id": 363422,
+      "retimed_event_id": 342024,
+      "root_side": "source",
+      "selection_sha256": "004744eb7a047c768974e536b8679751cded65c06c4a507d204e5f745b541040",
+      "target_event_id": 633391
+    },
+    {
+      "context_node": 10035,
+      "displaced_event_id": 637957,
+      "retimed_event_id": 637815,
+      "root_side": "destination",
+      "selection_sha256": "0048e58f083cc92e806d1c8172f8c2b54d20ba1b05668ee4bf39028e5d357eb2",
+      "target_event_id": 639518
+    },
+    {
+      "context_node": 427,
+      "displaced_event_id": 488096,
+      "retimed_event_id": 488064,
+      "root_side": "source",
+      "selection_sha256": "00495c5993faeefcc78a2dcdc4257ba4767e48ee7366bfb00d2235aabfe8e36d",
+      "target_event_id": 634663
+    },
+    {
+      "context_node": 3892,
+      "displaced_event_id": 457112,
+      "retimed_event_id": 446043,
+      "root_side": "source",
+      "selection_sha256": "0049decdabe55d4edd038dce2d2c6057cc6c8a1e7b02a895a10a6318e3c11205",
+      "target_event_id": 669035
+    },
+    {
+      "context_node": 10010,
+      "displaced_event_id": 580326,
+      "retimed_event_id": 579981,
+      "root_side": "destination",
+      "selection_sha256": "004ac8150c7e652d19d7bf27af6e30c51fe94d4eae22661b31e7f917eaefaa24",
+      "target_event_id": 582604
+    },
+    {
+      "context_node": 2135,
+      "displaced_event_id": 459334,
+      "retimed_event_id": 458316,
+      "root_side": "source",
+      "selection_sha256": "004b54f9e0b1a273ff7792042a4940df373e15e52b74bbc32bd103cc9505527b",
+      "target_event_id": 615870
+    },
+    {
+      "context_node": 10055,
+      "displaced_event_id": 595275,
+      "retimed_event_id": 595147,
+      "root_side": "destination",
+      "selection_sha256": "004c239f1238a5ec4469f81f81e99d41e090cb21ccb2f89acacff3db0115ed22",
+      "target_event_id": 598724
+    },
+    {
+      "context_node": 10038,
+      "displaced_event_id": 642274,
+      "retimed_event_id": 642229,
+      "root_side": "destination",
+      "selection_sha256": "004cce2faf45e777ea4dfce20f28c76741a8124e369cd06b05752fa3e90b7b90",
+      "target_event_id": 653563
+    },
+    {
+      "context_node": 9928,
+      "displaced_event_id": 667471,
+      "retimed_event_id": 661672,
+      "root_side": "source",
+      "selection_sha256": "004d191dcbdc1b70fbf21cdd2d08f4259184f0ee1eba572cf48abb2f70887151",
+      "target_event_id": 669960
+    },
+    {
+      "context_node": 4614,
+      "displaced_event_id": 473268,
+      "retimed_event_id": 470770,
+      "root_side": "source",
+      "selection_sha256": "004e486d1b3cb719e9f3b96ec7cfb3f269198940755beafbe395520e23aea2b5",
+      "target_event_id": 604079
+    },
+    {
+      "context_node": 10031,
+      "displaced_event_id": 605432,
+      "retimed_event_id": 604981,
+      "root_side": "destination",
+      "selection_sha256": "004ee6a19c52b7e17c1d472a717a9c441ca69b18efd496be6071ae0e1693fe70",
+      "target_event_id": 608971
+    },
+    {
+      "context_node": 1236,
+      "displaced_event_id": 635230,
+      "retimed_event_id": 635226,
+      "root_side": "source",
+      "selection_sha256": "004f081eee0d2ad6a000bb0578e262a4bf960daaee04e82319ed771f43641316",
+      "target_event_id": 636149
+    },
+    {
+      "context_node": 539,
+      "displaced_event_id": 561086,
+      "retimed_event_id": 560426,
+      "root_side": "source",
+      "selection_sha256": "0050a18e47467d947f425bf9d0e13f05fb43408947914ba6b154643211feebb1",
+      "target_event_id": 640446
+    },
+    {
+      "context_node": 10707,
+      "displaced_event_id": 560998,
+      "retimed_event_id": 558453,
+      "root_side": "destination",
+      "selection_sha256": "0050da83eedec4c23f830c46874c04fc3bb5c0264cc1cc9c7045e067b06dbc9a",
+      "target_event_id": 612240
+    },
+    {
+      "context_node": 10300,
+      "displaced_event_id": 580079,
+      "retimed_event_id": 577890,
+      "root_side": "destination",
+      "selection_sha256": "00516db64ed1bf05bca677dc65e01610969d90efa7f9c841248cfe0e7e247b08",
+      "target_event_id": 648145
+    },
+    {
+      "context_node": 10894,
+      "displaced_event_id": 247613,
+      "retimed_event_id": 218362,
+      "root_side": "destination",
+      "selection_sha256": "0051f1b7163b667a5d894aec4143e10f62aa6ba768ae77eee66a39e7576e8c7b",
+      "target_event_id": 582711
+    },
+    {
+      "context_node": 10153,
+      "displaced_event_id": 631169,
+      "retimed_event_id": 631042,
+      "root_side": "destination",
+      "selection_sha256": "005518c163eeac728afd5b547a3c2b8b991758f4ecf458101f2801ed4de949d6",
+      "target_event_id": 633302
+    }
+  ],
+  "selected_count": 100,
+  "targets_with_valid_probe": 92104,
+  "test_start_event_id": 571580,
+  "valid_side_count": 122857
+}

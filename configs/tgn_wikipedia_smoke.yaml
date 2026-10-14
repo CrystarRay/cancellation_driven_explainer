@@ -1,0 +1,26 @@
+dataset: wikipedia
+device: cpu
+seed: 20261013
+
+paths:
+  events: assets/wikipedia/events.csv
+  node_features: assets/wikipedia/node_features.npy
+  edge_features: assets/wikipedia/edge_features.npy
+  checkpoint: /home/chenruizhang/projects/LLM_Counterfactual_for_gnn/QIEA-TGX/TGNNmodels/xgraph/models/checkpoints/tgn_wikipedia_best.pth
+  tgn_source_root: /home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer
+  qiea_root: vendor/qiea
+
+model:
+  num_layers: 2
+  num_neighbors: 10
+  num_heads: 2
+  dropout: 0.0
+  message_dimension: 100
+  memory_dimension: 172
+  memory_update_at_start: true
+  replay_batch_size: 200
+
+pilot:
+  target_event_id: 1000
+  dropped_event_id: 993
+  identity_tolerance: 0.000001

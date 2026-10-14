@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/chenruizhang/.conda/envs/TemGX/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/chenruizhang/.conda/envs/TemGX/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/src/sampling_cliff/controlled_subtree_experiment.py", line 505, in <module>
+    main()
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/src/sampling_cliff/controlled_subtree_experiment.py", line 495, in main
+    result = run(args.config, args.input, args.count)
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/src/sampling_cliff/controlled_subtree_experiment.py", line 454, in run
+    cases = [
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/src/sampling_cliff/controlled_subtree_experiment.py", line 455, in <listcomp>
+    run_case(frozen, case, seed)
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/src/sampling_cliff/controlled_subtree_experiment.py", line 361, in run_case
+    raise RuntimeError(
+RuntimeError: Controlled-subtree gate failed for target 149027: errors={'trace': 0.0, 'self_patch': 0.0, 'joint_permutation': 1.1920928955078125e-06, 'inverse_pair': 1.430511474609375e-06, 'safe_deletion_packet': 0.0, 'deleted_inverse_pair': 2.384185791015625e-06, 'donor_reconstruction': 0.0}, tolerance=2e-06

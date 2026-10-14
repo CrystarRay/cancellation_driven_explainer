@@ -1,0 +1,217 @@
+{
+  "distinct_eligible_context_count": 1992,
+  "eligible_target_count": 22994,
+  "maximum_event_gap": 5000,
+  "method": "most-recent-visible-first-hop-event-then-sha256-priority-one-case-per-context",
+  "rejection_counts": {
+    "event_gap_above_limit": 624,
+    "invalid_event_order": 0,
+    "no_visible_first_hop_history": 4
+  },
+  "screened_target_count": 23622,
+  "seed": 20261013,
+  "selected": [
+    {
+      "context_node": 6097,
+      "dropped_event_id": 138433,
+      "dropped_timestamp": 2289794.0,
+      "event_gap": 4311,
+      "root_side": "source",
+      "selection_sha256": "0005b4be26b0eed6c07c131f18ab2414d4a4aa9d0e625fb0538a3f752d235f99",
+      "target_event_id": 142744,
+      "target_timestamp": 2364374.0
+    },
+    {
+      "context_node": 1569,
+      "dropped_event_id": 143357,
+      "dropped_timestamp": 2379987.0,
+      "event_gap": 4,
+      "root_side": "source",
+      "selection_sha256": "0007ccfe091dda2e4f2a04dd84ba1224c35d69d828e1d62c03081a0c1994ed7f",
+      "target_event_id": 143361,
+      "target_timestamp": 2380081.0
+    },
+    {
+      "context_node": 1592,
+      "dropped_event_id": 144906,
+      "dropped_timestamp": 2411161.0,
+      "event_gap": 2,
+      "root_side": "source",
+      "selection_sha256": "000cbd1f5263f07946aa2972b52bb5a278f115d4cef9ebd8dc3827109b1f15a0",
+      "target_event_id": 144908,
+      "target_timestamp": 2411202.0
+    },
+    {
+      "context_node": 1297,
+      "dropped_event_id": 147758,
+      "dropped_timestamp": 2471258.0,
+      "event_gap": 4,
+      "root_side": "source",
+      "selection_sha256": "000e07e7ee94f5d0bab8c73323d452d47eeaf510e5449cf032ac0372af4ef2a9",
+      "target_event_id": 147762,
+      "target_timestamp": 2471313.0
+    },
+    {
+      "context_node": 207,
+      "dropped_event_id": 138534,
+      "dropped_timestamp": 2292723.0,
+      "event_gap": 3,
+      "root_side": "source",
+      "selection_sha256": "0012880779cf81c397d6f9ce472115ae3ce72fa071c0c6805ce1b09ecf59b787",
+      "target_event_id": 138537,
+      "target_timestamp": 2292765.0
+    },
+    {
+      "context_node": 5468,
+      "dropped_event_id": 135294,
+      "dropped_timestamp": 2237619.0,
+      "event_gap": 32,
+      "root_side": "source",
+      "selection_sha256": "00136203f2f05da2b9a46939fb618260f8ab5b695011eec61f3530f5caf7cec7",
+      "target_event_id": 135326,
+      "target_timestamp": 2237950.0
+    },
+    {
+      "context_node": 59,
+      "dropped_event_id": 135384,
+      "dropped_timestamp": 2238649.0,
+      "event_gap": 43,
+      "root_side": "source",
+      "selection_sha256": "0014e9251a826124f0e5729e6dc1b2959cba0675fbe45a9ada9b0519100c4d8e",
+      "target_event_id": 135427,
+      "target_timestamp": 2239243.0
+    },
+    {
+      "context_node": 8245,
+      "dropped_event_id": 136309,
+      "dropped_timestamp": 2252563.0,
+      "event_gap": 3568,
+      "root_side": "destination",
+      "selection_sha256": "0014f8efce2443fe91d7268e9146dab8456e473d531b1a41cb38b0ec0da0e816",
+      "target_event_id": 139877,
+      "target_timestamp": 2315033.0
+    },
+    {
+      "context_node": 1934,
+      "dropped_event_id": 138662,
+      "dropped_timestamp": 2295766.0,
+      "event_gap": 1,
+      "root_side": "source",
+      "selection_sha256": "00166a5c6e1056191448d0ddc8b3b81ec861d3a77a2970a6ba729d73f1d73081",
+      "target_event_id": 138663,
+      "target_timestamp": 2295767.0
+    },
+    {
+      "context_node": 401,
+      "dropped_event_id": 139390,
+      "dropped_timestamp": 2307809.0,
+      "event_gap": 29,
+      "root_side": "source",
+      "selection_sha256": "001a8a252e79e5fb305b2cb44c407e7532ca6b2461bf0b53e2486af3fdbf8281",
+      "target_event_id": 139419,
+      "target_timestamp": 2308238.0
+    },
+    {
+      "context_node": 9081,
+      "dropped_event_id": 134844,
+      "dropped_timestamp": 2231313.0,
+      "event_gap": 18,
+      "root_side": "destination",
+      "selection_sha256": "001bfe7877dc5f423595e4e6e5e2ef2715363780f118234241d5dc99c1fbd9bb",
+      "target_event_id": 134862,
+      "target_timestamp": 2231617.0
+    },
+    {
+      "context_node": 448,
+      "dropped_event_id": 155622,
+      "dropped_timestamp": 2640021.0,
+      "event_gap": 17,
+      "root_side": "source",
+      "selection_sha256": "001c4d1f5d470ef19d8b5c910715ea2cffd2853abe31acf69f40bb4ff217129d",
+      "target_event_id": 155639,
+      "target_timestamp": 2640240.0
+    },
+    {
+      "context_node": 803,
+      "dropped_event_id": 150550,
+      "dropped_timestamp": 2524117.0,
+      "event_gap": 1,
+      "root_side": "source",
+      "selection_sha256": "001d638b7615a8a10572f1464b0661e9c873d702a996b89aa9999efcefa503bc",
+      "target_event_id": 150551,
+      "target_timestamp": 2524134.0
+    },
+    {
+      "context_node": 3030,
+      "dropped_event_id": 134639,
+      "dropped_timestamp": 2228523.0,
+      "event_gap": 11,
+      "root_side": "source",
+      "selection_sha256": "001de05daf6fa405d86aad9412cabbb6221e15a091209123ac94c3fc0c3476b6",
+      "target_event_id": 134650,
+      "target_timestamp": 2228641.0
+    },
+    {
+      "context_node": 8666,
+      "dropped_event_id": 143014,
+      "dropped_timestamp": 2372052.0,
+      "event_gap": 49,
+      "root_side": "destination",
+      "selection_sha256": "001de76a6a15ec22e96d69a65d0db8b49adc57ef3b33609a306826349b15387a",
+      "target_event_id": 143063,
+      "target_timestamp": 2373060.0
+    },
+    {
+      "context_node": 8575,
+      "dropped_event_id": 136389,
+      "dropped_timestamp": 2253389.0,
+      "event_gap": 757,
+      "root_side": "destination",
+      "selection_sha256": "001f7eac4ae4c4b74f86dc8b81cbdcfebd4fcfc326cd0762f8cf76ad1ca015f0",
+      "target_event_id": 137146,
+      "target_timestamp": 2265867.0
+    },
+    {
+      "context_node": 6863,
+      "dropped_event_id": 155164,
+      "dropped_timestamp": 2630308.0,
+      "event_gap": 2,
+      "root_side": "source",
+      "selection_sha256": "00289da52cc377e926856eccd147bb395a1a2b66df3fd7266e4874a9811279b5",
+      "target_event_id": 155166,
+      "target_timestamp": 2630393.0
+    },
+    {
+      "context_node": 1207,
+      "dropped_event_id": 147848,
+      "dropped_timestamp": 2472848.0,
+      "event_gap": 7,
+      "root_side": "source",
+      "selection_sha256": "0029e0cb74f90d7edf247a0bf4208349bb99554a955ca0af37372b07dd679026",
+      "target_event_id": 147855,
+      "target_timestamp": 2472952.0
+    },
+    {
+      "context_node": 2295,
+      "dropped_event_id": 151337,
+      "dropped_timestamp": 2544283.0,
+      "event_gap": 836,
+      "root_side": "source",
+      "selection_sha256": "002bf6500e1786885ee9cfe04cf6cbf05cf2e5ab2ad67a9051abe1be01c2619f",
+      "target_event_id": 152173,
+      "target_timestamp": 2562828.0
+    },
+    {
+      "context_node": 8412,
+      "dropped_event_id": 135443,
+      "dropped_timestamp": 2239370.0,
+      "event_gap": 35,
+      "root_side": "destination",
+      "selection_sha256": "002c0cc69cdf5a0aeeab9523828021a0235648e5eaf564309bf5f649469a822c",
+      "target_event_id": 135478,
+      "target_timestamp": 2239932.0
+    }
+  ],
+  "selected_count": 20,
+  "test_start_event_id": 133853
+}

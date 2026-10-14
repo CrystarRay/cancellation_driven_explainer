@@ -1,0 +1,1055 @@
+{
+  "assets": {
+    "checkpoint_sha256": "33bb45cbfd1d4f2fd8baefe54815b016819a101229887360a9f289725ce86fcf",
+    "selection_manifest_sha256": "012a58fecc623e85486bb6f66beb54cde780e83879a0dbfa429c215319f0f914"
+  },
+  "cases": [
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 472.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.955029010772705,
+        "memory_max_abs": 1.0547338724136353
+      },
+      "classification": "direction_reversal",
+      "conditions": {
+        "chronological_replay_deleted_logit": 0.9294589757919312,
+        "frozen_memory_deleted_neighborhood_logit": 0.7065656185150146,
+        "original_replay_logit": 0.7706509828567505
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.06408536434173584,
+        "memory_replay_increment": 0.2228933572769165,
+        "total_chronological_deletion_effect": 0.15880799293518066
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 6097,
+        "dropped_event_id": 138433,
+        "dropped_timestamp": 2289794.0,
+        "event_gap": 4311,
+        "root_side": "source",
+        "selection_sha256": "0005b4be26b0eed6c07c131f18ab2414d4a4aa9d0e625fb0538a3f752d235f99",
+        "target_event_id": 142744,
+        "target_timestamp": 2364374.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 138401,
+        "target": 142601
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 56.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.0823302268981934,
+        "memory_max_abs": 0.49464696645736694
+      },
+      "classification": "amplification",
+      "conditions": {
+        "chronological_replay_deleted_logit": 4.433623790740967,
+        "frozen_memory_deleted_neighborhood_logit": 4.624299049377441,
+        "original_replay_logit": 4.881584167480469
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.25728511810302734,
+        "memory_replay_increment": -0.1906752586364746,
+        "total_chronological_deletion_effect": -0.44796037673950195
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 1569,
+        "dropped_event_id": 143357,
+        "dropped_timestamp": 2379987.0,
+        "event_gap": 4,
+        "root_side": "source",
+        "selection_sha256": "0007ccfe091dda2e4f2a04dd84ba1224c35d69d828e1d62c03081a0c1994ed7f",
+        "target_event_id": 143361,
+        "target_timestamp": 2380081.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 143201,
+        "target": 143201
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 36.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 0.9360653758049011,
+        "memory_max_abs": 0.35947033762931824
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 3.862368583679199,
+        "frozen_memory_deleted_neighborhood_logit": 3.7244653701782227,
+        "original_replay_logit": 4.412295818328857
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.6878304481506348,
+        "memory_replay_increment": 0.13790321350097656,
+        "total_chronological_deletion_effect": -0.5499272346496582
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 1592,
+        "dropped_event_id": 144906,
+        "dropped_timestamp": 2411161.0,
+        "event_gap": 2,
+        "root_side": "source",
+        "selection_sha256": "000cbd1f5263f07946aa2972b52bb5a278f115d4cef9ebd8dc3827109b1f15a0",
+        "target_event_id": 144908,
+        "target_timestamp": 2411202.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 144801,
+        "target": 144801
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 572.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.0776712894439697,
+        "memory_max_abs": 0.9102862477302551
+      },
+      "classification": "amplification",
+      "conditions": {
+        "chronological_replay_deleted_logit": 1.9769037961959839,
+        "frozen_memory_deleted_neighborhood_logit": 2.3869171142578125,
+        "original_replay_logit": 5.376642227172852
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -2.989725112915039,
+        "memory_replay_increment": -0.4100133180618286,
+        "total_chronological_deletion_effect": -3.3997384309768677
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 1297,
+        "dropped_event_id": 147758,
+        "dropped_timestamp": 2471258.0,
+        "event_gap": 4,
+        "root_side": "source",
+        "selection_sha256": "000e07e7ee94f5d0bab8c73323d452d47eeaf510e5449cf032ac0372af4ef2a9",
+        "target_event_id": 147762,
+        "target_timestamp": 2471313.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 147601,
+        "target": 147601
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 782405.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.0884857177734375,
+        "memory_max_abs": 0.6146240234375
+      },
+      "classification": "amplification",
+      "conditions": {
+        "chronological_replay_deleted_logit": -0.505779504776001,
+        "frozen_memory_deleted_neighborhood_logit": 0.35878604650497437,
+        "original_replay_logit": 4.244380474090576
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -3.885594427585602,
+        "memory_replay_increment": -0.8645655512809753,
+        "total_chronological_deletion_effect": -4.750159978866577
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 207,
+        "dropped_event_id": 138534,
+        "dropped_timestamp": 2292723.0,
+        "event_gap": 3,
+        "root_side": "source",
+        "selection_sha256": "0012880779cf81c397d6f9ce472115ae3ce72fa071c0c6805ce1b09ecf59b787",
+        "target_event_id": 138537,
+        "target_timestamp": 2292765.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 138401,
+        "target": 138401
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 416.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.5732593536376953,
+        "memory_max_abs": 0.6789251565933228
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 1.93297278881073,
+        "frozen_memory_deleted_neighborhood_logit": 1.8695238828659058,
+        "original_replay_logit": 2.7227625846862793
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.8532387018203735,
+        "memory_replay_increment": 0.06344890594482422,
+        "total_chronological_deletion_effect": -0.7897897958755493
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 5468,
+        "dropped_event_id": 135294,
+        "dropped_timestamp": 2237619.0,
+        "event_gap": 32,
+        "root_side": "source",
+        "selection_sha256": "00136203f2f05da2b9a46939fb618260f8ab5b695011eec61f3530f5caf7cec7",
+        "target_event_id": 135326,
+        "target_timestamp": 2237950.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 135201,
+        "target": 135201
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 424.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.4693400859832764,
+        "memory_max_abs": 0.8971102237701416
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 1.8747806549072266,
+        "frozen_memory_deleted_neighborhood_logit": 2.1306586265563965,
+        "original_replay_logit": 1.6210062503814697
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": 0.5096523761749268,
+        "memory_replay_increment": -0.2558779716491699,
+        "total_chronological_deletion_effect": 0.25377440452575684
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 59,
+        "dropped_event_id": 135384,
+        "dropped_timestamp": 2238649.0,
+        "event_gap": 43,
+        "root_side": "source",
+        "selection_sha256": "0014e9251a826124f0e5729e6dc1b2959cba0675fbe45a9ada9b0519100c4d8e",
+        "target_event_id": 135427,
+        "target_timestamp": 2239243.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 135201,
+        "target": 135401
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 62218.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.3663792610168457,
+        "memory_max_abs": 0.9788216352462769
+      },
+      "classification": "neighborhood_null",
+      "conditions": {
+        "chronological_replay_deleted_logit": 1.3065458536148071,
+        "frozen_memory_deleted_neighborhood_logit": 1.627163052558899,
+        "original_replay_logit": 1.6271634101867676
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -3.5762786865234375e-07,
+        "memory_replay_increment": -0.3206171989440918,
+        "total_chronological_deletion_effect": -0.32061755657196045
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 8245,
+        "dropped_event_id": 136309,
+        "dropped_timestamp": 2252563.0,
+        "event_gap": 3568,
+        "root_side": "destination",
+        "selection_sha256": "0014f8efce2443fe91d7268e9146dab8456e473d531b1a41cb38b0ec0da0e816",
+        "target_event_id": 139877,
+        "target_timestamp": 2315033.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 136201,
+        "target": 139801
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 58895.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.0682227611541748,
+        "memory_max_abs": 0.6023232936859131
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": -3.1492228507995605,
+        "frozen_memory_deleted_neighborhood_logit": -3.183560371398926,
+        "original_replay_logit": -2.277656078338623
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.9059042930603027,
+        "memory_replay_increment": 0.034337520599365234,
+        "total_chronological_deletion_effect": -0.8715667724609375
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 1934,
+        "dropped_event_id": 138662,
+        "dropped_timestamp": 2295766.0,
+        "event_gap": 1,
+        "root_side": "source",
+        "selection_sha256": "00166a5c6e1056191448d0ddc8b3b81ec861d3a77a2970a6ba729d73f1d73081",
+        "target_event_id": 138663,
+        "target_timestamp": 2295767.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 138601,
+        "target": 138601
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 175.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.900034785270691,
+        "memory_max_abs": 0.8861262798309326
+      },
+      "classification": "direction_reversal",
+      "conditions": {
+        "chronological_replay_deleted_logit": 0.15254586935043335,
+        "frozen_memory_deleted_neighborhood_logit": 0.5772577524185181,
+        "original_replay_logit": 0.26693761348724365
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": 0.3103201389312744,
+        "memory_replay_increment": -0.4247118830680847,
+        "total_chronological_deletion_effect": -0.1143917441368103
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 401,
+        "dropped_event_id": 139390,
+        "dropped_timestamp": 2307809.0,
+        "event_gap": 29,
+        "root_side": "source",
+        "selection_sha256": "001a8a252e79e5fb305b2cb44c407e7532ca6b2461bf0b53e2486af3fdbf8281",
+        "target_event_id": 139419,
+        "target_timestamp": 2308238.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 139201,
+        "target": 139401
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 104.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 4.219353199005127,
+        "memory_max_abs": 1.0297471284866333
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 1.0183489322662354,
+        "frozen_memory_deleted_neighborhood_logit": 0.9521790742874146,
+        "original_replay_logit": 1.2142573595046997
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.26207828521728516,
+        "memory_replay_increment": 0.0661698579788208,
+        "total_chronological_deletion_effect": -0.19590842723846436
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 9081,
+        "dropped_event_id": 134844,
+        "dropped_timestamp": 2231313.0,
+        "event_gap": 18,
+        "root_side": "destination",
+        "selection_sha256": "001bfe7877dc5f423595e4e6e5e2ef2715363780f118234241d5dc99c1fbd9bb",
+        "target_event_id": 134862,
+        "target_timestamp": 2231617.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 134801,
+        "target": 134801
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 168.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.0518765449523926,
+        "memory_max_abs": 0.6971395015716553
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 2.923659324645996,
+        "frozen_memory_deleted_neighborhood_logit": 2.70894193649292,
+        "original_replay_logit": 3.557185649871826
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.8482437133789062,
+        "memory_replay_increment": 0.21471738815307617,
+        "total_chronological_deletion_effect": -0.6335263252258301
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 448,
+        "dropped_event_id": 155622,
+        "dropped_timestamp": 2640021.0,
+        "event_gap": 17,
+        "root_side": "source",
+        "selection_sha256": "001c4d1f5d470ef19d8b5c910715ea2cffd2853abe31acf69f40bb4ff217129d",
+        "target_event_id": 155639,
+        "target_timestamp": 2640240.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 155601,
+        "target": 155601
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 587.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.8429979085922241,
+        "memory_max_abs": 1.0152511596679688
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 2.558326244354248,
+        "frozen_memory_deleted_neighborhood_logit": 2.462148666381836,
+        "original_replay_logit": 4.918176174163818
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -2.4560275077819824,
+        "memory_replay_increment": 0.09617757797241211,
+        "total_chronological_deletion_effect": -2.3598499298095703
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 803,
+        "dropped_event_id": 150550,
+        "dropped_timestamp": 2524117.0,
+        "event_gap": 1,
+        "root_side": "source",
+        "selection_sha256": "001d638b7615a8a10572f1464b0661e9c873d702a996b89aa9999efcefa503bc",
+        "target_event_id": 150551,
+        "target_timestamp": 2524134.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 150401,
+        "target": 150401
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 154.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 2.106760025024414,
+        "memory_max_abs": 0.9736443161964417
+      },
+      "classification": "amplification",
+      "conditions": {
+        "chronological_replay_deleted_logit": 3.183811664581299,
+        "frozen_memory_deleted_neighborhood_logit": 3.368088722229004,
+        "original_replay_logit": 4.225671768188477
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.8575830459594727,
+        "memory_replay_increment": -0.18427705764770508,
+        "total_chronological_deletion_effect": -1.0418601036071777
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 3030,
+        "dropped_event_id": 134639,
+        "dropped_timestamp": 2228523.0,
+        "event_gap": 11,
+        "root_side": "source",
+        "selection_sha256": "001de05daf6fa405d86aad9412cabbb6221e15a091209123ac94c3fc0c3476b6",
+        "target_event_id": 134650,
+        "target_timestamp": 2228641.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 134601,
+        "target": 134601
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 30.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 4.515416622161865,
+        "memory_max_abs": 1.7062172889709473
+      },
+      "classification": "neighborhood_null",
+      "conditions": {
+        "chronological_replay_deleted_logit": 0.6027110815048218,
+        "frozen_memory_deleted_neighborhood_logit": 0.010511815547943115,
+        "original_replay_logit": 0.010511934757232666
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -1.1920928955078125e-07,
+        "memory_replay_increment": 0.5921992659568787,
+        "total_chronological_deletion_effect": 0.5921991467475891
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 8666,
+        "dropped_event_id": 143014,
+        "dropped_timestamp": 2372052.0,
+        "event_gap": 49,
+        "root_side": "destination",
+        "selection_sha256": "001de76a6a15ec22e96d69a65d0db8b49adc57ef3b33609a306826349b15387a",
+        "target_event_id": 143063,
+        "target_timestamp": 2373060.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 143001,
+        "target": 143001
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 97551.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 5.6984944343566895,
+        "memory_max_abs": 1.784366488456726
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 0.6547539830207825,
+        "frozen_memory_deleted_neighborhood_logit": 1.044769525527954,
+        "original_replay_logit": 0.4192812442779541
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": 0.62548828125,
+        "memory_replay_increment": -0.39001554250717163,
+        "total_chronological_deletion_effect": 0.23547273874282837
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 8575,
+        "dropped_event_id": 136389,
+        "dropped_timestamp": 2253389.0,
+        "event_gap": 757,
+        "root_side": "destination",
+        "selection_sha256": "001f7eac4ae4c4b74f86dc8b81cbdcfebd4fcfc326cd0762f8cf76ad1ca015f0",
+        "target_event_id": 137146,
+        "target_timestamp": 2265867.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 136201,
+        "target": 137001
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 49.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 0.9414320588111877,
+        "memory_max_abs": 0.40696048736572266
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": 4.26630163192749,
+        "frozen_memory_deleted_neighborhood_logit": 4.234534740447998,
+        "original_replay_logit": 4.450473785400391
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -0.21593904495239258,
+        "memory_replay_increment": 0.03176689147949219,
+        "total_chronological_deletion_effect": -0.1841721534729004
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 6863,
+        "dropped_event_id": 155164,
+        "dropped_timestamp": 2630308.0,
+        "event_gap": 2,
+        "root_side": "source",
+        "selection_sha256": "00289da52cc377e926856eccd147bb395a1a2b66df3fd7266e4874a9811279b5",
+        "target_event_id": 155166,
+        "target_timestamp": 2630393.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 155001,
+        "target": 155001
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 57810.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 4.322829723358154,
+        "memory_max_abs": 1.660521149635315
+      },
+      "classification": "amplification",
+      "conditions": {
+        "chronological_replay_deleted_logit": 1.4288250207901,
+        "frozen_memory_deleted_neighborhood_logit": 1.6278709173202515,
+        "original_replay_logit": 5.385801315307617
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -3.7579303979873657,
+        "memory_replay_increment": -0.19904589653015137,
+        "total_chronological_deletion_effect": -3.956976294517517
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 1207,
+        "dropped_event_id": 147848,
+        "dropped_timestamp": 2472848.0,
+        "event_gap": 7,
+        "root_side": "source",
+        "selection_sha256": "0029e0cb74f90d7edf247a0bf4208349bb99554a955ca0af37372b07dd679026",
+        "target_event_id": 147855,
+        "target_timestamp": 2472952.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 147801,
+        "target": 147801
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 82.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.6515753269195557,
+        "memory_max_abs": 0.565341055393219
+      },
+      "classification": "amplification",
+      "conditions": {
+        "chronological_replay_deleted_logit": 2.039659261703491,
+        "frozen_memory_deleted_neighborhood_logit": 2.02543044090271,
+        "original_replay_logit": 1.7231413125991821
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": 0.30228912830352783,
+        "memory_replay_increment": 0.01422882080078125,
+        "total_chronological_deletion_effect": 0.3165179491043091
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 2295,
+        "dropped_event_id": 151337,
+        "dropped_timestamp": 2544283.0,
+        "event_gap": 836,
+        "root_side": "source",
+        "selection_sha256": "002bf6500e1786885ee9cfe04cf6cbf05cf2e5ab2ad67a9051abe1be01c2619f",
+        "target_event_id": 152173,
+        "target_timestamp": 2562828.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 151201,
+        "target": 152001
+      }
+    },
+    {
+      "chronological_vs_original_materialized_state": {
+        "last_update_changed_node_count": 2,
+        "last_update_max_abs": 292.0,
+        "memory_changed_node_count": 2,
+        "memory_l2": 1.811192512512207,
+        "memory_max_abs": 0.6759949922561646
+      },
+      "classification": "compensation",
+      "conditions": {
+        "chronological_replay_deleted_logit": -0.5155212879180908,
+        "frozen_memory_deleted_neighborhood_logit": -0.6169902086257935,
+        "original_replay_logit": 0.38310736417770386
+      },
+      "contrasts": {
+        "frozen_neighborhood_effect": -1.0000975728034973,
+        "memory_replay_increment": 0.10146892070770264,
+        "total_chronological_deletion_effect": -0.8986286520957947
+      },
+      "identity_gates": {
+        "frozen_materialized_memory_max_error": 0.0,
+        "prediction_memory_mutation_max_error": 0.0,
+        "snapshot_suffix_logit_absolute_error": 0.0,
+        "snapshot_suffix_memory_max_error": 0.0
+      },
+      "selection": {
+        "context_node": 8412,
+        "dropped_event_id": 135443,
+        "dropped_timestamp": 2239370.0,
+        "event_gap": 35,
+        "root_side": "destination",
+        "selection_sha256": "002c0cc69cdf5a0aeeab9523828021a0235648e5eaf564309bf5f649469a822c",
+        "target_event_id": 135478,
+        "target_timestamp": 2239932.0
+      },
+      "snapshot_boundaries": {
+        "dropped": 135401,
+        "target": 135401
+      }
+    }
+  ],
+  "classification_tolerance": 1e-06,
+  "config": "/home/chenruizhang/projects/new_direction_for_tgnn/configs/tgn_wikipedia_batch20.yaml",
+  "created_at": "2026-10-14T00:13:42.504075+00:00",
+  "estimand": {
+    "batch_boundaries": "anchored to original event IDs",
+    "memory_initialization": "all-zero",
+    "replay_batch_size": 200,
+    "weights": "frozen final checkpoint parameters"
+  },
+  "identity_tolerance": 1e-06,
+  "seed": 20261013,
+  "selection_manifest": {
+    "distinct_eligible_context_count": 1992,
+    "eligible_target_count": 22994,
+    "maximum_event_gap": 5000,
+    "method": "most-recent-visible-first-hop-event-then-sha256-priority-one-case-per-context",
+    "rejection_counts": {
+      "event_gap_above_limit": 624,
+      "invalid_event_order": 0,
+      "no_visible_first_hop_history": 4
+    },
+    "screened_target_count": 23622,
+    "seed": 20261013,
+    "selected": [
+      {
+        "context_node": 6097,
+        "dropped_event_id": 138433,
+        "dropped_timestamp": 2289794.0,
+        "event_gap": 4311,
+        "root_side": "source",
+        "selection_sha256": "0005b4be26b0eed6c07c131f18ab2414d4a4aa9d0e625fb0538a3f752d235f99",
+        "target_event_id": 142744,
+        "target_timestamp": 2364374.0
+      },
+      {
+        "context_node": 1569,
+        "dropped_event_id": 143357,
+        "dropped_timestamp": 2379987.0,
+        "event_gap": 4,
+        "root_side": "source",
+        "selection_sha256": "0007ccfe091dda2e4f2a04dd84ba1224c35d69d828e1d62c03081a0c1994ed7f",
+        "target_event_id": 143361,
+        "target_timestamp": 2380081.0
+      },
+      {
+        "context_node": 1592,
+        "dropped_event_id": 144906,
+        "dropped_timestamp": 2411161.0,
+        "event_gap": 2,
+        "root_side": "source",
+        "selection_sha256": "000cbd1f5263f07946aa2972b52bb5a278f115d4cef9ebd8dc3827109b1f15a0",
+        "target_event_id": 144908,
+        "target_timestamp": 2411202.0
+      },
+      {
+        "context_node": 1297,
+        "dropped_event_id": 147758,
+        "dropped_timestamp": 2471258.0,
+        "event_gap": 4,
+        "root_side": "source",
+        "selection_sha256": "000e07e7ee94f5d0bab8c73323d452d47eeaf510e5449cf032ac0372af4ef2a9",
+        "target_event_id": 147762,
+        "target_timestamp": 2471313.0
+      },
+      {
+        "context_node": 207,
+        "dropped_event_id": 138534,
+        "dropped_timestamp": 2292723.0,
+        "event_gap": 3,
+        "root_side": "source",
+        "selection_sha256": "0012880779cf81c397d6f9ce472115ae3ce72fa071c0c6805ce1b09ecf59b787",
+        "target_event_id": 138537,
+        "target_timestamp": 2292765.0
+      },
+      {
+        "context_node": 5468,
+        "dropped_event_id": 135294,
+        "dropped_timestamp": 2237619.0,
+        "event_gap": 32,
+        "root_side": "source",
+        "selection_sha256": "00136203f2f05da2b9a46939fb618260f8ab5b695011eec61f3530f5caf7cec7",
+        "target_event_id": 135326,
+        "target_timestamp": 2237950.0
+      },
+      {
+        "context_node": 59,
+        "dropped_event_id": 135384,
+        "dropped_timestamp": 2238649.0,
+        "event_gap": 43,
+        "root_side": "source",
+        "selection_sha256": "0014e9251a826124f0e5729e6dc1b2959cba0675fbe45a9ada9b0519100c4d8e",
+        "target_event_id": 135427,
+        "target_timestamp": 2239243.0
+      },
+      {
+        "context_node": 8245,
+        "dropped_event_id": 136309,
+        "dropped_timestamp": 2252563.0,
+        "event_gap": 3568,
+        "root_side": "destination",
+        "selection_sha256": "0014f8efce2443fe91d7268e9146dab8456e473d531b1a41cb38b0ec0da0e816",
+        "target_event_id": 139877,
+        "target_timestamp": 2315033.0
+      },
+      {
+        "context_node": 1934,
+        "dropped_event_id": 138662,
+        "dropped_timestamp": 2295766.0,
+        "event_gap": 1,
+        "root_side": "source",
+        "selection_sha256": "00166a5c6e1056191448d0ddc8b3b81ec861d3a77a2970a6ba729d73f1d73081",
+        "target_event_id": 138663,
+        "target_timestamp": 2295767.0
+      },
+      {
+        "context_node": 401,
+        "dropped_event_id": 139390,
+        "dropped_timestamp": 2307809.0,
+        "event_gap": 29,
+        "root_side": "source",
+        "selection_sha256": "001a8a252e79e5fb305b2cb44c407e7532ca6b2461bf0b53e2486af3fdbf8281",
+        "target_event_id": 139419,
+        "target_timestamp": 2308238.0
+      },
+      {
+        "context_node": 9081,
+        "dropped_event_id": 134844,
+        "dropped_timestamp": 2231313.0,
+        "event_gap": 18,
+        "root_side": "destination",
+        "selection_sha256": "001bfe7877dc5f423595e4e6e5e2ef2715363780f118234241d5dc99c1fbd9bb",
+        "target_event_id": 134862,
+        "target_timestamp": 2231617.0
+      },
+      {
+        "context_node": 448,
+        "dropped_event_id": 155622,
+        "dropped_timestamp": 2640021.0,
+        "event_gap": 17,
+        "root_side": "source",
+        "selection_sha256": "001c4d1f5d470ef19d8b5c910715ea2cffd2853abe31acf69f40bb4ff217129d",
+        "target_event_id": 155639,
+        "target_timestamp": 2640240.0
+      },
+      {
+        "context_node": 803,
+        "dropped_event_id": 150550,
+        "dropped_timestamp": 2524117.0,
+        "event_gap": 1,
+        "root_side": "source",
+        "selection_sha256": "001d638b7615a8a10572f1464b0661e9c873d702a996b89aa9999efcefa503bc",
+        "target_event_id": 150551,
+        "target_timestamp": 2524134.0
+      },
+      {
+        "context_node": 3030,
+        "dropped_event_id": 134639,
+        "dropped_timestamp": 2228523.0,
+        "event_gap": 11,
+        "root_side": "source",
+        "selection_sha256": "001de05daf6fa405d86aad9412cabbb6221e15a091209123ac94c3fc0c3476b6",
+        "target_event_id": 134650,
+        "target_timestamp": 2228641.0
+      },
+      {
+        "context_node": 8666,
+        "dropped_event_id": 143014,
+        "dropped_timestamp": 2372052.0,
+        "event_gap": 49,
+        "root_side": "destination",
+        "selection_sha256": "001de76a6a15ec22e96d69a65d0db8b49adc57ef3b33609a306826349b15387a",
+        "target_event_id": 143063,
+        "target_timestamp": 2373060.0
+      },
+      {
+        "context_node": 8575,
+        "dropped_event_id": 136389,
+        "dropped_timestamp": 2253389.0,
+        "event_gap": 757,
+        "root_side": "destination",
+        "selection_sha256": "001f7eac4ae4c4b74f86dc8b81cbdcfebd4fcfc326cd0762f8cf76ad1ca015f0",
+        "target_event_id": 137146,
+        "target_timestamp": 2265867.0
+      },
+      {
+        "context_node": 6863,
+        "dropped_event_id": 155164,
+        "dropped_timestamp": 2630308.0,
+        "event_gap": 2,
+        "root_side": "source",
+        "selection_sha256": "00289da52cc377e926856eccd147bb395a1a2b66df3fd7266e4874a9811279b5",
+        "target_event_id": 155166,
+        "target_timestamp": 2630393.0
+      },
+      {
+        "context_node": 1207,
+        "dropped_event_id": 147848,
+        "dropped_timestamp": 2472848.0,
+        "event_gap": 7,
+        "root_side": "source",
+        "selection_sha256": "0029e0cb74f90d7edf247a0bf4208349bb99554a955ca0af37372b07dd679026",
+        "target_event_id": 147855,
+        "target_timestamp": 2472952.0
+      },
+      {
+        "context_node": 2295,
+        "dropped_event_id": 151337,
+        "dropped_timestamp": 2544283.0,
+        "event_gap": 836,
+        "root_side": "source",
+        "selection_sha256": "002bf6500e1786885ee9cfe04cf6cbf05cf2e5ab2ad67a9051abe1be01c2619f",
+        "target_event_id": 152173,
+        "target_timestamp": 2562828.0
+      },
+      {
+        "context_node": 8412,
+        "dropped_event_id": 135443,
+        "dropped_timestamp": 2239370.0,
+        "event_gap": 35,
+        "root_side": "destination",
+        "selection_sha256": "002c0cc69cdf5a0aeeab9523828021a0235648e5eaf564309bf5f649469a822c",
+        "target_event_id": 135478,
+        "target_timestamp": 2239932.0
+      }
+    ],
+    "selected_count": 20,
+    "test_start_event_id": 133853
+  },
+  "snapshot_cache": {
+    "materialized_boundary_count": 22,
+    "requested_boundary_count": 22
+  },
+  "status": "preregistered_tgn_batch_pilot",
+  "summary": {
+    "case_count": 20,
+    "classifications": {
+      "amplification": 6,
+      "compensation": 10,
+      "direction_reversal": 2,
+      "neighborhood_null": 2
+    },
+    "maximum_identity_error": 0.0,
+    "median_absolute_memory_replay_increment": 0.194860577583313,
+    "median_frozen_neighborhood_effect": -0.47495436668395996,
+    "median_memory_replay_increment": 0.02299785614013672,
+    "median_total_chronological_deletion_effect": -0.4989438056945801
+  }
+}

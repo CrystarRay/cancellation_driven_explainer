@@ -1,0 +1,18 @@
+{
+  "output": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_matched_k100.json",
+  "executed_case_count": 100,
+  "identity_gates_by_k": {
+    "5": {
+      "logit_absolute_error": 0.0,
+      "trace_exact_match": true
+    },
+    "10": {
+      "logit_absolute_error": 0.0,
+      "trace_exact_match": true
+    },
+    "20": {
+      "logit_absolute_error": 0.0,
+      "trace_exact_match": true
+    }
+  }
+}

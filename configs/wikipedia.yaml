@@ -1,0 +1,26 @@
+dataset: wikipedia
+device: cpu
+seed: 20261013
+
+paths:
+  events: assets/wikipedia/events.csv
+  node_features: assets/wikipedia/node_features.npy
+  edge_features: assets/wikipedia/edge_features.npy
+  checkpoint: assets/wikipedia/tgat_wikipedia_best.pth
+  qiea_root: vendor/qiea
+
+model:
+  num_layers: 2
+  num_neighbors: 10
+  num_heads: 2
+  dropout: 0.0
+  attn_mode: prod
+  use_time: time
+  agg_method: attn
+
+pilot:
+  test_start_ratio: 0.85
+  target_count: 3
+  require_target_count: true
+  profile_case_count: 3
+  maximum_profile_events: 8

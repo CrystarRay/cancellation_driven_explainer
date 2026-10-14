@@ -1,0 +1,1008 @@
+{
+  "boundary_definition": "retimed_and_displaced_event_ids",
+  "boundary_only_dependency_excess": {
+    "at_least_0_1": {
+      "proportion": 0.88,
+      "successes": 88,
+      "total": 100,
+      "wilson_95_interval": [
+        0.8018790057328857,
+        0.9300059356298052
+      ]
+    },
+    "distribution": {
+      "count": 100,
+      "maximum": 0.9992355483857055,
+      "median": 0.5890167659498677,
+      "median_bootstrap_95_interval": [
+        0.47976286543060603,
+        0.691744645767439
+      ],
+      "minimum": -0.17753110992403373,
+      "q25": 0.2440478052151072,
+      "q75": 0.8848137016955231
+    },
+    "positive": {
+      "proportion": 0.97,
+      "successes": 97,
+      "total": 100,
+      "wilson_95_interval": [
+        0.9154806357094724,
+        0.9897454759759611
+      ]
+    }
+  },
+  "full_dependency_excess": {
+    "at_least_0_1": {
+      "proportion": 0.78,
+      "successes": 78,
+      "total": 100,
+      "wilson_95_interval": [
+        0.6892964648501421,
+        0.8499871761539459
+      ]
+    },
+    "distribution": {
+      "count": 100,
+      "maximum": 0.7914388063113926,
+      "median": 0.21718676628890687,
+      "median_bootstrap_95_interval": [
+        0.16615909839407225,
+        0.2854891051496446
+      ],
+      "minimum": 0.028808479781086114,
+      "q25": 0.10936623014241345,
+      "q75": 0.39652957315108617
+    },
+    "positive": {
+      "proportion": 1.0,
+      "successes": 100,
+      "total": 100,
+      "wilson_95_interval": [
+        0.9630065017930143,
+        1.0
+      ]
+    }
+  },
+  "nonboundary_dependency_excess": {
+    "at_least_0_1": {
+      "proportion": 0.74,
+      "successes": 74,
+      "total": 100,
+      "wilson_95_interval": [
+        0.6462901055081282,
+        0.8159530153525186
+      ]
+    },
+    "distribution": {
+      "count": 100,
+      "maximum": 0.7663511905136858,
+      "median": 0.18698668954240671,
+      "median_bootstrap_95_interval": [
+        0.14778192593127243,
+        0.24971812208867183
+      ],
+      "minimum": 0.019787237130272008,
+      "q25": 0.0965846423038874,
+      "q75": 0.37842292354242313
+    },
+    "positive": {
+      "proportion": 1.0,
+      "successes": 100,
+      "total": 100,
+      "wilson_95_interval": [
+        0.9630065017930143,
+        1.0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "absolute_logit_change": 0.02162957191467285,
+      "boundary_only_dependency_excess": 0.042829738898251965,
+      "full_dependency_excess": 0.14442744054685464,
+      "nonboundary_dependency_excess": 0.14895072216635435,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 146256
+    },
+    {
+      "absolute_logit_change": 0.7967382818460464,
+      "boundary_only_dependency_excess": 0.9483538910256568,
+      "full_dependency_excess": 0.7051606746506912,
+      "nonboundary_dependency_excess": 0.6605973856792533,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 135034
+    },
+    {
+      "absolute_logit_change": 0.2697281837463379,
+      "boundary_only_dependency_excess": 0.9016110625248656,
+      "full_dependency_excess": 0.31403184424075814,
+      "nonboundary_dependency_excess": 0.25074183334926203,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 156109
+    },
+    {
+      "absolute_logit_change": 0.05440998077392578,
+      "boundary_only_dependency_excess": 0.20564209834064853,
+      "full_dependency_excess": 0.3171853968686773,
+      "nonboundary_dependency_excess": 0.3272522557111507,
+      "occurrence_symmetric_difference": 76,
+      "root_side": "source",
+      "target_event_id": 147863
+    },
+    {
+      "absolute_logit_change": 0.3839113116264343,
+      "boundary_only_dependency_excess": 0.9686690400829268,
+      "full_dependency_excess": 0.7914388063113926,
+      "nonboundary_dependency_excess": 0.7581068044317181,
+      "occurrence_symmetric_difference": 14,
+      "root_side": "destination",
+      "target_event_id": 141139
+    },
+    {
+      "absolute_logit_change": 0.006137371063232422,
+      "boundary_only_dependency_excess": 0.02067606789804811,
+      "full_dependency_excess": 0.06481416706753369,
+      "nonboundary_dependency_excess": 0.0746728299539843,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "source",
+      "target_event_id": 155218
+    },
+    {
+      "absolute_logit_change": 0.42145681381225586,
+      "boundary_only_dependency_excess": 0.8358288208471452,
+      "full_dependency_excess": 0.43297401576158984,
+      "nonboundary_dependency_excess": 0.28243705848478434,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 155634
+    },
+    {
+      "absolute_logit_change": 0.6416179537773132,
+      "boundary_only_dependency_excess": 0.9581794595745956,
+      "full_dependency_excess": 0.7618425380682713,
+      "nonboundary_dependency_excess": 0.7224633444546731,
+      "occurrence_symmetric_difference": 22,
+      "root_side": "destination",
+      "target_event_id": 148328
+    },
+    {
+      "absolute_logit_change": 0.08419680595397949,
+      "boundary_only_dependency_excess": 0.6828887951209688,
+      "full_dependency_excess": 0.08515492596183533,
+      "nonboundary_dependency_excess": 0.06596490436750577,
+      "occurrence_symmetric_difference": 26,
+      "root_side": "destination",
+      "target_event_id": 137341
+    },
+    {
+      "absolute_logit_change": 0.07970714569091797,
+      "boundary_only_dependency_excess": 0.7140520279642791,
+      "full_dependency_excess": 0.05559311675774105,
+      "nonboundary_dependency_excess": 0.04602246905807845,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "source",
+      "target_event_id": 146117
+    },
+    {
+      "absolute_logit_change": 0.06060171127319336,
+      "boundary_only_dependency_excess": 0.28836623846445225,
+      "full_dependency_excess": 0.19793583483666002,
+      "nonboundary_dependency_excess": 0.18814012141180603,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "source",
+      "target_event_id": 154855
+    },
+    {
+      "absolute_logit_change": 0.05420637130737305,
+      "boundary_only_dependency_excess": 0.9374930028395749,
+      "full_dependency_excess": 0.2854891051496446,
+      "nonboundary_dependency_excess": 0.22175921232628845,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 142219
+    },
+    {
+      "absolute_logit_change": 0.15350651741027832,
+      "boundary_only_dependency_excess": 0.23354889095800377,
+      "full_dependency_excess": 0.19209135839934716,
+      "nonboundary_dependency_excess": 0.18674962631992212,
+      "occurrence_symmetric_difference": 76,
+      "root_side": "destination",
+      "target_event_id": 135102
+    },
+    {
+      "absolute_logit_change": 0.13250863552093506,
+      "boundary_only_dependency_excess": 0.24711507000642177,
+      "full_dependency_excess": 0.10600828605895156,
+      "nonboundary_dependency_excess": 0.09242554894574775,
+      "occurrence_symmetric_difference": 40,
+      "root_side": "source",
+      "target_event_id": 141274
+    },
+    {
+      "absolute_logit_change": 0.04771018028259277,
+      "boundary_only_dependency_excess": 0.17556353493613164,
+      "full_dependency_excess": 0.05795403783246568,
+      "nonboundary_dependency_excess": 0.04377859068828467,
+      "occurrence_symmetric_difference": 44,
+      "root_side": "destination",
+      "target_event_id": 143450
+    },
+    {
+      "absolute_logit_change": 0.05476093292236328,
+      "boundary_only_dependency_excess": 0.009506762238077907,
+      "full_dependency_excess": 0.12470047460460819,
+      "nonboundary_dependency_excess": 0.14723456761492013,
+      "occurrence_symmetric_difference": 44,
+      "root_side": "source",
+      "target_event_id": 147427
+    },
+    {
+      "absolute_logit_change": 0.2179722785949707,
+      "boundary_only_dependency_excess": 0.8246963670257857,
+      "full_dependency_excess": 0.4700777326755913,
+      "nonboundary_dependency_excess": 0.4221597935358023,
+      "occurrence_symmetric_difference": 44,
+      "root_side": "destination",
+      "target_event_id": 155928
+    },
+    {
+      "absolute_logit_change": 0.1146078109741211,
+      "boundary_only_dependency_excess": 0.582253036320198,
+      "full_dependency_excess": 0.05661443904381623,
+      "nonboundary_dependency_excess": 0.03664512837657359,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "source",
+      "target_event_id": 157269
+    },
+    {
+      "absolute_logit_change": 0.1937127709388733,
+      "boundary_only_dependency_excess": 0.6226530409058884,
+      "full_dependency_excess": 0.4001163093894136,
+      "nonboundary_dependency_excess": 0.38621647588124863,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "source",
+      "target_event_id": 135683
+    },
+    {
+      "absolute_logit_change": 0.19089028239250183,
+      "boundary_only_dependency_excess": 0.8438220628495428,
+      "full_dependency_excess": 0.6478370560830486,
+      "nonboundary_dependency_excess": 0.6101345784850393,
+      "occurrence_symmetric_difference": 15,
+      "root_side": "destination",
+      "target_event_id": 137714
+    },
+    {
+      "absolute_logit_change": 0.1116640567779541,
+      "boundary_only_dependency_excess": 0.829318679902024,
+      "full_dependency_excess": 0.07554339567659366,
+      "nonboundary_dependency_excess": 0.0342024073746843,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 137210
+    },
+    {
+      "absolute_logit_change": 0.39833855628967285,
+      "boundary_only_dependency_excess": 0.6486793812066236,
+      "full_dependency_excess": 0.16863857131767132,
+      "nonboundary_dependency_excess": 0.11850954462472175,
+      "occurrence_symmetric_difference": 15,
+      "root_side": "destination",
+      "target_event_id": 143748
+    },
+    {
+      "absolute_logit_change": 0.037039756774902344,
+      "boundary_only_dependency_excess": 0.07319244953149678,
+      "full_dependency_excess": 0.06749292527074158,
+      "nonboundary_dependency_excess": 0.06498009576446358,
+      "occurrence_symmetric_difference": 72,
+      "root_side": "source",
+      "target_event_id": 149600
+    },
+    {
+      "absolute_logit_change": 0.02081298828125,
+      "boundary_only_dependency_excess": -0.17753110992403373,
+      "full_dependency_excess": 0.08625700452073944,
+      "nonboundary_dependency_excess": 0.1085318979385208,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "destination",
+      "target_event_id": 145994
+    },
+    {
+      "absolute_logit_change": 0.13921678066253662,
+      "boundary_only_dependency_excess": 0.3872987092786241,
+      "full_dependency_excess": 0.20052944857071622,
+      "nonboundary_dependency_excess": 0.18424642866857677,
+      "occurrence_symmetric_difference": 22,
+      "root_side": "destination",
+      "target_event_id": 142593
+    },
+    {
+      "absolute_logit_change": 1.0184845924377441,
+      "boundary_only_dependency_excess": 0.4145102584433502,
+      "full_dependency_excess": 0.7325495791314354,
+      "nonboundary_dependency_excess": 0.7028937363065524,
+      "occurrence_symmetric_difference": 70,
+      "root_side": "destination",
+      "target_event_id": 142855
+    },
+    {
+      "absolute_logit_change": 0.005537509918212891,
+      "boundary_only_dependency_excess": -0.020784249345203728,
+      "full_dependency_excess": 0.3287122798534675,
+      "nonboundary_dependency_excess": 0.386990977838922,
+      "occurrence_symmetric_difference": 68,
+      "root_side": "source",
+      "target_event_id": 138477
+    },
+    {
+      "absolute_logit_change": 0.028178691864013672,
+      "boundary_only_dependency_excess": 0.03374438165558502,
+      "full_dependency_excess": 0.051039850602071245,
+      "nonboundary_dependency_excess": 0.051819773988254214,
+      "occurrence_symmetric_difference": 34,
+      "root_side": "destination",
+      "target_event_id": 153322
+    },
+    {
+      "absolute_logit_change": 0.6314831972122192,
+      "boundary_only_dependency_excess": 0.9488145733803635,
+      "full_dependency_excess": 0.3705496628589663,
+      "nonboundary_dependency_excess": 0.24704564554006028,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 140580
+    },
+    {
+      "absolute_logit_change": 0.45554208755493164,
+      "boundary_only_dependency_excess": 0.4946776743683769,
+      "full_dependency_excess": 0.7298169147080528,
+      "nonboundary_dependency_excess": 0.7663511905136858,
+      "occurrence_symmetric_difference": 80,
+      "root_side": "destination",
+      "target_event_id": 134449
+    },
+    {
+      "absolute_logit_change": 0.2990149259567261,
+      "boundary_only_dependency_excess": 0.39041559081998517,
+      "full_dependency_excess": 0.3699093875140581,
+      "nonboundary_dependency_excess": 0.3540292832715455,
+      "occurrence_symmetric_difference": 49,
+      "root_side": "destination",
+      "target_event_id": 147152
+    },
+    {
+      "absolute_logit_change": 0.22400903701782227,
+      "boundary_only_dependency_excess": 0.9041310166160257,
+      "full_dependency_excess": 0.13694876506055959,
+      "nonboundary_dependency_excess": 0.11610662736479084,
+      "occurrence_symmetric_difference": 18,
+      "root_side": "destination",
+      "target_event_id": 136457
+    },
+    {
+      "absolute_logit_change": 0.3743788003921509,
+      "boundary_only_dependency_excess": 0.6495833862920264,
+      "full_dependency_excess": 0.42848972962955373,
+      "nonboundary_dependency_excess": 0.3758250727628146,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 139717
+    },
+    {
+      "absolute_logit_change": 0.12137174606323242,
+      "boundary_only_dependency_excess": 0.18150808615670547,
+      "full_dependency_excess": 0.07785086936661294,
+      "nonboundary_dependency_excess": 0.06125052632793426,
+      "occurrence_symmetric_difference": 70,
+      "root_side": "destination",
+      "target_event_id": 141048
+    },
+    {
+      "absolute_logit_change": 0.17641544342041016,
+      "boundary_only_dependency_excess": 0.7006004964139091,
+      "full_dependency_excess": 0.20031258149715986,
+      "nonboundary_dependency_excess": 0.17577761057087843,
+      "occurrence_symmetric_difference": 22,
+      "root_side": "destination",
+      "target_event_id": 137861
+    },
+    {
+      "absolute_logit_change": 0.812546581029892,
+      "boundary_only_dependency_excess": 0.9992355483857055,
+      "full_dependency_excess": 0.560288457810825,
+      "nonboundary_dependency_excess": 0.46994572393089024,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 146239
+    },
+    {
+      "absolute_logit_change": 0.07464778423309326,
+      "boundary_only_dependency_excess": 0.32134810935336666,
+      "full_dependency_excess": 0.06219855889959661,
+      "nonboundary_dependency_excess": 0.0428953273384849,
+      "occurrence_symmetric_difference": 22,
+      "root_side": "destination",
+      "target_event_id": 151654
+    },
+    {
+      "absolute_logit_change": 0.10585260391235352,
+      "boundary_only_dependency_excess": 0.13010005039551326,
+      "full_dependency_excess": 0.18271363362736676,
+      "nonboundary_dependency_excess": 0.1872237527648913,
+      "occurrence_symmetric_difference": 27,
+      "root_side": "destination",
+      "target_event_id": 142670
+    },
+    {
+      "absolute_logit_change": 0.008616924285888672,
+      "boundary_only_dependency_excess": 0.028029366917169354,
+      "full_dependency_excess": 0.08144903567815236,
+      "nonboundary_dependency_excess": 0.08593554962694634,
+      "occurrence_symmetric_difference": 52,
+      "root_side": "source",
+      "target_event_id": 141575
+    },
+    {
+      "absolute_logit_change": 0.04365384578704834,
+      "boundary_only_dependency_excess": 0.7122193017065568,
+      "full_dependency_excess": 0.0860208840831388,
+      "nonboundary_dependency_excess": 0.07992864732685809,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 144208
+    },
+    {
+      "absolute_logit_change": 0.30820369720458984,
+      "boundary_only_dependency_excess": 0.27980805968078604,
+      "full_dependency_excess": 0.270387047482437,
+      "nonboundary_dependency_excess": 0.2685905727307718,
+      "occurrence_symmetric_difference": 60,
+      "root_side": "source",
+      "target_event_id": 141184
+    },
+    {
+      "absolute_logit_change": 0.20366299152374268,
+      "boundary_only_dependency_excess": 0.22747510117462216,
+      "full_dependency_excess": 0.3368425145783189,
+      "nonboundary_dependency_excess": 0.40024901967508014,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 142222
+    },
+    {
+      "absolute_logit_change": 0.16171932220458984,
+      "boundary_only_dependency_excess": 0.4208876244758758,
+      "full_dependency_excess": 0.22572127562852787,
+      "nonboundary_dependency_excess": 0.20716377654276574,
+      "occurrence_symmetric_difference": 72,
+      "root_side": "destination",
+      "target_event_id": 136792
+    },
+    {
+      "absolute_logit_change": 0.16461515426635742,
+      "boundary_only_dependency_excess": 0.9574196840227778,
+      "full_dependency_excess": 0.21809024471809874,
+      "nonboundary_dependency_excess": 0.1730533384415521,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "source",
+      "target_event_id": 140285
+    },
+    {
+      "absolute_logit_change": 1.023801863193512,
+      "boundary_only_dependency_excess": 0.9603118542270874,
+      "full_dependency_excess": 0.6185417992620754,
+      "nonboundary_dependency_excess": 0.5019956993424014,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 140261
+    },
+    {
+      "absolute_logit_change": 0.08542227745056152,
+      "boundary_only_dependency_excess": 0.20127878301516094,
+      "full_dependency_excess": 0.09624911098517007,
+      "nonboundary_dependency_excess": 0.08718774068828036,
+      "occurrence_symmetric_difference": 44,
+      "root_side": "destination",
+      "target_event_id": 152339
+    },
+    {
+      "absolute_logit_change": 0.4848520755767822,
+      "boundary_only_dependency_excess": 0.989183875514783,
+      "full_dependency_excess": 0.30270818320320564,
+      "nonboundary_dependency_excess": 0.17709387253105585,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 136614
+    },
+    {
+      "absolute_logit_change": 0.29874610900878906,
+      "boundary_only_dependency_excess": 0.8117121408080843,
+      "full_dependency_excess": 0.4600878748069525,
+      "nonboundary_dependency_excess": 0.4184122594972179,
+      "occurrence_symmetric_difference": 52,
+      "root_side": "destination",
+      "target_event_id": 148768
+    },
+    {
+      "absolute_logit_change": 0.1782214641571045,
+      "boundary_only_dependency_excess": 0.7817486030022551,
+      "full_dependency_excess": 0.1701184059145238,
+      "nonboundary_dependency_excess": 0.11459132742514469,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 152280
+    },
+    {
+      "absolute_logit_change": 0.49226903915405273,
+      "boundary_only_dependency_excess": 0.808025284901292,
+      "full_dependency_excess": 0.38963800990722525,
+      "nonboundary_dependency_excess": 0.34932908068271373,
+      "occurrence_symmetric_difference": 52,
+      "root_side": "source",
+      "target_event_id": 140300
+    },
+    {
+      "absolute_logit_change": 0.188024640083313,
+      "boundary_only_dependency_excess": 0.6126282130598979,
+      "full_dependency_excess": 0.3026313284165392,
+      "nonboundary_dependency_excess": 0.2780399815138446,
+      "occurrence_symmetric_difference": 36,
+      "root_side": "destination",
+      "target_event_id": 136215
+    },
+    {
+      "absolute_logit_change": 0.23250293731689453,
+      "boundary_only_dependency_excess": 0.4157149408573213,
+      "full_dependency_excess": 0.24945912047392838,
+      "nonboundary_dependency_excess": 0.2219047678375246,
+      "occurrence_symmetric_difference": 36,
+      "root_side": "source",
+      "target_event_id": 136558
+    },
+    {
+      "absolute_logit_change": 0.12401145696640015,
+      "boundary_only_dependency_excess": 0.4286762171162844,
+      "full_dependency_excess": 0.12001028995844482,
+      "nonboundary_dependency_excess": 0.09094432325778627,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "destination",
+      "target_event_id": 136917
+    },
+    {
+      "absolute_logit_change": 0.5318341255187988,
+      "boundary_only_dependency_excess": 0.9448641106314283,
+      "full_dependency_excess": 0.3975335979314806,
+      "nonboundary_dependency_excess": 0.35601024152068367,
+      "occurrence_symmetric_difference": 36,
+      "root_side": "destination",
+      "target_event_id": 148627
+    },
+    {
+      "absolute_logit_change": 0.12932321429252625,
+      "boundary_only_dependency_excess": 0.19707369414617307,
+      "full_dependency_excess": 0.13294384043839202,
+      "nonboundary_dependency_excess": 0.1246715744674506,
+      "occurrence_symmetric_difference": 20,
+      "root_side": "destination",
+      "target_event_id": 140783
+    },
+    {
+      "absolute_logit_change": 0.5634517669677734,
+      "boundary_only_dependency_excess": 0.4808862363307187,
+      "full_dependency_excess": 0.3602657859719495,
+      "nonboundary_dependency_excess": 0.3426124366942596,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "destination",
+      "target_event_id": 155364
+    },
+    {
+      "absolute_logit_change": 0.1333909034729004,
+      "boundary_only_dependency_excess": 0.4727050600130662,
+      "full_dependency_excess": 0.14845699712700391,
+      "nonboundary_dependency_excess": 0.13236530628547416,
+      "occurrence_symmetric_difference": 35,
+      "root_side": "destination",
+      "target_event_id": 137097
+    },
+    {
+      "absolute_logit_change": 0.28672170639038086,
+      "boundary_only_dependency_excess": 0.20315795920935587,
+      "full_dependency_excess": 0.4045439197682322,
+      "nonboundary_dependency_excess": 0.45977008151869203,
+      "occurrence_symmetric_difference": 76,
+      "root_side": "destination",
+      "target_event_id": 144999
+    },
+    {
+      "absolute_logit_change": 0.03817033767700195,
+      "boundary_only_dependency_excess": 0.6662282971242446,
+      "full_dependency_excess": 0.07703406107299372,
+      "nonboundary_dependency_excess": 0.06409229181980543,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 143967
+    },
+    {
+      "absolute_logit_change": 0.841204397380352,
+      "boundary_only_dependency_excess": 0.5322472201171018,
+      "full_dependency_excess": 0.4290815239024308,
+      "nonboundary_dependency_excess": 0.40257209486403545,
+      "occurrence_symmetric_difference": 36,
+      "root_side": "destination",
+      "target_event_id": 153188
+    },
+    {
+      "absolute_logit_change": 0.7330670654773712,
+      "boundary_only_dependency_excess": 0.9660303578590377,
+      "full_dependency_excess": 0.4593549900257889,
+      "nonboundary_dependency_excess": 0.40655472505022416,
+      "occurrence_symmetric_difference": 64,
+      "root_side": "destination",
+      "target_event_id": 135550
+    },
+    {
+      "absolute_logit_change": 0.8374772071838379,
+      "boundary_only_dependency_excess": 0.9190697570883525,
+      "full_dependency_excess": 0.5864762152714801,
+      "nonboundary_dependency_excess": 0.5417259716452031,
+      "occurrence_symmetric_difference": 80,
+      "root_side": "destination",
+      "target_event_id": 149096
+    },
+    {
+      "absolute_logit_change": 0.22298729419708252,
+      "boundary_only_dependency_excess": 0.9756391456254581,
+      "full_dependency_excess": 0.10854016115541121,
+      "nonboundary_dependency_excess": 0.07414105421602067,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 150299
+    },
+    {
+      "absolute_logit_change": 0.26151180267333984,
+      "boundary_only_dependency_excess": 0.936283648694793,
+      "full_dependency_excess": 0.4334931290032956,
+      "nonboundary_dependency_excess": 0.39202368920932085,
+      "occurrence_symmetric_difference": 20,
+      "root_side": "destination",
+      "target_event_id": 145051
+    },
+    {
+      "absolute_logit_change": 0.015407204627990723,
+      "boundary_only_dependency_excess": 0.2348460108411634,
+      "full_dependency_excess": 0.15280463629485008,
+      "nonboundary_dependency_excess": 0.15066912370666402,
+      "occurrence_symmetric_difference": 18,
+      "root_side": "destination",
+      "target_event_id": 149936
+    },
+    {
+      "absolute_logit_change": 0.0569072961807251,
+      "boundary_only_dependency_excess": 0.8967971692106173,
+      "full_dependency_excess": 0.22334411374464183,
+      "nonboundary_dependency_excess": 0.20608417263367448,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "destination",
+      "target_event_id": 146118
+    },
+    {
+      "absolute_logit_change": 0.09221649169921875,
+      "boundary_only_dependency_excess": 0.8506856538055653,
+      "full_dependency_excess": 0.14144746971460773,
+      "nonboundary_dependency_excess": 0.11321576002641756,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 137058
+    },
+    {
+      "absolute_logit_change": 0.1515340805053711,
+      "boundary_only_dependency_excess": 0.5417831812274106,
+      "full_dependency_excess": 0.29124156953763153,
+      "nonboundary_dependency_excess": 0.25419853587517743,
+      "occurrence_symmetric_difference": 26,
+      "root_side": "destination",
+      "target_event_id": 150707
+    },
+    {
+      "absolute_logit_change": 0.07976293563842773,
+      "boundary_only_dependency_excess": 0.8686425529906157,
+      "full_dependency_excess": 0.23027352821705477,
+      "nonboundary_dependency_excess": 0.19070067524319478,
+      "occurrence_symmetric_difference": 20,
+      "root_side": "destination",
+      "target_event_id": 152413
+    },
+    {
+      "absolute_logit_change": 0.10676121711730957,
+      "boundary_only_dependency_excess": 0.2068701514966082,
+      "full_dependency_excess": 0.2769987429665175,
+      "nonboundary_dependency_excess": 0.2840999362540342,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 138603
+    },
+    {
+      "absolute_logit_change": 0.049143314361572266,
+      "boundary_only_dependency_excess": 0.5420562012588552,
+      "full_dependency_excess": 0.10288280322307154,
+      "nonboundary_dependency_excess": 0.09487706560162698,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "source",
+      "target_event_id": 148956
+    },
+    {
+      "absolute_logit_change": 0.15062522888183594,
+      "boundary_only_dependency_excess": 0.9596000442408386,
+      "full_dependency_excess": 0.16700751675775657,
+      "nonboundary_dependency_excess": 0.12345718325273586,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 136061
+    },
+    {
+      "absolute_logit_change": 0.11532366275787354,
+      "boundary_only_dependency_excess": 0.8845041798837454,
+      "full_dependency_excess": 0.09397845903140938,
+      "nonboundary_dependency_excess": 0.06665344459128861,
+      "occurrence_symmetric_difference": 17,
+      "root_side": "destination",
+      "target_event_id": 134614
+    },
+    {
+      "absolute_logit_change": 0.04117321968078613,
+      "boundary_only_dependency_excess": 0.400748261599849,
+      "full_dependency_excess": 0.13961672614701393,
+      "nonboundary_dependency_excess": 0.12716199381884682,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 135233
+    },
+    {
+      "absolute_logit_change": 0.24845361709594727,
+      "boundary_only_dependency_excess": 0.8783026100985937,
+      "full_dependency_excess": 0.13113857076490082,
+      "nonboundary_dependency_excess": 0.10834889744247587,
+      "occurrence_symmetric_difference": 16,
+      "root_side": "destination",
+      "target_event_id": 149258
+    },
+    {
+      "absolute_logit_change": 0.03323793411254883,
+      "boundary_only_dependency_excess": 0.0806918938429992,
+      "full_dependency_excess": 0.14512287538375995,
+      "nonboundary_dependency_excess": 0.14832928424762476,
+      "occurrence_symmetric_difference": 76,
+      "root_side": "source",
+      "target_event_id": 149854
+    },
+    {
+      "absolute_logit_change": 0.6715593338012695,
+      "boundary_only_dependency_excess": 0.6786877427683331,
+      "full_dependency_excess": 0.6253822133314227,
+      "nonboundary_dependency_excess": 0.6090680627985666,
+      "occurrence_symmetric_difference": 80,
+      "root_side": "destination",
+      "target_event_id": 135380
+    },
+    {
+      "absolute_logit_change": 0.1602330207824707,
+      "boundary_only_dependency_excess": 0.5438515563606666,
+      "full_dependency_excess": 0.08614501527833518,
+      "nonboundary_dependency_excess": 0.07342770790034607,
+      "occurrence_symmetric_difference": 8,
+      "root_side": "destination",
+      "target_event_id": 155126
+    },
+    {
+      "absolute_logit_change": 0.2571406364440918,
+      "boundary_only_dependency_excess": 0.7008758953764606,
+      "full_dependency_excess": 0.302552873857948,
+      "nonboundary_dependency_excess": 0.25007534906536066,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 139192
+    },
+    {
+      "absolute_logit_change": 0.16368532180786133,
+      "boundary_only_dependency_excess": 0.18013929469949871,
+      "full_dependency_excess": 0.1096415864714142,
+      "nonboundary_dependency_excess": 0.0971538345379742,
+      "occurrence_symmetric_difference": 16,
+      "root_side": "destination",
+      "target_event_id": 154492
+    },
+    {
+      "absolute_logit_change": 0.053473472595214844,
+      "boundary_only_dependency_excess": 0.5893650793410653,
+      "full_dependency_excess": 0.028808479781086114,
+      "nonboundary_dependency_excess": 0.019787237130272008,
+      "occurrence_symmetric_difference": 48,
+      "root_side": "source",
+      "target_event_id": 140819
+    },
+    {
+      "absolute_logit_change": 1.2044734954833984,
+      "boundary_only_dependency_excess": 0.9682580641472022,
+      "full_dependency_excess": 0.7472384821596012,
+      "nonboundary_dependency_excess": 0.6062017490700573,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 149519
+    },
+    {
+      "absolute_logit_change": 0.13184452056884766,
+      "boundary_only_dependency_excess": 0.5478260201256699,
+      "full_dependency_excess": 0.03039287684122669,
+      "nonboundary_dependency_excess": 0.022741066415536214,
+      "occurrence_symmetric_difference": 28,
+      "root_side": "destination",
+      "target_event_id": 149027
+    },
+    {
+      "absolute_logit_change": 0.08289408683776855,
+      "boundary_only_dependency_excess": 0.5886684525586703,
+      "full_dependency_excess": 0.0755002152479434,
+      "nonboundary_dependency_excess": 0.05932039427958051,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "source",
+      "target_event_id": 154463
+    },
+    {
+      "absolute_logit_change": 0.43923521041870117,
+      "boundary_only_dependency_excess": 0.9007145709309352,
+      "full_dependency_excess": 0.32540873921531194,
+      "nonboundary_dependency_excess": 0.26040376101760676,
+      "occurrence_symmetric_difference": 27,
+      "root_side": "destination",
+      "target_event_id": 138598
+    },
+    {
+      "absolute_logit_change": 0.0876774787902832,
+      "boundary_only_dependency_excess": 0.32588502526888896,
+      "full_dependency_excess": 0.396194898224288,
+      "nonboundary_dependency_excess": 0.39131948852121534,
+      "occurrence_symmetric_difference": 56,
+      "root_side": "destination",
+      "target_event_id": 153540
+    },
+    {
+      "absolute_logit_change": 0.07604074478149414,
+      "boundary_only_dependency_excess": 0.37770962070863795,
+      "full_dependency_excess": 0.13038493942143606,
+      "nonboundary_dependency_excess": 0.1102074199479276,
+      "occurrence_symmetric_difference": 20,
+      "root_side": "destination",
+      "target_event_id": 151791
+    },
+    {
+      "absolute_logit_change": 0.14074397087097168,
+      "boundary_only_dependency_excess": 0.6876582295607184,
+      "full_dependency_excess": 0.16531068003038793,
+      "nonboundary_dependency_excess": 0.14544058637177804,
+      "occurrence_symmetric_difference": 34,
+      "root_side": "destination",
+      "target_event_id": 146922
+    },
+    {
+      "absolute_logit_change": 0.7508502006530762,
+      "boundary_only_dependency_excess": 0.9495546877519775,
+      "full_dependency_excess": 0.6672705089250659,
+      "nonboundary_dependency_excess": 0.5935566216164931,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "source",
+      "target_event_id": 156711
+    },
+    {
+      "absolute_logit_change": 0.030361175537109375,
+      "boundary_only_dependency_excess": 0.05745481405803812,
+      "full_dependency_excess": 0.2353867152471737,
+      "nonboundary_dependency_excess": 0.25239059863728336,
+      "occurrence_symmetric_difference": 76,
+      "root_side": "destination",
+      "target_event_id": 148362
+    },
+    {
+      "absolute_logit_change": 0.23685836791992188,
+      "boundary_only_dependency_excess": 0.6114716320015819,
+      "full_dependency_excess": 0.1944649706009779,
+      "nonboundary_dependency_excess": 0.16370203721836402,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 147149
+    },
+    {
+      "absolute_logit_change": 0.8179453611373901,
+      "boundary_only_dependency_excess": 0.9583337053076515,
+      "full_dependency_excess": 0.6955381512351205,
+      "nonboundary_dependency_excess": 0.6517360076735665,
+      "occurrence_symmetric_difference": 18,
+      "root_side": "destination",
+      "target_event_id": 152118
+    },
+    {
+      "absolute_logit_change": 0.31822633743286133,
+      "boundary_only_dependency_excess": 0.40820294311147093,
+      "full_dependency_excess": 0.24695119084598724,
+      "nonboundary_dependency_excess": 0.23030061930893747,
+      "occurrence_symmetric_difference": 32,
+      "root_side": "destination",
+      "target_event_id": 138776
+    },
+    {
+      "absolute_logit_change": 0.05274391174316406,
+      "boundary_only_dependency_excess": 0.06308228728504298,
+      "full_dependency_excess": 0.08608223001193709,
+      "nonboundary_dependency_excess": 0.08979637287071865,
+      "occurrence_symmetric_difference": 36,
+      "root_side": "source",
+      "target_event_id": 155970
+    },
+    {
+      "absolute_logit_change": 0.0013790130615234375,
+      "boundary_only_dependency_excess": 0.0,
+      "full_dependency_excess": 0.052211747948994164,
+      "nonboundary_dependency_excess": 0.04953858978139137,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "source",
+      "target_event_id": 150092
+    },
+    {
+      "absolute_logit_change": 0.4491243362426758,
+      "boundary_only_dependency_excess": 0.9808887196018353,
+      "full_dependency_excess": 0.5115456722279696,
+      "nonboundary_dependency_excess": 0.4621980529488978,
+      "occurrence_symmetric_difference": 18,
+      "root_side": "destination",
+      "target_event_id": 135246
+    },
+    {
+      "absolute_logit_change": 0.5375546216964722,
+      "boundary_only_dependency_excess": 0.48682067084814584,
+      "full_dependency_excess": 0.43168345000581737,
+      "nonboundary_dependency_excess": 0.4169581619476026,
+      "occurrence_symmetric_difference": 15,
+      "root_side": "destination",
+      "target_event_id": 139759
+    },
+    {
+      "absolute_logit_change": 0.10356497764587402,
+      "boundary_only_dependency_excess": 0.10106223708806374,
+      "full_dependency_excess": 0.137360669210618,
+      "nonboundary_dependency_excess": 0.14372073555799808,
+      "occurrence_symmetric_difference": 54,
+      "root_side": "destination",
+      "target_event_id": 134643
+    },
+    {
+      "absolute_logit_change": 0.2674064636230469,
+      "boundary_only_dependency_excess": 0.9627479222854946,
+      "full_dependency_excess": 0.21628328785971498,
+      "nonboundary_dependency_excess": 0.15184617349043325,
+      "occurrence_symmetric_difference": 11,
+      "root_side": "destination",
+      "target_event_id": 151978
+    },
+    {
+      "absolute_logit_change": 0.2650008797645569,
+      "boundary_only_dependency_excess": 0.885742267130856,
+      "full_dependency_excess": 0.31894746291264414,
+      "nonboundary_dependency_excess": 0.2785029853531175,
+      "occurrence_symmetric_difference": 24,
+      "root_side": "destination",
+      "target_event_id": 136231
+    }
+  ],
+  "source_result": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_batch100.json",
+  "spearman": {
+    "nonboundary_dependency_excess_vs_absolute_logit_change": 0.6974377437743774,
+    "occurrence_diff_vs_full_dependency_excess": 0.009490094630075337,
+    "occurrence_diff_vs_nonboundary_dependency_excess": 0.07441372032957669
+  },
+  "status": "posthoc_mechanism_decomposition"
+}

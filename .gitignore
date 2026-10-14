@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.tgn_boundary_cache/
+
+# Local copies of released data/checkpoints are hash-pinned in PROVENANCE.md.
+assets/**/*.npy
+assets/**/*.pth
+assets/**/*.csv
+
+# Candidate-only JSON artifacts are intentionally versionable for audit.

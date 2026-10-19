@@ -1,9 +1,21 @@
 # TGNN Mechanism Discovery
 
-Git 仓库保留代码、配置、报告、图表及较小的实验结果。数据集、模型权重、下载的第三方源码和论文、
-缓存、详细运行轨迹及部分大型原始结果仅保留在原工作机器上，具体排除规则见 `.gitignore`。
-[本地产物清单](LOCAL_ARTIFACTS.json)记录本次排除文件的路径、大小与 SHA-256，以及外部源码仓库的版本；
-该清单不提供下载地址。报告中引用的部分原始文件不会随 Git 克隆提供，复现实验需另行准备这些资源。
+Git 仓库保留代码、配置、报告、图表及较小的实验结果。其余研究文件通过
+[补充文件下载（GitHub Release）](https://github.com/CrystarRay/cancellation_driven_explainer/releases/tag/artifacts-v1)
+提供：共 5,100 个文件，原始大小约 7.38 GiB，六个独立压缩包合计约 2.37 GiB，包含数据集、模型权重、
+大型原始结果、详细运行记录、第三方源码和论文。仓库目前为私有，下载需要相应访问权限。
+[产物清单](LOCAL_ARTIFACTS.json)记录下载地址、每个文件与压缩包的 SHA-256，以及外部源码仓库版本。
+Git 内部文件、虚拟环境、Python 缓存、本机设置和凭据不在补充包中；具体 Git 排除规则见 `.gitignore`。
+
+在仓库根目录执行以下命令下载、校验并恢复原始相对路径（需已登录 GitHub CLI）：
+
+```bash
+artifact_dir=$(mktemp -d)
+gh release download artifacts-v1 --repo CrystarRay/cancellation_driven_explainer \
+  --dir "$artifact_dir" --pattern '*.tar.gz' --pattern SHA256SUMS --pattern LOCAL_ARTIFACTS.json
+(cd "$artifact_dir" && sha256sum -c SHA256SUMS) &&
+  for archive in "$artifact_dir"/*.tar.gz; do tar -xzf "$archive" -C . || break; done
+```
 
 **2026-10-18：研究去留评估完成，建议暂停抵消主线的新增实验投入。** 已有原生路径抵消、历史平衡预测信号和局部成对选择收益仍保留；
 定向文献复核显示一般抵消/路径解释/黑箱TGNN不可识别性已有前作，目前尚未建立

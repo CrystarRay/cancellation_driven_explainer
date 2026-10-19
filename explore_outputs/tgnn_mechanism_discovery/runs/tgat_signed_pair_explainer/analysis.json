@@ -1,0 +1,3494 @@
+{
+  "datasets": {
+    "wikipedia": {
+      "rows": [
+        {
+          "target_event_id": 143699,
+          "pair_mae": {
+            "additive": 0.052736584345499674,
+            "csi": 0.03184530735015869
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.01107685050965379,
+              "factual_logit_error": 0.0686718225479126,
+              "counterfactual_probability_gain": 0.2594145469134993,
+              "counterfactual_logit_gain": 1.2069693207740784,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.037971270865858275,
+              "factual_logit_error": 0.24863433837890625,
+              "counterfactual_probability_gain": 0.2594145469134993,
+              "counterfactual_logit_gain": 1.2069693207740784,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.03114800461253886,
+              "factual_logit_error": 0.20098352432250977,
+              "counterfactual_probability_gain": -0.03114800461253886,
+              "counterfactual_logit_gain": -0.20098352432250977,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.005767487132542826,
+              "counterfactual_probability_gain": 0.2594145469134993,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.11349899880588055,
+          "feature_and_selection_seconds": 0.10134714283049107,
+          "pair_evaluation_seconds": 0.1435528271831572
+        },
+        {
+          "target_event_id": 64791,
+          "pair_mae": {
+            "additive": 0.23901346524556477,
+            "csi": 0.06755534807840984
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00022901569389277565,
+              "factual_logit_error": 0.1921696662902832,
+              "counterfactual_probability_gain": 0.034217158376150025,
+              "counterfactual_logit_gain": 3.3341562747955322,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00011815333105769099,
+              "factual_logit_error": 0.08638954162597656,
+              "counterfactual_probability_gain": 0.07042019268524413,
+              "counterfactual_logit_gain": 4.0750110149383545,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.027568777111119047,
+              "factual_logit_error": 3.1201047897338867,
+              "counterfactual_probability_gain": 0.027568777111119047,
+              "counterfactual_logit_gain": 3.1201047897338867,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00011815333105769099,
+              "counterfactual_probability_gain": 0.07042019268524413,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.1120380787178874,
+          "feature_and_selection_seconds": 0.10197857767343521,
+          "pair_evaluation_seconds": 0.13989795790985227
+        },
+        {
+          "target_event_id": 115512,
+          "pair_mae": {
+            "additive": 0.07972968419392903,
+            "csi": 0.027170832951863608
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 4.5106253437787736e-05,
+              "factual_logit_error": 0.05729818344116211,
+              "counterfactual_probability_gain": 0.053248611295813264,
+              "counterfactual_logit_gain": 4.311230182647705,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 2.536217850401812e-06,
+              "factual_logit_error": 0.0033102035522460938,
+              "counterfactual_probability_gain": 0.07100004798321102,
+              "counterfactual_logit_gain": 4.614332675933838,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.05748549456210683,
+              "factual_logit_error": 4.391234874725342,
+              "counterfactual_probability_gain": 0.05748549456210683,
+              "counterfactual_logit_gain": 4.391234874725342,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 2.536217850401812e-06,
+              "counterfactual_probability_gain": 0.07100004798321102,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 6,
+          "explain_seconds": 0.11112983291968703,
+          "feature_and_selection_seconds": 0.10086392983794212,
+          "pair_evaluation_seconds": 0.1421151701360941
+        },
+        {
+          "target_event_id": 98502,
+          "pair_mae": {
+            "additive": 0.32604688008626304,
+            "csi": 0.04072740077972412
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 3.717695042793068e-05,
+              "factual_logit_error": 0.018236160278320312,
+              "counterfactual_probability_gain": 0.011155417972114057,
+              "counterfactual_logit_gain": 1.8693227767944336,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 1.0303052883409158e-05,
+              "factual_logit_error": 0.004995822906494141,
+              "counterfactual_probability_gain": 0.386179141957508,
+              "counterfactual_logit_gain": 5.727564811706543,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.386179141957508,
+              "factual_logit_error": 5.727564811706543,
+              "counterfactual_probability_gain": 0.386179141957508,
+              "counterfactual_logit_gain": 5.727564811706543,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 1.0303052883409158e-05,
+              "counterfactual_probability_gain": 0.386179141957508,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.1085144248791039,
+          "feature_and_selection_seconds": 0.09826432820409536,
+          "pair_evaluation_seconds": 0.13964381907135248
+        },
+        {
+          "target_event_id": 123492,
+          "pair_mae": {
+            "additive": 0.7290090878804525,
+            "csi": 0.08937185605367025
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.000525813444726464,
+              "factual_logit_error": 0.2169170379638672,
+              "counterfactual_probability_gain": 0.03112356972043895,
+              "counterfactual_logit_gain": 2.759528636932373,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.000525813444726464,
+              "factual_logit_error": 0.2169170379638672,
+              "counterfactual_probability_gain": 0.9545583747725035,
+              "counterfactual_logit_gain": 9.224036693572998,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.9545583747725035,
+              "factual_logit_error": 9.224036693572998,
+              "counterfactual_probability_gain": 0.9545583747725035,
+              "counterfactual_logit_gain": 9.224036693572998,
+              "counterfactual_flip": true
+            },
+            "oracle": {
+              "factual_probability_error": 0.000525813444726464,
+              "counterfactual_probability_gain": 0.9545583747725035,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10876505309715867,
+          "feature_and_selection_seconds": 0.09865064406767488,
+          "pair_evaluation_seconds": 0.14016054710373282
+        },
+        {
+          "target_event_id": 134258,
+          "pair_mae": {
+            "additive": 0.1340372641881307,
+            "csi": 0.017540204524993896
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00025828621087131687,
+              "factual_logit_error": 0.014048099517822266,
+              "counterfactual_probability_gain": 0.3180374530703244,
+              "counterfactual_logit_gain": 3.2742056846618652,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00025828621087131687,
+              "factual_logit_error": 0.014048099517822266,
+              "counterfactual_probability_gain": 0.3180374530703244,
+              "counterfactual_logit_gain": 3.2742056846618652,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.2809762286054397,
+              "factual_logit_error": 3.10328072309494,
+              "counterfactual_probability_gain": 0.2809762286054397,
+              "counterfactual_logit_gain": 3.10328072309494,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00025828621087131687,
+              "counterfactual_probability_gain": 0.3180374530703244,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10432082181796432,
+          "feature_and_selection_seconds": 0.09403145918622613,
+          "pair_evaluation_seconds": 0.1401004516519606
+        },
+        {
+          "target_event_id": 110853,
+          "pair_mae": {
+            "additive": 0.03195355733235677,
+            "csi": 0.007219282786051432
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 5.127367998425392e-05,
+              "factual_logit_error": 0.0034036636352539062,
+              "counterfactual_probability_gain": 0.004537030693006927,
+              "counterfactual_logit_gain": 0.2647247314453125,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00011341878512849402,
+              "factual_logit_error": 0.007513999938964844,
+              "counterfactual_probability_gain": 0.004537030693006927,
+              "counterfactual_logit_gain": 0.2647247314453125,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.00011341878512849402,
+              "factual_logit_error": 0.007513999938964844,
+              "counterfactual_probability_gain": 0.00011341878512849402,
+              "counterfactual_logit_gain": 0.007513999938964844,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 5.127367998425392e-05,
+              "counterfactual_probability_gain": 0.004537030693006927,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 7,
+          "explain_seconds": 0.10807478008791804,
+          "feature_and_selection_seconds": 0.09793332498520613,
+          "pair_evaluation_seconds": 0.14194748317822814
+        },
+        {
+          "target_event_id": 54421,
+          "pair_mae": {
+            "additive": 0.4007237911224365,
+            "csi": 0.13338715235392254
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00028130728762221224,
+              "factual_logit_error": 0.06934499740600586,
+              "counterfactual_probability_gain": 0.007721381663624238,
+              "counterfactual_logit_gain": 1.0486493110656738,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00028130728762221224,
+              "factual_logit_error": 0.06934499740600586,
+              "counterfactual_probability_gain": 0.04687279824453283,
+              "counterfactual_logit_gain": 2.5430028438568115,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.04687279824453283,
+              "factual_logit_error": 2.5430028438568115,
+              "counterfactual_probability_gain": 0.04687279824453283,
+              "counterfactual_logit_gain": 2.5430028438568115,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00028130728762221224,
+              "counterfactual_probability_gain": 0.04687279824453283,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 5,
+          "explain_seconds": 0.11355815688148141,
+          "feature_and_selection_seconds": 0.1034809248521924,
+          "pair_evaluation_seconds": 0.14169152406975627
+        },
+        {
+          "target_event_id": 108100,
+          "pair_mae": {
+            "additive": 0.08699506123860677,
+            "csi": 0.029611738522847493
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 9.472945269117794e-05,
+              "factual_logit_error": 0.12697839736938477,
+              "counterfactual_probability_gain": 0.3443499928541096,
+              "counterfactual_logit_gain": 6.495984613895416,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 3.5501396907555716e-05,
+              "factual_logit_error": 0.045722007751464844,
+              "counterfactual_probability_gain": 0.3443499928541096,
+              "counterfactual_logit_gain": 6.495984613895416,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.3443499928541096,
+              "factual_logit_error": 6.495984613895416,
+              "counterfactual_probability_gain": 0.3443499928541096,
+              "counterfactual_logit_gain": 6.495984613895416,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 3.5501396907555716e-05,
+              "counterfactual_probability_gain": 0.36691385322078973,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10524303885176778,
+          "feature_and_selection_seconds": 0.09508646605536342,
+          "pair_evaluation_seconds": 0.13887178804725409
+        },
+        {
+          "target_event_id": 100468,
+          "pair_mae": {
+            "additive": 0.14639046986897786,
+            "csi": 0.04915359814961751
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 2.6038303445496958e-05,
+              "factual_logit_error": 0.05510520935058594,
+              "counterfactual_probability_gain": 0.8412996968576271,
+              "counterfactual_logit_gain": 9.300632953643799,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 6.56348311023347e-06,
+              "factual_logit_error": 0.013607025146484375,
+              "counterfactual_probability_gain": 0.852220860929843,
+              "counterfactual_logit_gain": 9.385048985481262,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.8412996968576271,
+              "factual_logit_error": 9.300632953643799,
+              "counterfactual_probability_gain": 0.8412996968576271,
+              "counterfactual_logit_gain": 9.300632953643799,
+              "counterfactual_flip": true
+            },
+            "oracle": {
+              "factual_probability_error": 6.56348311023347e-06,
+              "counterfactual_probability_gain": 0.852220860929843,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10709264222532511,
+          "feature_and_selection_seconds": 0.09701402904465795,
+          "pair_evaluation_seconds": 0.13700338266789913
+        },
+        {
+          "target_event_id": 124288,
+          "pair_mae": {
+            "additive": 0.1958966096242269,
+            "csi": 0.10325682957967122
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0015908264704964648,
+              "factual_logit_error": 0.12952566146850586,
+              "counterfactual_probability_gain": 0.016936459779040014,
+              "counterfactual_logit_gain": 0.9144973754882812,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0010284542121704598,
+              "factual_logit_error": 0.08558225631713867,
+              "counterfactual_probability_gain": 0.016936459779040014,
+              "counterfactual_logit_gain": 0.9144973754882812,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.009290953571501781,
+              "factual_logit_error": 0.5955352783203125,
+              "counterfactual_probability_gain": 0.009290953571501781,
+              "counterfactual_logit_gain": 0.5955352783203125,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0004180438647997109,
+              "counterfactual_probability_gain": 0.016936459779040014,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.11094499798491597,
+          "feature_and_selection_seconds": 0.10098391119390726,
+          "pair_evaluation_seconds": 0.13615400530397892
+        },
+        {
+          "target_event_id": 37088,
+          "pair_mae": {
+            "additive": 0.037395636240641274,
+            "csi": 0.009865506490071615
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00012731312722980004,
+              "factual_logit_error": 0.02538156509399414,
+              "counterfactual_probability_gain": 0.0030552077105130415,
+              "counterfactual_logit_gain": 0.47210216522216797,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 9.15903530783746e-05,
+              "factual_logit_error": 0.018195152282714844,
+              "counterfactual_probability_gain": 0.0030552077105130415,
+              "counterfactual_logit_gain": 0.47210216522216797,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0030552077105130415,
+              "factual_logit_error": 0.47210216522216797,
+              "counterfactual_probability_gain": 0.0030552077105130415,
+              "counterfactual_logit_gain": 0.47210216522216797,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 9.15903530783746e-05,
+              "counterfactual_probability_gain": 0.0030552077105130415,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.1076484601944685,
+          "feature_and_selection_seconds": 0.09776407014578581,
+          "pair_evaluation_seconds": 0.13551785564050078
+        },
+        {
+          "target_event_id": 31289,
+          "pair_mae": {
+            "additive": 0.30044191678365073,
+            "csi": 0.08586312929789225
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 7.578093324223101e-05,
+              "factual_logit_error": 0.06433248519897461,
+              "counterfactual_probability_gain": 0.006998340881706366,
+              "counterfactual_logit_gain": 1.9161949157714844,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 4.509577252576058e-05,
+              "factual_logit_error": 0.03778362274169922,
+              "counterfactual_probability_gain": 0.054966855745724796,
+              "counterfactual_logit_gain": 3.888328790664673,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.054966855745724796,
+              "factual_logit_error": 3.888328790664673,
+              "counterfactual_probability_gain": 0.054966855745724796,
+              "counterfactual_logit_gain": 3.888328790664673,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 4.509577252576058e-05,
+              "counterfactual_probability_gain": 0.054966855745724796,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10540952300652862,
+          "feature_and_selection_seconds": 0.09583655185997486,
+          "pair_evaluation_seconds": 0.134141206741333
+        },
+        {
+          "target_event_id": 27038,
+          "pair_mae": {
+            "additive": 0.15840223630269368,
+            "csi": 0.0554221789042155
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.004308916198800916,
+              "factual_logit_error": 0.3841972351074219,
+              "counterfactual_probability_gain": 0.05949462739772449,
+              "counterfactual_logit_gain": 2.060659885406494,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.002458062082670076,
+              "factual_logit_error": 0.2364330291748047,
+              "counterfactual_probability_gain": 0.05949462739772449,
+              "counterfactual_logit_gain": 2.060659885406494,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.004308916198800916,
+              "factual_logit_error": 0.3841972351074219,
+              "counterfactual_probability_gain": 0.004308916198800916,
+              "counterfactual_logit_gain": 0.3841972351074219,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.002458062082670076,
+              "counterfactual_probability_gain": 0.05949462739772449,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.1040264549665153,
+          "feature_and_selection_seconds": 0.0941851269453764,
+          "pair_evaluation_seconds": 0.13891111174598336
+        },
+        {
+          "target_event_id": 50967,
+          "pair_mae": {
+            "additive": 0.022662035624186196,
+            "csi": 0.01800225575764974
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.001537023163154072,
+              "factual_logit_error": 0.035843610763549805,
+              "counterfactual_probability_gain": 0.008200615666831945,
+              "counterfactual_logit_gain": 0.1790473461151123,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0011464238129732518,
+              "factual_logit_error": 0.02684497833251953,
+              "counterfactual_probability_gain": 0.008200615666831945,
+              "counterfactual_logit_gain": 0.1790473461151123,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.012282841089431007,
+              "factual_logit_error": 0.33893346786499023,
+              "counterfactual_probability_gain": -0.012282841089431007,
+              "counterfactual_logit_gain": -0.33893346786499023,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0011464238129732518,
+              "counterfactual_probability_gain": 0.008200615666831945,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.1088564470410347,
+          "feature_and_selection_seconds": 0.09918449586257339,
+          "pair_evaluation_seconds": 0.13761883368715644
+        },
+        {
+          "target_event_id": 21277,
+          "pair_mae": {
+            "additive": 0.045109084248542784,
+            "csi": 0.005450808505217234
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0008028696198330021,
+              "factual_logit_error": 0.0037070512771606445,
+              "counterfactual_probability_gain": 0.2759471605028183,
+              "counterfactual_logit_gain": 1.1438579559326172,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.0008028696198330021,
+              "factual_logit_error": 0.0037070512771606445,
+              "counterfactual_probability_gain": 0.2759471605028183,
+              "counterfactual_logit_gain": 1.1438579559326172,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.006240435374155084,
+              "factual_logit_error": 0.02868366241455078,
+              "counterfactual_probability_gain": 0.006240435374155084,
+              "counterfactual_logit_gain": 0.02868366241455078,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0008028696198330021,
+              "counterfactual_probability_gain": 0.2759471605028183,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10013311868533492,
+          "feature_and_selection_seconds": 0.09023844078183174,
+          "pair_evaluation_seconds": 0.13650112692266703
+        },
+        {
+          "target_event_id": 43597,
+          "pair_mae": {
+            "additive": 0.19384727080663045,
+            "csi": 0.04043756723403931
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0035913132776652645,
+              "factual_logit_error": 0.2582554817199707,
+              "counterfactual_probability_gain": 0.2693105845975521,
+              "counterfactual_logit_gain": 3.2021289467811584,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0035913132776652645,
+              "factual_logit_error": 0.2582554817199707,
+              "counterfactual_probability_gain": 0.3365099472702513,
+              "counterfactual_logit_gain": 3.512386202812195,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.07201749659787615,
+              "factual_logit_error": 1.7821381092071533,
+              "counterfactual_probability_gain": 0.07201749659787615,
+              "counterfactual_logit_gain": 1.7821381092071533,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0035913132776652645,
+              "counterfactual_probability_gain": 0.3365099472702513,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10226602200418711,
+          "feature_and_selection_seconds": 0.0926677267998457,
+          "pair_evaluation_seconds": 0.13448593392968178
+        },
+        {
+          "target_event_id": 110414,
+          "pair_mae": {
+            "additive": 0.029699118932088216,
+            "csi": 0.028801091512044272
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 9.47281956878987e-05,
+              "factual_logit_error": 0.0035889148712158203,
+              "counterfactual_probability_gain": 0.011120793418571306,
+              "counterfactual_logit_gain": 0.3545064926147461,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 9.47281956878987e-05,
+              "factual_logit_error": 0.0035889148712158203,
+              "counterfactual_probability_gain": 0.011120793418571306,
+              "counterfactual_logit_gain": 0.3545064926147461,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.008669596758692721,
+              "factual_logit_error": 0.28581929206848145,
+              "counterfactual_probability_gain": 0.008669596758692721,
+              "counterfactual_logit_gain": 0.28581929206848145,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 9.47281956878987e-05,
+              "counterfactual_probability_gain": 0.011120793418571306,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10889009991660714,
+          "feature_and_selection_seconds": 0.0988607881590724,
+          "pair_evaluation_seconds": 0.13763249199837446
+        },
+        {
+          "target_event_id": 69335,
+          "pair_mae": {
+            "additive": 0.35488436222076414,
+            "csi": 0.037352585792541505
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.27763844719464e-05,
+              "factual_logit_error": 0.025003433227539062,
+              "counterfactual_probability_gain": 0.13786641697851043,
+              "counterfactual_logit_gain": 5.761791110038757,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 5.1861238828943e-06,
+              "factual_logit_error": 0.0103302001953125,
+              "counterfactual_probability_gain": 0.13786641697851043,
+              "counterfactual_logit_gain": 5.761791110038757,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.13786641697851043,
+              "factual_logit_error": 5.761791110038757,
+              "counterfactual_probability_gain": 0.13786641697851043,
+              "counterfactual_logit_gain": 5.761791110038757,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 5.1861238828943e-06,
+              "counterfactual_probability_gain": 0.13786641697851043,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10166713129729033,
+          "feature_and_selection_seconds": 0.09195814980193973,
+          "pair_evaluation_seconds": 0.13546209735795856
+        },
+        {
+          "target_event_id": 124857,
+          "pair_mae": {
+            "additive": 0.43242928981781004,
+            "csi": 0.06479067802429199
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0006639657565302715,
+              "factual_logit_error": 0.0839533805847168,
+              "counterfactual_probability_gain": 0.8472972572589148,
+              "counterfactual_logit_gain": 6.56135094165802,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.0006639657565302715,
+              "factual_logit_error": 0.0839533805847168,
+              "counterfactual_probability_gain": 0.8472972572589148,
+              "counterfactual_logit_gain": 6.56135094165802,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.8472972572589148,
+              "factual_logit_error": 6.56135094165802,
+              "counterfactual_probability_gain": 0.8472972572589148,
+              "counterfactual_logit_gain": 6.56135094165802,
+              "counterfactual_flip": true
+            },
+            "oracle": {
+              "factual_probability_error": 0.0006639657565302715,
+              "counterfactual_probability_gain": 0.8472972572589148,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 6,
+          "explain_seconds": 0.1037580301053822,
+          "feature_and_selection_seconds": 0.09385807579383254,
+          "pair_evaluation_seconds": 0.13619048707187176
+        },
+        {
+          "target_event_id": 121751,
+          "pair_mae": {
+            "additive": 0.06876123746236165,
+            "csi": 0.010347811381022136
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0011313876371903397,
+              "factual_logit_error": 0.02349996566772461,
+              "counterfactual_probability_gain": 0.04229905137239276,
+              "counterfactual_logit_gain": 0.6470789909362793,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.002453482876215718,
+              "factual_logit_error": 0.051605939865112305,
+              "counterfactual_probability_gain": 0.04229905137239276,
+              "counterfactual_logit_gain": 0.6470789909362793,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.033473934908389014,
+              "factual_logit_error": 0.5383400917053223,
+              "counterfactual_probability_gain": 0.033473934908389014,
+              "counterfactual_logit_gain": 0.5383400917053223,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0011313876371903397,
+              "counterfactual_probability_gain": 0.04229905137239276,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10446957871317863,
+          "feature_and_selection_seconds": 0.0945753245614469,
+          "pair_evaluation_seconds": 0.13758039101958275
+        },
+        {
+          "target_event_id": 71430,
+          "pair_mae": {
+            "additive": 0.29651266733805337,
+            "csi": 0.11815891265869141
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.0082132275934796e-05,
+              "factual_logit_error": 0.011898994445800781,
+              "counterfactual_probability_gain": 1.0082132275934796e-05,
+              "counterfactual_logit_gain": 0.011898994445800781,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 7.419100380601229e-06,
+              "factual_logit_error": 0.008847236633300781,
+              "counterfactual_probability_gain": 0.006782267092615313,
+              "counterfactual_logit_gain": 2.20906925201416,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.006782267092615313,
+              "factual_logit_error": 2.20906925201416,
+              "counterfactual_probability_gain": 0.006782267092615313,
+              "counterfactual_logit_gain": 2.20906925201416,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 7.419100380601229e-06,
+              "counterfactual_probability_gain": 0.006782267092615313,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10753344325348735,
+          "feature_and_selection_seconds": 0.09789917804300785,
+          "pair_evaluation_seconds": 0.13341637002304196
+        },
+        {
+          "target_event_id": 73959,
+          "pair_mae": {
+            "additive": 0.07347288131713867,
+            "csi": 0.05076255798339844
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 9.009170290896762e-07,
+              "factual_logit_error": 0.0021257400512695312,
+              "counterfactual_probability_gain": 0.0001373141591107796,
+              "counterfactual_logit_gain": 0.2804288864135742,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 2.9829748329213146e-06,
+              "factual_logit_error": 0.007055759429931641,
+              "counterfactual_probability_gain": 0.00020079478346612945,
+              "counterfactual_logit_gain": 0.3875546455383301,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0001373141591107796,
+              "factual_logit_error": 0.2804288864135742,
+              "counterfactual_probability_gain": 0.0001373141591107796,
+              "counterfactual_logit_gain": 0.2804288864135742,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 9.009170290896762e-07,
+              "counterfactual_probability_gain": 0.00021203523502488775,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 5,
+          "explain_seconds": 0.10516342800110579,
+          "feature_and_selection_seconds": 0.09570669615641236,
+          "pair_evaluation_seconds": 0.13349737459793687
+        },
+        {
+          "target_event_id": 79531,
+          "pair_mae": {
+            "additive": 0.2596112887064616,
+            "csi": 0.15141817728678386
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.3127254815836764e-05,
+              "factual_logit_error": 0.0061187744140625,
+              "counterfactual_probability_gain": 0.004936927181143469,
+              "counterfactual_logit_gain": 1.1956100463867188,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 1.3127254815836764e-05,
+              "factual_logit_error": 0.0061187744140625,
+              "counterfactual_probability_gain": 0.004936927181143469,
+              "counterfactual_logit_gain": 1.1956100463867188,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0031692143785041482,
+              "factual_logit_error": 0.9072141647338867,
+              "counterfactual_probability_gain": 0.0031692143785041482,
+              "counterfactual_logit_gain": 0.9072141647338867,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 1.3127254815836764e-05,
+              "counterfactual_probability_gain": 0.004936927181143469,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10758009226992726,
+          "feature_and_selection_seconds": 0.09788447432219982,
+          "pair_evaluation_seconds": 0.13305299216881394
+        },
+        {
+          "target_event_id": 132198,
+          "pair_mae": {
+            "additive": 0.07883930206298828,
+            "csi": 0.03321507771809896
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.0824663117081634e-05,
+              "factual_logit_error": 0.008688926696777344,
+              "counterfactual_probability_gain": 0.0021860315108748196,
+              "counterfactual_logit_gain": 1.017479419708252,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 1.0824663117081634e-05,
+              "factual_logit_error": 0.008688926696777344,
+              "counterfactual_probability_gain": 0.0021860315108748196,
+              "counterfactual_logit_gain": 1.017479419708252,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.001819404263559643,
+              "factual_logit_error": 0.9039974212646484,
+              "counterfactual_probability_gain": 0.001819404263559643,
+              "counterfactual_logit_gain": 0.9039974212646484,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 9.112020814550092e-07,
+              "counterfactual_probability_gain": 0.0021860315108748196,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10658816574141383,
+          "feature_and_selection_seconds": 0.0965423178859055,
+          "pair_evaluation_seconds": 0.1370181399397552
+        },
+        {
+          "target_event_id": 142460,
+          "pair_mae": {
+            "additive": 0.02562893529733022,
+            "csi": 0.018949255843957267
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.010992573679632023,
+              "factual_logit_error": 0.08682751655578613,
+              "counterfactual_probability_gain": 0.33622696964557197,
+              "counterfactual_logit_gain": 1.663418434560299,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.010992573679632023,
+              "factual_logit_error": 0.08682751655578613,
+              "counterfactual_probability_gain": 0.32798942401678854,
+              "counterfactual_logit_gain": 1.630443088710308,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.26417090520915976,
+              "factual_logit_error": 1.3722600042819977,
+              "counterfactual_probability_gain": 0.26417090520915976,
+              "counterfactual_logit_gain": 1.3722600042819977,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.010992573679632023,
+              "counterfactual_probability_gain": 0.33622696964557197,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.09905816288664937,
+          "feature_and_selection_seconds": 0.08919192617759109,
+          "pair_evaluation_seconds": 0.13431618874892592
+        },
+        {
+          "target_event_id": 92842,
+          "pair_mae": {
+            "additive": 0.15145559310913087,
+            "csi": 0.03515621821085612
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00017758213284724267,
+              "factual_logit_error": 0.006397247314453125,
+              "counterfactual_probability_gain": 0.05287757765246337,
+              "counterfactual_logit_gain": 1.101433277130127,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00017758213284724267,
+              "factual_logit_error": 0.006397247314453125,
+              "counterfactual_probability_gain": 0.08279341190060274,
+              "counterfactual_logit_gain": 1.4470748901367188,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.029959507076911973,
+              "factual_logit_error": 0.7468123435974121,
+              "counterfactual_probability_gain": 0.029959507076911973,
+              "counterfactual_logit_gain": 0.7468123435974121,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00017758213284724267,
+              "counterfactual_probability_gain": 0.08279341190060274,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10284448368474841,
+          "feature_and_selection_seconds": 0.09324764693155885,
+          "pair_evaluation_seconds": 0.13760911393910646
+        },
+        {
+          "target_event_id": 91160,
+          "pair_mae": {
+            "additive": 0.31330614934364953,
+            "csi": 0.04876825114091237
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.016727030431989864,
+              "factual_logit_error": 0.2945854663848877,
+              "counterfactual_probability_gain": 0.4453038895975639,
+              "counterfactual_logit_gain": 2.657255567610264,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.016727030431989864,
+              "factual_logit_error": 0.2945854663848877,
+              "counterfactual_probability_gain": 0.4696253219632789,
+              "counterfactual_logit_gain": 2.7548379600048065,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.016727030431989864,
+              "factual_logit_error": 0.2945854663848877,
+              "counterfactual_probability_gain": -0.016727030431989864,
+              "counterfactual_logit_gain": -0.2945854663848877,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.016727030431989864,
+              "counterfactual_probability_gain": 0.4696253219632789,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10224387887865305,
+          "feature_and_selection_seconds": 0.09226517286151648,
+          "pair_evaluation_seconds": 0.13632022496312857
+        },
+        {
+          "target_event_id": 43675,
+          "pair_mae": {
+            "additive": 0.07709137598673503,
+            "csi": 0.021512667338053387
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 4.919265446179377e-05,
+              "factual_logit_error": 0.034182071685791016,
+              "counterfactual_probability_gain": 0.0030294418566175763,
+              "counterfactual_logit_gain": 1.1235880851745605,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 4.919265446179377e-05,
+              "factual_logit_error": 0.034182071685791016,
+              "counterfactual_probability_gain": 0.0030294418566175763,
+              "counterfactual_logit_gain": 1.1235880851745605,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0030294418566175763,
+              "factual_logit_error": 1.1235880851745605,
+              "counterfactual_probability_gain": 0.0030294418566175763,
+              "counterfactual_logit_gain": 1.1235880851745605,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 4.919265446179377e-05,
+              "counterfactual_probability_gain": 0.0030294418566175763,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10767094604671001,
+          "feature_and_selection_seconds": 0.09791803173720837,
+          "pair_evaluation_seconds": 0.13368237018585205
+        },
+        {
+          "target_event_id": 47332,
+          "pair_mae": {
+            "additive": 0.3548022508621216,
+            "csi": 0.1311300834019979
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00035288545732736765,
+              "factual_logit_error": 0.07155418395996094,
+              "counterfactual_probability_gain": 0.029989209473851863,
+              "counterfactual_logit_gain": 1.9534475803375244,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00035288545732736765,
+              "factual_logit_error": 0.07155418395996094,
+              "counterfactual_probability_gain": 0.16382646673428403,
+              "counterfactual_logit_gain": 3.67355477809906,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.16382646673428403,
+              "factual_logit_error": 3.67355477809906,
+              "counterfactual_probability_gain": 0.16382646673428403,
+              "counterfactual_logit_gain": 3.67355477809906,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00035288545732736765,
+              "counterfactual_probability_gain": 0.16382646673428403,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10302078304812312,
+          "feature_and_selection_seconds": 0.0931433429941535,
+          "pair_evaluation_seconds": 0.1374357771128416
+        },
+        {
+          "target_event_id": 105911,
+          "pair_mae": {
+            "additive": 0.0433964729309082,
+            "csi": 0.011302296320597332
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 2.2207970833409973e-05,
+              "factual_logit_error": 0.0348963737487793,
+              "counterfactual_probability_gain": 0.03155559236912664,
+              "counterfactual_logit_gain": 3.9722542762756348,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 2.2207970833409973e-05,
+              "factual_logit_error": 0.0348963737487793,
+              "counterfactual_probability_gain": 0.03155559236912664,
+              "counterfactual_logit_gain": 3.9722542762756348,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.029227587245704956,
+              "factual_logit_error": 3.894761562347412,
+              "counterfactual_probability_gain": 0.029227587245704956,
+              "counterfactual_logit_gain": 3.894761562347412,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 2.2207970833409973e-05,
+              "counterfactual_probability_gain": 0.03171327845528282,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10811493406072259,
+          "feature_and_selection_seconds": 0.09828363126143813,
+          "pair_evaluation_seconds": 0.1369937607087195
+        },
+        {
+          "target_event_id": 101717,
+          "pair_mae": {
+            "additive": 0.1591076970100403,
+            "csi": 0.028950426975886026
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.0587487721425148e-05,
+              "factual_logit_error": 0.037398338317871094,
+              "counterfactual_probability_gain": 0.7194313928645542,
+              "counterfactual_logit_gain": 9.130919754505157,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 9.182597299761674e-06,
+              "factual_logit_error": 0.032515525817871094,
+              "counterfactual_probability_gain": 0.7194313928645542,
+              "counterfactual_logit_gain": 9.130919754505157,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.7194313928645542,
+              "factual_logit_error": 9.130919754505157,
+              "counterfactual_probability_gain": 0.7194313928645542,
+              "counterfactual_logit_gain": 9.130919754505157,
+              "counterfactual_flip": true
+            },
+            "oracle": {
+              "factual_probability_error": 9.182597299761674e-06,
+              "counterfactual_probability_gain": 0.7194313928645542,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10208979342132807,
+          "feature_and_selection_seconds": 0.09217056492343545,
+          "pair_evaluation_seconds": 0.13586270716041327
+        },
+        {
+          "target_event_id": 127505,
+          "pair_mae": {
+            "additive": 0.09752385020256042,
+            "csi": 0.02174153725306193
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0047560581534129565,
+              "factual_logit_error": 0.03406238555908203,
+              "counterfactual_probability_gain": 0.24222002645679153,
+              "counterfactual_logit_gain": 1.2303384840488434,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0047560581534129565,
+              "factual_logit_error": 0.03406238555908203,
+              "counterfactual_probability_gain": 0.26269787167118985,
+              "counterfactual_logit_gain": 1.3142727315425873,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.24222002645679153,
+              "factual_logit_error": 1.2303384840488434,
+              "counterfactual_probability_gain": 0.24222002645679153,
+              "counterfactual_logit_gain": 1.2303384840488434,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0047560581534129565,
+              "counterfactual_probability_gain": 0.26269787167118985,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.10297049302607775,
+          "feature_and_selection_seconds": 0.09287693910300732,
+          "pair_evaluation_seconds": 0.1351556209847331
+        },
+        {
+          "target_event_id": 142170,
+          "pair_mae": {
+            "additive": 0.05171216328938802,
+            "csi": 0.03767067591349284
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00014924261786386506,
+              "factual_logit_error": 0.1021270751953125,
+              "counterfactual_probability_gain": 0.12550145426647386,
+              "counterfactual_logit_gain": 4.648239612579346,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00014924261786386506,
+              "factual_logit_error": 0.1021270751953125,
+              "counterfactual_probability_gain": 0.12550145426647386,
+              "counterfactual_logit_gain": 4.648239612579346,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.1101008262823081,
+              "factual_logit_error": 4.5013649463653564,
+              "counterfactual_probability_gain": 0.1101008262823081,
+              "counterfactual_logit_gain": 4.5013649463653564,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 9.370813093578789e-05,
+              "counterfactual_probability_gain": 0.12550145426647386,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.10663758171722293,
+          "feature_and_selection_seconds": 0.09627533284947276,
+          "pair_evaluation_seconds": 0.1395874940790236
+        },
+        {
+          "target_event_id": 36672,
+          "pair_mae": {
+            "additive": 0.08798840045928955,
+            "csi": 0.027837236722310383
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.005198439367135599,
+              "factual_logit_error": 0.05812501907348633,
+              "counterfactual_probability_gain": 0.03230864042166404,
+              "counterfactual_logit_gain": 0.3246408700942993,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0009996786680983583,
+              "factual_logit_error": 0.011495828628540039,
+              "counterfactual_probability_gain": 0.05736743351099771,
+              "counterfactual_logit_gain": 0.5313212871551514,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.06051624936949673,
+              "factual_logit_error": 1.0475263595581055,
+              "counterfactual_probability_gain": -0.06051624936949673,
+              "counterfactual_logit_gain": -1.0475263595581055,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0009996786680983583,
+              "counterfactual_probability_gain": 0.05736743351099771,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.1049773283302784,
+          "feature_and_selection_seconds": 0.09535656170919538,
+          "pair_evaluation_seconds": 0.13465602695941925
+        },
+        {
+          "target_event_id": 87990,
+          "pair_mae": {
+            "additive": 0.10306675434112549,
+            "csi": 0.045439616839090986
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0011021560179927947,
+              "factual_logit_error": 0.05837535858154297,
+              "counterfactual_probability_gain": 0.24766324315400656,
+              "counterfactual_logit_gain": 2.8941978216171265,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0002862086653657725,
+              "factual_logit_error": 0.014638185501098633,
+              "counterfactual_probability_gain": 0.29726610624566374,
+              "counterfactual_logit_gain": 3.1344377994537354,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.29726610624566374,
+              "factual_logit_error": 3.1344377994537354,
+              "counterfactual_probability_gain": 0.29726610624566374,
+              "counterfactual_logit_gain": 3.1344377994537354,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0002862086653657725,
+              "counterfactual_probability_gain": 0.29726610624566374,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10396091500297189,
+          "feature_and_selection_seconds": 0.09427702985703945,
+          "pair_evaluation_seconds": 0.13355934526771307
+        },
+        {
+          "target_event_id": 40038,
+          "pair_mae": {
+            "additive": 0.11384239196777343,
+            "csi": 0.010793562730153401
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.002447589818074025,
+              "factual_logit_error": 0.039659976959228516,
+              "counterfactual_probability_gain": 0.23455153850208432,
+              "counterfactual_logit_gain": 1.818306565284729,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.002447589818074025,
+              "factual_logit_error": 0.039659976959228516,
+              "counterfactual_probability_gain": 0.23455153850208432,
+              "counterfactual_logit_gain": 1.818306565284729,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.002447589818074025,
+              "factual_logit_error": 0.039659976959228516,
+              "counterfactual_probability_gain": 0.002447589818074025,
+              "counterfactual_logit_gain": 0.039659976959228516,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.002447589818074025,
+              "counterfactual_probability_gain": 0.23455153850208432,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10222412319853902,
+          "feature_and_selection_seconds": 0.09222817281261086,
+          "pair_evaluation_seconds": 0.1372471433132887
+        },
+        {
+          "target_event_id": 140443,
+          "pair_mae": {
+            "additive": 0.03398744265238444,
+            "csi": 0.01161961555480957
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0005160020382261044,
+              "factual_logit_error": 0.03517341613769531,
+              "counterfactual_probability_gain": 0.02781442150184954,
+              "counterfactual_logit_gain": 1.0709569454193115,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0005160020382261044,
+              "factual_logit_error": 0.03517341613769531,
+              "counterfactual_probability_gain": 0.02781442150184954,
+              "counterfactual_logit_gain": 1.0709569454193115,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.002985241149566331,
+              "factual_logit_error": 0.1828761100769043,
+              "counterfactual_probability_gain": 0.002985241149566331,
+              "counterfactual_logit_gain": 0.1828761100769043,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0005160020382261044,
+              "counterfactual_probability_gain": 0.02781442150184954,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.10782472882419825,
+          "feature_and_selection_seconds": 0.09787525469437242,
+          "pair_evaluation_seconds": 0.13642760599032044
+        },
+        {
+          "target_event_id": 155043,
+          "pair_mae": {
+            "additive": 0.04637985080480576,
+            "csi": 0.011072683334350585
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.006129193492407037,
+              "factual_logit_error": 0.024601034820079803,
+              "counterfactual_probability_gain": 0.11875143563820789,
+              "counterfactual_logit_gain": 0.4786980152130127,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.006129193492407037,
+              "factual_logit_error": 0.024601034820079803,
+              "counterfactual_probability_gain": 0.11875143563820789,
+              "counterfactual_logit_gain": 0.4786980152130127,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.0715507051431043,
+              "factual_logit_error": 0.28670692443847656,
+              "counterfactual_probability_gain": 0.0715507051431043,
+              "counterfactual_logit_gain": 0.28670692443847656,
+              "counterfactual_flip": true
+            },
+            "oracle": {
+              "factual_probability_error": 0.002801580366710077,
+              "counterfactual_probability_gain": 0.11875143563820789,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.10418707598000765,
+          "feature_and_selection_seconds": 0.09350698394700885,
+          "pair_evaluation_seconds": 0.1392967072315514
+        },
+        {
+          "target_event_id": 126177,
+          "pair_mae": {
+            "additive": 0.20628188451131185,
+            "csi": 0.07807815869649251
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00015063529539471876,
+              "factual_logit_error": 0.030117511749267578,
+              "counterfactual_probability_gain": 0.04370265202961121,
+              "counterfactual_logit_gain": 2.3030176162719727,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00015063529539471876,
+              "factual_logit_error": 0.030117511749267578,
+              "counterfactual_probability_gain": 0.04370265202961121,
+              "counterfactual_logit_gain": 2.3030176162719727,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.04370265202961121,
+              "factual_logit_error": 2.3030176162719727,
+              "counterfactual_probability_gain": 0.04370265202961121,
+              "counterfactual_logit_gain": 2.3030176162719727,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00015063529539471876,
+              "counterfactual_probability_gain": 0.04370265202961121,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10850943485274911,
+          "feature_and_selection_seconds": 0.0981915988959372,
+          "pair_evaluation_seconds": 0.1405933960340917
+        }
+      ],
+      "comparisons": {
+        "pair_mae": {
+          "mean": 0.11983554549515248,
+          "bootstrap_95": [
+            0.08391923812963067,
+            0.1610604114554201
+          ],
+          "values": [
+            0.020891276995340984,
+            0.17145811716715492,
+            0.05255885124206543,
+            0.2853194793065389,
+            0.6396372318267822,
+            0.1164970596631368,
+            0.024734274546305335,
+            0.267336638768514,
+            0.05738332271575928,
+            0.09723687171936035,
+            0.09263978004455567,
+            0.02753012975056966,
+            0.21457878748575848,
+            0.10298005739847818,
+            0.0046597798665364565,
+            0.03965827574332555,
+            0.15340970357259115,
+            0.0008980274200439432,
+            0.3175317764282226,
+            0.36763861179351803,
+            0.058413426081339516,
+            0.17835375467936196,
+            0.022710323333740227,
+            0.10819311141967775,
+            0.04562422434488932,
+            0.006679679453372955,
+            0.11629937489827474,
+            0.26453789820273715,
+            0.05557870864868164,
+            0.2236721674601237,
+            0.03209417661031087,
+            0.13015727003415428,
+            0.0757823129494985,
+            0.014041487375895181,
+            0.060151163736979166,
+            0.0576271375020345,
+            0.10304882923762003,
+            0.022367827097574868,
+            0.035307167470455175,
+            0.12820372581481934
+          ],
+          "pass": true
+        },
+        "factual": {
+          "mean": -0.0005031283423004046,
+          "bootstrap_95": [
+            -0.001984649004214769,
+            0.00037427085087859003
+          ],
+          "values": [
+            -0.026894420356204485,
+            0.00011086236283508466,
+            4.2570035587385924e-05,
+            2.687389754452152e-05,
+            0.0,
+            0.0,
+            -6.21451051442401e-05,
+            0.0,
+            5.9228055783622224e-05,
+            1.9474820335263487e-05,
+            0.0005623722583260049,
+            3.572277415142544e-05,
+            3.068516071647043e-05,
+            0.00185085411613084,
+            0.00039059935018082026,
+            0.0,
+            0.0,
+            0.0,
+            7.5902605890521e-06,
+            0.0,
+            -0.0013220952390253782,
+            2.6630318953335674e-06,
+            -2.0820578038316384e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.4048904216634739e-06,
+            0.0,
+            0.0,
+            0.004198760699037241,
+            0.0008159473526270222,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pass": false
+        },
+        "counterfactual": {
+          "mean": 0.044986640086234486,
+          "bootstrap_95": [
+            0.009466232590766491,
+            0.09861238625476576
+          ],
+          "values": [
+            0.0,
+            0.036203034309094106,
+            0.01775143668739776,
+            0.37502372398539396,
+            0.9234348050520645,
+            0.0,
+            0.0,
+            0.03915141658090859,
+            0.0,
+            0.010921164072215883,
+            0.0,
+            0.0,
+            0.04796851486401843,
+            0.0,
+            0.0,
+            0.0,
+            0.06719936267269921,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.006772184960339378,
+            6.348062435534985e-05,
+            0.0,
+            0.0,
+            -0.008237545628783427,
+            0.029915834248139372,
+            0.02432143236571499,
+            0.0,
+            0.13383725726043216,
+            0.0,
+            0.0,
+            0.020477845214398327,
+            0.0,
+            0.025058793089333675,
+            0.04960286309165718,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pass": true
+        }
+      },
+      "methods": {
+        "additive": {
+          "factual_probability_error": 0.0018844702533403397,
+          "counterfactual_probability_gain": 0.15704573038487815,
+          "counterfactual_flip": 0.15
+        },
+        "csi": {
+          "factual_probability_error": 0.002387598595640744,
+          "counterfactual_probability_gain": 0.2020323704711126,
+          "counterfactual_flip": 0.175
+        },
+        "recency": {
+          "factual_probability_error": 0.15572729420906878,
+          "counterfactual_probability_gain": 0.14969358793389595,
+          "counterfactual_flip": 0.125
+        },
+        "oracle": {
+          "factual_probability_error": 0.0014477591567327364,
+          "counterfactual_probability_gain": 0.2028066287844421,
+          "counterfactual_flip": 0.175
+        }
+      },
+      "opposed_canceling_pair_rate": 0.16999999999999998,
+      "median_explain_seconds": 0.10599884437397122,
+      "median_native_pair_oracle_seconds": 0.13701076130382717,
+      "query_count": 40
+    },
+    "reddit": {
+      "rows": [
+        {
+          "target_event_id": 661282,
+          "pair_mae": {
+            "additive": 0.15493517518043518,
+            "csi": 0.0490346093972524
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.02063950373327117,
+              "factual_logit_error": 0.46607136726379395,
+              "counterfactual_probability_gain": 0.3721652299197925,
+              "counterfactual_logit_gain": 2.513185352087021,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.009641847684869309,
+              "factual_logit_error": 0.19363689422607422,
+              "counterfactual_probability_gain": 0.3721652299197925,
+              "counterfactual_logit_gain": 2.513185352087021,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.04063311032837991,
+              "factual_logit_error": 0.5784354209899902,
+              "counterfactual_probability_gain": 0.04063311032837991,
+              "counterfactual_logit_gain": 0.5784354209899902,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.009641847684869309,
+              "counterfactual_probability_gain": 0.3721652299197925,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 7,
+          "explain_seconds": 0.10701296478509903,
+          "feature_and_selection_seconds": 0.09539933269843459,
+          "pair_evaluation_seconds": 0.13722283113747835
+        },
+        {
+          "target_event_id": 271919,
+          "pair_mae": {
+            "additive": 0.11520010630289713,
+            "csi": 0.015232356389363606
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0005409924212601558,
+              "factual_logit_error": 0.10259246826171875,
+              "counterfactual_probability_gain": 0.024470296896537458,
+              "counterfactual_logit_gain": 1.7929878234863281,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0002258385321859402,
+              "factual_logit_error": 0.044100284576416016,
+              "counterfactual_probability_gain": 0.024470296896537458,
+              "counterfactual_logit_gain": 1.7929878234863281,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.015706346682435313,
+              "factual_logit_error": 1.431563377380371,
+              "counterfactual_probability_gain": 0.015706346682435313,
+              "counterfactual_logit_gain": 1.431563377380371,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0002258385321859402,
+              "counterfactual_probability_gain": 0.024470296896537458,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.11134429182857275,
+          "feature_and_selection_seconds": 0.0989738698117435,
+          "pair_evaluation_seconds": 0.15265135699883103
+        },
+        {
+          "target_event_id": 569269,
+          "pair_mae": {
+            "additive": 0.14510013262430826,
+            "csi": 0.014737661679585774
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.08464229084512387,
+              "factual_logit_error": 0.4995962381362915,
+              "counterfactual_probability_gain": 0.2125593998075861,
+              "counterfactual_logit_gain": 1.0880197286605835,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.018018581021894686,
+              "factual_logit_error": 0.11915242671966553,
+              "counterfactual_probability_gain": 0.2125593998075861,
+              "counterfactual_logit_gain": 1.0880197286605835,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.1638552282978063,
+              "factual_logit_error": 0.8776640892028809,
+              "counterfactual_probability_gain": 0.1638552282978063,
+              "counterfactual_logit_gain": 0.8776640892028809,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.018018581021894686,
+              "counterfactual_probability_gain": 0.2125593998075861,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10543915815651417,
+          "feature_and_selection_seconds": 0.09464801615104079,
+          "pair_evaluation_seconds": 0.13591643329709768
+        },
+        {
+          "target_event_id": 322725,
+          "pair_mae": {
+            "additive": 0.08350207010904948,
+            "csi": 0.04112100601196289
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00010186595629790851,
+              "factual_logit_error": 0.038700103759765625,
+              "counterfactual_probability_gain": 0.011050583645729528,
+              "counterfactual_logit_gain": 1.6729869842529297,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 3.349394185547805e-05,
+              "factual_logit_error": 0.012889862060546875,
+              "counterfactual_probability_gain": 0.011050583645729528,
+              "counterfactual_logit_gain": 1.6729869842529297,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.011050583645729528,
+              "factual_logit_error": 1.6729869842529297,
+              "counterfactual_probability_gain": 0.011050583645729528,
+              "counterfactual_logit_gain": 1.6729869842529297,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 3.349394185547805e-05,
+              "counterfactual_probability_gain": 0.011050583645729528,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.12209525378420949,
+          "feature_and_selection_seconds": 0.10699991090223193,
+          "pair_evaluation_seconds": 0.17254540277644992
+        },
+        {
+          "target_event_id": 662512,
+          "pair_mae": {
+            "additive": 0.005986595153808593,
+            "csi": 0.0032559712727864582
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 2.2978255298511385e-08,
+              "factual_logit_error": 9.72747802734375e-05,
+              "counterfactual_probability_gain": 3.8571864585446036e-05,
+              "counterfactual_logit_gain": 0.15124893188476562,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 2.2978255298511385e-08,
+              "factual_logit_error": 9.72747802734375e-05,
+              "counterfactual_probability_gain": 3.8571864585446036e-05,
+              "counterfactual_logit_gain": 0.15124893188476562,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 3.8571864585446036e-05,
+              "factual_logit_error": 0.15124893188476562,
+              "counterfactual_probability_gain": 3.8571864585446036e-05,
+              "counterfactual_logit_gain": 0.15124893188476562,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 2.2978255298511385e-08,
+              "counterfactual_probability_gain": 3.8571864585446036e-05,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 6,
+          "explain_seconds": 0.17213487904518843,
+          "feature_and_selection_seconds": 0.14445133693516254,
+          "pair_evaluation_seconds": 0.2794111813418567
+        },
+        {
+          "target_event_id": 369010,
+          "pair_mae": {
+            "additive": 0.023305130004882813,
+            "csi": 0.013478803634643554
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0005887829534985123,
+              "factual_logit_error": 0.031214475631713867,
+              "counterfactual_probability_gain": 0.06243482599019967,
+              "counterfactual_logit_gain": 1.500201940536499,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0004806818056819484,
+              "factual_logit_error": 0.025412797927856445,
+              "counterfactual_probability_gain": 0.06243482599019967,
+              "counterfactual_logit_gain": 1.500201940536499,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.06243482599019967,
+              "factual_logit_error": 1.500201940536499,
+              "counterfactual_probability_gain": 0.06243482599019967,
+              "counterfactual_logit_gain": 1.500201940536499,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0004806818056819484,
+              "counterfactual_probability_gain": 0.06243482599019967,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.11650317395105958,
+          "feature_and_selection_seconds": 0.10307428799569607,
+          "pair_evaluation_seconds": 0.16221866104751825
+        },
+        {
+          "target_event_id": 194621,
+          "pair_mae": {
+            "additive": 0.10838061968485514,
+            "csi": 0.011031158765157064
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.007449802513760373,
+              "factual_logit_error": 0.11358785629272461,
+              "counterfactual_probability_gain": 0.6254962367831594,
+              "counterfactual_logit_gain": 3.3682135343551636,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.007449802513760373,
+              "factual_logit_error": 0.11358785629272461,
+              "counterfactual_probability_gain": 0.6426994195546436,
+              "counterfactual_logit_gain": 3.451521396636963,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.3852294487197099,
+              "factual_logit_error": 2.3596071004867554,
+              "counterfactual_probability_gain": 0.3852294487197099,
+              "counterfactual_logit_gain": 2.3596071004867554,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.007449802513760373,
+              "counterfactual_probability_gain": 0.6426994195546436,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10409931000322104,
+          "feature_and_selection_seconds": 0.09361540107056499,
+          "pair_evaluation_seconds": 0.13814503513276577
+        },
+        {
+          "target_event_id": 278539,
+          "pair_mae": {
+            "additive": 0.053802776336669925,
+            "csi": 0.002677758534749349
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 7.69416798696021e-06,
+              "factual_logit_error": 0.019531726837158203,
+              "counterfactual_probability_gain": 0.0005906219359889109,
+              "counterfactual_logit_gain": 0.9105310440063477,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 8.968212152238308e-06,
+              "factual_logit_error": 0.022294998168945312,
+              "counterfactual_probability_gain": 0.0007052333737223027,
+              "counterfactual_logit_gain": 1.0203399658203125,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0005906219359889109,
+              "factual_logit_error": 0.9105310440063477,
+              "counterfactual_probability_gain": 0.0005906219359889109,
+              "counterfactual_logit_gain": 0.9105310440063477,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 7.69416798696021e-06,
+              "counterfactual_probability_gain": 0.0007052333737223027,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.1432701600715518,
+          "feature_and_selection_seconds": 0.12316479999572039,
+          "pair_evaluation_seconds": 0.2128141582943499
+        },
+        {
+          "target_event_id": 451802,
+          "pair_mae": {
+            "additive": 0.024722703297932944,
+            "csi": 0.007915528615315755
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.5013695309207264e-07,
+              "factual_logit_error": 0.00049591064453125,
+              "counterfactual_probability_gain": 0.00029352710753549616,
+              "counterfactual_logit_gain": 0.6778206825256348,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 7.989111440176444e-07,
+              "factual_logit_error": 0.0026416778564453125,
+              "counterfactual_probability_gain": 0.00029352710753549616,
+              "counterfactual_logit_gain": 0.6778206825256348,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.00010871736515505326,
+              "factual_logit_error": 0.30678558349609375,
+              "counterfactual_probability_gain": 0.00010871736515505326,
+              "counterfactual_logit_gain": 0.30678558349609375,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 1.5013695309207264e-07,
+              "counterfactual_probability_gain": 0.00029352710753549616,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 5,
+          "explain_seconds": 0.15657623298466206,
+          "feature_and_selection_seconds": 0.13327466184273362,
+          "pair_evaluation_seconds": 0.23539147106930614
+        },
+        {
+          "target_event_id": 211379,
+          "pair_mae": {
+            "additive": 0.040838003158569336,
+            "csi": 0.024870030085245767
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.001975725649862259,
+              "factual_logit_error": 0.060494422912597656,
+              "counterfactual_probability_gain": 0.07052190932463198,
+              "counterfactual_logit_gain": 1.2226321697235107,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.001975725649862259,
+              "factual_logit_error": 0.060494422912597656,
+              "counterfactual_probability_gain": 0.07052190932463198,
+              "counterfactual_logit_gain": 1.2226321697235107,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.007595097340290735,
+              "factual_logit_error": 0.21602630615234375,
+              "counterfactual_probability_gain": 0.007595097340290735,
+              "counterfactual_logit_gain": 0.21602630615234375,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.001975725649862259,
+              "counterfactual_probability_gain": 0.07052190932463198,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10284217586740851,
+          "feature_and_selection_seconds": 0.09282888192683458,
+          "pair_evaluation_seconds": 0.13448909670114517
+        },
+        {
+          "target_event_id": 479261,
+          "pair_mae": {
+            "additive": 0.06726717948913574,
+            "csi": 0.02459707260131836
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0004963884985401679,
+              "factual_logit_error": 0.017458438873291016,
+              "counterfactual_probability_gain": 0.13703026044778543,
+              "counterfactual_logit_gain": 1.8957874774932861,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0004963884985401679,
+              "factual_logit_error": 0.017458438873291016,
+              "counterfactual_probability_gain": 0.13703026044778543,
+              "counterfactual_logit_gain": 1.8957874774932861,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.08252067345790493,
+              "factual_logit_error": 1.4346365928649902,
+              "counterfactual_probability_gain": 0.08252067345790493,
+              "counterfactual_logit_gain": 1.4346365928649902,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0004963884985401679,
+              "counterfactual_probability_gain": 0.13703026044778543,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10273378062993288,
+          "feature_and_selection_seconds": 0.09258604003116488,
+          "pair_evaluation_seconds": 0.13331812620162964
+        },
+        {
+          "target_event_id": 533529,
+          "pair_mae": {
+            "additive": 0.06689958572387696,
+            "csi": 0.014316089948018392
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0035764691046468178,
+              "factual_logit_error": 0.04273104667663574,
+              "counterfactual_probability_gain": 0.05922536388740274,
+              "counterfactual_logit_gain": 0.5562297105789185,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00017599110125843254,
+              "factual_logit_error": 0.0020682811737060547,
+              "counterfactual_probability_gain": 0.05922536388740274,
+              "counterfactual_logit_gain": 0.5562297105789185,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.006174776183148545,
+              "factual_logit_error": 0.07474017143249512,
+              "counterfactual_probability_gain": -0.006174776183148545,
+              "counterfactual_logit_gain": -0.07474017143249512,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00017599110125843254,
+              "counterfactual_probability_gain": 0.05922536388740274,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 6,
+          "explain_seconds": 0.10243372432887554,
+          "feature_and_selection_seconds": 0.09233559528365731,
+          "pair_evaluation_seconds": 0.1332236547023058
+        },
+        {
+          "target_event_id": 417476,
+          "pair_mae": {
+            "additive": 0.0692875067392985,
+            "csi": 0.018524583180745444
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0030789169930048876,
+              "factual_logit_error": 0.07279014587402344,
+              "counterfactual_probability_gain": 0.02193462684583669,
+              "counterfactual_logit_gain": 0.43744850158691406,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.002552186267956724,
+              "factual_logit_error": 0.06067466735839844,
+              "counterfactual_probability_gain": 0.03174430097271319,
+              "counterfactual_logit_gain": 0.5892200469970703,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.016932774967077124,
+              "factual_logit_error": 0.35161638259887695,
+              "counterfactual_probability_gain": 0.016932774967077124,
+              "counterfactual_logit_gain": 0.35161638259887695,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.002552186267956724,
+              "counterfactual_probability_gain": 0.03174430097271319,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.11512615624815226,
+          "feature_and_selection_seconds": 0.10190139478072524,
+          "pair_evaluation_seconds": 0.15988473687320948
+        },
+        {
+          "target_event_id": 180423,
+          "pair_mae": {
+            "additive": 0.09665586153666178,
+            "csi": 0.009866511821746827
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.008468224314348238,
+              "factual_logit_error": 0.04916787147521973,
+              "counterfactual_probability_gain": 0.13043312629643933,
+              "counterfactual_logit_gain": 0.6409838199615479,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.008468224314348238,
+              "factual_logit_error": 0.04916787147521973,
+              "counterfactual_probability_gain": 0.1657449087316083,
+              "counterfactual_logit_gain": 0.7919787168502808,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.004435740454287629,
+              "factual_logit_error": 0.025586366653442383,
+              "counterfactual_probability_gain": -0.004435740454287629,
+              "counterfactual_logit_gain": -0.025586366653442383,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.004435740454287629,
+              "counterfactual_probability_gain": 0.1657449087316083,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10210392298176885,
+          "feature_and_selection_seconds": 0.09226484876126051,
+          "pair_evaluation_seconds": 0.13406791677698493
+        },
+        {
+          "target_event_id": 439324,
+          "pair_mae": {
+            "additive": 0.026173146565755208,
+            "csi": 0.015920734405517577
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 7.929843807152892e-07,
+              "factual_logit_error": 0.0005779266357421875,
+              "counterfactual_probability_gain": 0.0007612024240633009,
+              "counterfactual_logit_gain": 0.44149303436279297,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 7.929843807152892e-07,
+              "factual_logit_error": 0.0005779266357421875,
+              "counterfactual_probability_gain": 0.0007612024240633009,
+              "counterfactual_logit_gain": 0.44149303436279297,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0007612024240633009,
+              "factual_logit_error": 0.44149303436279297,
+              "counterfactual_probability_gain": 0.0007612024240633009,
+              "counterfactual_logit_gain": 0.44149303436279297,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 7.929843807152892e-07,
+              "counterfactual_probability_gain": 0.0007612024240633009,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.1419769679196179,
+          "feature_and_selection_seconds": 0.1217794381082058,
+          "pair_evaluation_seconds": 0.21125120017677546
+        },
+        {
+          "target_event_id": 70730,
+          "pair_mae": {
+            "additive": 0.08422185182571411,
+            "csi": 0.03402880628903707
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0031650439356000204,
+              "factual_logit_error": 0.015672147274017334,
+              "counterfactual_probability_gain": 0.1622338241685225,
+              "counterfactual_logit_gain": 0.7102192044258118,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0031650439356000204,
+              "factual_logit_error": 0.015672147274017334,
+              "counterfactual_probability_gain": 0.1622338241685225,
+              "counterfactual_logit_gain": 0.7102192044258118,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.12334734530646752,
+              "factual_logit_error": 0.732728898525238,
+              "counterfactual_probability_gain": -0.12334734530646752,
+              "counterfactual_logit_gain": -0.732728898525238,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 5.258138074204499e-05,
+              "counterfactual_probability_gain": 0.1622338241685225,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 5,
+          "explain_seconds": 0.10284352814778686,
+          "feature_and_selection_seconds": 0.09287219634279609,
+          "pair_evaluation_seconds": 0.132842896040529
+        },
+        {
+          "target_event_id": 636465,
+          "pair_mae": {
+            "additive": 0.05984764099121094,
+            "csi": 0.022615782419840493
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.3799471670572494e-05,
+              "factual_logit_error": 0.0010752677917480469,
+              "counterfactual_probability_gain": -1.3799471670572494e-05,
+              "counterfactual_logit_gain": -0.0010752677917480469,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 1.3799471670572494e-05,
+              "factual_logit_error": 0.0010752677917480469,
+              "counterfactual_probability_gain": -1.3799471670572494e-05,
+              "counterfactual_logit_gain": -0.0010752677917480469,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.002762947510409064,
+              "factual_logit_error": 0.24153423309326172,
+              "counterfactual_probability_gain": -0.002762947510409064,
+              "counterfactual_logit_gain": -0.24153423309326172,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 1.3799471670572494e-05,
+              "counterfactual_probability_gain": -1.3799471670572494e-05,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.1413295571692288,
+          "feature_and_selection_seconds": 0.12119548488408327,
+          "pair_evaluation_seconds": 0.212944523897022
+        },
+        {
+          "target_event_id": 410324,
+          "pair_mae": {
+            "additive": 0.1507863998413086,
+            "csi": 0.012610673904418945
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.001759844313700798,
+              "factual_logit_error": 0.04762864112854004,
+              "counterfactual_probability_gain": 0.009872547400966103,
+              "counterfactual_logit_gain": 0.24372053146362305,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.00019654719171036117,
+              "factual_logit_error": 0.00542449951171875,
+              "counterfactual_probability_gain": 0.033284370857621925,
+              "counterfactual_logit_gain": 0.6698331832885742,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0036352268643551344,
+              "factual_logit_error": 0.10558509826660156,
+              "counterfactual_probability_gain": -0.0036352268643551344,
+              "counterfactual_logit_gain": -0.10558509826660156,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.00019654719171036117,
+              "counterfactual_probability_gain": 0.033284370857621925,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.11618905887007713,
+          "feature_and_selection_seconds": 0.10300439689308405,
+          "pair_evaluation_seconds": 0.16187801910564303
+        },
+        {
+          "target_event_id": 445438,
+          "pair_mae": {
+            "additive": 0.04683729807535807,
+            "csi": 0.008056990305582682
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.6380433848217635e-05,
+              "factual_logit_error": 0.0013470649719238281,
+              "counterfactual_probability_gain": 0.009671753318522214,
+              "counterfactual_logit_gain": 0.5892891883850098,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 1.6380433848217635e-05,
+              "factual_logit_error": 0.0013470649719238281,
+              "counterfactual_probability_gain": 0.009671753318522214,
+              "counterfactual_logit_gain": 0.5892891883850098,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.008283761849207871,
+              "factual_logit_error": 0.5226767063140869,
+              "counterfactual_probability_gain": 0.008283761849207871,
+              "counterfactual_logit_gain": 0.5226767063140869,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 1.6380433848217635e-05,
+              "counterfactual_probability_gain": 0.010603447954593448,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 7,
+          "explain_seconds": 0.10233651800081134,
+          "feature_and_selection_seconds": 0.09220148203894496,
+          "pair_evaluation_seconds": 0.1343948789872229
+        },
+        {
+          "target_event_id": 235798,
+          "pair_mae": {
+            "additive": 0.19181489944458008,
+            "csi": 0.03857062657674153
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 1.4202251478523387e-05,
+              "factual_logit_error": 0.03825187683105469,
+              "counterfactual_probability_gain": 0.0003796005816973924,
+              "counterfactual_logit_gain": 0.7142190933227539,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 1.4202251478523387e-05,
+              "factual_logit_error": 0.03825187683105469,
+              "counterfactual_probability_gain": 0.001254081163976628,
+              "counterfactual_logit_gain": 1.4923219680786133,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.001254081163976628,
+              "factual_logit_error": 1.4923219680786133,
+              "counterfactual_probability_gain": 0.001254081163976628,
+              "counterfactual_logit_gain": 1.4923219680786133,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 1.4202251478523387e-05,
+              "counterfactual_probability_gain": 0.001254081163976628,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 7,
+          "explain_seconds": 0.1318196766078472,
+          "feature_and_selection_seconds": 0.11514513427391648,
+          "pair_evaluation_seconds": 0.18628383008763194
+        },
+        {
+          "target_event_id": 212185,
+          "pair_mae": {
+            "additive": 0.16453764140605925,
+            "csi": 0.01971518397331238
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0027105596819971822,
+              "factual_logit_error": 0.012165606021881104,
+              "counterfactual_probability_gain": 0.28836472385982537,
+              "counterfactual_logit_gain": 1.1891899704933167,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.0027105596819971822,
+              "factual_logit_error": 0.012165606021881104,
+              "counterfactual_probability_gain": 0.28836472385982537,
+              "counterfactual_logit_gain": 1.1891899704933167,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.1329584883205973,
+              "factual_logit_error": 0.6854597926139832,
+              "counterfactual_probability_gain": -0.1329584883205973,
+              "counterfactual_logit_gain": -0.6854597926139832,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0027105596819971822,
+              "counterfactual_probability_gain": 0.28836472385982537,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 6,
+          "explain_seconds": 0.10203349823132157,
+          "feature_and_selection_seconds": 0.0920643419958651,
+          "pair_evaluation_seconds": 0.13442793395370245
+        },
+        {
+          "target_event_id": 49439,
+          "pair_mae": {
+            "additive": 0.10383462111155192,
+            "csi": 0.02782196601231893
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.005952825125656314,
+              "factual_logit_error": 0.08333611488342285,
+              "counterfactual_probability_gain": 0.3830380585948142,
+              "counterfactual_logit_gain": 2.290023922920227,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.005952825125656314,
+              "factual_logit_error": 0.08333611488342285,
+              "counterfactual_probability_gain": 0.3830380585948142,
+              "counterfactual_logit_gain": 2.290023922920227,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.24257373418248673,
+              "factual_logit_error": 1.6964168548583984,
+              "counterfactual_probability_gain": 0.24257373418248673,
+              "counterfactual_logit_gain": 1.6964168548583984,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.005952825125656314,
+              "counterfactual_probability_gain": 0.3830380585948142,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.10108502907678485,
+          "feature_and_selection_seconds": 0.09145150892436504,
+          "pair_evaluation_seconds": 0.13249849108979106
+        },
+        {
+          "target_event_id": 555388,
+          "pair_mae": {
+            "additive": 0.04770479202270508,
+            "csi": 0.01109457015991211
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00013073152574005764,
+              "factual_logit_error": 0.10808086395263672,
+              "counterfactual_probability_gain": 0.0016980818578373746,
+              "counterfactual_logit_gain": 0.9102225303649902,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 8.332152008605487e-05,
+              "factual_logit_error": 0.07021808624267578,
+              "counterfactual_probability_gain": 0.0016980818578373746,
+              "counterfactual_logit_gain": 0.9102225303649902,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0016980818578373746,
+              "factual_logit_error": 0.9102225303649902,
+              "counterfactual_probability_gain": 0.0016980818578373746,
+              "counterfactual_logit_gain": 0.9102225303649902,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 8.332152008605487e-05,
+              "counterfactual_probability_gain": 0.0016980818578373746,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 7,
+          "explain_seconds": 0.1378325349651277,
+          "feature_and_selection_seconds": 0.1186482491903007,
+          "pair_evaluation_seconds": 0.20750210480764508
+        },
+        {
+          "target_event_id": 431878,
+          "pair_mae": {
+            "additive": 0.09326663017272949,
+            "csi": 0.03311459223429362
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.006749597522329842,
+              "factual_logit_error": 0.22799992561340332,
+              "counterfactual_probability_gain": 0.03408187459253231,
+              "counterfactual_logit_gain": 0.8461892604827881,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.006749597522329842,
+              "factual_logit_error": 0.22799992561340332,
+              "counterfactual_probability_gain": 0.07464521330532348,
+              "counterfactual_logit_gain": 1.3977811336517334,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.04098254136530821,
+              "factual_logit_error": 0.9601316452026367,
+              "counterfactual_probability_gain": 0.04098254136530821,
+              "counterfactual_logit_gain": 0.9601316452026367,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.006749597522329842,
+              "counterfactual_probability_gain": 0.07464521330532348,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.14147794619202614,
+          "feature_and_selection_seconds": 0.12151272408664227,
+          "pair_evaluation_seconds": 0.20905237831175327
+        },
+        {
+          "target_event_id": 293842,
+          "pair_mae": {
+            "additive": 0.0578150749206543,
+            "csi": 0.022533766428629556
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0001129866336447849,
+              "factual_logit_error": 0.01383066177368164,
+              "counterfactual_probability_gain": 0.010736945805770115,
+              "counterfactual_logit_gain": 0.8491969108581543,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0001129866336447849,
+              "factual_logit_error": 0.01383066177368164,
+              "counterfactual_probability_gain": 0.019803378916105507,
+              "counterfactual_logit_gain": 1.2500205039978027,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.00024026951833855392,
+              "factual_logit_error": 0.03005218505859375,
+              "counterfactual_probability_gain": -0.00024026951833855392,
+              "counterfactual_logit_gain": -0.03005218505859375,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0001129866336447849,
+              "counterfactual_probability_gain": 0.019803378916105507,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.11127908388152719,
+          "feature_and_selection_seconds": 0.09875755198299885,
+          "pair_evaluation_seconds": 0.15148353530094028
+        },
+        {
+          "target_event_id": 385181,
+          "pair_mae": {
+            "additive": 0.01002209981282552,
+            "csi": 0.006811936696370442
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 4.4503422180763863e-07,
+              "factual_logit_error": 0.0005517005920410156,
+              "counterfactual_probability_gain": -4.4503422180763863e-07,
+              "counterfactual_logit_gain": -0.0005517005920410156,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 4.4503422180763863e-07,
+              "factual_logit_error": 0.0005517005920410156,
+              "counterfactual_probability_gain": -4.4503422180763863e-07,
+              "counterfactual_logit_gain": -0.0005517005920410156,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0001443600675636869,
+              "factual_logit_error": 0.19709253311157227,
+              "counterfactual_probability_gain": -0.0001443600675636869,
+              "counterfactual_logit_gain": -0.19709253311157227,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 4.4503422180763863e-07,
+              "counterfactual_probability_gain": -4.4503422180763863e-07,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.15183428535237908,
+          "feature_and_selection_seconds": 0.12995583610609174,
+          "pair_evaluation_seconds": 0.2300398969091475
+        },
+        {
+          "target_event_id": 14607,
+          "pair_mae": {
+            "additive": 0.1716612180074056,
+            "csi": 0.08065236409505208
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.000722544485347365,
+              "factual_logit_error": 0.44531822204589844,
+              "counterfactual_probability_gain": 0.008784147075919013,
+              "counterfactual_logit_gain": 2.0637683868408203,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 9.726265759157915e-05,
+              "factual_logit_error": 0.07275581359863281,
+              "counterfactual_probability_gain": 0.007656953243646902,
+              "counterfactual_logit_gain": 1.9439783096313477,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.008784147075919013,
+              "factual_logit_error": 2.0637683868408203,
+              "counterfactual_probability_gain": 0.008784147075919013,
+              "counterfactual_logit_gain": 2.0637683868408203,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 9.726265759157915e-05,
+              "counterfactual_probability_gain": 0.008784147075919013,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.11633006203919649,
+          "feature_and_selection_seconds": 0.10335660772398114,
+          "pair_evaluation_seconds": 0.163005193695426
+        },
+        {
+          "target_event_id": 407092,
+          "pair_mae": {
+            "additive": 0.10829290548960367,
+            "csi": 0.020404807726542153
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.008022774426598045,
+              "factual_logit_error": 0.18956780433654785,
+              "counterfactual_probability_gain": 0.1521594021480991,
+              "counterfactual_logit_gain": 1.595610499382019,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.004139555942819673,
+              "factual_logit_error": 0.08640170097351074,
+              "counterfactual_probability_gain": 0.1521594021480991,
+              "counterfactual_logit_gain": 1.595610499382019,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.013170097807072234,
+              "factual_logit_error": 0.3312337398529053,
+              "counterfactual_probability_gain": -0.013170097807072234,
+              "counterfactual_logit_gain": -0.3312337398529053,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.004139555942819673,
+              "counterfactual_probability_gain": 0.1521594021480991,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10630877176299691,
+          "feature_and_selection_seconds": 0.09620196232572198,
+          "pair_evaluation_seconds": 0.1402026773430407
+        },
+        {
+          "target_event_id": 647041,
+          "pair_mae": {
+            "additive": 0.11935844421386718,
+            "csi": 0.022522576649983726
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.02636600173978243,
+              "factual_logit_error": 0.17392218112945557,
+              "counterfactual_probability_gain": 0.12268565383042684,
+              "counterfactual_logit_gain": 0.695590615272522,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.02636600173978243,
+              "factual_logit_error": 0.17392218112945557,
+              "counterfactual_probability_gain": 0.20698975934590136,
+              "counterfactual_logit_gain": 1.0736733675003052,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.20698975934590136,
+              "factual_logit_error": 1.0736733675003052,
+              "counterfactual_probability_gain": 0.20698975934590136,
+              "counterfactual_logit_gain": 1.0736733675003052,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.018341710386313714,
+              "counterfactual_probability_gain": 0.20698975934590136,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.10773852188140154,
+          "feature_and_selection_seconds": 0.09751848969608545,
+          "pair_evaluation_seconds": 0.1402196902781725
+        },
+        {
+          "target_event_id": 129168,
+          "pair_mae": {
+            "additive": 0.21513448556264242,
+            "csi": 0.08952085177103679
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0014764710427500605,
+              "factual_logit_error": 0.04073905944824219,
+              "counterfactual_probability_gain": 0.14066795373738883,
+              "counterfactual_logit_gain": 1.7284574508666992,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.008344151178985015,
+              "factual_logit_error": 0.21242856979370117,
+              "counterfactual_probability_gain": 0.21360356701434124,
+              "counterfactual_logit_gain": 2.1654003858566284,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.08966046920356874,
+              "factual_logit_error": 1.3297107219696045,
+              "counterfactual_probability_gain": 0.08966046920356874,
+              "counterfactual_logit_gain": 1.3297107219696045,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0014764710427500605,
+              "counterfactual_probability_gain": 0.21360356701434124,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.11103536607697606,
+          "feature_and_selection_seconds": 0.10037488676607609,
+          "pair_evaluation_seconds": 0.1450406010262668
+        },
+        {
+          "target_event_id": 293624,
+          "pair_mae": {
+            "additive": 0.08034369945526124,
+            "csi": 0.010687152544657389
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0005890576813289972,
+              "factual_logit_error": 0.06805706024169922,
+              "counterfactual_probability_gain": 0.1532389659370902,
+              "counterfactual_logit_gain": 3.1204668283462524,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0005890576813289972,
+              "factual_logit_error": 0.06805706024169922,
+              "counterfactual_probability_gain": 0.19886759655346264,
+              "counterfactual_logit_gain": 3.4250231981277466,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.11418834372029418,
+              "factual_logit_error": 2.7984834909439087,
+              "counterfactual_probability_gain": 0.11418834372029418,
+              "counterfactual_logit_gain": 2.7984834909439087,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0005844250666777739,
+              "counterfactual_probability_gain": 0.19886759655346264,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.1427699001505971,
+          "feature_and_selection_seconds": 0.12317631114274263,
+          "pair_evaluation_seconds": 0.2093795328401029
+        },
+        {
+          "target_event_id": 514198,
+          "pair_mae": {
+            "additive": 0.04834750493367513,
+            "csi": 0.010963789621988932
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 3.933369430209055e-05,
+              "factual_logit_error": 0.016144275665283203,
+              "counterfactual_probability_gain": 0.00156409567931437,
+              "counterfactual_logit_gain": 0.4933810234069824,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 2.8107532938248525e-05,
+              "factual_logit_error": 0.011379718780517578,
+              "counterfactual_probability_gain": 0.00156409567931437,
+              "counterfactual_logit_gain": 0.4933810234069824,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.00012223663209531832,
+              "factual_logit_error": 0.048577308654785156,
+              "counterfactual_probability_gain": 0.00012223663209531832,
+              "counterfactual_logit_gain": 0.048577308654785156,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 2.8107532938248525e-05,
+              "counterfactual_probability_gain": 0.00156409567931437,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 6,
+          "explain_seconds": 0.16022626496851444,
+          "feature_and_selection_seconds": 0.13700838899239898,
+          "pair_evaluation_seconds": 0.23857140494510531
+        },
+        {
+          "target_event_id": 134840,
+          "pair_mae": {
+            "additive": 0.049886433283487956,
+            "csi": 0.00664898951848348
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.002034520933602346,
+              "factual_logit_error": 0.015113115310668945,
+              "counterfactual_probability_gain": 0.21779594044550554,
+              "counterfactual_logit_gain": 1.1615270376205444,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.002034520933602346,
+              "factual_logit_error": 0.015113115310668945,
+              "counterfactual_probability_gain": 0.21779594044550554,
+              "counterfactual_logit_gain": 1.1615270376205444,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.007871487657228227,
+              "factual_logit_error": 0.05763578414916992,
+              "counterfactual_probability_gain": 0.007871487657228227,
+              "counterfactual_logit_gain": 0.05763578414916992,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.002034520933602346,
+              "counterfactual_probability_gain": 0.21779594044550554,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 1,
+          "explain_seconds": 0.1062742411158979,
+          "feature_and_selection_seconds": 0.09595845313742757,
+          "pair_evaluation_seconds": 0.13990433001890779
+        },
+        {
+          "target_event_id": 561163,
+          "pair_mae": {
+            "additive": 0.033050918579101564,
+            "csi": 0.007312647501627604
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.0005258263091563187,
+              "factual_logit_error": 0.0658559799194336,
+              "counterfactual_probability_gain": 0.006697117811032216,
+              "counterfactual_logit_gain": 0.6272373199462891,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 4.096501278083586e-05,
+              "factual_logit_error": 0.005286693572998047,
+              "counterfactual_probability_gain": 0.006360643792173937,
+              "counterfactual_logit_gain": 0.6033949851989746,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.004470602813995694,
+              "factual_logit_error": 0.4581022262573242,
+              "counterfactual_probability_gain": 0.004470602813995694,
+              "counterfactual_logit_gain": 0.4581022262573242,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 4.096501278083586e-05,
+              "counterfactual_probability_gain": 0.006697117811032216,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.16193420393392444,
+          "feature_and_selection_seconds": 0.13758990122005343,
+          "pair_evaluation_seconds": 0.2464117929339409
+        },
+        {
+          "target_event_id": 670140,
+          "pair_mae": {
+            "additive": 0.12287903626759847,
+            "csi": 0.07062953313191732
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.007922357783227585,
+              "factual_logit_error": 0.04774332046508789,
+              "counterfactual_probability_gain": 0.17865206161874814,
+              "counterfactual_logit_gain": 0.879115104675293,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.007922357783227585,
+              "factual_logit_error": 0.04774332046508789,
+              "counterfactual_probability_gain": 0.2202811164055255,
+              "counterfactual_logit_gain": 1.0519057512283325,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.13333877017369045,
+              "factual_logit_error": 0.6827518939971924,
+              "counterfactual_probability_gain": 0.13333877017369045,
+              "counterfactual_logit_gain": 0.6827518939971924,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.007922357783227585,
+              "counterfactual_probability_gain": 0.377059729679245,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.14758615801110864,
+          "feature_and_selection_seconds": 0.12695997208356857,
+          "pair_evaluation_seconds": 0.2198972930200398
+        },
+        {
+          "target_event_id": 374173,
+          "pair_mae": {
+            "additive": 0.2958831310272217,
+            "csi": 0.047514184315999346
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.00211844599329325,
+              "factual_logit_error": 0.4515080451965332,
+              "counterfactual_probability_gain": 0.011990083867606582,
+              "counterfactual_logit_gain": 1.4498209953308105,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0016087515993017387,
+              "factual_logit_error": 0.3598766326904297,
+              "counterfactual_probability_gain": 0.06425850817336176,
+              "counterfactual_logit_gain": 2.968590259552002,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.015150070664598059,
+              "factual_logit_error": 1.6361618041992188,
+              "counterfactual_probability_gain": 0.015150070664598059,
+              "counterfactual_logit_gain": 1.6361618041992188,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.0016087515993017387,
+              "counterfactual_probability_gain": 0.06425850817336176,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 0,
+          "explain_seconds": 0.12407381320372224,
+          "feature_and_selection_seconds": 0.10935180028900504,
+          "pair_evaluation_seconds": 0.1758882850408554
+        },
+        {
+          "target_event_id": 317407,
+          "pair_mae": {
+            "additive": 0.24031966527303059,
+            "csi": 0.01939203341801961
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.013037551326988805,
+              "factual_logit_error": 0.05806201696395874,
+              "counterfactual_probability_gain": 0.6331872571582038,
+              "counterfactual_logit_gain": 4.073733687400818,
+              "counterfactual_flip": true
+            },
+            "csi": {
+              "factual_probability_error": 0.013037551326988805,
+              "factual_logit_error": 0.05806201696395874,
+              "counterfactual_probability_gain": 0.6331872571582038,
+              "counterfactual_logit_gain": 4.073733687400818,
+              "counterfactual_flip": true
+            },
+            "recency": {
+              "factual_probability_error": 0.044294197431944404,
+              "factual_logit_error": 0.20666450262069702,
+              "counterfactual_probability_gain": -0.044294197431944404,
+              "counterfactual_logit_gain": -0.20666450262069702,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.013037551326988805,
+              "counterfactual_probability_gain": 0.6331872571582038,
+              "counterfactual_flip": true
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.10756158223375678,
+          "feature_and_selection_seconds": 0.09657565178349614,
+          "pair_evaluation_seconds": 0.14374288590624928
+        },
+        {
+          "target_event_id": 410046,
+          "pair_mae": {
+            "additive": 0.16219064394632976,
+            "csi": 0.05629644393920898
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 3.751649826921888e-05,
+              "factual_logit_error": 0.031232357025146484,
+              "counterfactual_probability_gain": 0.1035617917316084,
+              "counterfactual_logit_gain": 4.561275243759155,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.0002424999797978611,
+              "factual_logit_error": 0.1813344955444336,
+              "counterfactual_probability_gain": 0.1035617917316084,
+              "counterfactual_logit_gain": 4.561275243759155,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.0002424999797978611,
+              "factual_logit_error": 0.1813344955444336,
+              "counterfactual_probability_gain": 0.0002424999797978611,
+              "counterfactual_logit_gain": 0.1813344955444336,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 3.751649826921888e-05,
+              "counterfactual_probability_gain": 0.1035617917316084,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 3,
+          "explain_seconds": 0.1321105188690126,
+          "feature_and_selection_seconds": 0.11568416003137827,
+          "pair_evaluation_seconds": 0.18989491881802678
+        },
+        {
+          "target_event_id": 173212,
+          "pair_mae": {
+            "additive": 0.09215188026428223,
+            "csi": 0.017516223589579265
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 0.02122426829615498,
+              "factual_logit_error": 0.18623971939086914,
+              "counterfactual_probability_gain": 0.21700274991260815,
+              "counterfactual_logit_gain": 1.311535358428955,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 0.005398894673334875,
+              "factual_logit_error": 0.04986572265625,
+              "counterfactual_probability_gain": 0.21700274991260815,
+              "counterfactual_logit_gain": 1.311535358428955,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.07709998193894074,
+              "factual_logit_error": 0.5852537155151367,
+              "counterfactual_probability_gain": 0.07709998193894074,
+              "counterfactual_logit_gain": 0.5852537155151367,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 0.005398894673334875,
+              "counterfactual_probability_gain": 0.21700274991260815,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 2,
+          "explain_seconds": 0.10473272576928139,
+          "feature_and_selection_seconds": 0.09469040296971798,
+          "pair_evaluation_seconds": 0.137482900172472
+        },
+        {
+          "target_event_id": 225738,
+          "pair_mae": {
+            "additive": 0.020887056986490887,
+            "csi": 0.002825355529785156
+          },
+          "metrics": {
+            "additive": {
+              "factual_probability_error": 2.417604783144789e-06,
+              "factual_logit_error": 0.00806427001953125,
+              "counterfactual_probability_gain": 0.00015605285358610832,
+              "counterfactual_logit_gain": 0.420499324798584,
+              "counterfactual_flip": false
+            },
+            "csi": {
+              "factual_probability_error": 2.417604783144789e-06,
+              "factual_logit_error": 0.00806427001953125,
+              "counterfactual_probability_gain": 0.00015605285358610832,
+              "counterfactual_logit_gain": 0.420499324798584,
+              "counterfactual_flip": false
+            },
+            "recency": {
+              "factual_probability_error": 0.00015605285358610832,
+              "factual_logit_error": 0.420499324798584,
+              "counterfactual_probability_gain": 0.00015605285358610832,
+              "counterfactual_logit_gain": 0.420499324798584,
+              "counterfactual_flip": false
+            },
+            "oracle": {
+              "factual_probability_error": 2.417604783144789e-06,
+              "counterfactual_probability_gain": 0.00015605285358610832,
+              "counterfactual_flip": false
+            }
+          },
+          "opposed_canceling_singleton_pairs": 4,
+          "explain_seconds": 0.14194737374782562,
+          "feature_and_selection_seconds": 0.12228710437193513,
+          "pair_evaluation_seconds": 0.2104815118946135
+        }
+      ],
+      "comparisons": {
+        "pair_mae": {
+          "mean": 0.0721672710031271,
+          "bootstrap_95": [
+            0.05570165199351808,
+            0.08992793556302785
+          ],
+          "values": [
+            0.10590056578318277,
+            0.09996774991353352,
+            0.1303624709447225,
+            0.042381064097086585,
+            0.002730623881022135,
+            0.00982632637023926,
+            0.09734946091969808,
+            0.05112501780192057,
+            0.01680717468261719,
+            0.01596797307332357,
+            0.04267010688781738,
+            0.052583495775858566,
+            0.05076292355855305,
+            0.08678934971491495,
+            0.010252412160237631,
+            0.05019304553667704,
+            0.037231858571370444,
+            0.13817572593688965,
+            0.03878030776977539,
+            0.15324427286783854,
+            0.14482245743274688,
+            0.076012655099233,
+            0.03661022186279297,
+            0.06015203793843587,
+            0.03528130849202474,
+            0.0032101631164550776,
+            0.09100885391235353,
+            0.08788809776306152,
+            0.09683586756388346,
+            0.12561363379160562,
+            0.06965654691060384,
+            0.037383715311686196,
+            0.04323744376500448,
+            0.025738271077473958,
+            0.05224950313568115,
+            0.24836894671122234,
+            0.22092763185501096,
+            0.10589420000712077,
+            0.07463565667470295,
+            0.01806170145670573
+          ],
+          "pass": true
+        },
+        "factual": {
+          "mean": 0.0024478994532252637,
+          "bootstrap_95": [
+            0.00010960048066710271,
+            0.0064774462018290435
+          ],
+          "values": [
+            0.01099765604840186,
+            0.0003151538890742156,
+            0.06662370982322918,
+            6.837201444243046e-05,
+            0.0,
+            0.00010810114781656388,
+            0.0,
+            -1.2740441652780987e-06,
+            -6.487741909255718e-07,
+            0.0,
+            0.0,
+            0.0034004780033883852,
+            0.0005267307250481634,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0015632971219904368,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.7410005654002774e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0006252818277557859,
+            0.0038832184837783723,
+            0.0,
+            -0.006867680136234955,
+            0.0,
+            1.1226161363842024e-05,
+            0.0,
+            0.0004848612963754828,
+            0.0,
+            0.0005096943939915111,
+            0.0,
+            -0.0002049834815286422,
+            0.015825373622820105,
+            0.0
+          ],
+          "pass": true
+        },
+        "counterfactual": {
+          "mean": 0.010791437182088156,
+          "bootstrap_95": [
+            0.0046704685936877115,
+            0.01797735790344194
+          ],
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.01720318277148425,
+            0.00011461143773339177,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0098096741268765,
+            0.03531178243516897,
+            0.0,
+            0.0,
+            0.0,
+            0.023411823456655823,
+            0.0,
+            0.0008744805822792356,
+            0.0,
+            0.0,
+            0.0,
+            0.040563338712791164,
+            0.009066433110335392,
+            0.0,
+            -0.001127193832272111,
+            0.0,
+            0.08430410551547451,
+            0.07293561327695242,
+            0.045628630616372456,
+            0.0,
+            0.0,
+            -0.0003364740188582793,
+            0.041629054786777364,
+            0.05226842430575518,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pass": true
+        }
+      },
+      "methods": {
+        "additive": {
+          "factual_probability_error": 0.00590782817491658,
+          "counterfactual_probability_gain": 0.11443030556647515,
+          "counterfactual_flip": 0.075
+        },
+        "csi": {
+          "factual_probability_error": 0.0034599287216913162,
+          "counterfactual_probability_gain": 0.1252217427485633,
+          "counterfactual_flip": 0.075
+        },
+        "recency": {
+          "factual_probability_error": 0.05178718187404857,
+          "counterfactual_probability_gain": 0.03522900940083936,
+          "counterfactual_flip": 0.0
+        },
+        "oracle": {
+          "factual_probability_error": 0.002903717301212358,
+          "counterfactual_probability_gain": 0.12920109214258635,
+          "counterfactual_flip": 0.1
+        }
+      },
+      "opposed_canceling_pair_rate": 0.205,
+      "median_explain_seconds": 0.1156576075591147,
+      "median_native_pair_oracle_seconds": 0.16088137798942626,
+      "query_count": 40
+    }
+  },
+  "gates": {
+    "pair_mae": true,
+    "factual": false,
+    "counterfactual": true
+  },
+  "bounded_pilot_better": true
+}

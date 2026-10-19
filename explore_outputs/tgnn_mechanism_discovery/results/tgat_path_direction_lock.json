@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-10-15T01:48:38.539579+00:00",
+  "datasets": {
+    "reddit": {
+      "holdout_count": 100,
+      "matched_interventions": 98,
+      "predicted_flips": 42,
+      "predictions_sha256": "0c065aaaaea29792cb3e443eecff9ec6bf468f1f787f8af87fa3458c3bbb8e81"
+    },
+    "wikipedia": {
+      "holdout_count": 100,
+      "matched_interventions": 88,
+      "predicted_flips": 43,
+      "predictions_sha256": "8f10a03f3c1b8c07140e30dfb34d1f0af7da6a97e0617fa2de6473796622ecc9"
+    }
+  },
+  "protocol_sha256": "7103ab78d5a00689fb97afb8e235d43e3a9cea51ed0cf902d0458b65891508e2"
+}

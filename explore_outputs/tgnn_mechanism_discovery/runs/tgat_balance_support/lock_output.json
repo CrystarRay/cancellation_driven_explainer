@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-10-15T23:39:29.674201+00:00",
+  "protocol_sha256": "570ff9f21a186cbecaaa7d4b6073817369ac52a6105d756cf03551671c55d105",
+  "branch": "exp/tgat-balance-support",
+  "datasets": {
+    "wikipedia": {
+      "enrolled": 31,
+      "screened": 390,
+      "plans_sha256": "e09ce941f1037fcc4561389477cbfcbfc108fa11bf19cd0bbfd0083dfb1c6a4d",
+      "minimum_gate": true
+    },
+    "reddit": {
+      "enrolled": 46,
+      "screened": 1500,
+      "plans_sha256": "08d2b8bd20bebaff57a63171705da20236a2aa7a065f72d48bee2aeea25e05f1",
+      "minimum_gate": true
+    }
+  },
+  "proceed_to_outcomes": true
+}

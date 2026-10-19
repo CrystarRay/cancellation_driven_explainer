@@ -1,0 +1,70 @@
+{
+  "shapley_event": {
+    "job_id": "26541",
+    "command": [
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/native_framework/run.py",
+      "--method",
+      "shapley_event",
+      "--dataset",
+      "Wikipedia",
+      "--device",
+      "cpu",
+      "--checkpoint",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/native_wiki_train/Saved_models/wikipedia/TGAT/TGAT_seed0.pkl",
+      "--checkpoint-stage",
+      "complete",
+      "--data-folder",
+      "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/cleaner_pipline_for_tgat/data/wikipedia",
+      "--targets",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/native_wiki_heldout_targets.json",
+      "--output",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0",
+      "--seed",
+      "0"
+    ],
+    "output": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0",
+    "time_limit_minutes": 25
+  },
+  "qiea": {
+    "job_id": "26542",
+    "command": [
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/native_framework/run.py",
+      "--method",
+      "qiea",
+      "--dataset",
+      "Wikipedia",
+      "--device",
+      "cpu",
+      "--checkpoint",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/native_wiki_train/Saved_models/wikipedia/TGAT/TGAT_seed0.pkl",
+      "--checkpoint-stage",
+      "complete",
+      "--data-folder",
+      "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/cleaner_pipline_for_tgat/data/wikipedia",
+      "--targets",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/native_wiki_heldout_targets.json",
+      "--output",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0",
+      "--seed",
+      "0"
+    ],
+    "output": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0",
+    "time_limit_minutes": 25
+  },
+  "audit": {
+    "job_id": "26543",
+    "command": [
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/native_framework/audit_pilot10.py",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0",
+      "--data-folder",
+      "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/cleaner_pipline_for_tgat/data/wikipedia",
+      "--output",
+      "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/native_pilot10_comparison"
+    ]
+  }
+}

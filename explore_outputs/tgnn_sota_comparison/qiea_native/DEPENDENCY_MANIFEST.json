@@ -1,0 +1,30 @@
+{
+  "reason": "Copied QIEA TGN import depends on sibling T-GNNExplainer modules, even for TGAT runner",
+  "files": [
+    {
+      "source": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer/tgnnexplainer/xgraph/models/ext/tgn/modules/embedding_module.py",
+      "path": "dependencies/tgn_modules/embedding_module.py",
+      "sha256": "01d49571ee3f740da1f26c36650eeab3cec3074faf9c84e5335bfee368a8781a"
+    },
+    {
+      "source": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer/tgnnexplainer/xgraph/models/ext/tgn/modules/memory.py",
+      "path": "dependencies/tgn_modules/memory.py",
+      "sha256": "dc0f46f3afec3101853da97516ce2cce5ed2c3eb5f8f33fe91ade35cc659a536"
+    },
+    {
+      "source": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer/tgnnexplainer/xgraph/models/ext/tgn/modules/memory_updater.py",
+      "path": "dependencies/tgn_modules/memory_updater.py",
+      "sha256": "29af9883e3e8df6093cd2b1e76e4b4a9e7db82243e8f435592f84b2509a7497f"
+    },
+    {
+      "source": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer/tgnnexplainer/xgraph/models/ext/tgn/modules/message_aggregator.py",
+      "path": "dependencies/tgn_modules/message_aggregator.py",
+      "sha256": "8fdac58d06d87b1f02de73284bd5110de02f3f045a74a477793c6fdc8422a0e8"
+    },
+    {
+      "source": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer/tgnnexplainer/xgraph/models/ext/tgn/modules/message_function.py",
+      "path": "dependencies/tgn_modules/message_function.py",
+      "sha256": "3e88e53150a8fc4fa9a1b5d54bef2b1dc2314881665f087047318603d9f1d146"
+    }
+  ]
+}

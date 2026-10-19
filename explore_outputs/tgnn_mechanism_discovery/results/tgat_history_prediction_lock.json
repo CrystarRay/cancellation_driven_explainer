@@ -1,0 +1,3481 @@
+{
+  "constant_prediction": 0.1344043666049866,
+  "created_at": "2026-10-14T20:51:03.555515+00:00",
+  "datasets": {
+    "reddit": {
+      "cases": [
+        {
+          "context_node": 5240,
+          "features": {
+            "departing_attention": 0.1808946393430233,
+            "edge": 0.21458853976917944,
+            "full": 0.27103759168209857,
+            "history": 0.1552289675714296,
+            "time": 0.019167297992815444
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.23115369884335543,
+            "with_history": 0.22802992764720598
+          },
+          "target_event_id": 589454
+        },
+        {
+          "context_node": 4717,
+          "features": {
+            "departing_attention": 0.282836489379406,
+            "edge": 0.2712019146889703,
+            "full": 0.3104069506881615,
+            "history": 0.14193127224119473,
+            "time": 0.0201550382451209
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2899475205328147,
+            "with_history": 0.22070036398210502
+          },
+          "target_event_id": 579165
+        },
+        {
+          "context_node": 6242,
+          "features": {
+            "departing_attention": 0.08506512828171253,
+            "edge": 0.048838586778408966,
+            "full": 0.06689126847630068,
+            "history": 0.043693026786226614,
+            "time": 0.00205172527444065
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13722386381880655,
+            "with_history": 0.13089024430109983
+          },
+          "target_event_id": 575166
+        },
+        {
+          "context_node": 957,
+          "features": {
+            "departing_attention": 0.15503903478384018,
+            "edge": 0.04795587352559486,
+            "full": 0.2317511995094794,
+            "history": 0.22325013020525208,
+            "time": 0.010232343027400972
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19366922041793225,
+            "with_history": 0.2933563310799644
+          },
+          "target_event_id": 612298
+        },
+        {
+          "context_node": 2780,
+          "features": {
+            "departing_attention": 0.09054021909832954,
+            "edge": 0.031017858438297272,
+            "full": 0.077748385132797,
+            "history": 0.06984711665619914,
+            "time": 0.005304120359328456
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14577629985127982,
+            "with_history": 0.155542541674909
+          },
+          "target_event_id": 582115
+        },
+        {
+          "context_node": 10011,
+          "features": {
+            "departing_attention": 0.06836601532995701,
+            "edge": 0.06226925760753037,
+            "full": 0.0718382733121164,
+            "history": 0.029932290247149863,
+            "time": 0.005526944225512805
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13386998599678232,
+            "with_history": 0.11422618898753886
+          },
+          "target_event_id": 668454
+        },
+        {
+          "context_node": 5778,
+          "features": {
+            "departing_attention": 0.026383613236248493,
+            "edge": 4.5931178778724815e-18,
+            "full": 0.014605798319823006,
+            "history": 0.014339238599835748,
+            "time": 0.002398175670660503
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.09882187465390707,
+            "with_history": 0.09906243416713534
+          },
+          "target_event_id": 603075
+        },
+        {
+          "context_node": 10022,
+          "features": {
+            "departing_attention": 0.2528034932911396,
+            "edge": 0.18698600192202802,
+            "full": 0.2748912687940148,
+            "history": 0.2033200258911967,
+            "time": 0.024266508194248197
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2785826182570651,
+            "with_history": 0.27256153528521904
+          },
+          "target_event_id": 669058
+        },
+        {
+          "context_node": 1206,
+          "features": {
+            "departing_attention": 0.04518526699393988,
+            "edge": 0.12251626388585357,
+            "full": 0.13123809946978993,
+            "history": 0.045145889972364905,
+            "time": 0.0017523358409944451
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11482363213257996,
+            "with_history": 0.12726019201170743
+          },
+          "target_event_id": 626636
+        },
+        {
+          "context_node": 10503,
+          "features": {
+            "departing_attention": 0.13526612147688866,
+            "edge": 0.04227128654132664,
+            "full": 0.14096266867350518,
+            "history": 0.1364795561674386,
+            "time": 0.013094965067206091
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.18717574067548265,
+            "with_history": 0.21619281727096334
+          },
+          "target_event_id": 617945
+        },
+        {
+          "context_node": 835,
+          "features": {
+            "departing_attention": 0.0519084082916379,
+            "edge": 0.01666155166887859,
+            "full": 0.0706307718271407,
+            "history": 0.06884513831881447,
+            "time": 0.002196684582365561
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1154977498751219,
+            "with_history": 0.15366552637884404
+          },
+          "target_event_id": 589553
+        },
+        {
+          "context_node": 10288,
+          "features": {
+            "departing_attention": 0.10715386644005775,
+            "edge": 0.16269112259661486,
+            "full": 0.18729548768550575,
+            "history": 0.08045662973427162,
+            "time": 0.009313823178897042
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16849226050829247,
+            "with_history": 0.16090465415032604
+          },
+          "target_event_id": 640099
+        },
+        {
+          "context_node": 656,
+          "features": {
+            "departing_attention": 0.06034377962350845,
+            "edge": 0.01859172657267003,
+            "full": 0.054007650267131425,
+            "history": 0.04938581041973432,
+            "time": 0.0048344002958537
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12572967527068982,
+            "with_history": 0.13437375069219767
+          },
+          "target_event_id": 594474
+        },
+        {
+          "context_node": 282,
+          "features": {
+            "departing_attention": 0.08475722745060921,
+            "edge": 1.2538792692635415e-17,
+            "full": 0.04432281447948981,
+            "history": 0.04371910070454967,
+            "time": 0.0055763818661132255
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14138730125836904,
+            "with_history": 0.13092056162534985
+          },
+          "target_event_id": 590048
+        },
+        {
+          "context_node": 10194,
+          "features": {
+            "departing_attention": 9.456882298737253e-15,
+            "edge": 5.633043662068003e-16,
+            "full": 6.22484828162162e-16,
+            "history": 2.353336459919811e-16,
+            "time": 2.7463872634444836e-17
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.07711480656251771,
+            "with_history": 0.0836628701018226
+          },
+          "target_event_id": 657852
+        },
+        {
+          "context_node": 10037,
+          "features": {
+            "departing_attention": 0.050694577395915985,
+            "edge": 0.047500384384139525,
+            "full": 0.05636042751367246,
+            "history": 0.033040413027068165,
+            "time": 0.0045700981327084335
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12041777198427603,
+            "with_history": 0.1168967332180055
+          },
+          "target_event_id": 666748
+        },
+        {
+          "context_node": 10050,
+          "features": {
+            "departing_attention": 0.07852280512452126,
+            "edge": 0.03796598016078293,
+            "full": 0.061661632580587995,
+            "history": 0.0470093260657478,
+            "time": 0.0063857238567127245
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14069805159527995,
+            "with_history": 0.13205769017383298
+          },
+          "target_event_id": 655767
+        },
+        {
+          "context_node": 811,
+          "features": {
+            "departing_attention": 0.09431098401546478,
+            "edge": 0.04841746969656855,
+            "full": 0.09343932708167407,
+            "history": 0.07900663881438952,
+            "time": 0.005235183367516419
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14868565594613115,
+            "with_history": 0.16393726983540133
+          },
+          "target_event_id": 643038
+        },
+        {
+          "context_node": 7445,
+          "features": {
+            "departing_attention": 0.051482939161360264,
+            "edge": 0.03074231238325876,
+            "full": 0.045154050904192354,
+            "history": 0.03530427469581125,
+            "time": 0.003668362352555773
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11854435295864593,
+            "with_history": 0.12012422924617543
+          },
+          "target_event_id": 657134
+        },
+        {
+          "context_node": 10888,
+          "features": {
+            "departing_attention": 0.0718409325927496,
+            "edge": 0.05914635858481075,
+            "full": 0.08488321070946431,
+            "history": 0.05735889629433428,
+            "time": 0.002637486796696089
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13059247279242947,
+            "with_history": 0.1425659839240286
+          },
+          "target_event_id": 641931
+        },
+        {
+          "context_node": 7282,
+          "features": {
+            "departing_attention": 0.10079353302717209,
+            "edge": 0.06339467741267173,
+            "full": 0.0823141153641844,
+            "history": 0.061794827405926685,
+            "time": 0.0077444442434744815
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.157832323060109,
+            "with_history": 0.1464620892211479
+          },
+          "target_event_id": 667340
+        },
+        {
+          "context_node": 10122,
+          "features": {
+            "departing_attention": 0.2546416986733675,
+            "edge": 0.31938107208954947,
+            "full": 0.4369859708144451,
+            "history": 0.29407471399019813,
+            "time": 0.020660477914292555
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2777555392704602,
+            "with_history": 0.3445649929442999
+          },
+          "target_event_id": 652617
+        },
+        {
+          "context_node": 5252,
+          "features": {
+            "departing_attention": 0.47397617995738983,
+            "edge": 0.2007946094898096,
+            "full": 0.42633829869658235,
+            "history": 0.3806407619388492,
+            "time": 0.0365719314961507
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.40906549645445545,
+            "with_history": 0.41901326683462037
+          },
+          "target_event_id": 590254
+        },
+        {
+          "context_node": 10184,
+          "features": {
+            "departing_attention": 0.07973363250494003,
+            "edge": 0.08062411917855168,
+            "full": 0.08912771492596579,
+            "history": 0.04359376644285834,
+            "time": 0.004184181038554127
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13919700383469008,
+            "with_history": 0.1284539736081419
+          },
+          "target_event_id": 622489
+        },
+        {
+          "context_node": 3279,
+          "features": {
+            "departing_attention": 0.051482222974300385,
+            "edge": 0.031940159062586446,
+            "full": 0.05830252744612399,
+            "history": 0.05089601813687713,
+            "time": 0.00405928268613531
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11931312337174013,
+            "with_history": 0.1350947193440406
+          },
+          "target_event_id": 599622
+        },
+        {
+          "context_node": 8713,
+          "features": {
+            "departing_attention": 0.09052028879523277,
+            "edge": 0.03664689466455822,
+            "full": 0.053551752205544034,
+            "history": 0.03308815589319216,
+            "time": 0.003240745334045755
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14221986827983693,
+            "with_history": 0.12076383157341233
+          },
+          "target_event_id": 578667
+        },
+        {
+          "context_node": 1543,
+          "features": {
+            "departing_attention": 0.0799475284293294,
+            "edge": 0.002718782111764102,
+            "full": 0.08668229626445541,
+            "history": 0.08698823311419293,
+            "time": 0.0030547532724780405
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13393014645077744,
+            "with_history": 0.17287719318558162
+          },
+          "target_event_id": 589034
+        },
+        {
+          "context_node": 10216,
+          "features": {
+            "departing_attention": 0.14978229254484177,
+            "edge": 0.07895385909770467,
+            "full": 0.13635678394151535,
+            "history": 0.11386492743997756,
+            "time": 0.009421433697738906
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1904555384505382,
+            "with_history": 0.19722496101555967
+          },
+          "target_event_id": 656648
+        },
+        {
+          "context_node": 4886,
+          "features": {
+            "departing_attention": 0.011081485426984727,
+            "edge": 0.01841024193477457,
+            "full": 0.02107502147463944,
+            "history": 0.010111533450967306,
+            "time": 0.0008055821778272917
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.08672753247870334,
+            "with_history": 0.0937593331176891
+          },
+          "target_event_id": 638374
+        },
+        {
+          "context_node": 764,
+          "features": {
+            "departing_attention": 0.05005520209670067,
+            "edge": 0.01349548581332875,
+            "full": 0.04785627115383297,
+            "history": 0.046965839413033554,
+            "time": 0.0016904119776105563
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11325708040850302,
+            "with_history": 0.13285111580348588
+          },
+          "target_event_id": 660997
+        },
+        {
+          "context_node": 3482,
+          "features": {
+            "departing_attention": 0.10483483411371708,
+            "edge": 0.01167072570242268,
+            "full": 0.09998971645246268,
+            "history": 0.09958337088184833,
+            "time": 0.009190150328925608
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16069202438309207,
+            "with_history": 0.18330310848114834
+          },
+          "target_event_id": 657581
+        },
+        {
+          "context_node": 2557,
+          "features": {
+            "departing_attention": 0.027513040229678154,
+            "edge": 4.251415905025279e-18,
+            "full": 0.01618707902892043,
+            "history": 0.015916054337204753,
+            "time": 0.002923974397263551
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10051856632098748,
+            "with_history": 0.10048981717419325
+          },
+          "target_event_id": 670968
+        },
+        {
+          "context_node": 8119,
+          "features": {
+            "departing_attention": 0.13366151601076126,
+            "edge": 0.049799126586998026,
+            "full": 0.0883525773296214,
+            "history": 0.07047690259058367,
+            "time": 0.01281775882926105
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1860519491018136,
+            "with_history": 0.15518569162700005
+          },
+          "target_event_id": 630578
+        },
+        {
+          "context_node": 3865,
+          "features": {
+            "departing_attention": 0.04192134132608771,
+            "edge": 0.04115437201059505,
+            "full": 0.05514778688977431,
+            "history": 0.03833990897673277,
+            "time": 0.0035595799620964826
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11272503911823456,
+            "with_history": 0.12210307736063972
+          },
+          "target_event_id": 669440
+        },
+        {
+          "context_node": 10036,
+          "features": {
+            "departing_attention": 0.013970473897643387,
+            "edge": 0.06895630497455732,
+            "full": 0.06933394964729583,
+            "history": 0.010202865050146757,
+            "time": 0.001502675771720642
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.09205766517921782,
+            "with_history": 0.09212960946026945
+          },
+          "target_event_id": 668003
+        },
+        {
+          "context_node": 8317,
+          "features": {
+            "departing_attention": 0.1274235974997282,
+            "edge": 0.1255667477125185,
+            "full": 0.16701024374021511,
+            "history": 0.09549498332174383,
+            "time": 0.010632512177540349
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1815040119222873,
+            "with_history": 0.17685324837477007
+          },
+          "target_event_id": 620416
+        },
+        {
+          "context_node": 10457,
+          "features": {
+            "departing_attention": 0.061672598123550415,
+            "edge": 0.07268861045090594,
+            "full": 0.09104880875500039,
+            "history": 0.06010667644831623,
+            "time": 0.005533788048356905
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13014277651914888,
+            "with_history": 0.14274291793776164
+          },
+          "target_event_id": 600049
+        },
+        {
+          "context_node": 4289,
+          "features": {
+            "departing_attention": 0.11455368623137474,
+            "edge": 0.06720244890384565,
+            "full": 0.1175109445610757,
+            "history": 0.09928939116882518,
+            "time": 0.008284917677371197
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1672285632895632,
+            "with_history": 0.1823139203509986
+          },
+          "target_event_id": 669293
+        },
+        {
+          "context_node": 10360,
+          "features": {
+            "departing_attention": 0.08769684284925461,
+            "edge": 0.031990207886913265,
+            "full": 0.08221039690160024,
+            "history": 0.07458506846716305,
+            "time": 0.006327099463257344
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14595878110773164,
+            "with_history": 0.1593411101893352
+          },
+          "target_event_id": 574288
+        },
+        {
+          "context_node": 2920,
+          "features": {
+            "departing_attention": 0.296929057687521,
+            "edge": 0.2282248166140398,
+            "full": 0.43128894917856936,
+            "history": 0.36275897244014504,
+            "time": 0.031576569257840116
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.31619170074735825,
+            "with_history": 0.3972912396071908
+          },
+          "target_event_id": 640695
+        },
+        {
+          "context_node": 10130,
+          "features": {
+            "departing_attention": 0.12071700394153595,
+            "edge": 0.0797060037018139,
+            "full": 0.10985762572241546,
+            "history": 0.07396442057938926,
+            "time": 0.013561602754420294
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1810269679405598,
+            "with_history": 0.1563277554747384
+          },
+          "target_event_id": 650074
+        },
+        {
+          "context_node": 9466,
+          "features": {
+            "departing_attention": 0.38387690484523773,
+            "edge": 0.31043470623476743,
+            "full": 0.44234405436170376,
+            "history": 0.30468067775648217,
+            "time": 0.02171800095924769
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.3444646422958466,
+            "with_history": 0.3601968341899131
+          },
+          "target_event_id": 585313
+        },
+        {
+          "context_node": 4477,
+          "features": {
+            "departing_attention": 0.256899768486619,
+            "edge": 0.14180638083305988,
+            "full": 0.2197391498538285,
+            "history": 0.17655673860438348,
+            "time": 0.008083225144414775
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.24967754457104416,
+            "with_history": 0.25842350340211573
+          },
+          "target_event_id": 571886
+        },
+        {
+          "context_node": 10230,
+          "features": {
+            "departing_attention": 0.10935475304722786,
+            "edge": 0.04340753366313799,
+            "full": 0.12082584318300846,
+            "history": 0.11314784891005551,
+            "time": 0.00938262696912356
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16512703575517504,
+            "with_history": 0.19494870113381058
+          },
+          "target_event_id": 661856
+        },
+        {
+          "context_node": 10403,
+          "features": {
+            "departing_attention": 0.1294606253504753,
+            "edge": 0.07417329128053068,
+            "full": 0.11127187745405943,
+            "history": 0.08934567574974538,
+            "time": 0.008905062381121402
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1774736262579816,
+            "with_history": 0.17361487618164378
+          },
+          "target_event_id": 662827
+        },
+        {
+          "context_node": 10039,
+          "features": {
+            "departing_attention": 0.06957718031480908,
+            "edge": 0.07111091656337577,
+            "full": 0.09608526762806643,
+            "history": 0.06084058142040333,
+            "time": 0.006026491968614057
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13590594806598094,
+            "with_history": 0.14384867207503896
+          },
+          "target_event_id": 579220
+        },
+        {
+          "context_node": 10526,
+          "features": {
+            "departing_attention": 0.11895023658871651,
+            "edge": 0.0477665823313151,
+            "full": 0.09825366602467125,
+            "history": 0.0856602815311364,
+            "time": 0.008472720242301387
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1693694329203841,
+            "with_history": 0.17047956697578862
+          },
+          "target_event_id": 636238
+        },
+        {
+          "context_node": 10065,
+          "features": {
+            "departing_attention": 0.15507491677999496,
+            "edge": 0.18917582738746266,
+            "full": 0.21782866165094875,
+            "history": 0.0877896938950934,
+            "time": 0.01260451105067958
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.20362902440819186,
+            "with_history": 0.168830871700655
+          },
+          "target_event_id": 660708
+        },
+        {
+          "context_node": 3163,
+          "features": {
+            "departing_attention": 0.11764547601342201,
+            "edge": 0.06951687738462681,
+            "full": 0.08646135347133568,
+            "history": 0.05272036374465736,
+            "time": 0.001349931173184823
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1564457579615499,
+            "with_history": 0.14158309025161364
+          },
+          "target_event_id": 582454
+        },
+        {
+          "context_node": 7842,
+          "features": {
+            "departing_attention": 0.2824146971106529,
+            "edge": 8.067679052051865e-17,
+            "full": 0.15899195982767808,
+            "history": 0.1581438883536521,
+            "time": 0.007823218994964371
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2566551636003902,
+            "with_history": 0.24852965920191733
+          },
+          "target_event_id": 594338
+        },
+        {
+          "context_node": 9874,
+          "features": {
+            "departing_attention": 0.03136641951277852,
+            "edge": 0.02157037537381138,
+            "full": 0.040608303472905026,
+            "history": 0.03636997758351274,
+            "time": 0.0030757639843544517
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10423135298952521,
+            "with_history": 0.12024245077608683
+          },
+          "target_event_id": 584478
+        },
+        {
+          "context_node": 1830,
+          "features": {
+            "departing_attention": 0.12368680164217949,
+            "edge": 0.0828617288118698,
+            "full": 0.14366959141413857,
+            "history": 0.11349106324877549,
+            "time": 0.0040968014191928295
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16562473963374405,
+            "with_history": 0.19736359011999094
+          },
+          "target_event_id": 593904
+        },
+        {
+          "context_node": 10273,
+          "features": {
+            "departing_attention": 0.0934801697731018,
+            "edge": 0.09446935913308296,
+            "full": 0.12479515087533721,
+            "history": 0.08150183538229129,
+            "time": 0.006972317137485361
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1532731298560883,
+            "with_history": 0.1640035591499259
+          },
+          "target_event_id": 589373
+        },
+        {
+          "context_node": 1289,
+          "features": {
+            "departing_attention": 0.07837698794901371,
+            "edge": 0.058041224739915895,
+            "full": 0.0793965752071217,
+            "history": 0.055426294623596974,
+            "time": 0.005577900448114845
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13997961333176012,
+            "with_history": 0.13989727770612045
+          },
+          "target_event_id": 654082
+        },
+        {
+          "context_node": 3249,
+          "features": {
+            "departing_attention": 0.07422797475010157,
+            "edge": 0.06252310441808272,
+            "full": 0.08700663538926325,
+            "history": 0.05980587782041478,
+            "time": 0.006240766299943874
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.138821941191766,
+            "with_history": 0.14336780557736073
+          },
+          "target_event_id": 638463
+        },
+        {
+          "context_node": 10323,
+          "features": {
+            "departing_attention": 0.09877494722604752,
+            "edge": 0.07129233928078443,
+            "full": 0.1026629565907914,
+            "history": 0.0726901427226995,
+            "time": 0.006840290538477869
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15528814968587817,
+            "with_history": 0.15684511648265004
+          },
+          "target_event_id": 619745
+        },
+        {
+          "context_node": 3953,
+          "features": {
+            "departing_attention": 0.18682334572076797,
+            "edge": 0.0753426875058204,
+            "full": 0.2016522365965577,
+            "history": 0.19049487711013255,
+            "time": 0.01626703204791252
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.22381732953514785,
+            "with_history": 0.26433937428709753
+          },
+          "target_event_id": 649863
+        },
+        {
+          "context_node": 10054,
+          "features": {
+            "departing_attention": 0.11746013909578323,
+            "edge": 0.1464813402820768,
+            "full": 0.18599236685094628,
+            "history": 0.12354384768863795,
+            "time": 0.009341597989569739
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17407209978110416,
+            "with_history": 0.2018039654207961
+          },
+          "target_event_id": 661697
+        },
+        {
+          "context_node": 10205,
+          "features": {
+            "departing_attention": 0.08663183823227882,
+            "edge": 0.04595587086416932,
+            "full": 0.08251177138409542,
+            "history": 0.07366979974515189,
+            "time": 0.008225360290636361
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14937837709539595,
+            "with_history": 0.15710125473731357
+          },
+          "target_event_id": 583925
+        },
+        {
+          "context_node": 9918,
+          "features": {
+            "departing_attention": 0.09523600153625011,
+            "edge": 0.08461609710717269,
+            "full": 0.12309912216657508,
+            "history": 0.08910065334974317,
+            "time": 0.010449709904651184
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16028956072623748,
+            "with_history": 0.16999590540125725
+          },
+          "target_event_id": 604230
+        },
+        {
+          "context_node": 1225,
+          "features": {
+            "departing_attention": 0.09841122105717659,
+            "edge": 0.0750157329410023,
+            "full": 0.12379377354951161,
+            "history": 0.09337201212514558,
+            "time": 0.003978808165948098
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14997766942551147,
+            "with_history": 0.1773803965744784
+          },
+          "target_event_id": 574540
+        },
+        {
+          "context_node": 10266,
+          "features": {
+            "departing_attention": 0.11497363448143005,
+            "edge": 0.06978267389867238,
+            "full": 0.09861442554080202,
+            "history": 0.06963415444184833,
+            "time": 0.010254155058104515
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17118160985566483,
+            "with_history": 0.15360510045214784
+          },
+          "target_event_id": 637127
+        },
+        {
+          "context_node": 10106,
+          "features": {
+            "departing_attention": 0.08028835116419941,
+            "edge": 0.03583016661877976,
+            "full": 0.07422596798895902,
+            "history": 0.06440707292899497,
+            "time": 0.004278501703380475
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1378300943020119,
+            "with_history": 0.1499358403276221
+          },
+          "target_event_id": 596416
+        },
+        {
+          "context_node": 10144,
+          "features": {
+            "departing_attention": 0.14613136276602745,
+            "edge": 0.052526729298528245,
+            "full": 0.12692299116332664,
+            "history": 0.11101685594243288,
+            "time": 0.01305966239369291
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1938717849110637,
+            "with_history": 0.19359667143254955
+          },
+          "target_event_id": 645572
+        },
+        {
+          "context_node": 10340,
+          "features": {
+            "departing_attention": 0.11196566745638847,
+            "edge": 0.050771474253810574,
+            "full": 0.10210594190754067,
+            "history": 0.09170880046834319,
+            "time": 0.009071077742036816
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16643168543373063,
+            "with_history": 0.17527674137496457
+          },
+          "target_event_id": 655681
+        },
+        {
+          "context_node": 5887,
+          "features": {
+            "departing_attention": 0.10102929174900055,
+            "edge": 0.05075648384276402,
+            "full": 0.10295898692734254,
+            "history": 0.08703833868613492,
+            "time": 0.009999627475615294
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16156261627869042,
+            "with_history": 0.1697450985425745
+          },
+          "target_event_id": 659181
+        },
+        {
+          "context_node": 5031,
+          "features": {
+            "departing_attention": 0.14242742210626602,
+            "edge": 0.06417626066457845,
+            "full": 0.10322959991135186,
+            "history": 0.08431546781584084,
+            "time": 0.010567376480548235
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.18767220271488239,
+            "with_history": 0.1693705117794548
+          },
+          "target_event_id": 632474
+        },
+        {
+          "context_node": 10124,
+          "features": {
+            "departing_attention": 0.15505141764879227,
+            "edge": 0.07215896120956666,
+            "full": 0.12928806569129367,
+            "history": 0.10227008983639516,
+            "time": 0.01193307365281966
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1977906162186289,
+            "with_history": 0.18604483064950383
+          },
+          "target_event_id": 586221
+        },
+        {
+          "context_node": 10165,
+          "features": {
+            "departing_attention": 0.09090974740684032,
+            "edge": 0.014687692572492686,
+            "full": 0.08325548553903901,
+            "history": 0.0803624259610125,
+            "time": 0.009760513876242032
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1534427662069103,
+            "with_history": 0.16405490435905343
+          },
+          "target_event_id": 575390
+        },
+        {
+          "context_node": 10119,
+          "features": {
+            "departing_attention": 0.09784688614308834,
+            "edge": 0.07939417543373375,
+            "full": 0.10762462812424219,
+            "history": 0.060757434749188814,
+            "time": 0.00901095956839056
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15903046043944763,
+            "with_history": 0.14419555029361425
+          },
+          "target_event_id": 665307
+        },
+        {
+          "context_node": 5595,
+          "features": {
+            "departing_attention": 0.11692158505320549,
+            "edge": 0.024094557319031935,
+            "full": 0.08175417544750904,
+            "history": 0.07856933875491233,
+            "time": 0.008280535886242904
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16679783375568605,
+            "with_history": 0.16453693019391094
+          },
+          "target_event_id": 671501
+        },
+        {
+          "context_node": 10121,
+          "features": {
+            "departing_attention": 0.10699223354458809,
+            "edge": 0.09701265986303088,
+            "full": 0.1087400716522302,
+            "history": 0.05803565278590192,
+            "time": 0.00445815758231208
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1569248613247517,
+            "with_history": 0.14371331218001915
+          },
+          "target_event_id": 636223
+        },
+        {
+          "context_node": 9435,
+          "features": {
+            "departing_attention": 0.07491663843393326,
+            "edge": 0.04266221718774587,
+            "full": 0.08077391247706786,
+            "history": 0.06488398388184391,
+            "time": 0.0061191418883379525
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13818636436923984,
+            "with_history": 0.1489621121373191
+          },
+          "target_event_id": 658268
+        },
+        {
+          "context_node": 5077,
+          "features": {
+            "departing_attention": 0.06988630071282387,
+            "edge": 0.01888878622387518,
+            "full": 0.04500491158460173,
+            "history": 0.0386147408439275,
+            "time": 0.005497706006120926
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13290808231737888,
+            "with_history": 0.12427933118252987
+          },
+          "target_event_id": 657016
+        },
+        {
+          "context_node": 5656,
+          "features": {
+            "departing_attention": 0.10950372368097305,
+            "edge": 0.06874271044355422,
+            "full": 0.13276947111563067,
+            "history": 0.11257413647268007,
+            "time": 0.00447099851721329
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15729325619604978,
+            "with_history": 0.19581921269684058
+          },
+          "target_event_id": 667791
+        },
+        {
+          "context_node": 2599,
+          "features": {
+            "departing_attention": 0.06017638370394707,
+            "edge": 0.027453206085262284,
+            "full": 0.06747659812715018,
+            "history": 0.06499322240011361,
+            "time": 0.005613726797138911
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12743839347552366,
+            "with_history": 0.14871917705141646
+          },
+          "target_event_id": 661160
+        },
+        {
+          "context_node": 10790,
+          "features": {
+            "departing_attention": 0.14990972727537155,
+            "edge": 0.0740809639830595,
+            "full": 0.1269761397639177,
+            "history": 0.10230305750266952,
+            "time": 0.013959166461867643
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19859355150974917,
+            "with_history": 0.18477183613845133
+          },
+          "target_event_id": 649290
+        },
+        {
+          "context_node": 4117,
+          "features": {
+            "departing_attention": 0.08843455836176872,
+            "edge": 0.036627552447077334,
+            "full": 0.06746634253239453,
+            "history": 0.056639006009514714,
+            "time": 0.0038657237255216794
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14209538925028684,
+            "with_history": 0.14323437624896024
+          },
+          "target_event_id": 623944
+        },
+        {
+          "context_node": 10407,
+          "features": {
+            "departing_attention": 0.11871151626110077,
+            "edge": 0.1739827205213116,
+            "full": 0.20348538879413994,
+            "history": 0.09064087719973735,
+            "time": 0.008771745781913155
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17482785907074205,
+            "with_history": 0.17115370383390574
+          },
+          "target_event_id": 617019
+        },
+        {
+          "context_node": 10147,
+          "features": {
+            "departing_attention": 0.12844518944621086,
+            "edge": 0.06599458537816717,
+            "full": 0.11670364555052633,
+            "history": 0.0926580704946634,
+            "time": 0.009604447415686201
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17781375583675968,
+            "with_history": 0.17657540457293386
+          },
+          "target_event_id": 663113
+        },
+        {
+          "context_node": 10219,
+          "features": {
+            "departing_attention": 0.09307904914021492,
+            "edge": 0.06282966637737541,
+            "full": 0.0767169150810288,
+            "history": 0.04501164101268824,
+            "time": 0.0049908728450547175
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14809637521445965,
+            "with_history": 0.13098035713667194
+          },
+          "target_event_id": 637996
+        },
+        {
+          "context_node": 9781,
+          "features": {
+            "departing_attention": 0.046451421454548836,
+            "edge": 7.116138369333792e-18,
+            "full": 0.027249194833138098,
+            "history": 0.027147768327574463,
+            "time": 0.003921150453301538
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11447782552511035,
+            "with_history": 0.11262409279027241
+          },
+          "target_event_id": 578139
+        },
+        {
+          "context_node": 10145,
+          "features": {
+            "departing_attention": 0.03268029727041721,
+            "edge": 0.03742872815748091,
+            "full": 0.046232685181299304,
+            "history": 0.02548893894993515,
+            "time": 0.002318202247724694
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10436892725941341,
+            "with_history": 0.10944018218234669
+          },
+          "target_event_id": 626953
+        },
+        {
+          "context_node": 4836,
+          "features": {
+            "departing_attention": 0.02400378417223692,
+            "edge": 4.7182613717418565e-18,
+            "full": 0.024500496363853094,
+            "history": 0.024453639102078935,
+            "time": 0.002481458477300764
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.09743347704868782,
+            "with_history": 0.10892489215157292
+          },
+          "target_event_id": 627569
+        },
+        {
+          "context_node": 10239,
+          "features": {
+            "departing_attention": 0.06978977099061012,
+            "edge": 0.023373052984381727,
+            "full": 0.058922296392596385,
+            "history": 0.05350051305357073,
+            "time": 0.00609367763484382
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13413521998545005,
+            "with_history": 0.13831448183953352
+          },
+          "target_event_id": 659335
+        },
+        {
+          "context_node": 10414,
+          "features": {
+            "departing_attention": 0.04706884082406759,
+            "edge": 0.04673536113134415,
+            "full": 0.061795122697910834,
+            "history": 0.03899664255159117,
+            "time": 0.003932803060064213
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11692039345369334,
+            "with_history": 0.12277940536180454
+          },
+          "target_event_id": 582658
+        },
+        {
+          "context_node": 4469,
+          "features": {
+            "departing_attention": 0.07839882932603359,
+            "edge": 0.08865296291828588,
+            "full": 0.10168791397036744,
+            "history": 0.05127728794386024,
+            "time": 0.004735021593229995
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1397150590252347,
+            "with_history": 0.1353148497720147
+          },
+          "target_event_id": 641899
+        },
+        {
+          "context_node": 10579,
+          "features": {
+            "departing_attention": 0.23971212655305862,
+            "edge": 0.28615672769220313,
+            "full": 0.36793442554333283,
+            "history": 0.20466282960550622,
+            "time": 0.021925440116352807
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2709555322809664,
+            "with_history": 0.27121138852815385
+          },
+          "target_event_id": 654608
+        },
+        {
+          "context_node": 10199,
+          "features": {
+            "departing_attention": 0.21672546863555908,
+            "edge": 0.19110363773251843,
+            "full": 0.2726308743767694,
+            "history": 0.1988575386143611,
+            "time": 0.015537653955702157
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.24356065327048598,
+            "with_history": 0.27025660339676427
+          },
+          "target_event_id": 620588
+        },
+        {
+          "context_node": 10708,
+          "features": {
+            "departing_attention": 0.15504246205091476,
+            "edge": 0.07287355682889714,
+            "full": 0.13273892293761716,
+            "history": 0.10843155154557962,
+            "time": 0.01310826539225964
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19995394074393547,
+            "with_history": 0.19116303707962562
+          },
+          "target_event_id": 626222
+        },
+        {
+          "context_node": 279,
+          "features": {
+            "departing_attention": 0.0504181319847703,
+            "edge": 0.024091089926718552,
+            "full": 0.03648418946450881,
+            "history": 0.02774904590126872,
+            "time": 0.005080939872858077
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12017566721129232,
+            "with_history": 0.11219166736177699
+          },
+          "target_event_id": 611925
+        },
+        {
+          "context_node": 10053,
+          "features": {
+            "departing_attention": 0.07869209162890911,
+            "edge": 0.06163804357771162,
+            "full": 0.08967648715824449,
+            "history": 0.05924456577579465,
+            "time": 0.004895172859033163
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1390728345309881,
+            "with_history": 0.1437791552900367
+          },
+          "target_event_id": 632450
+        },
+        {
+          "context_node": 10021,
+          "features": {
+            "departing_attention": 0.14046339131891727,
+            "edge": 0.11190556120498468,
+            "full": 0.19007013686852253,
+            "history": 0.15099947545114062,
+            "time": 0.013107980250832044
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19310609388732047,
+            "with_history": 0.2272610191387578
+          },
+          "target_event_id": 621281
+        },
+        {
+          "context_node": 10108,
+          "features": {
+            "departing_attention": 0.06723496504127979,
+            "edge": 0.05365529494036869,
+            "full": 0.06945322870648131,
+            "history": 0.04363202399681752,
+            "time": 0.005457018807483923
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13267667232936364,
+            "with_history": 0.12787259986179017
+          },
+          "target_event_id": 594748
+        },
+        {
+          "context_node": 10497,
+          "features": {
+            "departing_attention": 0.1020308155566454,
+            "edge": 0.08007619142056903,
+            "full": 0.15642075709793882,
+            "history": 0.13755122550637747,
+            "time": 0.010879065582079026
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16499310046257212,
+            "with_history": 0.21463910100792727
+          },
+          "target_event_id": 627618
+        },
+        {
+          "context_node": 3444,
+          "features": {
+            "departing_attention": 0.06898081954568624,
+            "edge": 0.031103386947199815,
+            "full": 0.049419766080728914,
+            "history": 0.038138976839397674,
+            "time": 0.0021880535737804573
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12679962688615493,
+            "with_history": 0.12482840534909515
+          },
+          "target_event_id": 587809
+        },
+        {
+          "context_node": 10510,
+          "features": {
+            "departing_attention": 0.03180218208581209,
+            "edge": 0.024811757100158937,
+            "full": 0.04888817989718787,
+            "history": 0.04077942776419556,
+            "time": 0.002345950624636403
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10331135308637428,
+            "with_history": 0.12480835436534675
+          },
+          "target_event_id": 650557
+        },
+        {
+          "context_node": 10073,
+          "features": {
+            "departing_attention": 0.030483891488984227,
+            "edge": 0.01812268558186831,
+            "full": 0.032916351576813024,
+            "history": 0.02781557666866458,
+            "time": 0.0021901448224536436
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10188494208418594,
+            "with_history": 0.11226700773798011
+          },
+          "target_event_id": 666684
+        },
+        {
+          "context_node": 10601,
+          "features": {
+            "departing_attention": 0.12446626648306847,
+            "edge": 0.06253056642931823,
+            "full": 0.13342775998785522,
+            "history": 0.12031756205343384,
+            "time": 0.01055197922634546
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17705222463380269,
+            "with_history": 0.20138535500999943
+          },
+          "target_event_id": 606555
+        },
+        {
+          "context_node": 4794,
+          "features": {
+            "departing_attention": 0.042268915101885796,
+            "edge": 0.02335384071455429,
+            "full": 0.05676896880032537,
+            "history": 0.05007733030979992,
+            "time": 0.001421789620608332
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10825055598453118,
+            "with_history": 0.13508529843504052
+          },
+          "target_event_id": 615603
+        }
+      ],
+      "group_cutoffs": [
+        0.05033942427625938,
+        0.08580479048317365
+      ]
+    },
+    "wikipedia": {
+      "cases": [
+        {
+          "context_node": 8884,
+          "features": {
+            "departing_attention": 0.06326734507456422,
+            "edge": 0.03496976082746295,
+            "full": 0.0598217862719483,
+            "history": 0.0511249833221556,
+            "time": 0.0058816059296810065
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1301863330751762,
+            "with_history": 0.13526434362670717
+          },
+          "target_event_id": 140955
+        },
+        {
+          "context_node": 1907,
+          "features": {
+            "departing_attention": 0.10418935492634773,
+            "edge": 8.598402750917396e-18,
+            "full": 0.07967209457818802,
+            "history": 0.07954303561526496,
+            "time": 0.010681552407461221
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16250972055427582,
+            "with_history": 0.16430017180834927
+          },
+          "target_event_id": 150205
+        },
+        {
+          "context_node": 8929,
+          "features": {
+            "departing_attention": 0.04280583304353058,
+            "edge": 0.10416301014670308,
+            "full": 0.10863851840193116,
+            "history": 0.037046766447247866,
+            "time": 0.003968778162026538
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11665049189789954,
+            "with_history": 0.11874326460893321
+          },
+          "target_event_id": 138247
+        },
+        {
+          "context_node": 392,
+          "features": {
+            "departing_attention": 0.08244517259299755,
+            "edge": 0.03482327958872163,
+            "full": 0.051803858750691226,
+            "history": 0.03730181095278518,
+            "time": 0.004355852771370659
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13925328921662763,
+            "with_history": 0.12388461040627212
+          },
+          "target_event_id": 141216
+        },
+        {
+          "context_node": 8358,
+          "features": {
+            "departing_attention": 0.10460556671023369,
+            "edge": 0.051225330891516464,
+            "full": 0.10470784808516062,
+            "history": 0.08974492722720202,
+            "time": 0.01196916686785459
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16732590966628264,
+            "with_history": 0.17163189045043026
+          },
+          "target_event_id": 157234
+        },
+        {
+          "context_node": 9177,
+          "features": {
+            "departing_attention": 0.1503347009420395,
+            "edge": 0.046351297872445095,
+            "full": 0.10033202107684862,
+            "history": 0.08949194412732138,
+            "time": 0.00797139123136809
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1867620913276676,
+            "with_history": 0.1764649981468863
+          },
+          "target_event_id": 138119
+        },
+        {
+          "context_node": 8742,
+          "features": {
+            "departing_attention": 0.06487815547734499,
+            "edge": 0.027026393676498554,
+            "full": 0.052171960541361015,
+            "history": 0.04391305683797268,
+            "time": 0.005538248532078536
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13022010770387793,
+            "with_history": 0.12879999248472895
+          },
+          "target_event_id": 146901
+        },
+        {
+          "context_node": 8939,
+          "features": {
+            "departing_attention": 0.15623671934008598,
+            "edge": 1.4732996587431185e-17,
+            "full": 0.05372776636740332,
+            "history": 0.04982206198400947,
+            "time": 0.01589061166047479
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.20256883483335877,
+            "with_history": 0.13719145825371518
+          },
+          "target_event_id": 137441
+        },
+        {
+          "context_node": 1190,
+          "features": {
+            "departing_attention": 0.13991618901491165,
+            "edge": 0.2179772878376105,
+            "full": 0.22032468082036613,
+            "history": 0.05393357011974177,
+            "time": 0.004572780215644093
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1812449317939969,
+            "with_history": 0.13846247633677372
+          },
+          "target_event_id": 138035
+        },
+        {
+          "context_node": 403,
+          "features": {
+            "departing_attention": 0.09698843955993652,
+            "edge": 0.14742100645034778,
+            "full": 0.17881101869129784,
+            "history": 0.09567299843193035,
+            "time": 0.0035287304081359264
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15118681687608554,
+            "with_history": 0.17742471979669017
+          },
+          "target_event_id": 148716
+        },
+        {
+          "context_node": 2578,
+          "features": {
+            "departing_attention": 0.07359590753912926,
+            "edge": 0.021223897151446448,
+            "full": 0.07924002626710692,
+            "history": 0.07579548503569872,
+            "time": 0.001717916666387937
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.128367898127782,
+            "with_history": 0.1618908974140251
+          },
+          "target_event_id": 136989
+        },
+        {
+          "context_node": 8335,
+          "features": {
+            "departing_attention": 0.03544508549384773,
+            "edge": 0.01310937680426768,
+            "full": 0.022887277257415833,
+            "history": 0.017804227796099616,
+            "time": 0.0011402159456777368
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10292338421801357,
+            "with_history": 0.10333180831858202
+          },
+          "target_event_id": 144862
+        },
+        {
+          "context_node": 783,
+          "features": {
+            "departing_attention": 0.15161187457852066,
+            "edge": 0.07430347572394795,
+            "full": 0.18947669587028107,
+            "history": 0.16624559584409565,
+            "time": 0.005839116277369125
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.18476791944399415,
+            "with_history": 0.24577145486652632
+          },
+          "target_event_id": 144098
+        },
+        {
+          "context_node": 1067,
+          "features": {
+            "departing_attention": 0.08583233691751957,
+            "edge": 0.05064742659545695,
+            "full": 0.06017609279610691,
+            "history": 0.03386370560323321,
+            "time": 0.005824470358660917
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1446949555765218,
+            "with_history": 0.11958677793856551
+          },
+          "target_event_id": 144608
+        },
+        {
+          "context_node": 8305,
+          "features": {
+            "departing_attention": 0.06408387701958418,
+            "edge": 0.036795228258212645,
+            "full": 0.04632768759775346,
+            "history": 0.030136062237327975,
+            "time": 0.00674912540514565
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13236303069561264,
+            "with_history": 0.11438766412466816
+          },
+          "target_event_id": 135556
+        },
+        {
+          "context_node": 553,
+          "features": {
+            "departing_attention": 0.18440630286931992,
+            "edge": 0.035376006069713424,
+            "full": 0.16025213411493283,
+            "history": 0.1545493688224517,
+            "time": 0.015544263559901548
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.21946963478951148,
+            "with_history": 0.23463081567380167
+          },
+          "target_event_id": 139637
+        },
+        {
+          "context_node": 8835,
+          "features": {
+            "departing_attention": 0.08976366557180882,
+            "edge": 0.05341187984698263,
+            "full": 0.10007986556985086,
+            "history": 0.08276912719114558,
+            "time": 0.01001198779859432
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15486778354435315,
+            "with_history": 0.16486248000473763
+          },
+          "target_event_id": 147542
+        },
+        {
+          "context_node": 8252,
+          "features": {
+            "departing_attention": 0.0952350739389658,
+            "edge": 0.05363026286199592,
+            "full": 0.07835732048227936,
+            "history": 0.05382396872483633,
+            "time": 0.009594031035271488
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15743994841120418,
+            "with_history": 0.1379029694772744
+          },
+          "target_event_id": 146072
+        },
+        {
+          "context_node": 8882,
+          "features": {
+            "departing_attention": 0.07859297096729279,
+            "edge": 0.04251364955856706,
+            "full": 0.057597654177722876,
+            "history": 0.03875921128058852,
+            "time": 0.005572581857782384
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13944594321595383,
+            "with_history": 0.12424251684099313
+          },
+          "target_event_id": 151704
+        },
+        {
+          "context_node": 9150,
+          "features": {
+            "departing_attention": 0.09997820109128952,
+            "edge": 0.060460312815253624,
+            "full": 0.08153543499553297,
+            "history": 0.054334509561274655,
+            "time": 0.007138467496152297
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15610906656958523,
+            "with_history": 0.13960532405880763
+          },
+          "target_event_id": 150366
+        },
+        {
+          "context_node": 8475,
+          "features": {
+            "departing_attention": 0.17555084824562073,
+            "edge": 0.05169045291045409,
+            "full": 0.1219231346203854,
+            "history": 0.10749733321585024,
+            "time": 0.018345894109001157
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.22025754684453147,
+            "with_history": 0.19002140522534983
+          },
+          "target_event_id": 149303
+        },
+        {
+          "context_node": 197,
+          "features": {
+            "departing_attention": 0.05420611263252795,
+            "edge": 5.6126533689984714e-18,
+            "full": 0.03642489187429292,
+            "history": 0.035601367153758244,
+            "time": 0.006034115414211872
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12325512245823037,
+            "with_history": 0.12057665296325804
+          },
+          "target_event_id": 148672
+        },
+        {
+          "context_node": 372,
+          "features": {
+            "departing_attention": 0.03362057311460376,
+            "edge": 0.02485565695107536,
+            "full": 0.027579298753108883,
+            "history": 0.010343972783468087,
+            "time": 0.0015271254853064739
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10297649876960464,
+            "with_history": 0.09516097142946313
+          },
+          "target_event_id": 139953
+        },
+        {
+          "context_node": 8863,
+          "features": {
+            "departing_attention": 0.20586846768856049,
+            "edge": 0.1947777655788692,
+            "full": 0.22002973323366,
+            "history": 0.0980045205946855,
+            "time": 0.022043939789220132
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2495141810102377,
+            "with_history": 0.17732578307160637
+          },
+          "target_event_id": 135126
+        },
+        {
+          "context_node": 8878,
+          "features": {
+            "departing_attention": 0.0787387378513813,
+            "edge": 0.035543975543239306,
+            "full": 0.04894837057542946,
+            "history": 0.03687615605257331,
+            "time": 0.007869648578734578
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14344241989910003,
+            "with_history": 0.12161061657439327
+          },
+          "target_event_id": 144186
+        },
+        {
+          "context_node": 994,
+          "features": {
+            "departing_attention": 0.15007419139146805,
+            "edge": 0.04077632929013539,
+            "full": 0.1130986800541151,
+            "history": 0.11012314218079114,
+            "time": 0.008884009889656961
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1880420445703064,
+            "with_history": 0.19527728634373265
+          },
+          "target_event_id": 136439
+        },
+        {
+          "context_node": 3966,
+          "features": {
+            "departing_attention": 0.030668528750538826,
+            "edge": 2.220134726425711e-18,
+            "full": 0.01740079374373483,
+            "history": 0.017080493687098262,
+            "time": 0.0022926775350897875
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1013944161560282,
+            "with_history": 0.10217326019314281
+          },
+          "target_event_id": 145758
+        },
+        {
+          "context_node": 8422,
+          "features": {
+            "departing_attention": 0.06885968148708344,
+            "edge": 7.092820529548276e-18,
+            "full": 0.05137684122549675,
+            "history": 0.051106045382528754,
+            "time": 0.0044115209406324005
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1294473758102312,
+            "with_history": 0.13746447352563648
+          },
+          "target_event_id": 156885
+        },
+        {
+          "context_node": 8270,
+          "features": {
+            "departing_attention": 0.030591635964810848,
+            "edge": 0.016243859559594752,
+            "full": 0.04331031065647447,
+            "history": 0.0398628102870573,
+            "time": 0.001354096151226845
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1003343507074051,
+            "with_history": 0.12454963757337117
+          },
+          "target_event_id": 135157
+        },
+        {
+          "context_node": 285,
+          "features": {
+            "departing_attention": 0.03252942766994238,
+            "edge": 0.01628778322300194,
+            "full": 0.03005131142306705,
+            "history": 0.024947370100473414,
+            "time": 0.0017786120102002772
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10236477530882229,
+            "with_history": 0.10982665877079013
+          },
+          "target_event_id": 152701
+        },
+        {
+          "context_node": 8726,
+          "features": {
+            "departing_attention": 0.10487529449164867,
+            "edge": 0.05704894398266773,
+            "full": 0.09722861818229894,
+            "history": 0.08060497866605373,
+            "time": 0.005699610527613727
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15628108028726137,
+            "with_history": 0.16570014917401377
+          },
+          "target_event_id": 142958
+        },
+        {
+          "context_node": 8488,
+          "features": {
+            "departing_attention": 0.14694106206297874,
+            "edge": 0.04341074377405684,
+            "full": 0.09595002521571236,
+            "history": 0.07932978617250282,
+            "time": 0.006818176322767805
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.18256555743854036,
+            "with_history": 0.16732586835417732
+          },
+          "target_event_id": 135767
+        },
+        {
+          "context_node": 647,
+          "features": {
+            "departing_attention": 0.07055402919650078,
+            "edge": 0.1169405086394751,
+            "full": 0.12534552583295588,
+            "history": 0.04392817416479704,
+            "time": 0.004493558987184342
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1355636128991754,
+            "with_history": 0.12686942894354303
+          },
+          "target_event_id": 146822
+        },
+        {
+          "context_node": 9172,
+          "features": {
+            "departing_attention": 0.03396813850849867,
+            "edge": 0.009765917153944821,
+            "full": 0.018701663938135955,
+            "history": 0.015025712194458012,
+            "time": 0.001774852461625053
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10299644137356687,
+            "with_history": 0.10027113030203985
+          },
+          "target_event_id": 149591
+        },
+        {
+          "context_node": 9069,
+          "features": {
+            "departing_attention": 0.12724189087748528,
+            "edge": 0.09065267713936438,
+            "full": 0.13780881923030275,
+            "history": 0.09875906602530073,
+            "time": 0.01295828062113772
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.18423287414064524,
+            "with_history": 0.17989052216746995
+          },
+          "target_event_id": 154491
+        },
+        {
+          "context_node": 37,
+          "features": {
+            "departing_attention": 0.10274994000792503,
+            "edge": 0.04943035544921565,
+            "full": 0.0821178460920046,
+            "history": 0.06542308254846559,
+            "time": 0.009924399130990323
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16240618864682785,
+            "with_history": 0.1495387277128873
+          },
+          "target_event_id": 138361
+        },
+        {
+          "context_node": 8653,
+          "features": {
+            "departing_attention": 0.1265793382190168,
+            "edge": 0.048020681281262106,
+            "full": 0.13455210683892072,
+            "history": 0.12823275678006882,
+            "time": 0.012468889714361386
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1811802756239187,
+            "with_history": 0.2082935839730427
+          },
+          "target_event_id": 156274
+        },
+        {
+          "context_node": 8274,
+          "features": {
+            "departing_attention": 0.09681600704789162,
+            "edge": 0.05093697245309865,
+            "full": 0.07530253539773893,
+            "history": 0.05815755448692242,
+            "time": 0.00903601673669578
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15726525053059212,
+            "with_history": 0.14251764838042322
+          },
+          "target_event_id": 150963
+        },
+        {
+          "context_node": 1332,
+          "features": {
+            "departing_attention": 0.12203552760183811,
+            "edge": 1.347469113026364e-17,
+            "full": 0.06779800558238229,
+            "history": 0.0677270064377313,
+            "time": 0.007743501162371213
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16779166638512594,
+            "with_history": 0.15566669564977934
+          },
+          "target_event_id": 143481
+        },
+        {
+          "context_node": 9161,
+          "features": {
+            "departing_attention": 0.03173865657299757,
+            "edge": 0.037646023273449625,
+            "full": 0.04658036169269794,
+            "history": 0.024844032617071028,
+            "time": 0.0024237266792480018
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10396644625198187,
+            "with_history": 0.10867631866454039
+          },
+          "target_event_id": 149729
+        },
+        {
+          "context_node": 9165,
+          "features": {
+            "departing_attention": 0.09261655434966087,
+            "edge": 0.0845328362867886,
+            "full": 0.1146481801499677,
+            "history": 0.08300443683776518,
+            "time": 0.009386455697200851
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15675592106447225,
+            "with_history": 0.16458419191517198
+          },
+          "target_event_id": 148604
+        },
+        {
+          "context_node": 8720,
+          "features": {
+            "departing_attention": 0.09073420986533165,
+            "edge": 0.059237492749138386,
+            "full": 0.11423626459231252,
+            "history": 0.09859928633386758,
+            "time": 0.008687929111876746
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15328659108778386,
+            "with_history": 0.18007902610319357
+          },
+          "target_event_id": 152731
+        },
+        {
+          "context_node": 8588,
+          "features": {
+            "departing_attention": 0.19696549326181412,
+            "edge": 0.18300529487728498,
+            "full": 0.2215093559312764,
+            "history": 0.12908753584773197,
+            "time": 0.02188683811135361
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2438700016629896,
+            "with_history": 0.2055126682464901
+          },
+          "target_event_id": 155915
+        },
+        {
+          "context_node": 2899,
+          "features": {
+            "departing_attention": 0.07021049968898296,
+            "edge": 0.02605051690910853,
+            "full": 0.09711121968007067,
+            "history": 0.09452630541381972,
+            "time": 0.003402527301615718
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12957659415555134,
+            "with_history": 0.17826820354814923
+          },
+          "target_event_id": 154542
+        },
+        {
+          "context_node": 8754,
+          "features": {
+            "departing_attention": 0.13422652520239353,
+            "edge": 1.2163459656333346e-17,
+            "full": 0.09133834868097049,
+            "history": 0.09181027467870932,
+            "time": 0.010354663447137704
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17973645177274916,
+            "with_history": 0.17799784650755587
+          },
+          "target_event_id": 154753
+        },
+        {
+          "context_node": 481,
+          "features": {
+            "departing_attention": 0.05242440104484558,
+            "edge": 0.026936289994965962,
+            "full": 0.059415789005228314,
+            "history": 0.04856167412087032,
+            "time": 0.00477238893417866
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12100024268307388,
+            "with_history": 0.132749585429673
+          },
+          "target_event_id": 151221
+        },
+        {
+          "context_node": 8540,
+          "features": {
+            "departing_attention": 0.023756348062306643,
+            "edge": 0.024137070654145155,
+            "full": 0.0329220581871796,
+            "history": 0.021845376683721798,
+            "time": 0.0011061044405723266
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.09580275373818226,
+            "with_history": 0.10613096503545277
+          },
+          "target_event_id": 138648
+        },
+        {
+          "context_node": 829,
+          "features": {
+            "departing_attention": 0.03629386052489281,
+            "edge": 0.035997070754205676,
+            "full": 0.0414936398512854,
+            "history": 0.01929320586022072,
+            "time": 0.0030346568432961215
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10794393444944718,
+            "with_history": 0.10327962192464826
+          },
+          "target_event_id": 147179
+        },
+        {
+          "context_node": 443,
+          "features": {
+            "departing_attention": 0.20372221432626247,
+            "edge": 0.030149491805482685,
+            "full": 0.16321674838124328,
+            "history": 0.16205585604995998,
+            "time": 0.020339567657757185
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.23866821049433304,
+            "with_history": 0.2405186741451551
+          },
+          "target_event_id": 144586
+        },
+        {
+          "context_node": 1559,
+          "features": {
+            "departing_attention": 0.050843849778175354,
+            "edge": 0.016096451123694715,
+            "full": 0.03089580572335489,
+            "history": 0.02684481598765905,
+            "time": 0.0005939332738436526
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11185122366860965,
+            "with_history": 0.11360201461857511
+          },
+          "target_event_id": 140570
+        },
+        {
+          "context_node": 8527,
+          "features": {
+            "departing_attention": 0.05718544125556946,
+            "edge": 0.028791003204172293,
+            "full": 0.048438718921453926,
+            "history": 0.03987712246360369,
+            "time": 0.006673919843584084
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12756194995100312,
+            "with_history": 0.12373997923998839
+          },
+          "target_event_id": 135804
+        },
+        {
+          "context_node": 8463,
+          "features": {
+            "departing_attention": 0.1638251319527626,
+            "edge": 0.05897333340653383,
+            "full": 0.10095734122124404,
+            "history": 0.07907622123901027,
+            "time": 0.008903704187092572
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19674086808382196,
+            "with_history": 0.166789177162948
+          },
+          "target_event_id": 157224
+        },
+        {
+          "context_node": 9073,
+          "features": {
+            "departing_attention": 0.12623323127627373,
+            "edge": 0.04962559114050915,
+            "full": 0.12453426919582884,
+            "history": 0.11296035290932759,
+            "time": 0.006026196162641727
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1692803458749993,
+            "with_history": 0.19724061829691814
+          },
+          "target_event_id": 156911
+        },
+        {
+          "context_node": 8709,
+          "features": {
+            "departing_attention": 0.04880625195801258,
+            "edge": 0.004010499708104245,
+            "full": 0.0478109069913709,
+            "history": 0.047514007521381636,
+            "time": 0.0024090677193087905
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11337062370808595,
+            "with_history": 0.13328503649143142
+          },
+          "target_event_id": 145018
+        },
+        {
+          "context_node": 8901,
+          "features": {
+            "departing_attention": 0.11748851835727692,
+            "edge": 8.781583896387804e-18,
+            "full": 0.06933344801996294,
+            "history": 0.06892361514662228,
+            "time": 0.004562085071730647
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1592682649321415,
+            "with_history": 0.1579108429380228
+          },
+          "target_event_id": 154613
+        },
+        {
+          "context_node": 9209,
+          "features": {
+            "departing_attention": 0.03198259975761175,
+            "edge": 0.012527270414706637,
+            "full": 0.024386410500499632,
+            "history": 0.02120741911771103,
+            "time": 0.0020209749822207453
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10229406488039526,
+            "with_history": 0.10608828038543863
+          },
+          "target_event_id": 140791
+        },
+        {
+          "context_node": 8344,
+          "features": {
+            "departing_attention": 0.04523538704961538,
+            "edge": 0.05112339378125296,
+            "full": 0.05482246115407009,
+            "history": 0.015611617125915168,
+            "time": 0.0014503483719580006
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11138006842797488,
+            "with_history": 0.10049022277189468
+          },
+          "target_event_id": 148175
+        },
+        {
+          "context_node": 8433,
+          "features": {
+            "departing_attention": 0.15085584949702024,
+            "edge": 0.12726731777399675,
+            "full": 0.17535040572646277,
+            "history": 0.11146267925248955,
+            "time": 0.013016841783495266
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19957374310735315,
+            "with_history": 0.19203356283114953
+          },
+          "target_event_id": 138282
+        },
+        {
+          "context_node": 3081,
+          "features": {
+            "departing_attention": 0.107773058116436,
+            "edge": 8.214475162303303e-18,
+            "full": 0.03649158877702352,
+            "history": 0.036417346463889125,
+            "time": 0.0051133921274704956
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15448079364815126,
+            "with_history": 0.12561826644812565
+          },
+          "target_event_id": 154125
+        },
+        {
+          "context_node": 328,
+          "features": {
+            "departing_attention": 0.0766017222777009,
+            "edge": 0.04271234495182334,
+            "full": 0.09471423216110697,
+            "history": 0.07980982758078928,
+            "time": 0.008009433380489862
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14268768631586765,
+            "with_history": 0.16237802887641156
+          },
+          "target_event_id": 142852
+        },
+        {
+          "context_node": 8376,
+          "features": {
+            "departing_attention": 0.05012256279587746,
+            "edge": 0.036976107475570306,
+            "full": 0.04181475700445556,
+            "history": 0.015965804912437726,
+            "time": 0.005111959743491072
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12060121655568694,
+            "with_history": 0.10002154185727252
+          },
+          "target_event_id": 151345
+        },
+        {
+          "context_node": 2879,
+          "features": {
+            "departing_attention": 0.1928655542433262,
+            "edge": 0.03706473135190417,
+            "full": 0.13117779131011392,
+            "history": 0.11929227338206343,
+            "time": 0.019690678597307283
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.23177674002320459,
+            "with_history": 0.20179125181991897
+          },
+          "target_event_id": 149268
+        },
+        {
+          "context_node": 8266,
+          "features": {
+            "departing_attention": 0.03705371916294098,
+            "edge": 0.004024061318711531,
+            "full": 0.010540802552293501,
+            "history": 0.009619743033617435,
+            "time": 0.0013579022865889258
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10395463316572624,
+            "with_history": 0.09545544441643028
+          },
+          "target_event_id": 136786
+        },
+        {
+          "context_node": 1120,
+          "features": {
+            "departing_attention": 0.03207921236753464,
+            "edge": 0.009506249643146563,
+            "full": 0.021589801914941704,
+            "history": 0.018871435764587427,
+            "time": 0.002385574999975589
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10289387090052095,
+            "with_history": 0.10370626984855147
+          },
+          "target_event_id": 149924
+        },
+        {
+          "context_node": 8759,
+          "features": {
+            "departing_attention": 0.12095881346613169,
+            "edge": 0.06932807440298783,
+            "full": 0.11086155273390447,
+            "history": 0.08458243773085396,
+            "time": 0.011602735712160361
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.177176135108553,
+            "with_history": 0.1675321583470838
+          },
+          "target_event_id": 155569
+        },
+        {
+          "context_node": 9022,
+          "features": {
+            "departing_attention": 0.04449755710083991,
+            "edge": 0.02282365445837174,
+            "full": 0.025280485996464066,
+            "history": 0.010515543535951447,
+            "time": 0.0028237069206269927
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11222392063122588,
+            "with_history": 0.09562812816136458
+          },
+          "target_event_id": 150856
+        },
+        {
+          "context_node": 836,
+          "features": {
+            "departing_attention": 0.07572364434599876,
+            "edge": 0.02859219258025004,
+            "full": 0.05554659010997921,
+            "history": 0.04658112649932827,
+            "time": 0.0020023280385579826
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1305252451783193,
+            "with_history": 0.13370697651458527
+          },
+          "target_event_id": 147553
+        },
+        {
+          "context_node": 1259,
+          "features": {
+            "departing_attention": 0.05948156677186489,
+            "edge": 0.015189015001907086,
+            "full": 0.036652745074937765,
+            "history": 0.03355435864314196,
+            "time": 0.005703279942228589
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.12663358856370088,
+            "with_history": 0.11859314487547878
+          },
+          "target_event_id": 151835
+        },
+        {
+          "context_node": 560,
+          "features": {
+            "departing_attention": 0.05258823581971228,
+            "edge": 0.015330291119128182,
+            "full": 0.04338014368870405,
+            "history": 0.04006574259144151,
+            "time": 0.003553600923633267
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11836191935981845,
+            "with_history": 0.1254247445332418
+          },
+          "target_event_id": 135764
+        },
+        {
+          "context_node": 8518,
+          "features": {
+            "departing_attention": 0.07102840580046177,
+            "edge": 0.028885896977039385,
+            "full": 0.061693160694076814,
+            "history": 0.051622352151308656,
+            "time": 0.005870897923844862
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13473424932568617,
+            "with_history": 0.1365100281730901
+          },
+          "target_event_id": 140741
+        },
+        {
+          "context_node": 1976,
+          "features": {
+            "departing_attention": 0.030415106596793227,
+            "edge": 0.21402460642534615,
+            "full": 0.2122960623078253,
+            "history": 0.014487410836895951,
+            "time": 0.002017673163923109
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.10934266397564604,
+            "with_history": 0.09316082197290006
+          },
+          "target_event_id": 137937
+        },
+        {
+          "context_node": 8453,
+          "features": {
+            "departing_attention": 0.07486875914037228,
+            "edge": 0.025183402978833706,
+            "full": 0.05329118178358296,
+            "history": 0.047570176785812886,
+            "time": 0.005412749613989649
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13611134470006944,
+            "with_history": 0.13319066265296897
+          },
+          "target_event_id": 136537
+        },
+        {
+          "context_node": 8438,
+          "features": {
+            "departing_attention": 0.05898112244904041,
+            "edge": 0.030981611716434966,
+            "full": 0.0670941715220324,
+            "history": 0.05612228696595056,
+            "time": 0.004859229981974453
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1254584831351444,
+            "with_history": 0.14035686963456193
+          },
+          "target_event_id": 155044
+        },
+        {
+          "context_node": 8803,
+          "features": {
+            "departing_attention": 0.08882053941488266,
+            "edge": 0.04390609065246235,
+            "full": 0.0570011132534633,
+            "history": 0.03631526276536002,
+            "time": 0.00976717859864367
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15344334978162488,
+            "with_history": 0.12066453546951691
+          },
+          "target_event_id": 149515
+        },
+        {
+          "context_node": 312,
+          "features": {
+            "departing_attention": 0.12466713972389698,
+            "edge": 0.12604273786809655,
+            "full": 0.15889651215946027,
+            "history": 0.10043137320450281,
+            "time": 0.010052987749321795
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1788402364863337,
+            "with_history": 0.1814746328282384
+          },
+          "target_event_id": 139105
+        },
+        {
+          "context_node": 8278,
+          "features": {
+            "departing_attention": 0.05310129560530186,
+            "edge": 0.003646521504406107,
+            "full": 0.025446484582693007,
+            "history": 0.025097004421842553,
+            "time": 0.0043448390010145995
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11962361689092907,
+            "with_history": 0.11077147946982098
+          },
+          "target_event_id": 153112
+        },
+        {
+          "context_node": 8472,
+          "features": {
+            "departing_attention": 0.26251260191202164,
+            "edge": 0.1955858985479093,
+            "full": 0.23881024628815775,
+            "history": 0.13826218570057391,
+            "time": 0.01500587986882516
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2672928921586737,
+            "with_history": 0.22053252829803802
+          },
+          "target_event_id": 156255
+        },
+        {
+          "context_node": 500,
+          "features": {
+            "departing_attention": 0.07344006700441241,
+            "edge": 0.08327440599681755,
+            "full": 0.09328876081293976,
+            "history": 0.04363554428675416,
+            "time": 0.0036580843372518964
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13445816889302203,
+            "with_history": 0.12819584116686167
+          },
+          "target_event_id": 136622
+        },
+        {
+          "context_node": 488,
+          "features": {
+            "departing_attention": 0.15455943625420332,
+            "edge": 0.10482042893748864,
+            "full": 0.17078222717948568,
+            "history": 0.14049986320769106,
+            "time": 0.014440115269527067
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.20340091550271974,
+            "with_history": 0.21852602121337233
+          },
+          "target_event_id": 155231
+        },
+        {
+          "context_node": 8338,
+          "features": {
+            "departing_attention": 0.10146154463291168,
+            "edge": 9.451065380238026e-18,
+            "full": 0.05249529411344988,
+            "history": 0.051238227792054426,
+            "time": 0.009800517469556493
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.1592600842190231,
+            "with_history": 0.13751083690832336
+          },
+          "target_event_id": 152650
+        },
+        {
+          "context_node": 1436,
+          "features": {
+            "departing_attention": 0.15971504338085651,
+            "edge": 0.045438976207754604,
+            "full": 0.13772444733336273,
+            "history": 0.12990801482254835,
+            "time": 0.007186819818864527
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.19068142531745452,
+            "with_history": 0.2144732851571271
+          },
+          "target_event_id": 135682
+        },
+        {
+          "context_node": 8506,
+          "features": {
+            "departing_attention": 0.04006142250727862,
+            "edge": 0.0306107740045541,
+            "full": 0.03661064894984596,
+            "history": 0.020314262416114816,
+            "time": 0.0041575699836632375
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11218407892589985,
+            "with_history": 0.1042499641642463
+          },
+          "target_event_id": 144242
+        },
+        {
+          "context_node": 108,
+          "features": {
+            "departing_attention": 0.0883002842310816,
+            "edge": 0.035068220156179754,
+            "full": 0.06403498078065654,
+            "history": 0.0539837031165261,
+            "time": 0.005588696713298247
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14510674127904982,
+            "with_history": 0.13994929355880928
+          },
+          "target_event_id": 140932
+        },
+        {
+          "context_node": 8669,
+          "features": {
+            "departing_attention": 0.07970013841986656,
+            "edge": 0.07968538369054687,
+            "full": 0.11022770643167014,
+            "history": 0.07344823217669814,
+            "time": 0.006258821707046359
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.14294108895058524,
+            "with_history": 0.1562063655175241
+          },
+          "target_event_id": 156967
+        },
+        {
+          "context_node": 8852,
+          "features": {
+            "departing_attention": 0.11311767622828484,
+            "edge": 0.07920730214824138,
+            "full": 0.1106347774142972,
+            "history": 0.08366013845922872,
+            "time": 0.005341183506995453
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16148143594132167,
+            "with_history": 0.1686047951952196
+          },
+          "target_event_id": 150783
+        },
+        {
+          "context_node": 146,
+          "features": {
+            "departing_attention": 0.2816026024520397,
+            "edge": 0.1528583037013056,
+            "full": 0.21505946806107165,
+            "history": 0.14172211638487545,
+            "time": 0.03279306335164418
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.3076556786240773,
+            "with_history": 0.21819699006553384
+          },
+          "target_event_id": 151024
+        },
+        {
+          "context_node": 8839,
+          "features": {
+            "departing_attention": 0.21142935752868652,
+            "edge": 0.09058403174896751,
+            "full": 0.15542017747832287,
+            "history": 0.11843464876297059,
+            "time": 0.021304715494254986
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.2471817886121374,
+            "with_history": 0.19980309283587766
+          },
+          "target_event_id": 145557
+        },
+        {
+          "context_node": 1444,
+          "features": {
+            "departing_attention": 0.29678177647292614,
+            "edge": 0.0526723345757268,
+            "full": 0.1951874918563621,
+            "history": 0.18374396900574516,
+            "time": 0.01885846848353356
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.286402364742638,
+            "with_history": 0.2649828139331909
+          },
+          "target_event_id": 150480
+        },
+        {
+          "context_node": 8690,
+          "features": {
+            "departing_attention": 0.09933239314705133,
+            "edge": 0.07092476564930013,
+            "full": 0.10667909154836441,
+            "history": 0.0813524496591261,
+            "time": 0.007709330773821684
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.15719961840318633,
+            "with_history": 0.16467861600385517
+          },
+          "target_event_id": 154420
+        },
+        {
+          "context_node": 9092,
+          "features": {
+            "departing_attention": 0.17091494798660278,
+            "edge": 0.12217648108240782,
+            "full": 0.15196955620172392,
+            "history": 0.08998871926625716,
+            "time": 0.013628791533053644
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.21196005964343248,
+            "with_history": 0.1734314430605115
+          },
+          "target_event_id": 149083
+        },
+        {
+          "context_node": 9151,
+          "features": {
+            "departing_attention": 0.20332185924053192,
+            "edge": 0.11587599259844182,
+            "full": 0.1784670321938595,
+            "history": 0.1395631170590854,
+            "time": 0.009235966974864389
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.22183524702009436,
+            "with_history": 0.2228632710636075
+          },
+          "target_event_id": 137452
+        },
+        {
+          "context_node": 17,
+          "features": {
+            "departing_attention": 0.048026773147284985,
+            "edge": 4.3625905864918616e-18,
+            "full": 0.026772419665331483,
+            "history": 0.026581208272621885,
+            "time": 0.002460690814318726
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11279397301468472,
+            "with_history": 0.11283372210214343
+          },
+          "target_event_id": 156702
+        },
+        {
+          "context_node": 685,
+          "features": {
+            "departing_attention": 0.09286724589765072,
+            "edge": 0.0341074486278922,
+            "full": 0.059386222963459426,
+            "history": 0.04970065613664182,
+            "time": 0.013641152769296023
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16254415590542148,
+            "with_history": 0.132585513986451
+          },
+          "target_event_id": 154881
+        },
+        {
+          "context_node": 602,
+          "features": {
+            "departing_attention": 0.13181559182703495,
+            "edge": 0.035231437959396046,
+            "full": 0.16086070252308904,
+            "history": 0.154894022553179,
+            "time": 0.013472155388787823
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.18553918996392116,
+            "with_history": 0.23234610733001676
+          },
+          "target_event_id": 140381
+        },
+        {
+          "context_node": 8401,
+          "features": {
+            "departing_attention": 0.025967570021748543,
+            "edge": 2.0414389682522224e-18,
+            "full": 0.022040349123956648,
+            "history": 0.022046546705465925,
+            "time": 0.0013558918561806486
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.09663551990197461,
+            "with_history": 0.10718785982775775
+          },
+          "target_event_id": 144425
+        },
+        {
+          "context_node": 1137,
+          "features": {
+            "departing_attention": 0.04406026960350573,
+            "edge": 4.18246348215106e-18,
+            "full": 0.037009600431181885,
+            "history": 0.03679384866828705,
+            "time": 0.00235044258636128
+          },
+          "group": "low",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.11007326086113216,
+            "with_history": 0.12264589779279741
+          },
+          "target_event_id": 146849
+        },
+        {
+          "context_node": 8356,
+          "features": {
+            "departing_attention": 0.11148419603705406,
+            "edge": 1.2525373858132444e-17,
+            "full": 0.09154106231372822,
+            "history": 0.08977182185730945,
+            "time": 0.011127917506381885
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.16769605962405754,
+            "with_history": 0.1741905796524752
+          },
+          "target_event_id": 151738
+        },
+        {
+          "context_node": 9164,
+          "features": {
+            "departing_attention": 0.1159812961705029,
+            "edge": 0.04838352311692112,
+            "full": 0.10969672506101749,
+            "history": 0.09858012782115594,
+            "time": 0.011758418297145851
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17362556507760596,
+            "with_history": 0.18081105957722693
+          },
+          "target_event_id": 141989
+        },
+        {
+          "context_node": 1858,
+          "features": {
+            "departing_attention": 0.14213358983397484,
+            "edge": 0.08657941125280942,
+            "full": 0.17607103071372165,
+            "history": 0.14367340081040644,
+            "time": 0.002777398184692684
+          },
+          "group": "high",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.17416673991139306,
+            "with_history": 0.2262659585708512
+          },
+          "target_event_id": 143479
+        },
+        {
+          "context_node": 8325,
+          "features": {
+            "departing_attention": 0.07173976674675941,
+            "edge": 0.056467307250788634,
+            "full": 0.08499146046892689,
+            "history": 0.059525496507870236,
+            "time": 0.007617118877424891
+          },
+          "group": "middle",
+          "predictions": {
+            "constant": 0.1344043666049866,
+            "nonhistory": 0.13954695875710127,
+            "with_history": 0.14249815780425232
+          },
+          "target_event_id": 141813
+        }
+      ],
+      "group_cutoffs": [
+        0.04269301215136431,
+        0.08830916937631318
+      ]
+    }
+  },
+  "feature_input_hashes": {
+    "reddit": "28ad854b4b712d41cf8cb35779030adebc801d83394f8e27333df8115afc2559",
+    "wikipedia": "0ea390fc8b0c8310aed081a4b4d265c55a957b3dd76a078f12e148ce32ab0870"
+  },
+  "models": {
+    "nonhistory": {
+      "alpha": 1.0,
+      "coefficients": [
+        0.00200584452258135,
+        0.011590432041367804,
+        0.03783846490786782
+      ],
+      "columns": [
+        "edge",
+        "time",
+        "departing_attention"
+      ],
+      "intercept": 0.15880589521899105,
+      "mean": [
+        0.04291724927749702,
+        0.008221484650661734,
+        0.09733192916987013
+      ],
+      "scale": [
+        0.045143875517091404,
+        0.006289561036828484,
+        0.05698106630568272
+      ]
+    },
+    "with_history": {
+      "alpha": 1.0,
+      "coefficients": [
+        -0.0015184743692781126,
+        -0.00282484560748529,
+        0.0044034970307450265,
+        0.05442808330966598
+      ],
+      "columns": [
+        "edge",
+        "time",
+        "departing_attention",
+        "history"
+      ],
+      "intercept": 0.15880589521899105,
+      "mean": [
+        0.04291724927749702,
+        0.008221484650661734,
+        0.09733192916987013,
+        0.07162304009379546
+      ],
+      "scale": [
+        0.045143875517091404,
+        0.006289561036828484,
+        0.05698106630568272,
+        0.0535795492395814
+      ]
+    }
+  },
+  "protocol_sha256": "c83fb8397b84b83fb60e92e6ee07bd373d4b8d37f2e0837affbc1b0a19d8a1cb"
+}

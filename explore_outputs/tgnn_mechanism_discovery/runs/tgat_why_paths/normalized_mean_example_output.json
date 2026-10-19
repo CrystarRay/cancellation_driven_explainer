@@ -1,0 +1,77 @@
+{
+  "conditions": {
+    "inside": {
+      "baseline_B_weight": 0.3333333333333333,
+      "fixed_denominator_value_zeroing_effects": {
+        "B": 0.6666666666666666,
+        "C": 0.0
+      },
+      "logit": 2.6666666666666665,
+      "no_backfill_renormalized_effects": {
+        "B": -0.3333333333333335,
+        "C": -1.3333333333333335
+      },
+      "sampled_events": [
+        "X",
+        "B",
+        "C"
+      ]
+    },
+    "inside_control": {
+      "baseline_B_weight": 0.3333333333333333,
+      "fixed_denominator_value_zeroing_effects": {
+        "B": 0.6666666666666666,
+        "C": 0.0
+      },
+      "logit": 2.6666666666666665,
+      "no_backfill_renormalized_effects": {
+        "B": -0.3333333333333335,
+        "C": -1.3333333333333335
+      },
+      "sampled_events": [
+        "X",
+        "B",
+        "C"
+      ]
+    },
+    "outside": {
+      "baseline_B_weight": 0.3333333333333333,
+      "fixed_denominator_value_zeroing_effects": {
+        "B": 0.6666666666666666,
+        "C": 0.0
+      },
+      "logit": 0.6666666666666666,
+      "no_backfill_renormalized_effects": {
+        "B": 0.6666666666666666,
+        "C": -0.33333333333333337
+      },
+      "sampled_events": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "outside_control": {
+      "baseline_B_weight": 0.3333333333333333,
+      "fixed_denominator_value_zeroing_effects": {
+        "B": 0.6666666666666666,
+        "C": 0.0
+      },
+      "logit": 0.6666666666666666,
+      "no_backfill_renormalized_effects": {
+        "B": 0.6666666666666666,
+        "C": -0.33333333333333337
+      },
+      "sampled_events": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  },
+  "description": "Recent-3 uniform mean; mask-after-sampling renormalizes the two remaining weights.",
+  "retained_profile_excess": 0.7499999999999999,
+  "scope": "A possible generic calculation, not a proof that it dominates actual TGAT.",
+  "script_sha256": "021456e9b9aa8f7e84277131d71945d78348e7bd53d37f70d7185fc5b3fcf502",
+  "status": "analytic_sanity_example_not_fitted_TGAT_evidence"
+}

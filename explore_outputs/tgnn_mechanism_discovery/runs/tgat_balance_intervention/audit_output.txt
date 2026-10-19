@@ -1,0 +1,41 @@
+{
+  "proceed_to_outcomes": false,
+  "datasets": {
+    "wikipedia": {
+      "queries": 100,
+      "structurally_eligible_queries": 34,
+      "matched_queries": 11,
+      "feasibility_gate": false,
+      "profiled_event_queries": 78,
+      "endpoint_snapshots": 1618,
+      "queries_with_profiled_candidates": 34,
+      "query_best_maximum_discrepancy_quantiles": [
+        0.007662867186203309,
+        0.017476780323923767,
+        0.03149342679335883,
+        0.04565105374409234,
+        0.7768206138326481
+      ],
+      "native_joint_descriptor_checks": 68
+    },
+    "reddit": {
+      "queries": 100,
+      "structurally_eligible_queries": 14,
+      "matched_queries": 5,
+      "feasibility_gate": false,
+      "profiled_event_queries": 31,
+      "endpoint_snapshots": 536,
+      "queries_with_profiled_candidates": 14,
+      "query_best_maximum_discrepancy_quantiles": [
+        0.007685246295697762,
+        0.01822110933545302,
+        0.028912964619162228,
+        0.055737093688787126,
+        0.5712396272401188
+      ],
+      "native_joint_descriptor_checks": 28
+    }
+  },
+  "primary_result": "NOT_RUN_FEASIBILITY_FAILED"
+}
+Independent audit PASS

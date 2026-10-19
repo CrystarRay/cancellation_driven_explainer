@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-10-18T21:49:42.559415+00:00",
+  "datasets": {
+    "reddit": {
+      "context_pairs_audited": 3399,
+      "maximum_errors": {
+        "empty_wrapper": 0.0,
+        "full_recomposition": 1.9073486328125e-06,
+        "native_partial_routes": 1.430511474609375e-06,
+        "no_future_leakage": 0.0,
+        "predictions": 0.0,
+        "raw_algebra": 0.0,
+        "unmasked_route": 0.0
+      },
+      "native_confirmation_queries_replayed": 2,
+      "rows_audited": 1133,
+      "smoke_exact_repeat": true,
+      "status": "PASS"
+    },
+    "wikipedia": {
+      "context_pairs_audited": 3582,
+      "maximum_errors": {
+        "empty_wrapper": 0.0,
+        "full_recomposition": 3.814697265625e-06,
+        "native_partial_routes": 1.430511474609375e-06,
+        "no_future_leakage": 0.0,
+        "predictions": 0.0,
+        "raw_algebra": 0.0,
+        "unmasked_route": 0.0
+      },
+      "native_confirmation_queries_replayed": 2,
+      "rows_audited": 1194,
+      "smoke_exact_repeat": true,
+      "status": "PASS"
+    }
+  },
+  "status": "PASS"
+}

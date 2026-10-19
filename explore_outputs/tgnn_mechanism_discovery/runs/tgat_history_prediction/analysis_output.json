@@ -1,0 +1,196 @@
+{
+  "prediction_lock_sha256": "28b9bf0ba821596eab0206b3421b769d64e958d7fd44441f0a6d07f3c773458b",
+  "datasets": {
+    "wikipedia": {
+      "case_count": 100,
+      "correlations": {
+        "history": {
+          "rho": 0.5205520552055206,
+          "bootstrap_95_interval": [
+            0.34967535927532933,
+            0.6654864070236172
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "edge": {
+          "rho": 0.41524152415241533,
+          "bootstrap_95_interval": [
+            0.23583861781321425,
+            0.5673156959511769
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "time": {
+          "rho": 0.2643264326432644,
+          "bootstrap_95_interval": [
+            0.05738443668244004,
+            0.44937923993369566
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "full": {
+          "rho": 0.4941494149414942,
+          "bootstrap_95_interval": [
+            0.3095503928392377,
+            0.6490989422626693
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "departing_attention": {
+          "rho": 0.3680048004800481,
+          "bootstrap_95_interval": [
+            0.17287459406349065,
+            0.5438018056467762
+          ],
+          "valid_bootstrap_count": 10000
+        }
+      },
+      "history_groups": {
+        "low_count": 34,
+        "high_count": 31,
+        "low_median": 0.07619906759657556,
+        "high_median": 0.19702080165167188,
+        "difference": 0.12082173405509632,
+        "bootstrap_95_interval": [
+          0.05140687943889333,
+          0.15946084315293613
+        ]
+      },
+      "mae": {
+        "nonhistory": 0.08147618284981116,
+        "with_history": 0.07914211247535928,
+        "constant": 0.09007067171711582
+      },
+      "mae_improvement_with_history": {
+        "mean": 0.0023340703744518616,
+        "bootstrap_95_interval": [
+          -0.0023008116039084877,
+          0.006843077560677214
+        ]
+      },
+      "raw_l1_history_correlation": {
+        "rho": 0.5563636363636365,
+        "bootstrap_95_interval": [
+          0.3934087259534221,
+          0.6831093930580703
+        ],
+        "valid_bootstrap_count": 10000
+      },
+      "intersection_retained_history_correlation": {
+        "rho": 0.5045184518451846,
+        "bootstrap_95_interval": [
+          0.33099633805796624,
+          0.6491687241733627
+        ],
+        "valid_bootstrap_count": 10000
+      },
+      "minimum_profile_norm": 0.7606374621391296,
+      "development_correlations": {
+        "history": 0.5224722472247225,
+        "edge": 0.394971497149715,
+        "time": 0.36950495049504956,
+        "full": 0.5572877287728774,
+        "departing_attention": 0.46250225022502256
+      },
+      "actual_sha256": "d428d4c72eead05c7c13b29c00218a3d57ef8799e92605294ddeda5a9bded9ae",
+      "gate_passed": true,
+      "smoke_exact_repeat": true
+    },
+    "reddit": {
+      "case_count": 100,
+      "correlations": {
+        "history": {
+          "rho": 0.41604560456045614,
+          "bootstrap_95_interval": [
+            0.22450764522618705,
+            0.5861715941795136
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "edge": {
+          "rho": 0.505922592259226,
+          "bootstrap_95_interval": [
+            0.32699560532012106,
+            0.6588789869745011
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "time": {
+          "rho": 0.36792079207920797,
+          "bootstrap_95_interval": [
+            0.16464132297754938,
+            0.5442303689963922
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "full": {
+          "rho": 0.4841044104410442,
+          "bootstrap_95_interval": [
+            0.2976190783736972,
+            0.642217031533594
+          ],
+          "valid_bootstrap_count": 10000
+        },
+        "departing_attention": {
+          "rho": 0.40397239723972406,
+          "bootstrap_95_interval": [
+            0.20570968514058274,
+            0.576825464498957
+          ],
+          "valid_bootstrap_count": 10000
+        }
+      },
+      "history_groups": {
+        "low_count": 30,
+        "high_count": 38,
+        "low_median": 0.10964111948162616,
+        "high_median": 0.17732375161617997,
+        "difference": 0.0676826321345538,
+        "bootstrap_95_interval": [
+          0.02387817326853295,
+          0.12403204013558913
+        ]
+      },
+      "mae": {
+        "nonhistory": 0.06345533390121096,
+        "with_history": 0.0634932364406963,
+        "constant": 0.07436105750519086
+      },
+      "mae_improvement_with_history": {
+        "mean": -3.7902539485312194e-05,
+        "bootstrap_95_interval": [
+          -0.00445724438639763,
+          0.0044702722641464954
+        ]
+      },
+      "raw_l1_history_correlation": {
+        "rho": 0.3954515451545155,
+        "bootstrap_95_interval": [
+          0.1967117727409393,
+          0.5722188513451354
+        ],
+        "valid_bootstrap_count": 10000
+      },
+      "intersection_retained_history_correlation": {
+        "rho": 0.4054485448544855,
+        "bootstrap_95_interval": [
+          0.21490657919048567,
+          0.57559943308888
+        ],
+        "valid_bootstrap_count": 10000
+      },
+      "minimum_profile_norm": 2.5626206398010254,
+      "development_correlations": {
+        "history": 0.5087068706870688,
+        "edge": 0.4090969096909692,
+        "time": 0.29018901890189025,
+        "full": 0.5386018601860187,
+        "departing_attention": 0.3668166816681669
+      },
+      "actual_sha256": "e6a02e71212b4a6425799006c9d1c4f96e0ab34e32d93d87aea761c68cd8cd6f",
+      "gate_passed": true,
+      "smoke_exact_repeat": true
+    }
+  },
+  "replicated_predictive_candidate": true
+}

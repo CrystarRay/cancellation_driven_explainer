@@ -1,0 +1,99 @@
+{
+  "audit_script_sha256": "4f86a76a15381b70370a00321183c0ed1b8f9d7ccb2aa26f89dc943447a93f60",
+  "datasets": {
+    "reddit": {
+      "archived_sources_checked": 59,
+      "control_adjusted_residual": {
+        "median": 0.00329941197445518,
+        "median_bootstrap_95_interval": [
+          0.0024107760853237575,
+          0.0040099558077360455
+        ]
+      },
+      "cross_layer_amplification_gate": false,
+      "eligible": 81,
+      "maximum_norm_mismatch": 0.019906147703784405,
+      "median_gap_direction_change": 0.13342505743188043,
+      "median_residual_crossing_interaction_mean_abs": 0.005951946111101853,
+      "organization_gate": false,
+      "panel_size_range": [
+        11,
+        19
+      ],
+      "residual_interaction_norms": {
+        "crossing": {
+          "median": 0.005951946111101853,
+          "median_bootstrap_95_interval": [
+            0.004566976898594906,
+            0.007202860556150738
+          ]
+        },
+        "inside_control": {
+          "median": 0.0023897466690916765,
+          "median_bootstrap_95_interval": [
+            0.0018499148519415605,
+            0.0028989315032958984
+          ]
+        },
+        "outside_control": {
+          "median": 0.0,
+          "median_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "screened": 100,
+      "selection_locked_before_outcomes": true,
+      "smoke_exact_repeat": true
+    },
+    "wikipedia": {
+      "archived_sources_checked": 59,
+      "control_adjusted_residual": {
+        "median": 0.004548496495910556,
+        "median_bootstrap_95_interval": [
+          0.0029729490892754663,
+          0.005144542573313964
+        ]
+      },
+      "cross_layer_amplification_gate": false,
+      "eligible": 70,
+      "maximum_norm_mismatch": 0.019948937348685414,
+      "median_gap_direction_change": 0.19453475594493377,
+      "median_residual_crossing_interaction_mean_abs": 0.007978841789767273,
+      "organization_gate": false,
+      "panel_size_range": [
+        9,
+        19
+      ],
+      "residual_interaction_norms": {
+        "crossing": {
+          "median": 0.007978841789767273,
+          "median_bootstrap_95_interval": [
+            0.005480836706551892,
+            0.008870408766799502
+          ]
+        },
+        "inside_control": {
+          "median": 0.00262010502710677,
+          "median_bootstrap_95_interval": [
+            0.0020603689512139873,
+            0.003341143678503427
+          ]
+        },
+        "outside_control": {
+          "median": 0.0,
+          "median_bootstrap_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "screened": 100,
+      "selection_locked_before_outcomes": true,
+      "smoke_exact_repeat": true
+    }
+  },
+  "lock_sha256": "3fe4fe628a12e876169b24d167e8a1bf0284693b9bd7a095a4e4379886b7ca8a",
+  "status": "PASS"
+}

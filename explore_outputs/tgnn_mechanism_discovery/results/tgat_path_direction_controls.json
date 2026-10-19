@@ -1,0 +1,2277 @@
+{
+  "scope": "Descriptive summaries of pre-specified raw time controls; not additional continuation gates.",
+  "script_sha256": "b3547918c96d3315460556dd3eb06f1e506d3e518c9a6b8272028322142c39ce",
+  "datasets": {
+    "wikipedia": {
+      "predictions_sha256": "8f10a03f3c1b8c07140e30dfb34d1f0af7da6a97e0617fa2de6473796622ecc9",
+      "outcomes_sha256": "7b1a0a229972d46f270cf1ecb42d3926e77c8ddc98b0b5c03bf1ec02e8a68124",
+      "cases": [
+        {
+          "target_event_id": 144307,
+          "crossing": 0.07103797241493508,
+          "outside_control": 0.0031814310285780164,
+          "inside_control": 0.005736730716846607,
+          "crossing_excess": 0.06530124169808847
+        },
+        {
+          "target_event_id": 152975,
+          "crossing": 0.061730380303093364,
+          "outside_control": 0.0025581525904791696,
+          "inside_control": 0.013673699327877589,
+          "crossing_excess": 0.048056680975215774
+        },
+        {
+          "target_event_id": 145572,
+          "crossing": 0.09769891809534144,
+          "outside_control": 0.007754943988941334,
+          "inside_control": 0.014270623524983725,
+          "crossing_excess": 0.08342829457035772
+        },
+        {
+          "target_event_id": 155151,
+          "crossing": 0.044336412634168355,
+          "outside_control": 0.0,
+          "inside_control": 0.005534726061991283,
+          "crossing_excess": 0.03880168657217707
+        },
+        {
+          "target_event_id": 147998,
+          "crossing": 0.03247189947537014,
+          "outside_control": 0.007893396275384086,
+          "inside_control": 0.004494398832321167,
+          "crossing_excess": 0.02457850319998605
+        },
+        {
+          "target_event_id": 144811,
+          "crossing": 0.048545787317885294,
+          "outside_control": 0.002922902504603068,
+          "inside_control": 0.0065207506219546,
+          "crossing_excess": 0.0420250366959307
+        },
+        {
+          "target_event_id": 135984,
+          "crossing": 0.054401090511908896,
+          "outside_control": 0.0009515491815713736,
+          "inside_control": 0.007820145441935612,
+          "crossing_excess": 0.04658094506997328
+        },
+        {
+          "target_event_id": 136377,
+          "crossing": 0.025297039976486795,
+          "outside_control": 0.0004113557247015146,
+          "inside_control": 0.006129884949097266,
+          "crossing_excess": 0.019167155027389526
+        },
+        {
+          "target_event_id": 134001,
+          "crossing": 0.033191585540771486,
+          "outside_control": 0.0010065714518229167,
+          "inside_control": 0.003806591033935547,
+          "crossing_excess": 0.02938499450683594
+        },
+        {
+          "target_event_id": 142530,
+          "crossing": 0.08746419310569763,
+          "outside_control": 0.006953694820404053,
+          "inside_control": 0.013387539088726044,
+          "crossing_excess": 0.07407665401697158
+        },
+        {
+          "target_event_id": 154070,
+          "crossing": 0.01442738648118644,
+          "outside_control": 0.0006555565472306876,
+          "inside_control": 0.0014372981827834557,
+          "crossing_excess": 0.012990088298402985
+        },
+        {
+          "target_event_id": 151169,
+          "crossing": 0.0458143124622958,
+          "outside_control": 0.0,
+          "inside_control": 0.006694541179708072,
+          "crossing_excess": 0.03911977128258773
+        },
+        {
+          "target_event_id": 151278,
+          "crossing": 0.07994649721228558,
+          "outside_control": 0.009113166643225628,
+          "inside_control": 0.01802616534025773,
+          "crossing_excess": 0.061920331872027855
+        },
+        {
+          "target_event_id": 147644,
+          "crossing": 0.11425720320807563,
+          "outside_control": 0.005987383701183178,
+          "inside_control": 0.01525824158279984,
+          "crossing_excess": 0.09899896162527579
+        },
+        {
+          "target_event_id": 150682,
+          "crossing": 0.03143577663986771,
+          "outside_control": 0.0011968921732019495,
+          "inside_control": 0.004221178867198803,
+          "crossing_excess": 0.027214597772668908
+        },
+        {
+          "target_event_id": 155381,
+          "crossing": 0.024759130818503245,
+          "outside_control": 0.0,
+          "inside_control": 0.0011270557131086076,
+          "crossing_excess": 0.023632075105394636
+        },
+        {
+          "target_event_id": 146074,
+          "crossing": 0.07282101480584395,
+          "outside_control": 0.0028941756800601355,
+          "inside_control": 0.004450208262393349,
+          "crossing_excess": 0.0683708065434506
+        },
+        {
+          "target_event_id": 155373,
+          "crossing": 0.014319647913393766,
+          "outside_control": 0.0008006510527237602,
+          "inside_control": 0.0014809732851774795,
+          "crossing_excess": 0.012838674628216288
+        },
+        {
+          "target_event_id": 146592,
+          "crossing": 0.03244192600250244,
+          "outside_control": 0.0031478166580200194,
+          "inside_control": 0.002369070053100586,
+          "crossing_excess": 0.02929410934448242
+        },
+        {
+          "target_event_id": 156078,
+          "crossing": 0.059877327510288784,
+          "outside_control": 0.009662917682102748,
+          "inside_control": 0.01071952638171968,
+          "crossing_excess": 0.0491578011285691
+        },
+        {
+          "target_event_id": 135511,
+          "crossing": 0.012376914153227935,
+          "outside_control": 0.00028695286931218326,
+          "inside_control": 0.0013607192683864284,
+          "crossing_excess": 0.011016194884841506
+        },
+        {
+          "target_event_id": 138181,
+          "crossing": 0.02032516179261384,
+          "outside_control": 0.0008237980030201099,
+          "inside_control": 0.0019152915036236798,
+          "crossing_excess": 0.01840987028899016
+        },
+        {
+          "target_event_id": 157200,
+          "crossing": 0.040767008258450414,
+          "outside_control": 0.0056803841744699785,
+          "inside_control": 0.00444000574850267,
+          "crossing_excess": 0.03508662408398044
+        },
+        {
+          "target_event_id": 143684,
+          "crossing": 0.0674364332641874,
+          "outside_control": 0.004541489340010143,
+          "inside_control": 0.010394932258696784,
+          "crossing_excess": 0.057041501005490616
+        },
+        {
+          "target_event_id": 140638,
+          "crossing": 0.03314295836857387,
+          "outside_control": 0.0,
+          "inside_control": 0.0020179578236171176,
+          "crossing_excess": 0.031125000544956757
+        },
+        {
+          "target_event_id": 153267,
+          "crossing": 0.010763105593229594,
+          "outside_control": 0.0,
+          "inside_control": 0.0010535842493960732,
+          "crossing_excess": 0.009709521343833521
+        },
+        {
+          "target_event_id": 151823,
+          "crossing": 0.025380327999591827,
+          "outside_control": 0.0020323467254638673,
+          "inside_control": 0.0034476467967033387,
+          "crossing_excess": 0.02193268120288849
+        },
+        {
+          "target_event_id": 153276,
+          "crossing": 0.04151550432046255,
+          "outside_control": 0.0,
+          "inside_control": 0.00902459356519911,
+          "crossing_excess": 0.03249091075526343
+        },
+        {
+          "target_event_id": 138585,
+          "crossing": 0.014563624675457295,
+          "outside_control": 0.00024210489713228666,
+          "inside_control": 0.0011745141102717472,
+          "crossing_excess": 0.013389110565185547
+        },
+        {
+          "target_event_id": 146142,
+          "crossing": 0.02449847522534822,
+          "outside_control": 7.146910617226048e-05,
+          "inside_control": 0.0006112817086671528,
+          "crossing_excess": 0.023887193516681067
+        },
+        {
+          "target_event_id": 137716,
+          "crossing": 0.02589500243110316,
+          "outside_control": 0.002683042681642941,
+          "inside_control": 0.00809698472065585,
+          "crossing_excess": 0.01779801771044731
+        },
+        {
+          "target_event_id": 139720,
+          "crossing": 0.07763524187935723,
+          "outside_control": 0.0008790493011474609,
+          "inside_control": 0.00413076745139228,
+          "crossing_excess": 0.07350447442796496
+        },
+        {
+          "target_event_id": 140634,
+          "crossing": 0.12702687220139938,
+          "outside_control": 0.0032449906522577458,
+          "inside_control": 0.002858535809950395,
+          "crossing_excess": 0.12378188154914163
+        },
+        {
+          "target_event_id": 138103,
+          "crossing": 0.013157844543457031,
+          "outside_control": 0.003082767128944397,
+          "inside_control": 0.0059610456228256226,
+          "crossing_excess": 0.007196798920631409
+        },
+        {
+          "target_event_id": 138821,
+          "crossing": 0.03969063758850098,
+          "outside_control": 0.002453184127807617,
+          "inside_control": 0.007150173187255859,
+          "crossing_excess": 0.03254046440124512
+        },
+        {
+          "target_event_id": 152242,
+          "crossing": 0.026844816823159496,
+          "outside_control": 0.0002068396537534652,
+          "inside_control": 0.0007009736953243132,
+          "crossing_excess": 0.026143843127835183
+        },
+        {
+          "target_event_id": 139289,
+          "crossing": 0.04641871703298468,
+          "outside_control": 0.002541943600303248,
+          "inside_control": 0.0016874514128032484,
+          "crossing_excess": 0.04387677343268143
+        },
+        {
+          "target_event_id": 151045,
+          "crossing": 0.0816705652645656,
+          "outside_control": 0.0033987207072121756,
+          "inside_control": 0.01010584831237793,
+          "crossing_excess": 0.07156471695218768
+        },
+        {
+          "target_event_id": 141574,
+          "crossing": 0.03822270900011063,
+          "outside_control": 0.004716382026672363,
+          "inside_control": 0.0018114545941352845,
+          "crossing_excess": 0.033506326973438263
+        },
+        {
+          "target_event_id": 142119,
+          "crossing": 0.06403335571289062,
+          "outside_control": 0.0006024932861328125,
+          "inside_control": 0.0012533760070800781,
+          "crossing_excess": 0.06277997970581055
+        },
+        {
+          "target_event_id": 153926,
+          "crossing": 0.035729540718926325,
+          "outside_control": 0.006343351470099555,
+          "inside_control": 0.004270593325297038,
+          "crossing_excess": 0.029386189248826772
+        },
+        {
+          "target_event_id": 143535,
+          "crossing": 0.023163119951883953,
+          "outside_control": 0.0018089082505967882,
+          "inside_control": 0.003392073843214247,
+          "crossing_excess": 0.019771046108669706
+        },
+        {
+          "target_event_id": 141859,
+          "crossing": 0.02082379964681772,
+          "outside_control": 0.0032941286380474386,
+          "inside_control": 0.0045850276947021484,
+          "crossing_excess": 0.016238771952115573
+        },
+        {
+          "target_event_id": 152000,
+          "crossing": 0.030140286997744913,
+          "outside_control": 0.007123696176629318,
+          "inside_control": 0.0036881095484683386,
+          "crossing_excess": 0.023016590821115596
+        },
+        {
+          "target_event_id": 145526,
+          "crossing": 0.039675258821056734,
+          "outside_control": 0.006313308592765562,
+          "inside_control": 0.011915337654852098,
+          "crossing_excess": 0.027759921166204637
+        },
+        {
+          "target_event_id": 151848,
+          "crossing": 0.026549489874588817,
+          "outside_control": 0.0,
+          "inside_control": 0.0018382574382581208,
+          "crossing_excess": 0.024711232436330697
+        },
+        {
+          "target_event_id": 154045,
+          "crossing": 0.046634463702931124,
+          "outside_control": 0.0008492504849153407,
+          "inside_control": 0.008201010086957146,
+          "crossing_excess": 0.03843345361597398
+        },
+        {
+          "target_event_id": 145391,
+          "crossing": 0.039191753775985154,
+          "outside_control": 0.0,
+          "inside_control": 0.007094714376661513,
+          "crossing_excess": 0.03209703939932364
+        },
+        {
+          "target_event_id": 136879,
+          "crossing": 0.1405089383846835,
+          "outside_control": 0.008908180421904513,
+          "inside_control": 0.02850901453118575,
+          "crossing_excess": 0.11199992385349776
+        },
+        {
+          "target_event_id": 134544,
+          "crossing": 0.0648654434701492,
+          "outside_control": 0.00038647446139105436,
+          "inside_control": 0.006582547878396922,
+          "crossing_excess": 0.05828289559175229
+        },
+        {
+          "target_event_id": 146010,
+          "crossing": 0.15665731646797873,
+          "outside_control": 0.0,
+          "inside_control": 0.014893835241144354,
+          "crossing_excess": 0.14176348122683438
+        },
+        {
+          "target_event_id": 141379,
+          "crossing": 0.059405144500105006,
+          "outside_control": 0.0,
+          "inside_control": 0.008856171055843956,
+          "crossing_excess": 0.05054897344426105
+        },
+        {
+          "target_event_id": 150920,
+          "crossing": 0.02501740200178964,
+          "outside_control": 0.0,
+          "inside_control": 0.002568585532052176,
+          "crossing_excess": 0.022448816469737464
+        },
+        {
+          "target_event_id": 154993,
+          "crossing": 0.02879553371005588,
+          "outside_control": 0.0,
+          "inside_control": 0.008925225999620225,
+          "crossing_excess": 0.019870307710435655
+        },
+        {
+          "target_event_id": 151861,
+          "crossing": 0.058109509317498455,
+          "outside_control": 0.003035444962350946,
+          "inside_control": 0.0026689077678479648,
+          "crossing_excess": 0.05507406435514751
+        },
+        {
+          "target_event_id": 143374,
+          "crossing": 0.019082433233658474,
+          "outside_control": 0.005091667175292969,
+          "inside_control": 0.0027820070584615073,
+          "crossing_excess": 0.013990766058365505
+        },
+        {
+          "target_event_id": 149769,
+          "crossing": 0.02455669322184154,
+          "outside_control": 0.0006148857729775565,
+          "inside_control": 0.00654880383184978,
+          "crossing_excess": 0.01800788938999176
+        },
+        {
+          "target_event_id": 134905,
+          "crossing": 0.0494709736002343,
+          "outside_control": 0.0,
+          "inside_control": 0.0028832310012408663,
+          "crossing_excess": 0.04658774259899343
+        },
+        {
+          "target_event_id": 148426,
+          "crossing": 0.03821594516436259,
+          "outside_control": 0.0,
+          "inside_control": 0.0034782464305559793,
+          "crossing_excess": 0.03473769873380661
+        },
+        {
+          "target_event_id": 145718,
+          "crossing": 0.047186346990721564,
+          "outside_control": 0.0,
+          "inside_control": 0.0017471803086144583,
+          "crossing_excess": 0.0454391666821071
+        },
+        {
+          "target_event_id": 152158,
+          "crossing": 0.011459516902123728,
+          "outside_control": 7.913477959171419e-05,
+          "inside_control": 0.0012793771682247039,
+          "crossing_excess": 0.010180139733899024
+        },
+        {
+          "target_event_id": 150741,
+          "crossing": 0.08659098588902017,
+          "outside_control": 0.005898719248564347,
+          "inside_control": 0.007050203240436056,
+          "crossing_excess": 0.07954078264858412
+        },
+        {
+          "target_event_id": 153355,
+          "crossing": 0.02017941739824083,
+          "outside_control": 0.0007319251696268717,
+          "inside_control": 0.0018557906150817871,
+          "crossing_excess": 0.018323626783159044
+        },
+        {
+          "target_event_id": 148195,
+          "crossing": 0.03594228390016054,
+          "outside_control": 0.0,
+          "inside_control": 0.0011361241340637207,
+          "crossing_excess": 0.03480615976609682
+        },
+        {
+          "target_event_id": 154295,
+          "crossing": 0.008139021694660187,
+          "outside_control": 0.0005583763122558594,
+          "inside_control": 0.0013409331440925598,
+          "crossing_excess": 0.006798088550567627
+        },
+        {
+          "target_event_id": 152454,
+          "crossing": 0.05040334049483825,
+          "outside_control": 0.0,
+          "inside_control": 0.002151102726829463,
+          "crossing_excess": 0.048252237768008785
+        },
+        {
+          "target_event_id": 155060,
+          "crossing": 0.050798725868974416,
+          "outside_control": 0.0005791165999003819,
+          "inside_control": 0.0016126717839922225,
+          "crossing_excess": 0.049186054084982195
+        },
+        {
+          "target_event_id": 150016,
+          "crossing": 0.05760654040745326,
+          "outside_control": 0.0011243411472865513,
+          "inside_control": 0.0033682005746023995,
+          "crossing_excess": 0.05423833983285086
+        },
+        {
+          "target_event_id": 141355,
+          "crossing": 0.031513961376967256,
+          "outside_control": 0.00033456970144201206,
+          "inside_control": 0.001977384090423584,
+          "crossing_excess": 0.029536577286543672
+        },
+        {
+          "target_event_id": 152001,
+          "crossing": 0.19711172580718994,
+          "outside_control": 0.001543879508972168,
+          "inside_control": 0.010647408167521159,
+          "crossing_excess": 0.18646431763966878
+        },
+        {
+          "target_event_id": 155866,
+          "crossing": 0.023239634931087494,
+          "outside_control": 0.0,
+          "inside_control": 0.010396858056386312,
+          "crossing_excess": 0.012842776874701181
+        },
+        {
+          "target_event_id": 135420,
+          "crossing": 0.06251239776611328,
+          "outside_control": 0.010774983300103081,
+          "inside_control": 0.006271216604444716,
+          "crossing_excess": 0.0517374144660102
+        },
+        {
+          "target_event_id": 151718,
+          "crossing": 0.08276140689849854,
+          "outside_control": 0.0,
+          "inside_control": 0.0026102352142333986,
+          "crossing_excess": 0.08015117168426514
+        },
+        {
+          "target_event_id": 152527,
+          "crossing": 0.04473963260650635,
+          "outside_control": 0.001184983253479004,
+          "inside_control": 0.0015749597549438476,
+          "crossing_excess": 0.0431646728515625
+        },
+        {
+          "target_event_id": 153549,
+          "crossing": 0.018798439126265675,
+          "outside_control": 0.0,
+          "inside_control": 0.0010275401567157946,
+          "crossing_excess": 0.01777089896954988
+        },
+        {
+          "target_event_id": 148409,
+          "crossing": 0.047576193280261136,
+          "outside_control": 0.001831137286177997,
+          "inside_control": 0.010677008022522104,
+          "crossing_excess": 0.03689918525773903
+        },
+        {
+          "target_event_id": 136063,
+          "crossing": 0.24055779576301575,
+          "outside_control": 0.01105697751045227,
+          "inside_control": 0.007679355144500732,
+          "crossing_excess": 0.2295008182525635
+        },
+        {
+          "target_event_id": 145725,
+          "crossing": 0.07953804969787598,
+          "outside_control": 0.003473348617553711,
+          "inside_control": 0.004697647094726563,
+          "crossing_excess": 0.07484040260314942
+        },
+        {
+          "target_event_id": 137102,
+          "crossing": 0.054368287324905396,
+          "outside_control": 0.004092012132917132,
+          "inside_control": 0.005513553108487811,
+          "crossing_excess": 0.04885473421641758
+        },
+        {
+          "target_event_id": 139768,
+          "crossing": 0.01972013452778692,
+          "outside_control": 3.3098718394403875e-05,
+          "inside_control": 0.00042738603508990746,
+          "crossing_excess": 0.01929274849269701
+        },
+        {
+          "target_event_id": 152025,
+          "crossing": 0.04779874361478365,
+          "outside_control": 0.004162806731003981,
+          "inside_control": 0.0068268959338848405,
+          "crossing_excess": 0.040971847680898815
+        },
+        {
+          "target_event_id": 143664,
+          "crossing": 0.02325067848994814,
+          "outside_control": 0.0007696316160004714,
+          "inside_control": 0.0008773310431118669,
+          "crossing_excess": 0.022373347446836275
+        },
+        {
+          "target_event_id": 138810,
+          "crossing": 0.005121754563373068,
+          "outside_control": 0.0004935368247654127,
+          "inside_control": 0.0007846148117728856,
+          "crossing_excess": 0.0043371397516001825
+        },
+        {
+          "target_event_id": 136925,
+          "crossing": 0.04355139202541775,
+          "outside_control": 0.0026742352379692923,
+          "inside_control": 0.0033458868662516275,
+          "crossing_excess": 0.04020550515916613
+        },
+        {
+          "target_event_id": 151548,
+          "crossing": 0.015814959716338377,
+          "outside_control": 0.0014962657139851497,
+          "inside_control": 0.002933465517484225,
+          "crossing_excess": 0.012881494198854152
+        },
+        {
+          "target_event_id": 153509,
+          "crossing": 0.028297576411017055,
+          "outside_control": 0.0008543257055611446,
+          "inside_control": 0.002587063559170427,
+          "crossing_excess": 0.02571051285184663
+        },
+        {
+          "target_event_id": 152147,
+          "crossing": 0.02518581089220549,
+          "outside_control": 0.0,
+          "inside_control": 0.005019037347090871,
+          "crossing_excess": 0.02016677354511462
+        },
+        {
+          "target_event_id": 134710,
+          "crossing": 0.04570020238558451,
+          "outside_control": 0.0003105269538031684,
+          "inside_control": 0.0037636160850524902,
+          "crossing_excess": 0.04193658630053202
+        },
+        {
+          "target_event_id": 134290,
+          "crossing": 0.02018329832288954,
+          "outside_control": 0.004059341218736436,
+          "inside_control": 0.005532953474256728,
+          "crossing_excess": 0.014650344848632812
+        },
+        {
+          "target_event_id": 137387,
+          "crossing": 0.02440704107284546,
+          "outside_control": 0.0007234454154968262,
+          "inside_control": 0.0024586915969848633,
+          "crossing_excess": 0.021948349475860596
+        },
+        {
+          "target_event_id": 141659,
+          "crossing": 0.02888192070855035,
+          "outside_control": 0.0012376970714992946,
+          "inside_control": 0.0073719024658203125,
+          "crossing_excess": 0.021510018242730036
+        },
+        {
+          "target_event_id": 153237,
+          "crossing": 0.013267974058787027,
+          "outside_control": 0.0005163947741190592,
+          "inside_control": 0.001228981547885471,
+          "crossing_excess": 0.012038992510901556
+        },
+        {
+          "target_event_id": 145753,
+          "crossing": 0.13739914290214839,
+          "outside_control": 0.008505259689531829,
+          "inside_control": 0.022251847151078676,
+          "crossing_excess": 0.11514729575106972
+        },
+        {
+          "target_event_id": 138651,
+          "crossing": 0.02339896932244301,
+          "outside_control": 0.004554711282253265,
+          "inside_control": 0.005170175805687904,
+          "crossing_excess": 0.018228793516755104
+        },
+        {
+          "target_event_id": 155765,
+          "crossing": 0.06887359829509959,
+          "outside_control": 0.002668117775636561,
+          "inside_control": 0.011899113655090332,
+          "crossing_excess": 0.05697448464000926
+        },
+        {
+          "target_event_id": 151077,
+          "crossing": 0.016792796906970796,
+          "outside_control": 0.0017864590599423363,
+          "inside_control": 0.005898611886160714,
+          "crossing_excess": 0.010894185020810082
+        },
+        {
+          "target_event_id": 135964,
+          "crossing": 0.07996608529772077,
+          "outside_control": 0.00823056697845459,
+          "inside_control": 0.007144485201154437,
+          "crossing_excess": 0.07173551831926618
+        },
+        {
+          "target_event_id": 154160,
+          "crossing": 0.10029228404164314,
+          "outside_control": 0.0025124124118259977,
+          "inside_control": 0.00994315663618701,
+          "crossing_excess": 0.09034912740545613
+        },
+        {
+          "target_event_id": 139356,
+          "crossing": 0.0675522457394335,
+          "outside_control": 0.0,
+          "inside_control": 0.004280274526940452,
+          "crossing_excess": 0.06327197121249305
+        },
+        {
+          "target_event_id": 141842,
+          "crossing": 0.13466189021155947,
+          "outside_control": 0.004631820179167248,
+          "inside_control": 0.016483162130628313,
+          "crossing_excess": 0.11817872808093116
+        }
+      ],
+      "predicted_flip_diagnostics": [
+        {
+          "target_event_id": 144307,
+          "event_id": 137880,
+          "category": "success",
+          "predicted_original": -0.01720407509128563,
+          "actual_original": -0.01767110824584961,
+          "predicted_rebound": 0.016876493289601058,
+          "actual_rebound": 0.018439292907714844
+        },
+        {
+          "target_event_id": 152975,
+          "event_id": 149674,
+          "category": "success",
+          "predicted_original": 0.06363902986049652,
+          "actual_original": 0.057604312896728516,
+          "predicted_rebound": -0.07178183645009995,
+          "actual_rebound": -0.018661916255950928
+        },
+        {
+          "target_event_id": 145572,
+          "event_id": 139558,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.09923196525778621,
+          "actual_original": 0.12672710418701172,
+          "predicted_rebound": -0.09375931287650019,
+          "actual_rebound": 0.030458927154541016
+        },
+        {
+          "target_event_id": 144811,
+          "event_id": 139253,
+          "category": "success",
+          "predicted_original": 0.06065226811915636,
+          "actual_original": 0.036142587661743164,
+          "predicted_rebound": -0.017716458067297935,
+          "actual_rebound": -0.03411412239074707
+        },
+        {
+          "target_event_id": 135984,
+          "event_id": 131213,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.011989762191660702,
+          "actual_original": 0.07551610469818115,
+          "predicted_rebound": -0.06068089173641056,
+          "actual_rebound": 0.031120657920837402
+        },
+        {
+          "target_event_id": 136377,
+          "event_id": 131091,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.058804333209991455,
+          "actual_original": -0.07562988996505737,
+          "predicted_rebound": 0.05181443691253662,
+          "actual_rebound": -0.06604182720184326
+        },
+        {
+          "target_event_id": 134001,
+          "event_id": 133970,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.02641618624329567,
+          "actual_original": 0.06700325012207031,
+          "predicted_rebound": 0.08281587343662977,
+          "actual_rebound": 0.060411930084228516
+        },
+        {
+          "target_event_id": 142530,
+          "event_id": 121192,
+          "category": "rebound_below_tolerance",
+          "predicted_original": 0.09201678587123752,
+          "actual_original": 0.10905420780181885,
+          "predicted_rebound": -0.018626517194206826,
+          "actual_rebound": -0.005695462226867676
+        },
+        {
+          "target_event_id": 151278,
+          "event_id": 149135,
+          "category": "rebound_below_tolerance",
+          "predicted_original": 0.02177523891441524,
+          "actual_original": 0.03416109085083008,
+          "predicted_rebound": -0.01654742832761258,
+          "actual_rebound": 0.009439945220947266
+        },
+        {
+          "target_event_id": 147644,
+          "event_id": 134080,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.047988009348046035,
+          "actual_original": 0.0010873079299926758,
+          "predicted_rebound": 0.02249856136040762,
+          "actual_rebound": 0.08803737163543701
+        },
+        {
+          "target_event_id": 150682,
+          "event_id": 130602,
+          "category": "success",
+          "predicted_original": -0.038001544540748,
+          "actual_original": -0.03836178779602051,
+          "predicted_rebound": 0.022198614198714495,
+          "actual_rebound": 0.023108720779418945
+        },
+        {
+          "target_event_id": 146074,
+          "event_id": 135317,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.017139174044132233,
+          "actual_original": 0.005404233932495117,
+          "predicted_rebound": -0.01046332718397025,
+          "actual_rebound": 0.002912282943725586
+        },
+        {
+          "target_event_id": 146592,
+          "event_id": 146164,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.03741997393080965,
+          "actual_original": 0.009424209594726562,
+          "predicted_rebound": 0.020443726738449186,
+          "actual_rebound": 0.027617931365966797
+        },
+        {
+          "target_event_id": 138181,
+          "event_id": 138174,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.012274697422981262,
+          "actual_original": 0.12549972534179688,
+          "predicted_rebound": -0.01080004870891571,
+          "actual_rebound": 0.1349925994873047
+        },
+        {
+          "target_event_id": 157200,
+          "event_id": 153308,
+          "category": "original_wrong_sign",
+          "predicted_original": 0.012497989220719319,
+          "actual_original": -0.019676566123962402,
+          "predicted_rebound": -0.027223480661632493,
+          "actual_rebound": -0.013889193534851074
+        },
+        {
+          "target_event_id": 140638,
+          "event_id": 101594,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.061282724142074585,
+          "actual_original": -0.26003265380859375,
+          "predicted_rebound": 0.11589275300502777,
+          "actual_rebound": -0.34861087799072266
+        },
+        {
+          "target_event_id": 138585,
+          "event_id": 138572,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.08523047342896461,
+          "actual_original": -0.044161081314086914,
+          "predicted_rebound": 0.05259716883301735,
+          "actual_rebound": -0.04547691345214844
+        },
+        {
+          "target_event_id": 137716,
+          "event_id": 127094,
+          "category": "success",
+          "predicted_original": -0.14727810164913535,
+          "actual_original": -0.28976917266845703,
+          "predicted_rebound": 0.04697828565258533,
+          "actual_rebound": 0.04242774844169617
+        },
+        {
+          "target_event_id": 139720,
+          "event_id": 139700,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.05449970066547394,
+          "actual_original": -0.006945133209228516,
+          "predicted_rebound": 0.05659307539463043,
+          "actual_rebound": -0.0019402503967285156
+        },
+        {
+          "target_event_id": 151045,
+          "event_id": 31913,
+          "category": "success",
+          "predicted_original": 0.03174116834998131,
+          "actual_original": 0.027318716049194336,
+          "predicted_rebound": -0.050836408510804176,
+          "actual_rebound": -0.03116774559020996
+        },
+        {
+          "target_event_id": 142119,
+          "event_id": 132644,
+          "category": "success",
+          "predicted_original": -0.10641451482661068,
+          "actual_original": -0.012568473815917969,
+          "predicted_rebound": 0.05517853097990155,
+          "actual_rebound": 0.08968687057495117
+        },
+        {
+          "target_event_id": 143535,
+          "event_id": 136933,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.05357754114083946,
+          "actual_original": 0.019214630126953125,
+          "predicted_rebound": -0.03261083737015724,
+          "actual_rebound": 0.02388763427734375
+        },
+        {
+          "target_event_id": 154045,
+          "event_id": 142764,
+          "category": "rebound_below_tolerance",
+          "predicted_original": -0.025753896188689396,
+          "actual_original": -0.04789900779724121,
+          "predicted_rebound": 0.013924821192631498,
+          "actual_rebound": 0.00986337661743164
+        },
+        {
+          "target_event_id": 145391,
+          "event_id": 141421,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.19660291215404868,
+          "actual_original": 0.11564695835113525,
+          "predicted_rebound": -0.031945996917784214,
+          "actual_rebound": 0.08529436588287354
+        },
+        {
+          "target_event_id": 136879,
+          "event_id": 122958,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.08089280681451783,
+          "actual_original": -0.13592922687530518,
+          "predicted_rebound": 0.0543888810207136,
+          "actual_rebound": -0.03654015064239502
+        },
+        {
+          "target_event_id": 134544,
+          "event_id": 130968,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.5716638565063477,
+          "actual_original": -0.10523426532745361,
+          "predicted_rebound": 0.37697702646255493,
+          "actual_rebound": -0.012608051300048828
+        },
+        {
+          "target_event_id": 141379,
+          "event_id": 136968,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.010016277432441711,
+          "actual_original": 0.09101259708404541,
+          "predicted_rebound": -0.020713940262794495,
+          "actual_rebound": 0.07537257671356201
+        },
+        {
+          "target_event_id": 150920,
+          "event_id": 148984,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.012164510786533356,
+          "actual_original": -0.0026793479919433594,
+          "predicted_rebound": 0.013589567504823208,
+          "actual_rebound": -0.00434112548828125
+        },
+        {
+          "target_event_id": 149769,
+          "event_id": 134659,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.015676289913244545,
+          "actual_original": 0.03711593151092529,
+          "predicted_rebound": 0.04050625374657102,
+          "actual_rebound": 0.03974330425262451
+        },
+        {
+          "target_event_id": 152158,
+          "event_id": 148653,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.035180509090423584,
+          "actual_original": -0.009142875671386719,
+          "predicted_rebound": 0.0709991306066513,
+          "actual_rebound": -0.018013834953308105
+        },
+        {
+          "target_event_id": 150741,
+          "event_id": 126885,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.022237207449506968,
+          "actual_original": -0.06423091888427734,
+          "predicted_rebound": 0.02659061225131154,
+          "actual_rebound": -0.018204927444458008
+        },
+        {
+          "target_event_id": 148195,
+          "event_id": 148191,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.01582515239715576,
+          "actual_original": 0.11838136613368988,
+          "predicted_rebound": -0.1470271646976471,
+          "actual_rebound": 0.06957759708166122
+        },
+        {
+          "target_event_id": 141355,
+          "event_id": 135474,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.014268457889556885,
+          "actual_original": 0.004849791526794434,
+          "predicted_rebound": -0.04607822000980377,
+          "actual_rebound": -0.007752895355224609
+        },
+        {
+          "target_event_id": 155866,
+          "event_id": 154599,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.032078709453344345,
+          "actual_original": -0.005710721015930176,
+          "predicted_rebound": -0.018844835460186005,
+          "actual_rebound": 0.00990113615989685
+        },
+        {
+          "target_event_id": 148409,
+          "event_id": 129440,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.019139706855639815,
+          "actual_original": 0.008841723203659058,
+          "predicted_rebound": -0.030512827914208174,
+          "actual_rebound": -0.0056945085525512695
+        },
+        {
+          "target_event_id": 139768,
+          "event_id": 15535,
+          "category": "success",
+          "predicted_original": -0.03864668868482113,
+          "actual_original": -0.04827570915222168,
+          "predicted_rebound": 0.020233426243066788,
+          "actual_rebound": 0.01789712905883789
+        },
+        {
+          "target_event_id": 153509,
+          "event_id": 124164,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.014102240791544318,
+          "actual_original": -0.004416823387145996,
+          "predicted_rebound": -0.01624501752667129,
+          "actual_rebound": -0.03228580951690674
+        },
+        {
+          "target_event_id": 134710,
+          "event_id": 104920,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.019592416938394308,
+          "actual_original": 0.022501885890960693,
+          "predicted_rebound": 0.021205648314207792,
+          "actual_rebound": 0.026564180850982666
+        },
+        {
+          "target_event_id": 141659,
+          "event_id": 141597,
+          "category": "rebound_below_tolerance",
+          "predicted_original": -0.05160263236030005,
+          "actual_original": -0.028666973114013672,
+          "predicted_rebound": 0.015060866222484037,
+          "actual_rebound": -0.004619121551513672
+        },
+        {
+          "target_event_id": 145753,
+          "event_id": 145477,
+          "category": "success",
+          "predicted_original": -0.014844114353763871,
+          "actual_original": -0.014539241790771484,
+          "predicted_rebound": 0.028951396423508413,
+          "actual_rebound": 0.0393524169921875
+        },
+        {
+          "target_event_id": 155765,
+          "event_id": 155309,
+          "category": "original_wrong_sign",
+          "predicted_original": 0.04679152474272996,
+          "actual_original": -0.1017751693725586,
+          "predicted_rebound": -0.054566310020163655,
+          "actual_rebound": -0.09579753875732422
+        },
+        {
+          "target_event_id": 139356,
+          "event_id": 24574,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.020693610480520874,
+          "actual_original": 0.0536608025431633,
+          "predicted_rebound": 0.015881995612289757,
+          "actual_rebound": 0.04440813511610031
+        },
+        {
+          "target_event_id": 141842,
+          "event_id": 135289,
+          "category": "success",
+          "predicted_original": -0.020381522830575705,
+          "actual_original": -0.021231770515441895,
+          "predicted_rebound": 0.026553513947874308,
+          "actual_rebound": 0.026272237300872803
+        }
+      ],
+      "flip_categories": {
+        "success": 10,
+        "original_below_tolerance": 10,
+        "rebound_below_tolerance": 4,
+        "original_wrong_sign": 6,
+        "rebound_wrong_sign": 13
+      },
+      "summaries": {
+        "crossing": {
+          "median": 0.039682948204778856,
+          "median_case_bootstrap_95_interval": [
+            0.03232845987277057,
+            0.046802532011853124
+          ],
+          "positive_count": 100,
+          "case_count": 100
+        },
+        "outside_control": {
+          "median": 0.0011546622003827775,
+          "median_case_bootstrap_95_interval": [
+            0.0007465385157486488,
+            0.002453184127807617
+          ],
+          "positive_count": 78,
+          "case_count": 100
+        },
+        "inside_control": {
+          "median": 0.004360140137721561,
+          "median_case_bootstrap_95_interval": [
+            0.003392073843214247,
+            0.005534726061991283
+          ],
+          "positive_count": 100,
+          "case_count": 100
+        },
+        "crossing_excess": {
+          "median": 0.03412201285362244,
+          "median_case_bootstrap_95_interval": [
+            0.027759921166204637,
+            0.04193658630053202
+          ],
+          "positive_count": 100,
+          "case_count": 100
+        }
+      }
+    },
+    "reddit": {
+      "predictions_sha256": "0c065aaaaea29792cb3e443eecff9ec6bf468f1f787f8af87fa3458c3bbb8e81",
+      "outcomes_sha256": "c0f0e3f435ba688fe4e98008d72a07290b064f5c629dd636c9d53c9255a512e0",
+      "cases": [
+        {
+          "target_event_id": 657500,
+          "crossing": 0.12086376587026998,
+          "outside_control": 0.0,
+          "inside_control": 0.008486910478064888,
+          "crossing_excess": 0.11237685539220509
+        },
+        {
+          "target_event_id": 606969,
+          "crossing": 0.0651070707374149,
+          "outside_control": 0.0025314225090874564,
+          "inside_control": 0.001921362347073025,
+          "crossing_excess": 0.06257564822832744
+        },
+        {
+          "target_event_id": 587493,
+          "crossing": 0.012847800003854852,
+          "outside_control": 0.0,
+          "inside_control": 0.0009853463423879522,
+          "crossing_excess": 0.011862453661466899
+        },
+        {
+          "target_event_id": 587530,
+          "crossing": 0.024481095765766344,
+          "outside_control": 0.0,
+          "inside_control": 0.00335005709999486,
+          "crossing_excess": 0.021131038665771484
+        },
+        {
+          "target_event_id": 594820,
+          "crossing": 0.027741717706833566,
+          "outside_control": 0.0,
+          "inside_control": 0.005014268681406975,
+          "crossing_excess": 0.02272744902542659
+        },
+        {
+          "target_event_id": 668798,
+          "crossing": 0.023328626857084388,
+          "outside_control": 0.002252494587617762,
+          "inside_control": 0.004971967023961684,
+          "crossing_excess": 0.018356659833122704
+        },
+        {
+          "target_event_id": 653261,
+          "crossing": 0.03650022830281939,
+          "outside_control": 0.0,
+          "inside_control": 0.0014127109731946672,
+          "crossing_excess": 0.03508751732962472
+        },
+        {
+          "target_event_id": 607666,
+          "crossing": 0.04043580356397127,
+          "outside_control": 0.0,
+          "inside_control": 0.009028434753417969,
+          "crossing_excess": 0.0314073688105533
+        },
+        {
+          "target_event_id": 667085,
+          "crossing": 0.03379473421308729,
+          "outside_control": 0.000488387213812934,
+          "inside_control": 0.002410504553053114,
+          "crossing_excess": 0.03138422966003418
+        },
+        {
+          "target_event_id": 593372,
+          "crossing": 0.03579661250114441,
+          "outside_control": 0.00038666074926202947,
+          "inside_control": 0.012246765873648903,
+          "crossing_excess": 0.023549846627495506
+        },
+        {
+          "target_event_id": 584548,
+          "crossing": 0.03430198800974879,
+          "outside_control": 0.0,
+          "inside_control": 0.002934735396812702,
+          "crossing_excess": 0.03136725261293609
+        },
+        {
+          "target_event_id": 604827,
+          "crossing": 0.01879627022304033,
+          "outside_control": 0.0,
+          "inside_control": 0.0026409814232274107,
+          "crossing_excess": 0.016155288799812918
+        },
+        {
+          "target_event_id": 661377,
+          "crossing": 0.014389121854627455,
+          "outside_control": 0.001634067780262715,
+          "inside_control": 0.0029438427976659826,
+          "crossing_excess": 0.011445279056961473
+        },
+        {
+          "target_event_id": 581656,
+          "crossing": 0.01860108971595764,
+          "outside_control": 0.0,
+          "inside_control": 0.011636084318161011,
+          "crossing_excess": 0.0069650053977966305
+        },
+        {
+          "target_event_id": 652303,
+          "crossing": 0.03292103111743927,
+          "outside_control": 0.0,
+          "inside_control": 0.0031419605016708373,
+          "crossing_excess": 0.029779070615768434
+        },
+        {
+          "target_event_id": 592465,
+          "crossing": 0.017915183305740358,
+          "outside_control": 0.0012676388025283814,
+          "inside_control": 0.00309789776802063,
+          "crossing_excess": 0.014817285537719728
+        },
+        {
+          "target_event_id": 627612,
+          "crossing": 0.04613722454417835,
+          "outside_control": 0.0,
+          "inside_control": 0.002817370674826882,
+          "crossing_excess": 0.04331985386935147
+        },
+        {
+          "target_event_id": 642971,
+          "crossing": 0.04748617443773481,
+          "outside_control": 0.0020786159568362767,
+          "inside_control": 0.003976731664604611,
+          "crossing_excess": 0.0435094427731302
+        },
+        {
+          "target_event_id": 648204,
+          "crossing": 0.05210121472676595,
+          "outside_control": 0.005211141374376085,
+          "inside_control": 0.006317783285070349,
+          "crossing_excess": 0.0457834314416956
+        },
+        {
+          "target_event_id": 586888,
+          "crossing": 0.0798180291527196,
+          "outside_control": 0.0,
+          "inside_control": 0.006403119940506785,
+          "crossing_excess": 0.07341490921221282
+        },
+        {
+          "target_event_id": 590300,
+          "crossing": 0.025054981834010073,
+          "outside_control": 0.0,
+          "inside_control": 0.0032799432152195982,
+          "crossing_excess": 0.021775038618790474
+        },
+        {
+          "target_event_id": 575819,
+          "crossing": 0.038154802432185726,
+          "outside_control": 0.0,
+          "inside_control": 0.004873485941635935,
+          "crossing_excess": 0.033281316490549794
+        },
+        {
+          "target_event_id": 607395,
+          "crossing": 0.02241135270972001,
+          "outside_control": 0.0,
+          "inside_control": 0.005760525402269866,
+          "crossing_excess": 0.016650827307450145
+        },
+        {
+          "target_event_id": 573441,
+          "crossing": 0.023350132139105546,
+          "outside_control": 0.0,
+          "inside_control": 0.0008116897783781353,
+          "crossing_excess": 0.022538442360727412
+        },
+        {
+          "target_event_id": 577970,
+          "crossing": 0.01856317018207751,
+          "outside_control": 0.0,
+          "inside_control": 0.002205716936211837,
+          "crossing_excess": 0.016357453245865673
+        },
+        {
+          "target_event_id": 581425,
+          "crossing": 0.024825348273703928,
+          "outside_control": 0.0,
+          "inside_control": 0.0010364918332350882,
+          "crossing_excess": 0.02378885644046884
+        },
+        {
+          "target_event_id": 579827,
+          "crossing": 0.02384951114654541,
+          "outside_control": 0.0024623632431030273,
+          "inside_control": 0.0052858432133992515,
+          "crossing_excess": 0.01856366793314616
+        },
+        {
+          "target_event_id": 602586,
+          "crossing": 0.046130053974964,
+          "outside_control": 0.0,
+          "inside_control": 0.0022975071160881606,
+          "crossing_excess": 0.043832546858875845
+        },
+        {
+          "target_event_id": 579505,
+          "crossing": 0.04542074078007748,
+          "outside_control": 0.0,
+          "inside_control": 0.0013010250894646895,
+          "crossing_excess": 0.04411971569061279
+        },
+        {
+          "target_event_id": 605848,
+          "crossing": 0.025053418551882107,
+          "outside_control": 0.0,
+          "inside_control": 0.002026499559481939,
+          "crossing_excess": 0.02302691899240017
+        },
+        {
+          "target_event_id": 608329,
+          "crossing": 0.008037504789076354,
+          "outside_control": 0.0,
+          "inside_control": 0.0004680078280599494,
+          "crossing_excess": 0.007569496961016405
+        },
+        {
+          "target_event_id": 633021,
+          "crossing": 0.05649541810154915,
+          "outside_control": 0.002366414666175842,
+          "inside_control": 0.007607291042804718,
+          "crossing_excess": 0.04888812705874443
+        },
+        {
+          "target_event_id": 661699,
+          "crossing": 0.10631729727206023,
+          "outside_control": 0.000881573428278384,
+          "inside_control": 0.011703905851944633,
+          "crossing_excess": 0.0946133914201156
+        },
+        {
+          "target_event_id": 573601,
+          "crossing": 0.021831444331577847,
+          "outside_control": 0.0009363265264601935,
+          "inside_control": 0.0023612862541562037,
+          "crossing_excess": 0.019470158077421643
+        },
+        {
+          "target_event_id": 576702,
+          "crossing": 0.021174041848433644,
+          "outside_control": 0.0,
+          "inside_control": 0.0012817006362111944,
+          "crossing_excess": 0.01989234121222245
+        },
+        {
+          "target_event_id": 603263,
+          "crossing": 0.024586934792368037,
+          "outside_control": 0.0,
+          "inside_control": 0.0020712990509836296,
+          "crossing_excess": 0.022515635741384408
+        },
+        {
+          "target_event_id": 587437,
+          "crossing": 0.04338760997938073,
+          "outside_control": 0.0017616748809814453,
+          "inside_control": 0.0049601845119310465,
+          "crossing_excess": 0.038427425467449684
+        },
+        {
+          "target_event_id": 664997,
+          "crossing": 0.06618095437685649,
+          "outside_control": 0.0017221147815386455,
+          "inside_control": 0.01010883061422242,
+          "crossing_excess": 0.05607212376263407
+        },
+        {
+          "target_event_id": 594813,
+          "crossing": 0.03608576456705729,
+          "outside_control": 0.0011064608891805012,
+          "inside_control": 0.013492425282796225,
+          "crossing_excess": 0.022593339284261063
+        },
+        {
+          "target_event_id": 600638,
+          "crossing": 0.025206741533781354,
+          "outside_control": 0.0,
+          "inside_control": 0.004304644308592144,
+          "crossing_excess": 0.02090209722518921
+        },
+        {
+          "target_event_id": 615651,
+          "crossing": 0.0419080201536417,
+          "outside_control": 0.0,
+          "inside_control": 0.010021838545799255,
+          "crossing_excess": 0.03188618160784244
+        },
+        {
+          "target_event_id": 646339,
+          "crossing": 0.05155313642401444,
+          "outside_control": 0.0,
+          "inside_control": 0.0021577383342542148,
+          "crossing_excess": 0.04939539808976023
+        },
+        {
+          "target_event_id": 580247,
+          "crossing": 0.07136712576213636,
+          "outside_control": 0.0,
+          "inside_control": 0.0021714536767256888,
+          "crossing_excess": 0.06919567208541066
+        },
+        {
+          "target_event_id": 660540,
+          "crossing": 0.07582304212782118,
+          "outside_control": 0.0005700455771552192,
+          "inside_control": 0.006543583340115017,
+          "crossing_excess": 0.06927945878770617
+        },
+        {
+          "target_event_id": 633449,
+          "crossing": 0.05671089260201705,
+          "outside_control": 0.0,
+          "inside_control": 0.0047773514923296475,
+          "crossing_excess": 0.051933541109687405
+        },
+        {
+          "target_event_id": 665413,
+          "crossing": 0.017611704374614515,
+          "outside_control": 0.0,
+          "inside_control": 0.0017132884577700967,
+          "crossing_excess": 0.01589841591684442
+        },
+        {
+          "target_event_id": 630093,
+          "crossing": 0.044370826921964944,
+          "outside_control": 0.0,
+          "inside_control": 0.002551430150082237,
+          "crossing_excess": 0.041819396771882705
+        },
+        {
+          "target_event_id": 577612,
+          "crossing": 0.030119444194592927,
+          "outside_control": 0.0,
+          "inside_control": 0.001051388288799085,
+          "crossing_excess": 0.02906805590579384
+        },
+        {
+          "target_event_id": 663784,
+          "crossing": 0.06776635897786994,
+          "outside_control": 0.0,
+          "inside_control": 0.006977853022123638,
+          "crossing_excess": 0.0607885059557463
+        },
+        {
+          "target_event_id": 590428,
+          "crossing": 0.06601879331800672,
+          "outside_control": 0.0026223217999493636,
+          "inside_control": 0.01017959029586227,
+          "crossing_excess": 0.05583920302214446
+        },
+        {
+          "target_event_id": 646638,
+          "crossing": 0.04378770137655324,
+          "outside_control": 0.00057252522172599,
+          "inside_control": 0.0040978028856474774,
+          "crossing_excess": 0.03968989849090576
+        },
+        {
+          "target_event_id": 655588,
+          "crossing": 0.04595176187845377,
+          "outside_control": 0.0014737586562450116,
+          "inside_control": 0.0027363056746812966,
+          "crossing_excess": 0.04321545620377247
+        },
+        {
+          "target_event_id": 649725,
+          "crossing": 0.03101042764527457,
+          "outside_control": 0.00079384446144104,
+          "inside_control": 0.002811883177076067,
+          "crossing_excess": 0.028198544468198503
+        },
+        {
+          "target_event_id": 617524,
+          "crossing": 0.05602283854233591,
+          "outside_control": 0.0,
+          "inside_control": 0.006242557575828151,
+          "crossing_excess": 0.04978028096650776
+        },
+        {
+          "target_event_id": 623927,
+          "crossing": 0.0392277542501688,
+          "outside_control": 0.0,
+          "inside_control": 0.002318428084254265,
+          "crossing_excess": 0.03690932616591453
+        },
+        {
+          "target_event_id": 611519,
+          "crossing": 0.019144177436828613,
+          "outside_control": 0.0002972761789957682,
+          "inside_control": 0.0035186529159545897,
+          "crossing_excess": 0.015625524520874023
+        },
+        {
+          "target_event_id": 645518,
+          "crossing": 0.04043058915571733,
+          "outside_control": 0.0018206076188520951,
+          "inside_control": 0.0029908165787205553,
+          "crossing_excess": 0.03743977257699677
+        },
+        {
+          "target_event_id": 609339,
+          "crossing": 0.04679492704178158,
+          "outside_control": 0.0,
+          "inside_control": 0.004788489718186228,
+          "crossing_excess": 0.04200643732359535
+        },
+        {
+          "target_event_id": 602937,
+          "crossing": 0.06777819991111755,
+          "outside_control": 0.0023792899317211574,
+          "inside_control": 0.007533404976129532,
+          "crossing_excess": 0.06024479493498802
+        },
+        {
+          "target_event_id": 642227,
+          "crossing": 0.020456393559773762,
+          "outside_control": 0.0,
+          "inside_control": 0.001577456792195638,
+          "crossing_excess": 0.018878936767578125
+        },
+        {
+          "target_event_id": 623090,
+          "crossing": 0.07570989926656087,
+          "outside_control": 0.008004983266194662,
+          "inside_control": 0.012357870737711588,
+          "crossing_excess": 0.06335202852884927
+        },
+        {
+          "target_event_id": 598431,
+          "crossing": 0.03868894456397919,
+          "outside_control": 0.0012350146259580339,
+          "inside_control": 0.005094664437430245,
+          "crossing_excess": 0.03359428012654895
+        },
+        {
+          "target_event_id": 613437,
+          "crossing": 0.03719479697091239,
+          "outside_control": 0.0,
+          "inside_control": 0.0024786080632890973,
+          "crossing_excess": 0.03471618890762329
+        },
+        {
+          "target_event_id": 645298,
+          "crossing": 0.03737748688773105,
+          "outside_control": 0.0,
+          "inside_control": 0.006434655111086996,
+          "crossing_excess": 0.030942831776644055
+        },
+        {
+          "target_event_id": 571646,
+          "crossing": 0.057990180121527776,
+          "outside_control": 0.0004840691884358724,
+          "inside_control": 0.008368942472669814,
+          "crossing_excess": 0.049621237648857966
+        },
+        {
+          "target_event_id": 600886,
+          "crossing": 0.04903230341998013,
+          "outside_control": 0.0024727203629233622,
+          "inside_control": 0.009636179967360064,
+          "crossing_excess": 0.03939612345262007
+        },
+        {
+          "target_event_id": 630586,
+          "crossing": 0.039549478462764194,
+          "outside_control": 0.0018797516822814941,
+          "inside_control": 0.006838483469826835,
+          "crossing_excess": 0.03271099499293736
+        },
+        {
+          "target_event_id": 618192,
+          "crossing": 0.03939186609708346,
+          "outside_control": 1.2095157916729267e-05,
+          "inside_control": 0.008993717340322642,
+          "crossing_excess": 0.030398148756760814
+        },
+        {
+          "target_event_id": 583491,
+          "crossing": 0.04500646810782583,
+          "outside_control": 0.0,
+          "inside_control": 0.005977216519807514,
+          "crossing_excess": 0.039029251588018316
+        },
+        {
+          "target_event_id": 585245,
+          "crossing": 0.027309522424873552,
+          "outside_control": 0.0,
+          "inside_control": 0.0024053360286511874,
+          "crossing_excess": 0.024904186396222366
+        },
+        {
+          "target_event_id": 584816,
+          "crossing": 0.006679268110366095,
+          "outside_control": 0.0014772869291759673,
+          "inside_control": 0.0016636334004856291,
+          "crossing_excess": 0.005015634709880466
+        },
+        {
+          "target_event_id": 580398,
+          "crossing": 0.02687496691942215,
+          "outside_control": 0.0,
+          "inside_control": 0.0021466732025146483,
+          "crossing_excess": 0.0247282937169075
+        },
+        {
+          "target_event_id": 656744,
+          "crossing": 0.04076253043280707,
+          "outside_control": 0.00411702968456127,
+          "inside_control": 0.006943711528071651,
+          "crossing_excess": 0.033818818904735426
+        },
+        {
+          "target_event_id": 647205,
+          "crossing": 0.035826641321182254,
+          "outside_control": 0.0,
+          "inside_control": 0.004756921529769897,
+          "crossing_excess": 0.031069719791412355
+        },
+        {
+          "target_event_id": 571656,
+          "crossing": 0.07263946533203125,
+          "outside_control": 0.0,
+          "inside_control": 0.003999434019389905,
+          "crossing_excess": 0.06864003131264135
+        },
+        {
+          "target_event_id": 618308,
+          "crossing": 0.06513041506210963,
+          "outside_control": 0.00015840927759806314,
+          "inside_control": 0.001967734760708279,
+          "crossing_excess": 0.06316268030140136
+        },
+        {
+          "target_event_id": 583711,
+          "crossing": 0.06781923743309798,
+          "outside_control": 0.0,
+          "inside_control": 0.009205201157817134,
+          "crossing_excess": 0.05861403627528085
+        },
+        {
+          "target_event_id": 601295,
+          "crossing": 0.04913120089392913,
+          "outside_control": 0.0,
+          "inside_control": 0.004690105977811311,
+          "crossing_excess": 0.04444109491611782
+        },
+        {
+          "target_event_id": 599295,
+          "crossing": 0.0629786871097706,
+          "outside_control": 0.0017483013647573967,
+          "inside_control": 0.011618631857412832,
+          "crossing_excess": 0.05136005525235777
+        },
+        {
+          "target_event_id": 661689,
+          "crossing": 0.04872076134932669,
+          "outside_control": 0.0,
+          "inside_control": 0.0006581105683979235,
+          "crossing_excess": 0.048062650780928765
+        },
+        {
+          "target_event_id": 590977,
+          "crossing": 0.03905295001135932,
+          "outside_control": 0.0010857449637518988,
+          "inside_control": 0.003362291389041477,
+          "crossing_excess": 0.03569065862231784
+        },
+        {
+          "target_event_id": 637562,
+          "crossing": 0.027433812618255615,
+          "outside_control": 0.0,
+          "inside_control": 0.003719047496193334,
+          "crossing_excess": 0.023714765122062283
+        },
+        {
+          "target_event_id": 619622,
+          "crossing": 0.03035977753725919,
+          "outside_control": 0.0013292594389481978,
+          "inside_control": 0.0057928128675981,
+          "crossing_excess": 0.02456696466966109
+        },
+        {
+          "target_event_id": 572470,
+          "crossing": 0.0363916250375601,
+          "outside_control": 0.0036875101236196663,
+          "inside_control": 0.0048772921928992635,
+          "crossing_excess": 0.03151433284466083
+        },
+        {
+          "target_event_id": 582841,
+          "crossing": 0.06870677596644352,
+          "outside_control": 0.0,
+          "inside_control": 0.004101188559281199,
+          "crossing_excess": 0.06460558740716232
+        },
+        {
+          "target_event_id": 614145,
+          "crossing": 0.01244203890523603,
+          "outside_control": 0.0002928904948696013,
+          "inside_control": 0.002592866459200459,
+          "crossing_excess": 0.00984917244603557
+        },
+        {
+          "target_event_id": 621658,
+          "crossing": 0.027863378524780272,
+          "outside_control": 0.0,
+          "inside_control": 0.0030777740478515627,
+          "crossing_excess": 0.02478560447692871
+        },
+        {
+          "target_event_id": 650031,
+          "crossing": 0.05254852320802839,
+          "outside_control": 0.0,
+          "inside_control": 0.0046228707620972085,
+          "crossing_excess": 0.04792565244593119
+        },
+        {
+          "target_event_id": 629041,
+          "crossing": 0.03637250264485677,
+          "outside_control": 0.0,
+          "inside_control": 0.0015557607014973958,
+          "crossing_excess": 0.034816741943359375
+        },
+        {
+          "target_event_id": 631539,
+          "crossing": 0.07169826328754425,
+          "outside_control": 0.002133876085281372,
+          "inside_control": 0.011476047337055206,
+          "crossing_excess": 0.060222215950489044
+        },
+        {
+          "target_event_id": 600208,
+          "crossing": 0.05637900696860419,
+          "outside_control": 0.00013561381234063042,
+          "inside_control": 0.0016330546802944606,
+          "crossing_excess": 0.05474595228830973
+        },
+        {
+          "target_event_id": 660739,
+          "crossing": 0.08369473395524202,
+          "outside_control": 0.0,
+          "inside_control": 0.005666770316936352,
+          "crossing_excess": 0.07802796363830566
+        },
+        {
+          "target_event_id": 622631,
+          "crossing": 0.04695940017700195,
+          "outside_control": 0.0,
+          "inside_control": 0.008096465938969663,
+          "crossing_excess": 0.03886293423803229
+        },
+        {
+          "target_event_id": 646386,
+          "crossing": 0.05017135684427462,
+          "outside_control": 0.0,
+          "inside_control": 0.003848088415045487,
+          "crossing_excess": 0.04632326842922914
+        },
+        {
+          "target_event_id": 595009,
+          "crossing": 0.05390769677857558,
+          "outside_control": 0.0013342425227165222,
+          "inside_control": 0.00893059621254603,
+          "crossing_excess": 0.04497710056602955
+        },
+        {
+          "target_event_id": 641798,
+          "crossing": 0.021296522447041104,
+          "outside_control": 0.0,
+          "inside_control": 0.0017102233001164027,
+          "crossing_excess": 0.0195862991469247
+        },
+        {
+          "target_event_id": 648140,
+          "crossing": 0.0323324753687932,
+          "outside_control": 0.0011748625681950496,
+          "inside_control": 0.006274874393756573,
+          "crossing_excess": 0.026057600975036625
+        },
+        {
+          "target_event_id": 594626,
+          "crossing": 0.028045992851257324,
+          "outside_control": 0.00048390388488769534,
+          "inside_control": 0.005532984733581543,
+          "crossing_excess": 0.02251300811767578
+        },
+        {
+          "target_event_id": 663632,
+          "crossing": 0.028794445881718082,
+          "outside_control": 0.0,
+          "inside_control": 0.002811980874914872,
+          "crossing_excess": 0.02598246500680321
+        },
+        {
+          "target_event_id": 659368,
+          "crossing": 0.05486329112734113,
+          "outside_control": 0.004990432943616595,
+          "inside_control": 0.005451577050345284,
+          "crossing_excess": 0.04941171407699585
+        }
+      ],
+      "predicted_flip_diagnostics": [
+        {
+          "target_event_id": 653261,
+          "event_id": 650017,
+          "category": "original_wrong_sign",
+          "predicted_original": 0.010905537754297256,
+          "actual_original": -0.04033768177032471,
+          "predicted_rebound": -0.09690162166953087,
+          "actual_rebound": -0.0520634651184082
+        },
+        {
+          "target_event_id": 607666,
+          "event_id": 604437,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.018765181303024292,
+          "actual_original": -0.007544755935668945,
+          "predicted_rebound": 0.033956438302993774,
+          "actual_rebound": -0.027747392654418945
+        },
+        {
+          "target_event_id": 667085,
+          "event_id": 666989,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.14307129383087158,
+          "actual_original": 0.10542500019073486,
+          "predicted_rebound": 0.14145517349243164,
+          "actual_rebound": 0.10824024677276611
+        },
+        {
+          "target_event_id": 593372,
+          "event_id": 592027,
+          "category": "original_wrong_sign",
+          "predicted_original": 0.015049086883664131,
+          "actual_original": -0.024108171463012695,
+          "predicted_rebound": -0.015689773485064507,
+          "actual_rebound": -0.04071307182312012
+        },
+        {
+          "target_event_id": 652303,
+          "event_id": 629631,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.016438908874988556,
+          "actual_original": -0.0032666921615600586,
+          "predicted_rebound": 0.027508415281772614,
+          "actual_rebound": 0.029575109481811523
+        },
+        {
+          "target_event_id": 592465,
+          "event_id": 583868,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.039628537371754646,
+          "actual_original": -0.0654151439666748,
+          "predicted_rebound": 0.019594168290495872,
+          "actual_rebound": -0.07000303268432617
+        },
+        {
+          "target_event_id": 627612,
+          "event_id": 619017,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.04224653169512749,
+          "actual_original": 0.04547858238220215,
+          "predicted_rebound": 0.04966713860630989,
+          "actual_rebound": 0.0474400520324707
+        },
+        {
+          "target_event_id": 648204,
+          "event_id": 609649,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.034134071320295334,
+          "actual_original": -0.009577512741088867,
+          "predicted_rebound": 0.07361429883167148,
+          "actual_rebound": 0.10941457748413086
+        },
+        {
+          "target_event_id": 607395,
+          "event_id": 598843,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.022048885002732277,
+          "actual_original": 0.011357545852661133,
+          "predicted_rebound": 0.06930657476186752,
+          "actual_rebound": 0.08552932739257812
+        },
+        {
+          "target_event_id": 579827,
+          "event_id": 577875,
+          "category": "success",
+          "predicted_original": -0.031527751591056585,
+          "actual_original": -0.02927398681640625,
+          "predicted_rebound": 0.035690529737621546,
+          "actual_rebound": 0.04776716232299805
+        },
+        {
+          "target_event_id": 633021,
+          "event_id": 562234,
+          "category": "success",
+          "predicted_original": 0.023574668797664344,
+          "actual_original": 0.033258236944675446,
+          "predicted_rebound": -0.0282311181363184,
+          "actual_rebound": -0.023395825177431107
+        },
+        {
+          "target_event_id": 661699,
+          "event_id": 641382,
+          "category": "rebound_below_tolerance",
+          "predicted_original": 0.02800480357836932,
+          "actual_original": 0.022475719451904297,
+          "predicted_rebound": -0.03546587855089456,
+          "actual_rebound": -0.008539438247680664
+        },
+        {
+          "target_event_id": 576702,
+          "event_id": 546056,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.02986692078411579,
+          "actual_original": 0.09273290634155273,
+          "predicted_rebound": -0.010207897052168846,
+          "actual_rebound": 0.10174179077148438
+        },
+        {
+          "target_event_id": 587437,
+          "event_id": 564331,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.018974399659782648,
+          "actual_original": 0.07814383506774902,
+          "predicted_rebound": -0.02297573210671544,
+          "actual_rebound": 0.1328136920928955
+        },
+        {
+          "target_event_id": 594813,
+          "event_id": 573481,
+          "category": "original_below_tolerance",
+          "predicted_original": -0.05664268316468224,
+          "actual_original": -0.0013170242309570312,
+          "predicted_rebound": 0.04281398095190525,
+          "actual_rebound": 0.00133514404296875
+        },
+        {
+          "target_event_id": 663784,
+          "event_id": 663751,
+          "category": "success",
+          "predicted_original": 0.04300135374069214,
+          "actual_original": 0.019436955451965332,
+          "predicted_rebound": -0.017149537801742554,
+          "actual_rebound": -0.03301513195037842
+        },
+        {
+          "target_event_id": 590428,
+          "event_id": 590309,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.055621713399887085,
+          "actual_original": 0.05039691925048828,
+          "predicted_rebound": -0.06279760599136353,
+          "actual_rebound": 0.038869380950927734
+        },
+        {
+          "target_event_id": 646638,
+          "event_id": 635419,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.025848129764199257,
+          "actual_original": -0.06675958633422852,
+          "predicted_rebound": 0.013990014791488647,
+          "actual_rebound": -0.05694782733917236
+        },
+        {
+          "target_event_id": 655588,
+          "event_id": 489955,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.01646374724805355,
+          "actual_original": -0.0007829368114471436,
+          "predicted_rebound": -0.06943617295473814,
+          "actual_rebound": -0.08358308672904968
+        },
+        {
+          "target_event_id": 645518,
+          "event_id": 606459,
+          "category": "success",
+          "predicted_original": 0.036834230966633186,
+          "actual_original": 0.042659640312194824,
+          "predicted_rebound": -0.027978804660961032,
+          "actual_rebound": -0.010776638984680176
+        },
+        {
+          "target_event_id": 609339,
+          "event_id": 605118,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.15283440852363128,
+          "actual_original": 0.01546817272901535,
+          "predicted_rebound": -0.024922933473135345,
+          "actual_rebound": 0.011775970458984375
+        },
+        {
+          "target_event_id": 642227,
+          "event_id": 642084,
+          "category": "original_below_tolerance",
+          "predicted_original": 0.030750930309295654,
+          "actual_original": -0.0035657882690429688,
+          "predicted_rebound": -0.029663845896720886,
+          "actual_rebound": 0.006172657012939453
+        },
+        {
+          "target_event_id": 623090,
+          "event_id": 621691,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.04475819469371345,
+          "actual_original": -0.11348533630371094,
+          "predicted_rebound": 0.07751461066072807,
+          "actual_rebound": -0.09734296798706055
+        },
+        {
+          "target_event_id": 571646,
+          "event_id": 559112,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.02217715120059438,
+          "actual_original": -0.043168067932128906,
+          "predicted_rebound": 0.018997205916093662,
+          "actual_rebound": -0.052538394927978516
+        },
+        {
+          "target_event_id": 630586,
+          "event_id": 630111,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.03251606225967407,
+          "actual_original": 0.020096778869628906,
+          "predicted_rebound": 0.03490296006202698,
+          "actual_rebound": 0.04122495651245117
+        },
+        {
+          "target_event_id": 585245,
+          "event_id": 584784,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.01710948348045349,
+          "actual_original": 0.031911663711071014,
+          "predicted_rebound": -0.014550983905792236,
+          "actual_rebound": 0.02381255477666855
+        },
+        {
+          "target_event_id": 580398,
+          "event_id": 564369,
+          "category": "success",
+          "predicted_original": 0.02351331152021885,
+          "actual_original": 0.019224710762500763,
+          "predicted_rebound": -0.023868752643465996,
+          "actual_rebound": -0.011848866939544678
+        },
+        {
+          "target_event_id": 656744,
+          "event_id": 654133,
+          "category": "success",
+          "predicted_original": -0.021418333519250154,
+          "actual_original": -0.02701282501220703,
+          "predicted_rebound": 0.03202109644189477,
+          "actual_rebound": 0.017444849014282227
+        },
+        {
+          "target_event_id": 647205,
+          "event_id": 610905,
+          "category": "rebound_below_tolerance",
+          "predicted_original": -0.03143204748630524,
+          "actual_original": -0.01546180248260498,
+          "predicted_rebound": 0.013926476240158081,
+          "actual_rebound": -0.0054361820220947266
+        },
+        {
+          "target_event_id": 571656,
+          "event_id": 536509,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.014063037931919098,
+          "actual_original": -0.03095865249633789,
+          "predicted_rebound": 0.012202814221382141,
+          "actual_rebound": -0.015025854110717773
+        },
+        {
+          "target_event_id": 599295,
+          "event_id": 586037,
+          "category": "success",
+          "predicted_original": -0.02587821613997221,
+          "actual_original": -0.020945191383361816,
+          "predicted_rebound": 0.02310927608050406,
+          "actual_rebound": 0.030350804328918457
+        },
+        {
+          "target_event_id": 619622,
+          "event_id": 615179,
+          "category": "success",
+          "predicted_original": 0.061454992566723377,
+          "actual_original": 0.051197052001953125,
+          "predicted_rebound": -0.07185516675235704,
+          "actual_rebound": -0.0805516242980957
+        },
+        {
+          "target_event_id": 572470,
+          "event_id": 561215,
+          "category": "original_wrong_sign",
+          "predicted_original": -0.012690826551988721,
+          "actual_original": 0.2383561134338379,
+          "predicted_rebound": 0.04046347667463124,
+          "actual_rebound": 0.24869346618652344
+        },
+        {
+          "target_event_id": 621658,
+          "event_id": 621474,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.025037961546331644,
+          "actual_original": -0.018723011016845703,
+          "predicted_rebound": 0.03911940392572433,
+          "actual_rebound": -0.013354301452636719
+        },
+        {
+          "target_event_id": 650031,
+          "event_id": 642128,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.013731814920902252,
+          "actual_original": -0.05286251753568649,
+          "predicted_rebound": 0.011862561106681824,
+          "actual_rebound": -0.0400797575712204
+        },
+        {
+          "target_event_id": 629041,
+          "event_id": 547530,
+          "category": "original_wrong_sign",
+          "predicted_original": 0.024045975878834724,
+          "actual_original": -0.0621342658996582,
+          "predicted_rebound": -0.02652379870414734,
+          "actual_rebound": -0.05731821060180664
+        },
+        {
+          "target_event_id": 660739,
+          "event_id": 649347,
+          "category": "rebound_wrong_sign",
+          "predicted_original": 0.07238815736491233,
+          "actual_original": 0.05355191230773926,
+          "predicted_rebound": -0.03556948050390929,
+          "actual_rebound": 0.04275774955749512
+        },
+        {
+          "target_event_id": 595009,
+          "event_id": 578164,
+          "category": "success",
+          "predicted_original": -0.10713556554401293,
+          "actual_original": -0.09376680850982666,
+          "predicted_rebound": 0.09906323387986049,
+          "actual_rebound": 0.09083127975463867
+        },
+        {
+          "target_event_id": 648140,
+          "event_id": 641926,
+          "category": "original_wrong_sign",
+          "predicted_original": 0.017748447135090828,
+          "actual_original": -0.023790359497070312,
+          "predicted_rebound": -0.022085090167820454,
+          "actual_rebound": -0.03061532974243164
+        },
+        {
+          "target_event_id": 594626,
+          "event_id": 513299,
+          "category": "success",
+          "predicted_original": 0.013049055240117013,
+          "actual_original": 0.012300252914428711,
+          "predicted_rebound": -0.018544809543527663,
+          "actual_rebound": -0.015121221542358398
+        },
+        {
+          "target_event_id": 663632,
+          "event_id": 660067,
+          "category": "rebound_wrong_sign",
+          "predicted_original": -0.03525818884372711,
+          "actual_original": -0.03726503252983093,
+          "predicted_rebound": 0.02784942090511322,
+          "actual_rebound": -0.015193089842796326
+        },
+        {
+          "target_event_id": 659368,
+          "event_id": 651602,
+          "category": "rebound_below_tolerance",
+          "predicted_original": 0.04612170404288918,
+          "actual_original": 0.011493682861328125,
+          "predicted_rebound": -0.015779882320202887,
+          "actual_rebound": -0.003070831298828125
+        }
+      ],
+      "flip_categories": {
+        "success": 10,
+        "original_below_tolerance": 6,
+        "rebound_below_tolerance": 3,
+        "original_wrong_sign": 9,
+        "rebound_wrong_sign": 14
+      },
+      "summaries": {
+        "crossing": {
+          "median": 0.039140352130764056,
+          "median_case_bootstrap_95_interval": [
+            0.035826641321182254,
+            0.044370826921964944
+          ],
+          "positive_count": 100,
+          "case_count": 100
+        },
+        "outside_control": {
+          "median": 0.0,
+          "median_case_bootstrap_95_interval": [
+            0.0,
+            0.00015840927759806314
+          ],
+          "positive_count": 43,
+          "case_count": 100
+        },
+        "inside_control": {
+          "median": 0.004048618452518691,
+          "median_case_bootstrap_95_interval": [
+            0.0030878359079360962,
+            0.004918738352415155
+          ],
+          "positive_count": 100,
+          "case_count": 100
+        },
+        "crossing_excess": {
+          "median": 0.033706549515642184,
+          "median_case_bootstrap_95_interval": [
+            0.030733934274086584,
+            0.03912952884532618
+          ],
+          "positive_count": 100,
+          "case_count": 100
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "branch": "exp/qiea-mechanism-combination-v1",
+  "jobs": {
+    "26561": "development ten seen targets, three candidate/control variants",
+    "26562": "validation ten disjoint targets, then native QIEA and GreeDy",
+    "26563": "independent fresh-model replay and paired analysis, afterok 26561 and 26562"
+  },
+  "script": "explore_outputs/tgnn_sota_comparison/combination_v1/run.sh",
+  "script_sha256": "6cb0b66fc99c33b8be333308c4cdb9ed8fbd40bb1300e48aa796dc5476bf193c",
+  "unit_tests": "4 passed: pair escape, swap escape, additive optimum, deterministic score cap",
+  "native_joint_search_queries": 0,
+  "new_training": false,
+  "status": "COMPLETE",
+  "audit_status": "PASS",
+  "fresh_replays": 100,
+  "candidate_gates": {
+    "search_gain_mean_positive": true,
+    "mechanism_gain_mean_positive": true,
+    "both_bootstrap_lower_bounds_positive": false
+  }
+}

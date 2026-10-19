@@ -1,0 +1,5034 @@
+{
+  "datasets": {
+    "wikipedia": {
+      "development": {
+        "old": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 535,
+                "qualified_queries": 93,
+                "defined_eligible_events": 1826,
+                "affine_positive_events": 535,
+                "retained_positive_events": 535,
+                "oriented_retained_events": 535,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.29391530575760216,
+                  "bootstrap_95_interval": [
+                    0.26138328515748915,
+                    0.32740330310801036
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6301378241517349,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 495,
+                "qualified_queries": 86,
+                "defined_eligible_events": 1826,
+                "affine_positive_events": 535,
+                "retained_positive_events": 356,
+                "oriented_retained_events": 356,
+                "created_events": 139,
+                "opposed_but_unqualified_positive_events": 21,
+                "rate": {
+                  "mean": 0.2635828748222985,
+                  "bootstrap_95_interval": [
+                    0.22976033656674297,
+                    0.2988279965270144
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.6014755853465531,
+                  "bootstrap_95_interval": [
+                    0.5393076457592587,
+                    0.6621613392581134
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.6014755853465531,
+                  "bootstrap_95_interval": [
+                    0.5393076457592587,
+                    0.6621613392581134
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6463094850191624,
+                  "bootstrap_95_interval": [
+                    0.5847015708306031,
+                    0.7042892098940485
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.6014755853465531,
+                  "bootstrap_95_interval": [
+                    0.5393076457592587,
+                    0.6621613392581134
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2400383889290446,
+                  "bootstrap_95_interval": [
+                    -0.28564021697738873,
+                    -0.19497947353072745
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.151105711287156,
+                  "bootstrap_95_interval": [
+                    1.084692440398629,
+                    1.2204646798097598
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.0029929043795607,
+                "normalized_cancellation_readout_median": 0.434247756096853,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 240,
+                "qualified_queries": 86,
+                "defined_eligible_events": 1826,
+                "affine_positive_events": 535,
+                "retained_positive_events": 130,
+                "oriented_retained_events": 130,
+                "created_events": 110,
+                "opposed_but_unqualified_positive_events": 13,
+                "rate": {
+                  "mean": 0.13432487948087454,
+                  "bootstrap_95_interval": [
+                    0.11474580261874734,
+                    0.1546917816141293
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.3004899819415948,
+                  "bootstrap_95_interval": [
+                    0.24288734935912357,
+                    0.362233863060476
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.3004899819415948,
+                  "bootstrap_95_interval": [
+                    0.24288734935912357,
+                    0.362233863060476
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.34117098552582426,
+                  "bootstrap_95_interval": [
+                    0.27927391530214113,
+                    0.40782880799009835
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.3004899819415948,
+                  "bootstrap_95_interval": [
+                    0.24288734935912357,
+                    0.362233863060476
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.45117233989449457,
+                  "bootstrap_95_interval": [
+                    -0.48984149871752924,
+                    -0.4107189087612814
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6151148213030377,
+                  "bootstrap_95_interval": [
+                    1.4620048887962374,
+                    1.781120877943709
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.141298852978182,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1826,
+                "affine_positive_events": 535,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.6221168666141011,
+                  "bootstrap_95_interval": [
+                    -0.6480080899244488,
+                    -0.5959392492703062
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.8231176364583737,
+                  "bootstrap_95_interval": [
+                    1.6651395103391018,
+                    1.996758478034048
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.3611564739235418,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "old",
+            "physical_eligible_events": 1826,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.3009856034049582,
+              "bootstrap_95_interval": [
+                0.18975164247341667,
+                0.40738935795387393
+              ],
+              "context_count": 93
+            },
+            "maximum_errors": {
+              "focal_invariance": 1.058811975950018e-15,
+              "householder_equivalence": 1.8050144712233873e-13,
+              "native_clamps": 2.5634095184301486e-06,
+              "native_injected_norm": 1.3919905558608373e-08,
+              "norm_preservation": 5.102598114298881e-16,
+              "prior_affine": 2.7857918330018855e-06,
+              "sum_interaction": 1.7763568394002505e-15,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 533,
+                "qualified_queries": 93,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 533,
+                "retained_positive_events": 533,
+                "oriented_retained_events": 533,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.3058025789300212,
+                  "bootstrap_95_interval": [
+                    0.27217225724760885,
+                    0.3398353770936376
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6300893344391997,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 462,
+                "qualified_queries": 86,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 533,
+                "retained_positive_events": 320,
+                "oriented_retained_events": 308,
+                "created_events": 142,
+                "opposed_but_unqualified_positive_events": 39,
+                "rate": {
+                  "mean": 0.25210091842782967,
+                  "bootstrap_95_interval": [
+                    0.21867972496963123,
+                    0.28584303520402704
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.5100460023847121,
+                  "bootstrap_95_interval": [
+                    0.44699217784903267,
+                    0.5706424993017736
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.4943372636921024,
+                  "bootstrap_95_interval": [
+                    0.43145378889330505,
+                    0.5548156406019309
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.5757172337817499,
+                  "bootstrap_95_interval": [
+                    0.5103593561456464,
+                    0.6372577788101981
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5100460023847121,
+                  "bootstrap_95_interval": [
+                    0.44699217784903267,
+                    0.5706424993017736
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2856378832685416,
+                  "bootstrap_95_interval": [
+                    -0.33868892738554096,
+                    -0.23542777814021618
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.1274910522399213,
+                  "bootstrap_95_interval": [
+                    1.0556397589737774,
+                    1.2021004263115012
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 0.9684251727012102,
+                "normalized_cancellation_readout_median": 0.3834306764958105,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 242,
+                "qualified_queries": 89,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 533,
+                "retained_positive_events": 116,
+                "oriented_retained_events": 86,
+                "created_events": 126,
+                "opposed_but_unqualified_positive_events": 19,
+                "rate": {
+                  "mean": 0.1566308708383293,
+                  "bootstrap_95_interval": [
+                    0.13469688088669152,
+                    0.17981103618042477
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.2724334208205176,
+                  "bootstrap_95_interval": [
+                    0.21593918178595595,
+                    0.3330808274759887
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.21975793024180118,
+                  "bootstrap_95_interval": [
+                    0.16125486147663567,
+                    0.28333091042768455
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.3198014948014948,
+                  "bootstrap_95_interval": [
+                    0.26079930150494673,
+                    0.382450823519372
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.2724334208205176,
+                  "bootstrap_95_interval": [
+                    0.21593918178595595,
+                    0.3330808274759887
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.46474612882627503,
+                  "bootstrap_95_interval": [
+                    -0.5072590885671153,
+                    -0.41937900908039655
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6929633774358217,
+                  "bootstrap_95_interval": [
+                    1.5318371640790134,
+                    1.8675999995750636
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.228114720492816,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 533,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.6202885144203125,
+                  "bootstrap_95_interval": [
+                    -0.6460402613064968,
+                    -0.5944460584592726
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.820822136132533,
+                  "bootstrap_95_interval": [
+                    1.6293012837322156,
+                    2.0381864296505046
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.2598750164865884,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "old",
+            "physical_eligible_events": 1826,
+            "undefined_direction_events": 99,
+            "undefined_affine_positive_events": 2,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.27457933345030117,
+              "bootstrap_95_interval": [
+                0.1654442682466876,
+                0.37712910968959357
+              ],
+              "context_count": 93
+            },
+            "maximum_errors": {
+              "focal_invariance": 1.058811975950018e-15,
+              "householder_equivalence": 1.8050144712233873e-13,
+              "native_clamps": 2.5634095184301486e-06,
+              "native_injected_norm": 1.3919905558608373e-08,
+              "norm_preservation": 5.102598114298881e-16,
+              "prior_affine": 2.7857918330018855e-06,
+              "sum_interaction": 1.7763568394002505e-15,
+              "unmasked_identity": 0.0
+            }
+          }
+        },
+        "new": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 506,
+                "qualified_queries": 90,
+                "defined_eligible_events": 1801,
+                "affine_positive_events": 506,
+                "retained_positive_events": 506,
+                "oriented_retained_events": 506,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.2754580149669841,
+                  "bootstrap_95_interval": [
+                    0.24232642719361366,
+                    0.3093989297299304
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6137973985461358,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 497,
+                "qualified_queries": 86,
+                "defined_eligible_events": 1801,
+                "affine_positive_events": 506,
+                "retained_positive_events": 339,
+                "oriented_retained_events": 339,
+                "created_events": 158,
+                "opposed_but_unqualified_positive_events": 21,
+                "rate": {
+                  "mean": 0.27008939760042744,
+                  "bootstrap_95_interval": [
+                    0.2371704102377865,
+                    0.3030942957158182
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.6407894574561241,
+                  "bootstrap_95_interval": [
+                    0.5820763079513079,
+                    0.6991763722388722
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 0.6407894574561241,
+                  "bootstrap_95_interval": [
+                    0.5820763079513079,
+                    0.6991763722388722
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6775006166672833,
+                  "bootstrap_95_interval": [
+                    0.6188626026751026,
+                    0.7348564699189699
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.6407894574561241,
+                  "bootstrap_95_interval": [
+                    0.5820763079513079,
+                    0.6991763722388722
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.21250695216813772,
+                  "bootstrap_95_interval": [
+                    -0.26395589007373177,
+                    -0.16227193753906025
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.178899104167322,
+                  "bootstrap_95_interval": [
+                    1.0931647097213286,
+                    1.2796241512524058
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.0142686657481583,
+                "normalized_cancellation_readout_median": 0.43925956431118085,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 231,
+                "qualified_queries": 84,
+                "defined_eligible_events": 1801,
+                "affine_positive_events": 506,
+                "retained_positive_events": 105,
+                "oriented_retained_events": 105,
+                "created_events": 126,
+                "opposed_but_unqualified_positive_events": 10,
+                "rate": {
+                  "mean": 0.12856171134509256,
+                  "bootstrap_95_interval": [
+                    0.11007849643495708,
+                    0.14866695329673837
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.22849749016415682,
+                  "bootstrap_95_interval": [
+                    0.17835930504680503,
+                    0.283039945394112
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 0.22849749016415682,
+                  "bootstrap_95_interval": [
+                    0.17835930504680503,
+                    0.283039945394112
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.24350711017377688,
+                  "bootstrap_95_interval": [
+                    0.19198290752457417,
+                    0.2992252847461181
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.22849749016415682,
+                  "bootstrap_95_interval": [
+                    0.17835930504680503,
+                    0.283039945394112
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.49641163871350374,
+                  "bootstrap_95_interval": [
+                    -0.5374494976592202,
+                    -0.4546736678159497
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6915562821365977,
+                  "bootstrap_95_interval": [
+                    1.5117226453167698,
+                    1.8924542499872463
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.159433793877776,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1801,
+                "affine_positive_events": 506,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.6190807447398659,
+                  "bootstrap_95_interval": [
+                    -0.6467738378346192,
+                    -0.5912737801599718
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.874690965303937,
+                  "bootstrap_95_interval": [
+                    1.7156865252153568,
+                    2.048038481038427
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.447633952585953,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "new",
+            "physical_eligible_events": 1801,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.4122919672919672,
+              "bootstrap_95_interval": [
+                0.3246866181657848,
+                0.4985169491002824
+              ],
+              "context_count": 90
+            },
+            "maximum_errors": {
+              "focal_invariance": 1.058811975950018e-15,
+              "householder_equivalence": 1.8050144712233873e-13,
+              "native_clamps": 2.5634095184301486e-06,
+              "native_injected_norm": 1.3919905558608373e-08,
+              "norm_preservation": 5.102598114298881e-16,
+              "prior_affine": 2.7857918330018855e-06,
+              "sum_interaction": 1.7763568394002505e-15,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 501,
+                "qualified_queries": 90,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 501,
+                "retained_positive_events": 501,
+                "oriented_retained_events": 501,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.2825663450772935,
+                  "bootstrap_95_interval": [
+                    0.24851364961410452,
+                    0.3172986231811285
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6146063491439768,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 466,
+                "qualified_queries": 87,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 501,
+                "retained_positive_events": 306,
+                "oriented_retained_events": 298,
+                "created_events": 160,
+                "opposed_but_unqualified_positive_events": 41,
+                "rate": {
+                  "mean": 0.25557364664083726,
+                  "bootstrap_95_interval": [
+                    0.22231531828282872,
+                    0.2892297453047251
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.5567308617308616,
+                  "bootstrap_95_interval": [
+                    0.4947603946978947,
+                    0.6167711038961038
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 0.5440809499142832,
+                  "bootstrap_95_interval": [
+                    0.4825923721340388,
+                    0.6039947922447922
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6477541902541902,
+                  "bootstrap_95_interval": [
+                    0.5838248487623487,
+                    0.7074330368705368
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5567308617308616,
+                  "bootstrap_95_interval": [
+                    0.4947603946978947,
+                    0.6167711038961038
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2390154100119734,
+                  "bootstrap_95_interval": [
+                    -0.2878210026995058,
+                    -0.19300830784669018
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0880830799107044,
+                  "bootstrap_95_interval": [
+                    1.0119618868037206,
+                    1.176426318986979
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 0.9731326459260657,
+                "normalized_cancellation_readout_median": 0.3787447234642139,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 242,
+                "qualified_queries": 85,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 501,
+                "retained_positive_events": 107,
+                "oriented_retained_events": 78,
+                "created_events": 135,
+                "opposed_but_unqualified_positive_events": 17,
+                "rate": {
+                  "mean": 0.14691111068952412,
+                  "bootstrap_95_interval": [
+                    0.12654816380941816,
+                    0.16825664976991667
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.24386412969746302,
+                  "bootstrap_95_interval": [
+                    0.1913765856057523,
+                    0.29945198243114907
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 0.19401845068511736,
+                  "bootstrap_95_interval": [
+                    0.14152087572920907,
+                    0.25010317460317466
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.27908899742233073,
+                  "bootstrap_95_interval": [
+                    0.22509098154931487,
+                    0.335170524691358
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.24386412969746302,
+                  "bootstrap_95_interval": [
+                    0.1913765856057523,
+                    0.29945198243114907
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.4745870534822027,
+                  "bootstrap_95_interval": [
+                    -0.5189216840027558,
+                    -0.42740570707871695
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.8245228167009162,
+                  "bootstrap_95_interval": [
+                    1.604800189057347,
+                    2.073141578939542
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.259677184563153,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1727,
+                "affine_positive_events": 501,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 99
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 90
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.6203139692070324,
+                  "bootstrap_95_interval": [
+                    -0.6473364226477277,
+                    -0.5927820605818169
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.8085878821451578,
+                  "bootstrap_95_interval": [
+                    1.5801546392085404,
+                    2.0624540476989246
+                  ],
+                  "context_count": 90
+                },
+                "projection_budget_ratio_readout_median": 1.2813978959625545,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "new",
+            "physical_eligible_events": 1801,
+            "undefined_direction_events": 74,
+            "undefined_affine_positive_events": 5,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.3500624992291659,
+              "bootstrap_95_interval": [
+                0.24643137726471065,
+                0.44825198335614985
+              ],
+              "context_count": 90
+            },
+            "maximum_errors": {
+              "focal_invariance": 1.058811975950018e-15,
+              "householder_equivalence": 1.8050144712233873e-13,
+              "native_clamps": 2.5634095184301486e-06,
+              "native_injected_norm": 1.3919905558608373e-08,
+              "norm_preservation": 5.102598114298881e-16,
+              "prior_affine": 2.7857918330018855e-06,
+              "sum_interaction": 1.7763568394002505e-15,
+              "unmasked_identity": 0.0
+            }
+          }
+        }
+      },
+      "replication": {
+        "old": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 461,
+                "qualified_queries": 94,
+                "defined_eligible_events": 1815,
+                "affine_positive_events": 461,
+                "retained_positive_events": 461,
+                "oriented_retained_events": 461,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.24552285608147933,
+                  "bootstrap_95_interval": [
+                    0.2169098662311771,
+                    0.27579896301148565
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 94
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 94
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 94
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 94
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5826410252706968,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 455,
+                "qualified_queries": 91,
+                "defined_eligible_events": 1815,
+                "affine_positive_events": 461,
+                "retained_positive_events": 307,
+                "oriented_retained_events": 307,
+                "created_events": 148,
+                "opposed_but_unqualified_positive_events": 21,
+                "rate": {
+                  "mean": 0.246708933112907,
+                  "bootstrap_95_interval": [
+                    0.21407272213373868,
+                    0.2805822009283548
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.5892021394680969,
+                  "bootstrap_95_interval": [
+                    0.5185964102386974,
+                    0.6589982653280526
+                  ],
+                  "context_count": 94
+                },
+                "oriented_retention": {
+                  "mean": 0.5892021394680969,
+                  "bootstrap_95_interval": [
+                    0.5185964102386974,
+                    0.6589982653280526
+                  ],
+                  "context_count": 94
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6399112117197223,
+                  "bootstrap_95_interval": [
+                    0.5714360609839333,
+                    0.7065253983605045
+                  ],
+                  "context_count": 94
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5892021394680969,
+                  "bootstrap_95_interval": [
+                    0.5185964102386974,
+                    0.6589982653280526
+                  ],
+                  "context_count": 94
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2053327583353007,
+                  "bootstrap_95_interval": [
+                    -0.257140450861571,
+                    -0.1560753034387056
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.1892254538123037,
+                  "bootstrap_95_interval": [
+                    1.0818627382031607,
+                    1.306565856024212
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio_readout_median": 0.9979264647631849,
+                "normalized_cancellation_readout_median": 0.4382782271247848,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 213,
+                "qualified_queries": 86,
+                "defined_eligible_events": 1815,
+                "affine_positive_events": 461,
+                "retained_positive_events": 103,
+                "oriented_retained_events": 103,
+                "created_events": 110,
+                "opposed_but_unqualified_positive_events": 14,
+                "rate": {
+                  "mean": 0.11720142254337612,
+                  "bootstrap_95_interval": [
+                    0.10071623810180672,
+                    0.13447629931207833
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.28517259926834393,
+                  "bootstrap_95_interval": [
+                    0.22279661753730898,
+                    0.3518823456389944
+                  ],
+                  "context_count": 94
+                },
+                "oriented_retention": {
+                  "mean": 0.28517259926834393,
+                  "bootstrap_95_interval": [
+                    0.22279661753730898,
+                    0.3518823456389944
+                  ],
+                  "context_count": 94
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.32608334337057737,
+                  "bootstrap_95_interval": [
+                    0.2614452967245521,
+                    0.39296129992938506
+                  ],
+                  "context_count": 94
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.28517259926834393,
+                  "bootstrap_95_interval": [
+                    0.22279661753730898,
+                    0.3518823456389944
+                  ],
+                  "context_count": 94
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.40829699601819963,
+                  "bootstrap_95_interval": [
+                    -0.45331342964501065,
+                    -0.36017639386581307
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.593118846404363,
+                  "bootstrap_95_interval": [
+                    1.4202210740768992,
+                    1.7973006581948887
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio_readout_median": 1.228217525313647,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1815,
+                "affine_positive_events": 461,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 94
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 94
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 94
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 94
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5675809740810946,
+                  "bootstrap_95_interval": [
+                    -0.5967704623641527,
+                    -0.5381091524926972
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.8193937652559333,
+                  "bootstrap_95_interval": [
+                    1.5967200204366063,
+                    2.0878132462443078
+                  ],
+                  "context_count": 94
+                },
+                "projection_budget_ratio_readout_median": 1.3478847532814067,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "old",
+            "physical_eligible_events": 1815,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.304029540199753,
+              "bootstrap_95_interval": [
+                0.18253080769703112,
+                0.4178667490901533
+              ],
+              "context_count": 94
+            },
+            "maximum_errors": {
+              "focal_invariance": 7.173526576267088e-16,
+              "householder_equivalence": 9.706575820889185e-13,
+              "native_clamps": 2.851219093713553e-06,
+              "native_injected_norm": 1.325590382688463e-08,
+              "norm_preservation": 4.474638136610326e-16,
+              "prior_affine": 2.8586391896956442e-06,
+              "sum_interaction": 1.059777791921033e-15,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 455,
+                "qualified_queries": 93,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 455,
+                "retained_positive_events": 455,
+                "oriented_retained_events": 455,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.26930694784359455,
+                  "bootstrap_95_interval": [
+                    0.2389152464125915,
+                    0.3009186457618762
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5823030743752599,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 438,
+                "qualified_queries": 84,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 455,
+                "retained_positive_events": 287,
+                "oriented_retained_events": 279,
+                "created_events": 151,
+                "opposed_but_unqualified_positive_events": 33,
+                "rate": {
+                  "mean": 0.2520197320975947,
+                  "bootstrap_95_interval": [
+                    0.21865495472614477,
+                    0.28581109303854624
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.5602357618486651,
+                  "bootstrap_95_interval": [
+                    0.49501497680933165,
+                    0.6244843090004379
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.5444992880476751,
+                  "bootstrap_95_interval": [
+                    0.4795028045431271,
+                    0.6087511286503222
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6262965230707166,
+                  "bootstrap_95_interval": [
+                    0.5588907933464385,
+                    0.6915953155267671
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5602357618486651,
+                  "bootstrap_95_interval": [
+                    0.49501497680933165,
+                    0.6244843090004379
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2304705537804993,
+                  "bootstrap_95_interval": [
+                    -0.2762109102120633,
+                    -0.1852490170514928
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0620972383954368,
+                  "bootstrap_95_interval": [
+                    0.9708383513651739,
+                    1.1634600276809064
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 0.9109763692357091,
+                "normalized_cancellation_readout_median": 0.36342966062519577,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 228,
+                "qualified_queries": 86,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 455,
+                "retained_positive_events": 94,
+                "oriented_retained_events": 80,
+                "created_events": 134,
+                "opposed_but_unqualified_positive_events": 19,
+                "rate": {
+                  "mean": 0.14792074822896975,
+                  "bootstrap_95_interval": [
+                    0.12776782386407035,
+                    0.16841818053279017
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.27457715522231646,
+                  "bootstrap_95_interval": [
+                    0.21086713913326816,
+                    0.3412637884815304
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.24619735103606075,
+                  "bootstrap_95_interval": [
+                    0.18139365935736904,
+                    0.3146606417775772
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.3182912965171029,
+                  "bootstrap_95_interval": [
+                    0.2542283433412466,
+                    0.38564765357104064
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.27457715522231646,
+                  "bootstrap_95_interval": [
+                    0.21086713913326816,
+                    0.3412637884815304
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.4148409132781036,
+                  "bootstrap_95_interval": [
+                    -0.4649294965155939,
+                    -0.36197306335049334
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6278078406569956,
+                  "bootstrap_95_interval": [
+                    1.4449728284811638,
+                    1.830200267918057
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.2272745528563658,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 455,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 93
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5634486156585742,
+                  "bootstrap_95_interval": [
+                    -0.5938749667062919,
+                    -0.5329026456143479
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6054239323227009,
+                  "bootstrap_95_interval": [
+                    1.3970779838288965,
+                    1.8371310478708118
+                  ],
+                  "context_count": 93
+                },
+                "projection_budget_ratio_readout_median": 1.154508159971895,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "old",
+            "physical_eligible_events": 1815,
+            "undefined_direction_events": 198,
+            "undefined_affine_positive_events": 6,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.2983019370116144,
+              "bootstrap_95_interval": [
+                0.18358393249522284,
+                0.409754733020862
+              ],
+              "context_count": 93
+            },
+            "maximum_errors": {
+              "focal_invariance": 7.173526576267088e-16,
+              "householder_equivalence": 9.706575820889185e-13,
+              "native_clamps": 2.851219093713553e-06,
+              "native_injected_norm": 1.325590382688463e-08,
+              "norm_preservation": 4.474638136610326e-16,
+              "prior_affine": 2.8586391896956442e-06,
+              "sum_interaction": 1.059777791921033e-15,
+              "unmasked_identity": 0.0
+            }
+          }
+        },
+        "new": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 478,
+                "qualified_queries": 91,
+                "defined_eligible_events": 1726,
+                "affine_positive_events": 478,
+                "retained_positive_events": 478,
+                "oriented_retained_events": 478,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.26740451583658403,
+                  "bootstrap_95_interval": [
+                    0.23658439149968766,
+                    0.30000326113025244
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6024611586217283,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 466,
+                "qualified_queries": 89,
+                "defined_eligible_events": 1726,
+                "affine_positive_events": 478,
+                "retained_positive_events": 301,
+                "oriented_retained_events": 301,
+                "created_events": 165,
+                "opposed_but_unqualified_positive_events": 28,
+                "rate": {
+                  "mean": 0.2653021102808911,
+                  "bootstrap_95_interval": [
+                    0.23104534821223183,
+                    0.300951104198301
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.5864712515811418,
+                  "bootstrap_95_interval": [
+                    0.5177982731554159,
+                    0.6549035831384731
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 0.5864712515811418,
+                  "bootstrap_95_interval": [
+                    0.5177982731554159,
+                    0.6549035831384731
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6384383321196508,
+                  "bootstrap_95_interval": [
+                    0.5701581553367269,
+                    0.7058035714285715
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5864712515811418,
+                  "bootstrap_95_interval": [
+                    0.5177982731554159,
+                    0.6549035831384731
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.21433142304961633,
+                  "bootstrap_95_interval": [
+                    -0.26123477154700475,
+                    -0.16882147691329186
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.2230673365320186,
+                  "bootstrap_95_interval": [
+                    1.0959795769676013,
+                    1.3747530203006004
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 0.9968021342008372,
+                "normalized_cancellation_readout_median": 0.39784718852146306,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 220,
+                "qualified_queries": 81,
+                "defined_eligible_events": 1726,
+                "affine_positive_events": 478,
+                "retained_positive_events": 116,
+                "oriented_retained_events": 116,
+                "created_events": 104,
+                "opposed_but_unqualified_positive_events": 13,
+                "rate": {
+                  "mean": 0.1277914458706761,
+                  "bootstrap_95_interval": [
+                    0.10880067712614742,
+                    0.1468024420278998
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.3086121448758811,
+                  "bootstrap_95_interval": [
+                    0.24564271351359265,
+                    0.3759517527649396
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 0.3086121448758811,
+                  "bootstrap_95_interval": [
+                    0.24564271351359265,
+                    0.3759517527649396
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.33343268453158564,
+                  "bootstrap_95_interval": [
+                    0.2695427786499215,
+                    0.4011197593615175
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.3086121448758811,
+                  "bootstrap_95_interval": [
+                    0.24564271351359265,
+                    0.3759517527649396
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.396645216607433,
+                  "bootstrap_95_interval": [
+                    -0.44288184636267586,
+                    -0.34854177199531783
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6697870636876229,
+                  "bootstrap_95_interval": [
+                    1.487734319673936,
+                    1.875703540385228
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 1.2377551251858758,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1726,
+                "affine_positive_events": 478,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.576250608118692,
+                  "bootstrap_95_interval": [
+                    -0.6045061932131223,
+                    -0.5478637342688017
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.8244951561090714,
+                  "bootstrap_95_interval": [
+                    1.6486739729812163,
+                    2.0130188373459523
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 1.406123339987956,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "new",
+            "physical_eligible_events": 1726,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.2778591067052606,
+              "bootstrap_95_interval": [
+                0.1562657992190959,
+                0.3931887457780315
+              ],
+              "context_count": 91
+            },
+            "maximum_errors": {
+              "focal_invariance": 7.173526576267088e-16,
+              "householder_equivalence": 9.706575820889185e-13,
+              "native_clamps": 2.851219093713553e-06,
+              "native_injected_norm": 1.325590382688463e-08,
+              "norm_preservation": 4.474638136610326e-16,
+              "prior_affine": 2.8586391896956442e-06,
+              "sum_interaction": 1.059777791921033e-15,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 465,
+                "qualified_queries": 91,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 465,
+                "retained_positive_events": 465,
+                "oriented_retained_events": 465,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.27112062286102995,
+                  "bootstrap_95_interval": [
+                    0.24013706211891175,
+                    0.30340566773368777
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5988756627012879,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 467,
+                "qualified_queries": 89,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 465,
+                "retained_positive_events": 299,
+                "oriented_retained_events": 290,
+                "created_events": 168,
+                "opposed_but_unqualified_positive_events": 29,
+                "rate": {
+                  "mean": 0.2652306281745663,
+                  "bootstrap_95_interval": [
+                    0.23085954252655205,
+                    0.3015336479694605
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.5766800964603161,
+                  "bootstrap_95_interval": [
+                    0.5147681302214269,
+                    0.6379687284632339
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 0.5590845967219593,
+                  "bootstrap_95_interval": [
+                    0.4964679970517883,
+                    0.6199000404357545
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6391259839062037,
+                  "bootstrap_95_interval": [
+                    0.5766485506251989,
+                    0.6988254907485676
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5766800964603161,
+                  "bootstrap_95_interval": [
+                    0.5147681302214269,
+                    0.6379687284632339
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2169079406027246,
+                  "bootstrap_95_interval": [
+                    -0.26146707384388984,
+                    -0.1739199280565127
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.1375335376231375,
+                  "bootstrap_95_interval": [
+                    1.0331154000684062,
+                    1.2586827451172367
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 0.9454328376776461,
+                "normalized_cancellation_readout_median": 0.3704817039375586,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 235,
+                "qualified_queries": 88,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 465,
+                "retained_positive_events": 99,
+                "oriented_retained_events": 81,
+                "created_events": 136,
+                "opposed_but_unqualified_positive_events": 25,
+                "rate": {
+                  "mean": 0.15182251734559618,
+                  "bootstrap_95_interval": [
+                    0.13232608536236834,
+                    0.17214665568642926
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.2723987245965268,
+                  "bootstrap_95_interval": [
+                    0.21171595498518572,
+                    0.33671425796425797
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 0.23303887809382312,
+                  "bootstrap_95_interval": [
+                    0.17228988502340153,
+                    0.2976087206444349
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.3259439888560768,
+                  "bootstrap_95_interval": [
+                    0.25942025465377117,
+                    0.3943223961630555
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.2723987245965268,
+                  "bootstrap_95_interval": [
+                    0.21171595498518572,
+                    0.33671425796425797
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.40439857945615126,
+                  "bootstrap_95_interval": [
+                    -0.4602211731869158,
+                    -0.34267473045929114
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.6716479120192627,
+                  "bootstrap_95_interval": [
+                    1.4651764525029305,
+                    1.9125713675988456
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 1.2163746313097097,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1617,
+                "affine_positive_events": 465,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 100
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 91
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5690843365484268,
+                  "bootstrap_95_interval": [
+                    -0.597062350858574,
+                    -0.5404632671833968
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.7994084150469576,
+                  "bootstrap_95_interval": [
+                    1.5619940390393943,
+                    2.0728081399460137
+                  ],
+                  "context_count": 91
+                },
+                "projection_budget_ratio_readout_median": 1.2858554970491325,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "new",
+            "physical_eligible_events": 1726,
+            "undefined_direction_events": 109,
+            "undefined_affine_positive_events": 13,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.3260457186281362,
+              "bootstrap_95_interval": [
+                0.21559465336251055,
+                0.4318207288743004
+              ],
+              "context_count": 91
+            },
+            "maximum_errors": {
+              "focal_invariance": 7.173526576267088e-16,
+              "householder_equivalence": 9.706575820889185e-13,
+              "native_clamps": 2.851219093713553e-06,
+              "native_injected_norm": 1.325590382688463e-08,
+              "norm_preservation": 4.474638136610326e-16,
+              "prior_affine": 2.8586391896956442e-06,
+              "sum_interaction": 1.059777791921033e-15,
+              "unmasked_identity": 0.0
+            }
+          }
+        }
+      }
+    },
+    "reddit": {
+      "development": {
+        "old": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 281,
+                "qualified_queries": 70,
+                "defined_eligible_events": 1147,
+                "affine_positive_events": 281,
+                "retained_positive_events": 281,
+                "oriented_retained_events": 281,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.2355110007278697,
+                  "bootstrap_95_interval": [
+                    0.19096195323595047,
+                    0.2836485675603078
+                  ],
+                  "context_count": 96
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6077609475800635,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 270,
+                "qualified_queries": 71,
+                "defined_eligible_events": 1147,
+                "affine_positive_events": 281,
+                "retained_positive_events": 183,
+                "oriented_retained_events": 183,
+                "created_events": 87,
+                "opposed_but_unqualified_positive_events": 13,
+                "rate": {
+                  "mean": 0.21864076788739287,
+                  "bootstrap_95_interval": [
+                    0.17503591304450405,
+                    0.26595411646238354
+                  ],
+                  "context_count": 96
+                },
+                "qualified_retention": {
+                  "mean": 0.5899481470910042,
+                  "bootstrap_95_interval": [
+                    0.5037392676767677,
+                    0.6737520277341705
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 0.5899481470910042,
+                  "bootstrap_95_interval": [
+                    0.5037392676767677,
+                    0.6737520277341705
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6207295878724449,
+                  "bootstrap_95_interval": [
+                    0.5327383271490415,
+                    0.7063857709750567
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5899481470910042,
+                  "bootstrap_95_interval": [
+                    0.5037392676767677,
+                    0.6737520277341705
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.2291370939209237,
+                  "bootstrap_95_interval": [
+                    -0.30259028706048113,
+                    -0.1562449500560636
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.143791706195941,
+                  "bootstrap_95_interval": [
+                    1.0403537269921255,
+                    1.2580601811522545
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 0.9837774855534539,
+                "normalized_cancellation_readout_median": 0.37789860910937123,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 116,
+                "qualified_queries": 60,
+                "defined_eligible_events": 1147,
+                "affine_positive_events": 281,
+                "retained_positive_events": 66,
+                "oriented_retained_events": 66,
+                "created_events": 50,
+                "opposed_but_unqualified_positive_events": 17,
+                "rate": {
+                  "mean": 0.12680864182604967,
+                  "bootstrap_95_interval": [
+                    0.09263936892430327,
+                    0.16703056475172368
+                  ],
+                  "context_count": 96
+                },
+                "qualified_retention": {
+                  "mean": 0.3252382538096823,
+                  "bootstrap_95_interval": [
+                    0.24189812667491242,
+                    0.41280447726876285
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 0.3252382538096823,
+                  "bootstrap_95_interval": [
+                    0.24189812667491242,
+                    0.41280447726876285
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.40069279926422785,
+                  "bootstrap_95_interval": [
+                    0.3133826956773385,
+                    0.4903696918161204
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.3252382538096823,
+                  "bootstrap_95_interval": [
+                    0.24189812667491242,
+                    0.41280447726876285
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.38576684352860224,
+                  "bootstrap_95_interval": [
+                    -0.44704017771750737,
+                    -0.3222891295325799
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3213463548024973,
+                  "bootstrap_95_interval": [
+                    1.1547240836191501,
+                    1.5178226025360044
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 1.0431443362234014,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1147,
+                "affine_positive_events": 281,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 96
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5811045002525492,
+                  "bootstrap_95_interval": [
+                    -0.6188686413237088,
+                    -0.5425399374799474
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.549831818412756,
+                  "bootstrap_95_interval": [
+                    1.3370111030197276,
+                    1.7936082660076975
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 1.1209622592593107,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "old",
+            "physical_eligible_events": 1147,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.26470989328132183,
+              "bootstrap_95_interval": [
+                0.11573791585398731,
+                0.40593792517006805
+              ],
+              "context_count": 70
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.440892098500626e-16,
+              "householder_equivalence": 8.801986917106319e-15,
+              "native_clamps": 1.8089970078571938e-06,
+              "native_injected_norm": 1.2582290810619472e-08,
+              "norm_preservation": 3.5026944101858344e-16,
+              "prior_affine": 2.8163988734647427e-06,
+              "sum_interaction": 8.881784197001252e-16,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 273,
+                "qualified_queries": 69,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 273,
+                "retained_positive_events": 273,
+                "oriented_retained_events": 273,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.25805814198097643,
+                  "bootstrap_95_interval": [
+                    0.21174679515283193,
+                    0.30635083446103417
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.6077609475800635,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 243,
+                "qualified_queries": 59,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 273,
+                "retained_positive_events": 158,
+                "oriented_retained_events": 152,
+                "created_events": 85,
+                "opposed_but_unqualified_positive_events": 22,
+                "rate": {
+                  "mean": 0.19548440315776006,
+                  "bootstrap_95_interval": [
+                    0.15562527008592167,
+                    0.2379897245537329
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.47178184134705864,
+                  "bootstrap_95_interval": [
+                    0.3816621663360793,
+                    0.5626346238302758
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 0.45234837626141966,
+                  "bootstrap_95_interval": [
+                    0.3652529656334004,
+                    0.5409971007253616
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.5727140411923021,
+                  "bootstrap_95_interval": [
+                    0.48025951403668793,
+                    0.6646112532797316
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.47178184134705864,
+                  "bootstrap_95_interval": [
+                    0.3816621663360793,
+                    0.5626346238302758
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.29966370273695325,
+                  "bootstrap_95_interval": [
+                    -0.3652418943987314,
+                    -0.23503112255917377
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.111856693834552,
+                  "bootstrap_95_interval": [
+                    1.0055762268558455,
+                    1.2314466106159576
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 0.9678419628263596,
+                "normalized_cancellation_readout_median": 0.29696161783371694,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 115,
+                "qualified_queries": 60,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 273,
+                "retained_positive_events": 52,
+                "oriented_retained_events": 48,
+                "created_events": 63,
+                "opposed_but_unqualified_positive_events": 9,
+                "rate": {
+                  "mean": 0.13995857836512882,
+                  "bootstrap_95_interval": [
+                    0.10692762054314522,
+                    0.17699336659732826
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.24831509070639507,
+                  "bootstrap_95_interval": [
+                    0.1711168963886355,
+                    0.33179594861660067
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 0.23575470423296513,
+                  "bootstrap_95_interval": [
+                    0.16075799804060673,
+                    0.3175127740616871
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.29720617546704503,
+                  "bootstrap_95_interval": [
+                    0.2142571196919023,
+                    0.3841883720144589
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.24831509070639507,
+                  "bootstrap_95_interval": [
+                    0.1711168963886355,
+                    0.33179594861660067
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.412544032708844,
+                  "bootstrap_95_interval": [
+                    -0.47406304971139684,
+                    -0.349251861015754
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.325962132856994,
+                  "bootstrap_95_interval": [
+                    1.173948323762419,
+                    1.5049629576653307
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 1.0352881737523025,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 273,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5830025395559273,
+                  "bootstrap_95_interval": [
+                    -0.6205365507138295,
+                    -0.5454053587518412
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3874512637688194,
+                  "bootstrap_95_interval": [
+                    1.2261936711632397,
+                    1.5658743825167318
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 1.0408250197958773,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "old",
+            "physical_eligible_events": 1147,
+            "undefined_direction_events": 170,
+            "undefined_affine_positive_events": 8,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.21659367202845464,
+              "bootstrap_95_interval": [
+                0.06816862183710008,
+                0.36287827812284323
+              ],
+              "context_count": 69
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.440892098500626e-16,
+              "householder_equivalence": 8.801986917106319e-15,
+              "native_clamps": 1.8089970078571938e-06,
+              "native_injected_norm": 1.2582290810619472e-08,
+              "norm_preservation": 3.5026944101858344e-16,
+              "prior_affine": 2.8163988734647427e-06,
+              "sum_interaction": 8.881784197001252e-16,
+              "unmasked_identity": 0.0
+            }
+          }
+        },
+        "new": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 296,
+                "qualified_queries": 70,
+                "defined_eligible_events": 1088,
+                "affine_positive_events": 296,
+                "retained_positive_events": 296,
+                "oriented_retained_events": 296,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.24005258831674292,
+                  "bootstrap_95_interval": [
+                    0.19811925585884313,
+                    0.2830483599368025
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5781786405695937,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 269,
+                "qualified_queries": 69,
+                "defined_eligible_events": 1088,
+                "affine_positive_events": 296,
+                "retained_positive_events": 182,
+                "oriented_retained_events": 182,
+                "created_events": 87,
+                "opposed_but_unqualified_positive_events": 14,
+                "rate": {
+                  "mean": 0.21547364885279424,
+                  "bootstrap_95_interval": [
+                    0.17431935763778728,
+                    0.259302856023097
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.5390314843886271,
+                  "bootstrap_95_interval": [
+                    0.4583319160997733,
+                    0.617808553549625
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 0.5390314843886271,
+                  "bootstrap_95_interval": [
+                    0.4583319160997733,
+                    0.617808553549625
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.5808786848072564,
+                  "bootstrap_95_interval": [
+                    0.5010992063492063,
+                    0.6578650793650794
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5390314843886271,
+                  "bootstrap_95_interval": [
+                    0.4583319160997733,
+                    0.617808553549625
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.25570334850675125,
+                  "bootstrap_95_interval": [
+                    -0.3134820998176377,
+                    -0.199836813660257
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.046608274487524,
+                  "bootstrap_95_interval": [
+                    0.9629961351789157,
+                    1.13344040526004
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 0.946743907959712,
+                "normalized_cancellation_readout_median": 0.33406990839478745,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 139,
+                "qualified_queries": 65,
+                "defined_eligible_events": 1088,
+                "affine_positive_events": 296,
+                "retained_positive_events": 67,
+                "oriented_retained_events": 67,
+                "created_events": 72,
+                "opposed_but_unqualified_positive_events": 8,
+                "rate": {
+                  "mean": 0.15274945657643663,
+                  "bootstrap_95_interval": [
+                    0.11476845154071379,
+                    0.19482253304276198
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.2677939124367696,
+                  "bootstrap_95_interval": [
+                    0.1855596219256934,
+                    0.35255626417233554
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 0.2677939124367696,
+                  "bootstrap_95_interval": [
+                    0.1855596219256934,
+                    0.35255626417233554
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.31723835688121405,
+                  "bootstrap_95_interval": [
+                    0.22978273809523814,
+                    0.4066580978545264
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.2677939124367696,
+                  "bootstrap_95_interval": [
+                    0.1855596219256934,
+                    0.35255626417233554
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.4247384726486296,
+                  "bootstrap_95_interval": [
+                    -0.48796310837200385,
+                    -0.3622885452109638
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3661370856301804,
+                  "bootstrap_95_interval": [
+                    1.2208389316482335,
+                    1.5180594849428029
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 1.0746984043635717,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 1088,
+                "affine_positive_events": 296,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 70
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5722623239972078,
+                  "bootstrap_95_interval": [
+                    -0.6093746353228688,
+                    -0.534847256882527
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.4111493803355386,
+                  "bootstrap_95_interval": [
+                    1.2690443829123177,
+                    1.5584361804797147
+                  ],
+                  "context_count": 70
+                },
+                "projection_budget_ratio_readout_median": 1.141292925382455,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "new",
+            "physical_eligible_events": 1088,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.2712375719518577,
+              "bootstrap_95_interval": [
+                0.1372780612244898,
+                0.4029006519274376
+              ],
+              "context_count": 70
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.440892098500626e-16,
+              "householder_equivalence": 8.801986917106319e-15,
+              "native_clamps": 1.8089970078571938e-06,
+              "native_injected_norm": 1.2582290810619472e-08,
+              "norm_preservation": 3.5026944101858344e-16,
+              "prior_affine": 2.8163988734647427e-06,
+              "sum_interaction": 8.881784197001252e-16,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 287,
+                "qualified_queries": 69,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 287,
+                "retained_positive_events": 287,
+                "oriented_retained_events": 287,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.2507745757429465,
+                  "bootstrap_95_interval": [
+                    0.2080255500646435,
+                    0.2953000314817755
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5714167186349242,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 274,
+                "qualified_queries": 62,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 287,
+                "retained_positive_events": 176,
+                "oriented_retained_events": 172,
+                "created_events": 98,
+                "opposed_but_unqualified_positive_events": 16,
+                "rate": {
+                  "mean": 0.2199976924478982,
+                  "bootstrap_95_interval": [
+                    0.17803507918606293,
+                    0.2652788687919677
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.5365672170019997,
+                  "bootstrap_95_interval": [
+                    0.44525434207499426,
+                    0.6278363393852524
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 0.5292805825414522,
+                  "bootstrap_95_interval": [
+                    0.43816419590876116,
+                    0.6205791350356568
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6130107412716108,
+                  "bootstrap_95_interval": [
+                    0.524739475500345,
+                    0.701207961724266
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5365672170019997,
+                  "bootstrap_95_interval": [
+                    0.44525434207499426,
+                    0.6278363393852524
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.23727043913545562,
+                  "bootstrap_95_interval": [
+                    -0.29179934026137566,
+                    -0.1825673011643628
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.1103286782603006,
+                  "bootstrap_95_interval": [
+                    1.019622721560555,
+                    1.2127036560667293
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 0.9768331046715373,
+                "normalized_cancellation_readout_median": 0.31044758579655435,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 129,
+                "qualified_queries": 68,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 287,
+                "retained_positive_events": 58,
+                "oriented_retained_events": 55,
+                "created_events": 71,
+                "opposed_but_unqualified_positive_events": 16,
+                "rate": {
+                  "mean": 0.16225556873014915,
+                  "bootstrap_95_interval": [
+                    0.12653801485458036,
+                    0.2017878399466573
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.296434322521279,
+                  "bootstrap_95_interval": [
+                    0.21547532781228435,
+                    0.383394294916034
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 0.28953301127214165,
+                  "bootstrap_95_interval": [
+                    0.2080035081665516,
+                    0.3765358293075684
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.3512019783758914,
+                  "bootstrap_95_interval": [
+                    0.2697135955831608,
+                    0.434437686910513
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.296434322521279,
+                  "bootstrap_95_interval": [
+                    0.21547532781228435,
+                    0.383394294916034
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.39682324124143414,
+                  "bootstrap_95_interval": [
+                    -0.45679172081409364,
+                    -0.3326180677836755
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3815555113885676,
+                  "bootstrap_95_interval": [
+                    1.2242292619035404,
+                    1.548144981165608
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 1.0365172691657498,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 977,
+                "affine_positive_events": 287,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 95
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 69
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5781244300793169,
+                  "bootstrap_95_interval": [
+                    -0.6174153769419858,
+                    -0.5379724119232326
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.5059436113198206,
+                  "bootstrap_95_interval": [
+                    1.3403905584368982,
+                    1.6826409722595157
+                  ],
+                  "context_count": 69
+                },
+                "projection_budget_ratio_readout_median": 1.1009664713863039,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "new",
+            "physical_eligible_events": 1088,
+            "undefined_direction_events": 111,
+            "undefined_affine_positive_events": 9,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.23974757126931037,
+              "bootstrap_95_interval": [
+                0.10166292845640672,
+                0.375113196988197
+              ],
+              "context_count": 69
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.440892098500626e-16,
+              "householder_equivalence": 8.801986917106319e-15,
+              "native_clamps": 1.8089970078571938e-06,
+              "native_injected_norm": 1.2582290810619472e-08,
+              "norm_preservation": 3.5026944101858344e-16,
+              "prior_affine": 2.8163988734647427e-06,
+              "sum_interaction": 8.881784197001252e-16,
+              "unmasked_identity": 0.0
+            }
+          }
+        }
+      },
+      "replication": {
+        "old": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 264,
+                "qualified_queries": 65,
+                "defined_eligible_events": 958,
+                "affine_positive_events": 264,
+                "retained_positive_events": 264,
+                "oriented_retained_events": 264,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.26341136612230803,
+                  "bootstrap_95_interval": [
+                    0.2130147853253496,
+                    0.3184302625238013
+                  ],
+                  "context_count": 98
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 65
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 65
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 65
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 65
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5893847787224167,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 256,
+                "qualified_queries": 62,
+                "defined_eligible_events": 958,
+                "affine_positive_events": 264,
+                "retained_positive_events": 178,
+                "oriented_retained_events": 178,
+                "created_events": 78,
+                "opposed_but_unqualified_positive_events": 11,
+                "rate": {
+                  "mean": 0.2243135999348076,
+                  "bootstrap_95_interval": [
+                    0.17947209028995556,
+                    0.27197621743467076
+                  ],
+                  "context_count": 98
+                },
+                "qualified_retention": {
+                  "mean": 0.5852014652014652,
+                  "bootstrap_95_interval": [
+                    0.49205128205128207,
+                    0.6778647741147741
+                  ],
+                  "context_count": 65
+                },
+                "oriented_retention": {
+                  "mean": 0.5852014652014652,
+                  "bootstrap_95_interval": [
+                    0.49205128205128207,
+                    0.6778647741147741
+                  ],
+                  "context_count": 65
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.6325518925518926,
+                  "bootstrap_95_interval": [
+                    0.5371883394383394,
+                    0.7251776556776556
+                  ],
+                  "context_count": 65
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5852014652014652,
+                  "bootstrap_95_interval": [
+                    0.49205128205128207,
+                    0.6778647741147741
+                  ],
+                  "context_count": 65
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.23050648391777792,
+                  "bootstrap_95_interval": [
+                    -0.30206698084131267,
+                    -0.16140262827532334
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0977240257800112,
+                  "bootstrap_95_interval": [
+                    0.9895151798894954,
+                    1.2132669438223338
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio_readout_median": 0.9717566118682237,
+                "normalized_cancellation_readout_median": 0.40524927536312993,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 123,
+                "qualified_queries": 59,
+                "defined_eligible_events": 958,
+                "affine_positive_events": 264,
+                "retained_positive_events": 65,
+                "oriented_retained_events": 65,
+                "created_events": 58,
+                "opposed_but_unqualified_positive_events": 14,
+                "rate": {
+                  "mean": 0.16721288134146564,
+                  "bootstrap_95_interval": [
+                    0.1203496930429338,
+                    0.22014485695656372
+                  ],
+                  "context_count": 98
+                },
+                "qualified_retention": {
+                  "mean": 0.36275335775335776,
+                  "bootstrap_95_interval": [
+                    0.2699331501831502,
+                    0.4611192002442002
+                  ],
+                  "context_count": 65
+                },
+                "oriented_retention": {
+                  "mean": 0.36275335775335776,
+                  "bootstrap_95_interval": [
+                    0.2699331501831502,
+                    0.4611192002442002
+                  ],
+                  "context_count": 65
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.4343040293040293,
+                  "bootstrap_95_interval": [
+                    0.33935882173382176,
+                    0.5335373931623931
+                  ],
+                  "context_count": 65
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.36275335775335776,
+                  "bootstrap_95_interval": [
+                    0.2699331501831502,
+                    0.4611192002442002
+                  ],
+                  "context_count": 65
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.37477674652088433,
+                  "bootstrap_95_interval": [
+                    -0.44969539934435515,
+                    -0.296812045844647
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.346922999754921,
+                  "bootstrap_95_interval": [
+                    1.216355339074113,
+                    1.4916281203416015
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio_readout_median": 1.0063518532048752,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 958,
+                "affine_positive_events": 264,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 98
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 65
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 65
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 65
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 65
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5825878629235735,
+                  "bootstrap_95_interval": [
+                    -0.6231509646171788,
+                    -0.5413747940739722
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3978091336811342,
+                  "bootstrap_95_interval": [
+                    1.2699788576586557,
+                    1.5350112987603894
+                  ],
+                  "context_count": 65
+                },
+                "projection_budget_ratio_readout_median": 1.112367581605306,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "old",
+            "physical_eligible_events": 958,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.22244810744810742,
+              "bootstrap_95_interval": [
+                0.05755769230769229,
+                0.3824911477411478
+              ],
+              "context_count": 65
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.879790992995654e-16,
+              "householder_equivalence": 1.7277151931338608e-13,
+              "native_clamps": 1.989758047216128e-06,
+              "native_injected_norm": 1.157491107642411e-08,
+              "norm_preservation": 4.683511800033592e-16,
+              "prior_affine": 2.589368746391818e-06,
+              "sum_interaction": 4.440892098500626e-16,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 254,
+                "qualified_queries": 62,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 254,
+                "retained_positive_events": 254,
+                "oriented_retained_events": 254,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.2718614594261717,
+                  "bootstrap_95_interval": [
+                    0.2198446714578461,
+                    0.3273763015600892
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 62
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 62
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 62
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 62
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5875774724049234,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 237,
+                "qualified_queries": 56,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 254,
+                "retained_positive_events": 158,
+                "oriented_retained_events": 155,
+                "created_events": 79,
+                "opposed_but_unqualified_positive_events": 15,
+                "rate": {
+                  "mean": 0.21473830632642993,
+                  "bootstrap_95_interval": [
+                    0.16886508872299705,
+                    0.26379381588510326
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.5094982078853046,
+                  "bootstrap_95_interval": [
+                    0.41503552227342555,
+                    0.602012928827445
+                  ],
+                  "context_count": 62
+                },
+                "oriented_retention": {
+                  "mean": 0.49993599590373783,
+                  "bootstrap_95_interval": [
+                    0.4064253712237583,
+                    0.591465373783922
+                  ],
+                  "context_count": 62
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.5594662058371737,
+                  "bootstrap_95_interval": [
+                    0.46260736687147974,
+                    0.6535720686123911
+                  ],
+                  "context_count": 62
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5094982078853046,
+                  "bootstrap_95_interval": [
+                    0.41503552227342555,
+                    0.602012928827445
+                  ],
+                  "context_count": 62
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.25832437696543964,
+                  "bootstrap_95_interval": [
+                    -0.33213960376146673,
+                    -0.1880282523380415
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.1233825485895,
+                  "bootstrap_95_interval": [
+                    0.9973161851674283,
+                    1.2567475828194905
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio_readout_median": 0.9676794916158868,
+                "normalized_cancellation_readout_median": 0.3136253187049716,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 116,
+                "qualified_queries": 57,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 254,
+                "retained_positive_events": 52,
+                "oriented_retained_events": 50,
+                "created_events": 64,
+                "opposed_but_unqualified_positive_events": 4,
+                "rate": {
+                  "mean": 0.16869426202195664,
+                  "bootstrap_95_interval": [
+                    0.1248344667511587,
+                    0.21668394075337277
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.30157450076804915,
+                  "bootstrap_95_interval": [
+                    0.2122279825908858,
+                    0.3955851574500768
+                  ],
+                  "context_count": 62
+                },
+                "oriented_retention": {
+                  "mean": 0.29485407066052227,
+                  "bootstrap_95_interval": [
+                    0.20566996287762412,
+                    0.38906330005120326
+                  ],
+                  "context_count": 62
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.3190476190476191,
+                  "bootstrap_95_interval": [
+                    0.22565812211981565,
+                    0.4181330005120327
+                  ],
+                  "context_count": 62
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.30157450076804915,
+                  "bootstrap_95_interval": [
+                    0.2122279825908858,
+                    0.3955851574500768
+                  ],
+                  "context_count": 62
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.3860798085109707,
+                  "bootstrap_95_interval": [
+                    -0.45454802331308136,
+                    -0.31555121335214664
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.2923824789982825,
+                  "bootstrap_95_interval": [
+                    1.1729404188627757,
+                    1.4228029095037498
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio_readout_median": 1.0625111594424141,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 254,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 62
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 62
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 62
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 62
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5757857401293718,
+                  "bootstrap_95_interval": [
+                    -0.6170398507235012,
+                    -0.5351886872290635
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.4235908335352423,
+                  "bootstrap_95_interval": [
+                    1.2412207613269184,
+                    1.6287904985470236
+                  ],
+                  "context_count": 62
+                },
+                "projection_budget_ratio_readout_median": 1.067924706921099,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "old",
+            "physical_eligible_events": 958,
+            "undefined_direction_events": 101,
+            "undefined_affine_positive_events": 10,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.20508192524321558,
+              "bootstrap_95_interval": [
+                0.04725742447516642,
+                0.3552243343573988
+              ],
+              "context_count": 62
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.879790992995654e-16,
+              "householder_equivalence": 1.7277151931338608e-13,
+              "native_clamps": 1.989758047216128e-06,
+              "native_injected_norm": 1.157491107642411e-08,
+              "norm_preservation": 4.683511800033592e-16,
+              "prior_affine": 2.589368746391818e-06,
+              "sum_interaction": 4.440892098500626e-16,
+              "unmasked_identity": 0.0
+            }
+          }
+        },
+        "new": {
+          "focal": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 257,
+                "qualified_queries": 67,
+                "defined_eligible_events": 961,
+                "affine_positive_events": 257,
+                "retained_positive_events": 257,
+                "oriented_retained_events": 257,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.2586191643982187,
+                  "bootstrap_95_interval": [
+                    0.21021961495501904,
+                    0.3103497942073498
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 67
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 67
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 67
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 67
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5930743392307646,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 243,
+                "qualified_queries": 55,
+                "defined_eligible_events": 961,
+                "affine_positive_events": 257,
+                "retained_positive_events": 168,
+                "oriented_retained_events": 168,
+                "created_events": 75,
+                "opposed_but_unqualified_positive_events": 9,
+                "rate": {
+                  "mean": 0.1977891172991195,
+                  "bootstrap_95_interval": [
+                    0.1559642595524823,
+                    0.24061800718940998
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.5179578298981286,
+                  "bootstrap_95_interval": [
+                    0.4255974591329068,
+                    0.6075188047855957
+                  ],
+                  "context_count": 67
+                },
+                "oriented_retention": {
+                  "mean": 0.5179578298981286,
+                  "bootstrap_95_interval": [
+                    0.4255974591329068,
+                    0.6075188047855957
+                  ],
+                  "context_count": 67
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.5582741056621655,
+                  "bootstrap_95_interval": [
+                    0.4629764866145463,
+                    0.650336413172234
+                  ],
+                  "context_count": 67
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.5179578298981286,
+                  "bootstrap_95_interval": [
+                    0.4255974591329068,
+                    0.6075188047855957
+                  ],
+                  "context_count": 67
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.29405227587794447,
+                  "bootstrap_95_interval": [
+                    -0.3701299402325871,
+                    -0.2194757878953828
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0719353423770566,
+                  "bootstrap_95_interval": [
+                    0.9692591248174296,
+                    1.1840901773379051
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio_readout_median": 0.9808336722343006,
+                "normalized_cancellation_readout_median": 0.3855770702090844,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 119,
+                "qualified_queries": 63,
+                "defined_eligible_events": 961,
+                "affine_positive_events": 257,
+                "retained_positive_events": 64,
+                "oriented_retained_events": 64,
+                "created_events": 55,
+                "opposed_but_unqualified_positive_events": 9,
+                "rate": {
+                  "mean": 0.17442405608834147,
+                  "bootstrap_95_interval": [
+                    0.1264245152306339,
+                    0.22591781792171645
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.38751480691779194,
+                  "bootstrap_95_interval": [
+                    0.2930798389007344,
+                    0.48518449419568815
+                  ],
+                  "context_count": 67
+                },
+                "oriented_retention": {
+                  "mean": 0.38751480691779194,
+                  "bootstrap_95_interval": [
+                    0.2930798389007344,
+                    0.48518449419568815
+                  ],
+                  "context_count": 67
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.4369106846718787,
+                  "bootstrap_95_interval": [
+                    0.3410265636105188,
+                    0.5326006870409856
+                  ],
+                  "context_count": 67
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.38751480691779194,
+                  "bootstrap_95_interval": [
+                    0.2930798389007344,
+                    0.48518449419568815
+                  ],
+                  "context_count": 67
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.3537876610184494,
+                  "bootstrap_95_interval": [
+                    -0.41579570969621427,
+                    -0.28862156697109537
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3069682429693021,
+                  "bootstrap_95_interval": [
+                    1.1682541310107413,
+                    1.464864381800831
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio_readout_median": 1.005871072557057,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 961,
+                "affine_positive_events": 257,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 67
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 67
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 67
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 67
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5979249890804941,
+                  "bootstrap_95_interval": [
+                    -0.6438919188886376,
+                    -0.5514253645233629
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3930487659304707,
+                  "bootstrap_95_interval": [
+                    1.2543866338140217,
+                    1.5388970226980456
+                  ],
+                  "context_count": 67
+                },
+                "projection_budget_ratio_readout_median": 1.1073760624725217,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "focal",
+            "context": "new",
+            "physical_eligible_events": 961,
+            "undefined_direction_events": 0,
+            "undefined_affine_positive_events": 0,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.1304430229803364,
+              "bootstrap_95_interval": [
+                -0.03617655768775172,
+                0.28928097607202086
+              ],
+              "context_count": 67
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.879790992995654e-16,
+              "householder_equivalence": 1.7277151931338608e-13,
+              "native_clamps": 1.989758047216128e-06,
+              "native_injected_norm": 1.157491107642411e-08,
+              "norm_preservation": 4.683511800033592e-16,
+              "prior_affine": 2.589368746391818e-06,
+              "sum_interaction": 4.440892098500626e-16,
+              "unmasked_identity": 0.0
+            }
+          },
+          "alternate": {
+            "case_count": 100,
+            "arms": {
+              "actual": {
+                "qualified_events": 249,
+                "qualified_queries": 66,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 249,
+                "retained_positive_events": 249,
+                "oriented_retained_events": 249,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.26611132563775314,
+                  "bootstrap_95_interval": [
+                    0.21715659433879805,
+                    0.3185634903578454
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 66
+                },
+                "oriented_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 66
+                },
+                "sign_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 66
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 66
+                },
+                "normalized_cancellation_change": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.0,
+                  "bootstrap_95_interval": [
+                    1.0,
+                    1.0
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio_readout_median": 1.0,
+                "normalized_cancellation_readout_median": 0.5796045187679906,
+                "existence_gate": true,
+                "strong_persistence_gate": true,
+                "direction_dependence_gate": false
+              },
+              "same_history_direction": {
+                "qualified_events": 228,
+                "qualified_queries": 54,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 249,
+                "retained_positive_events": 153,
+                "oriented_retained_events": 152,
+                "created_events": 75,
+                "opposed_but_unqualified_positive_events": 19,
+                "rate": {
+                  "mean": 0.1953704476363345,
+                  "bootstrap_95_interval": [
+                    0.15289467628578055,
+                    0.2394807556057456
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.470484607984608,
+                  "bootstrap_95_interval": [
+                    0.3783467111592112,
+                    0.5637288059163059
+                  ],
+                  "context_count": 66
+                },
+                "oriented_retention": {
+                  "mean": 0.4679593554593555,
+                  "bootstrap_95_interval": [
+                    0.37610750360750356,
+                    0.5602840909090908
+                  ],
+                  "context_count": 66
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.5455868205868206,
+                  "bootstrap_95_interval": [
+                    0.44833107864357863,
+                    0.6397398088023087
+                  ],
+                  "context_count": 66
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.470484607984608,
+                  "bootstrap_95_interval": [
+                    0.3783467111592112,
+                    0.5637288059163059
+                  ],
+                  "context_count": 66
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.26442141533846175,
+                  "bootstrap_95_interval": [
+                    -0.3487452961169456,
+                    -0.18014113637745244
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.073935126344292,
+                  "bootstrap_95_interval": [
+                    0.9358928125756276,
+                    1.2388329483141423
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio_readout_median": 0.9735184827465936,
+                "normalized_cancellation_readout_median": 0.37711113062053975,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": false
+              },
+              "same_readout_direction": {
+                "qualified_events": 116,
+                "qualified_queries": 55,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 249,
+                "retained_positive_events": 55,
+                "oriented_retained_events": 53,
+                "created_events": 61,
+                "opposed_but_unqualified_positive_events": 13,
+                "rate": {
+                  "mean": 0.1394088919301169,
+                  "bootstrap_95_interval": [
+                    0.10194067063419703,
+                    0.18089127442364247
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.34834054834054834,
+                  "bootstrap_95_interval": [
+                    0.25447300384800386,
+                    0.4463810726310726
+                  ],
+                  "context_count": 66
+                },
+                "oriented_retention": {
+                  "mean": 0.344011544011544,
+                  "bootstrap_95_interval": [
+                    0.2502263708513709,
+                    0.4421723184223184
+                  ],
+                  "context_count": 66
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.41185064935064936,
+                  "bootstrap_95_interval": [
+                    0.3175287097162097,
+                    0.5093211880711879
+                  ],
+                  "context_count": 66
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.34834054834054834,
+                  "bootstrap_95_interval": [
+                    0.25447300384800386,
+                    0.4463810726310726
+                  ],
+                  "context_count": 66
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.3942983781246234,
+                  "bootstrap_95_interval": [
+                    -0.4599248851192623,
+                    -0.3256756334483602
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.3695558323493504,
+                  "bootstrap_95_interval": [
+                    1.2042025889791053,
+                    1.5455524189906464
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio_readout_median": 1.0760917444641096,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": true,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              },
+              "both_same": {
+                "qualified_events": 0,
+                "qualified_queries": 0,
+                "defined_eligible_events": 857,
+                "affine_positive_events": 249,
+                "retained_positive_events": 0,
+                "oriented_retained_events": 0,
+                "created_events": 0,
+                "opposed_but_unqualified_positive_events": 0,
+                "rate": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 97
+                },
+                "qualified_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 66
+                },
+                "oriented_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 66
+                },
+                "sign_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 66
+                },
+                "meaningful_opposition_retention": {
+                  "mean": 0.0,
+                  "bootstrap_95_interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "context_count": 66
+                },
+                "normalized_cancellation_change": {
+                  "mean": -0.5882919058120987,
+                  "bootstrap_95_interval": [
+                    -0.6342209789917402,
+                    -0.5407139818339337
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio": {
+                  "mean": 1.4232932530852132,
+                  "bootstrap_95_interval": [
+                    1.2333051339407912,
+                    1.6388859435128718
+                  ],
+                  "context_count": 66
+                },
+                "projection_budget_ratio_readout_median": 1.1119245765166068,
+                "normalized_cancellation_readout_median": 0.0,
+                "existence_gate": false,
+                "strong_persistence_gate": false,
+                "direction_dependence_gate": true
+              }
+            },
+            "donor": "alternate",
+            "context": "new",
+            "physical_eligible_events": 961,
+            "undefined_direction_events": 104,
+            "undefined_affine_positive_events": 8,
+            "same_history_minus_same_readout_oriented_retention": {
+              "mean": 0.12394781144781145,
+              "bootstrap_95_interval": [
+                -0.04378066378066379,
+                0.28445256132756125
+              ],
+              "context_count": 66
+            },
+            "maximum_errors": {
+              "focal_invariance": 4.879790992995654e-16,
+              "householder_equivalence": 1.7277151931338608e-13,
+              "native_clamps": 1.989758047216128e-06,
+              "native_injected_norm": 1.157491107642411e-08,
+              "norm_preservation": 4.683511800033592e-16,
+              "prior_affine": 2.589368746391818e-06,
+              "sum_interaction": 4.440892098500626e-16,
+              "unmasked_identity": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "replicated_primary_gates": {
+    "heterogeneous_readouts_alone_exist": true,
+    "heterogeneous_histories_alone_exist": true,
+    "strong_readout_only_persistence": true,
+    "strong_history_only_persistence": false,
+    "history_direction_dependence_under_focal_intervention": false,
+    "readout_direction_dependence_under_focal_intervention": true,
+    "both_uniform_algebraic_sanity": true
+  },
+  "scope": "existing cohorts;conditional fixed-attention+LMD affine model"
+}

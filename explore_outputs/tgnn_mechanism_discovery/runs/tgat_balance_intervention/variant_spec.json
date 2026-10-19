@@ -1,0 +1,12 @@
+{
+  "current_research": "completed tgat_cancellation_balance/run_summary.json + archived dirty source at HEAD54b6353",
+  "task_family": "controlled sampler intervention on historical cancellation",
+  "datasets": ["wikipedia", "reddit"],
+  "benchmark": "original frozen TGAT; existing balance100+100 query cohorts",
+  "evaluation_source": "PREREG_TGAT_BALANCE_INTERVENTION.md",
+  "sota_reference": "exact-cancellation/geometry/balance evidence; no SOTA comparison",
+  "variant": "real-visible-event two-endpoint swaps; same total count; 2% five-descriptor calipers",
+  "compute_budget": {"preparation_jobs": 2, "optional_outcome_jobs": 2, "threads_per_job": 1, "minutes_per_job": 60, "actual_ram_gib_per_job": 6, "gpu": 0},
+  "feasibility_gate": "at least30 matched queries on BOTH datasets before ANY new route outcomes",
+  "novelty_status": "unverified candidate; no universal/temporal-specificity claim"
+}

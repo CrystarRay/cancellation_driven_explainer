@@ -1,0 +1,1 @@
+Audit jobs 26576/26586 failed before loading a model: engine bootstrap inserts qiea_native ahead of the audit directory, so generic `from run import ROOT` resolved the older runner. Original source and failed logs retained. New audit_fixed.py/finalize_fixed.py explicitly prioritize the campaign directory. No selection, model, target, or metric changes.

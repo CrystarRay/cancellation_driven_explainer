@@ -1,0 +1,78 @@
+{
+  "wikipedia": {
+    "crossing": {
+      "median": 0.039682948204778856,
+      "median_case_bootstrap_95_interval": [
+        0.03232845987277057,
+        0.046802532011853124
+      ],
+      "positive_count": 100,
+      "case_count": 100
+    },
+    "outside_control": {
+      "median": 0.0011546622003827775,
+      "median_case_bootstrap_95_interval": [
+        0.0007465385157486488,
+        0.002453184127807617
+      ],
+      "positive_count": 78,
+      "case_count": 100
+    },
+    "inside_control": {
+      "median": 0.004360140137721561,
+      "median_case_bootstrap_95_interval": [
+        0.003392073843214247,
+        0.005534726061991283
+      ],
+      "positive_count": 100,
+      "case_count": 100
+    },
+    "crossing_excess": {
+      "median": 0.03412201285362244,
+      "median_case_bootstrap_95_interval": [
+        0.027759921166204637,
+        0.04193658630053202
+      ],
+      "positive_count": 100,
+      "case_count": 100
+    }
+  },
+  "reddit": {
+    "crossing": {
+      "median": 0.039140352130764056,
+      "median_case_bootstrap_95_interval": [
+        0.035826641321182254,
+        0.044370826921964944
+      ],
+      "positive_count": 100,
+      "case_count": 100
+    },
+    "outside_control": {
+      "median": 0.0,
+      "median_case_bootstrap_95_interval": [
+        0.0,
+        0.00015840927759806314
+      ],
+      "positive_count": 43,
+      "case_count": 100
+    },
+    "inside_control": {
+      "median": 0.004048618452518691,
+      "median_case_bootstrap_95_interval": [
+        0.0030878359079360962,
+        0.004918738352415155
+      ],
+      "positive_count": 100,
+      "case_count": 100
+    },
+    "crossing_excess": {
+      "median": 0.033706549515642184,
+      "median_case_bootstrap_95_interval": [
+        0.030733934274086584,
+        0.03912952884532618
+      ],
+      "positive_count": 100,
+      "case_count": 100
+    }
+  }
+}

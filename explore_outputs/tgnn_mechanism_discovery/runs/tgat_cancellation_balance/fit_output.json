@@ -1,0 +1,39 @@
+{
+  "balance_coefficient": 0.4099015199484312,
+  "development": {
+    "wikipedia": {
+      "query_count": 100,
+      "eligible_events": 1907,
+      "positive_score_auc": {
+        "auc": 0.6614177978883862,
+        "cluster_bootstrap_95_interval": [
+          0.6316784312432447,
+          0.6906285287874114
+        ],
+        "positive_events": 425,
+        "negative_events": 1482
+      },
+      "score_groups": {
+        "low": 93,
+        "high": 69
+      }
+    },
+    "reddit": {
+      "query_count": 100,
+      "eligible_events": 955,
+      "positive_score_auc": {
+        "auc": 0.6265085321896245,
+        "cluster_bootstrap_95_interval": [
+          0.5776918530522035,
+          0.6714364357450151
+        ],
+        "positive_events": 248,
+        "negative_events": 707
+      },
+      "score_groups": {
+        "low": 91,
+        "high": 39
+      }
+    }
+  }
+}

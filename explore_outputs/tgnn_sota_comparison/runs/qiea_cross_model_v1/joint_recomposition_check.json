@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "cell": "tgat_wikipedia",
+      "row_index": 0,
+      "deleted": [
+        68951,
+        68958
+      ],
+      "logit_error": 0.0
+    },
+    {
+      "cell": "tgat_wikipedia",
+      "row_index": 1,
+      "deleted": [
+        109721,
+        111300
+      ],
+      "logit_error": 9.5367431640625e-07
+    },
+    {
+      "cell": "tgat_wikipedia",
+      "row_index": 1,
+      "deleted": [
+        109721,
+        111300,
+        135553,
+        135558,
+        135566
+      ],
+      "logit_error": 7.152557373046875e-07
+    },
+    {
+      "cell": "tgat_reddit",
+      "row_index": 0,
+      "deleted": [
+        51105,
+        51136
+      ],
+      "logit_error": 9.5367431640625e-07
+    },
+    {
+      "cell": "tgat_reddit",
+      "row_index": 0,
+      "deleted": [
+        51105,
+        51136,
+        51176,
+        51268,
+        51332,
+        51358,
+        51593,
+        51655,
+        51827,
+        51856,
+        51901,
+        53692,
+        53959,
+        54143,
+        54263,
+        54498,
+        54555,
+        54595,
+        54676
+      ],
+      "logit_error": 9.5367431640625e-07
+    },
+    {
+      "cell": "tgat_reddit",
+      "row_index": 1,
+      "deleted": [
+        9170,
+        18723
+      ],
+      "logit_error": 2.384185791015625e-07
+    },
+    {
+      "cell": "tgat_reddit",
+      "row_index": 1,
+      "deleted": [
+        9170,
+        18723,
+        30674,
+        34209,
+        36062,
+        37576,
+        37889,
+        50115,
+        50450,
+        50514,
+        50929,
+        51136,
+        51243,
+        51255,
+        52133,
+        52441,
+        52495
+      ],
+      "logit_error": 9.5367431640625e-07
+    },
+    {
+      "cell": "tgn_wikipedia",
+      "row_index": 0,
+      "deleted": [
+        15176,
+        45657
+      ],
+      "logit_error": 4.76837158203125e-07
+    },
+    {
+      "cell": "tgn_wikipedia",
+      "row_index": 0,
+      "deleted": [
+        15176,
+        45657,
+        53047,
+        62086,
+        63288,
+        63790,
+        64924,
+        65158,
+        66301,
+        67083
+      ],
+      "logit_error": 4.76837158203125e-07
+    },
+    {
+      "cell": "tgn_wikipedia",
+      "row_index": 1,
+      "deleted": [
+        26098,
+        102816
+      ],
+      "logit_error": 4.76837158203125e-07
+    },
+    {
+      "cell": "tgn_reddit",
+      "row_index": 0,
+      "deleted": [
+        196,
+        502
+      ],
+      "logit_error": 2.384185791015625e-07
+    },
+    {
+      "cell": "tgn_reddit",
+      "row_index": 0,
+      "deleted": [
+        196,
+        502,
+        504,
+        512,
+        564,
+        588,
+        597,
+        602,
+        603,
+        608,
+        612
+      ],
+      "logit_error": 1.1920928955078125e-07
+    },
+    {
+      "cell": "tgn_reddit",
+      "row_index": 1,
+      "deleted": [
+        166014,
+        169475
+      ],
+      "logit_error": 2.384185791015625e-07
+    },
+    {
+      "cell": "tgn_reddit",
+      "row_index": 1,
+      "deleted": [
+        166014,
+        169475,
+        169686,
+        170157,
+        170433,
+        170620,
+        171723,
+        172629,
+        173149,
+        173172,
+        173247,
+        173589,
+        174601,
+        174671,
+        175178,
+        175181,
+        175333
+      ],
+      "logit_error": 0.0
+    }
+  ],
+  "script_sha256": "9b26b5e871e6d026f8d662475ce674512078c2082c9cf94c1da76dc7941eed82"
+}

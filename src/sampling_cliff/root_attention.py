@@ -16,6 +16,11 @@ _VALID_COMPONENTS = frozenset(
         "time_encoding",
         "root_query",
         "attention_weights",
+        "projected_query",
+        "candidate_key",
+        "candidate_value",
+        "attention_residual",
+        "merger_root_state",
     }
 )
 
@@ -92,7 +97,10 @@ def run_with_root_attention(
     unknown = components - _VALID_COMPONENTS
     if unknown:
         raise ValueError(f"Unknown patch components: {sorted(unknown)}")
-    patching_token = bool(components - {"root_query"})
+    patching_token = bool(components & {
+        "neighbor_representation", "edge_feature", "time_encoding",
+        "attention_weights", "candidate_key", "candidate_value",
+    })
     if components and donor is None:
         raise ValueError("A donor state is required when components are patched")
     if patching_token and (donor_event_id is None or recipient_event_id is None):
@@ -224,6 +232,72 @@ def run_with_root_attention(
         return torch.bmm(patched, value), patched
 
     attention_module = model.attn_model_list[frozen_model.num_layers - 1]
+    path_handles = []
+    path_counts = {name: 0 for name in components & {
+        "projected_query", "candidate_key", "candidate_value",
+        "attention_residual", "merger_root_state",
+    }}
+    projected_value_output = None
+
+    def donor_query(reference):
+        src = donor.src.to(device=reference.device, dtype=reference.dtype).unsqueeze(1)
+        src_t = donor.src_t.to(device=reference.device, dtype=reference.dtype)
+        return torch.cat([src, torch.zeros_like(src), src_t], dim=2)
+
+    def projection_hook(component):
+        def hook(_module, args):
+            if call_count - 1 != side_index:
+                return None
+            path_counts[component] += 1
+            if component == "projected_query":
+                return (donor_query(args[0]),)
+            token = torch.cat([
+                donor.seq[:, donor_slot, :], donor.seq_e[:, donor_slot, :],
+                donor.seq_t[:, donor_slot, :],
+            ], dim=-1).to(device=args[0].device, dtype=args[0].dtype)
+            value = args[0].clone()
+            value[:, recipient_slot, :] = token
+            return (value,)
+        return hook
+
+    def capture_projected_value(_module, _args, output):
+        nonlocal projected_value_output
+        if call_count - 1 == side_index:
+            projected_value_output = output
+
+    def residual_hook(_module, args):
+        if call_count - 1 != side_index:
+            return None
+        if projected_value_output is None:
+            raise RuntimeError("Attention output projection was not captured")
+        path_counts["attention_residual"] += 1
+        # Eval dropout is identity. Reconstruct the addition exactly, rather
+        # than subtracting an already-rounded recipient residual from its sum.
+        return (projected_value_output + donor_query(args[0]),)
+
+    def merger_hook(_module, args):
+        if call_count - 1 != side_index:
+            return None
+        path_counts["merger_root_state"] += 1
+        return args[0], donor.src.to(device=args[1].device, dtype=args[1].dtype)
+
+    for component, projection_name in (
+        ("projected_query", "w_qs"),
+        ("candidate_key", "w_ks"),
+        ("candidate_value", "w_vs"),
+    ):
+        if component in components:
+            projection = getattr(attention_module.multi_head_target, projection_name)
+            path_handles.append(projection.register_forward_pre_hook(projection_hook(component)))
+    if "attention_residual" in components:
+        path_handles.append(attention_module.multi_head_target.fc.register_forward_hook(
+            capture_projected_value
+        ))
+        path_handles.append(attention_module.multi_head_target.layer_norm.register_forward_pre_hook(
+            residual_hook
+        ))
+    if "merger_root_state" in components:
+        path_handles.append(attention_module.merger.register_forward_pre_hook(merger_hook))
     pre_handle = attention_module.register_forward_pre_hook(pre_hook)
     post_handle = attention_module.register_forward_hook(post_hook)
     attention_handle = None
@@ -246,6 +320,8 @@ def run_with_root_attention(
         post_handle.remove()
         if attention_handle is not None:
             attention_handle.remove()
+        for handle in path_handles:
+            handle.remove()
 
     if call_count != 2:
         raise RuntimeError(f"Expected exactly two top-layer attention calls; got {call_count}")
@@ -266,6 +342,8 @@ def run_with_root_attention(
             f"Expected {expected_attention_patch_count} attention patches; "
             f"got {attention_patch_count}"
         )
+    if any(count != 1 for count in path_counts.values()):
+        raise RuntimeError(f"Expected exactly one patch per selected path: {path_counts}")
     src, src_t, seq, seq_t, seq_e, mask = captured_inputs
     local, attention = captured_output
     state = RootAttentionState(

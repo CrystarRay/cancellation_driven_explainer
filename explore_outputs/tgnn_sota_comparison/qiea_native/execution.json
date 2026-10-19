@@ -1,0 +1,27 @@
+{
+  "source_project": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/QIEA-TGX",
+  "framework": "QIEA-TGX native independent copy",
+  "operation": "deletion_only",
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "jobs": {
+    "26558": "QIEA/Ours/GreeDy complete; Random JSON serialization failure retained",
+    "26559": "CoDy connector complete",
+    "26560": "Random same-seed retry after JSON-only fix complete"
+  },
+  "audit": "explore_outputs/tgnn_sota_comparison/runs/qiea_native_deletion_pilot10_v2/audit.json",
+  "audit_status": "PASS",
+  "no_new_training": true,
+  "no_full_benchmark": true,
+  "pending": [
+    "TGNNSHAP(Event) original imputation connector to QIEA TGAT"
+  ],
+  "wrapper_hashes": {
+    "prepare.py": "bc7bc6d5cad5bb4ae66b0913448bf27f3c0523b6e5a0f3ca8ae2872afc1ab2ee",
+    "common.before_json_fix.py": "17988d60168d2d7b5d22a90f8533a26d7b17535fcec572eefb3823ce563cd157",
+    "audit.py": "d4375e6435cb73f5b52448fc7cd026d00efac264f56bcd48ac4a436da3826d19",
+    "common.py": "3c27b5c1bdf8f1106e94a3feda2407c337f0b05af75a0a284b6f9d0047378f28",
+    "cody_bridge.py": "e0d888514587e4c3a216d21661e1effc479c6431f6c8e0107fb127853a8561a7",
+    "ours.py": "31b28a85e4528da8e93a31aab24b76fa715d36f10021c521e6cf4875f33f47e7",
+    "run.py": "897957919729033bae7216d6bd6f4ba8682f94e82356db8942da20c617c4bd3d"
+  }
+}

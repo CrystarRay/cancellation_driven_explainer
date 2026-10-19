@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/cross_model_v1/run.py", line 68, in run
+    chosen,landscape=select(model,case,50000)
+  File "/home/chenruizhang/.conda/envs/TemGX/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/cross_model_v1/selection.py", line 42, in select
+    assert identity < 1e-5, identity
+AssertionError: 0.0031824111938476562

@@ -1,0 +1,173 @@
+{
+  "status": "COMPLETE",
+  "method": "cody",
+  "plan_sha256": "f6d0029df2d4271b17c33d0ec9d1718be600a7fee0f054888ee22cabd5a4df22",
+  "results": [
+    {
+      "row_index": 0,
+      "source_row_index": 0,
+      "event_id": 187818,
+      "deleted": [
+        187481
+      ],
+      "p_full": 0.9565800428390503,
+      "p_deleted": 0.810100793838501,
+      "fidelity_pp": 14.647924900054932,
+      "native_cap": 19,
+      "matches_common_cap": true,
+      "seconds": 2.504072159063071,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 1,
+      "source_row_index": 1,
+      "event_id": 120570,
+      "deleted": [
+        117901,
+        120438
+      ],
+      "p_full": 0.8698388338088989,
+      "p_deleted": 0.45858824253082275,
+      "fidelity_pp": 41.12505912780762,
+      "native_cap": 17,
+      "matches_common_cap": true,
+      "seconds": 2.6441528839059174,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 2,
+      "source_row_index": 2,
+      "event_id": 142625,
+      "deleted": [
+        142005,
+        142343,
+        142379,
+        142409,
+        142617
+      ],
+      "p_full": 0.9167481660842896,
+      "p_deleted": 0.5612792372703552,
+      "fidelity_pp": 35.54689288139343,
+      "native_cap": 14,
+      "matches_common_cap": true,
+      "seconds": 2.136981246061623,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 3,
+      "source_row_index": 3,
+      "event_id": 51528,
+      "deleted": [
+        18973,
+        50993,
+        51254,
+        51352,
+        51436
+      ],
+      "p_full": 0.9026373624801636,
+      "p_deleted": 0.41724419593811035,
+      "fidelity_pp": 48.53931665420532,
+      "native_cap": 13,
+      "matches_common_cap": true,
+      "seconds": 2.3897430850192904,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 4,
+      "source_row_index": 4,
+      "event_id": 453326,
+      "deleted": [
+        446585,
+        449014,
+        453196
+      ],
+      "p_full": 0.7227053642272949,
+      "p_deleted": 0.3467106819152832,
+      "fidelity_pp": 37.59946823120117,
+      "native_cap": 12,
+      "matches_common_cap": true,
+      "seconds": 2.3199502546340227,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 5,
+      "source_row_index": 5,
+      "event_id": 185772,
+      "deleted": [
+        185211
+      ],
+      "p_full": 0.9821879267692566,
+      "p_deleted": 0.9728801846504211,
+      "fidelity_pp": 0.9307742118835449,
+      "native_cap": 12,
+      "matches_common_cap": true,
+      "seconds": 2.1199314165860415,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 6,
+      "source_row_index": 6,
+      "event_id": 201759,
+      "deleted": [
+        201752
+      ],
+      "p_full": 0.9997780919075012,
+      "p_deleted": 0.9997394680976868,
+      "fidelity_pp": 0.0038623809814453125,
+      "native_cap": 20,
+      "matches_common_cap": true,
+      "seconds": 2.919344095978886,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 7,
+      "source_row_index": 7,
+      "event_id": 176051,
+      "deleted": [
+        15052
+      ],
+      "p_full": 0.9994146823883057,
+      "p_deleted": 0.9993249177932739,
+      "fidelity_pp": 0.008976459503173828,
+      "native_cap": 16,
+      "matches_common_cap": true,
+      "seconds": 2.357872914057225,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 8,
+      "source_row_index": 8,
+      "event_id": 83127,
+      "deleted": [
+        82479,
+        83033,
+        83055
+      ],
+      "p_full": 0.9808050394058228,
+      "p_deleted": 0.9376606941223145,
+      "fidelity_pp": 4.31443452835083,
+      "native_cap": 14,
+      "matches_common_cap": true,
+      "seconds": 2.4359075599350035,
+      "calls_recorded": 0
+    },
+    {
+      "row_index": 9,
+      "source_row_index": 9,
+      "event_id": 566008,
+      "deleted": [
+        563199,
+        563741,
+        563819
+      ],
+      "p_full": 0.7171000838279724,
+      "p_deleted": 0.6363969445228577,
+      "fidelity_pp": 8.070313930511475,
+      "native_cap": 15,
+      "matches_common_cap": true,
+      "seconds": 2.461119356099516,
+      "calls_recorded": 0
+    }
+  ],
+  "mean_fidelity_pp": 19.078702330589294
+}

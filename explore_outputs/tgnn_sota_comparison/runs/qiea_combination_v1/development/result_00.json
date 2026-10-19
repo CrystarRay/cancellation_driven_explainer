@@ -1,0 +1,31 @@
+{
+  "row_index": 0,
+  "event_id": 69038,
+  "methods": {
+    "mechanism_greedy": {
+      "deleted": [
+        69022,
+        69026
+      ],
+      "p_deleted": 0.9979605674743652,
+      "fidelity_pp": 0.048828125
+    },
+    "mechanism_combination": {
+      "deleted": [
+        69022,
+        69026
+      ],
+      "p_deleted": 0.9979605674743652,
+      "fidelity_pp": 0.048828125
+    },
+    "additive_combination": {
+      "deleted": [
+        69022,
+        69034
+      ],
+      "p_deleted": 0.9980276226997375,
+      "fidelity_pp": 0.042122602462768555
+    }
+  },
+  "selection_sha256": "2ec863598203719fa887a30f8d9ede44fda06f5ec00c2b5227705cfa77f33cf2"
+}

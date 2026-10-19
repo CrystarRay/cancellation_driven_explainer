@@ -1,0 +1,26 @@
+Audited wikipedia: 40 queries, 600 pair outcomes, 30 fresh pair replays
+Audited reddit: 40 queries, 600 pair outcomes, 30 fresh pair replays
+{
+  "status": "PASS",
+  "finished_at": "2026-10-17T14:39:41.863348+00:00",
+  "counts": {
+    "queries": 80,
+    "pairs": 1200,
+    "fresh_pair_replays": 60,
+    "selection_checks": 320
+  },
+  "max_fresh_error": 0.0,
+  "analysis_sha256": "fa66c0dd917f7e0cab8046d985aa2efe6f62e12b168786618f88b4b8600ccda4",
+  "lock_sha256": "4831f08972549e59270a6c7579d5e8f04ba929538cd62c70f183e748458e1e45",
+  "manifest_sha256": "ca3ab1e5df80b1cc68184a7a7c59cdfb8b1d974309381fe15629e2e30438489e",
+  "output_hashes": {
+    "wikipedia": {
+      "selections": "120730a557a7500e0addcdd920d4e1f4058bb2791f945d44245eb0d210a6ef7b",
+      "outcomes": "b57171ad72eb64a2e7d9e032396f7e926db18b151948922e967d95875b2a853f"
+    },
+    "reddit": {
+      "selections": "d2f92d2e445534843750d170576029daf36d66a7973507e001a9ac5973d9d358",
+      "outcomes": "bfe3ae1f035e451b4f1a9e2e81f0cfac42d3b65770c7d9006eff518e58caf071"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "TGNNSHAP": {
+    "path": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TGNNSHAP",
+    "url": "https://github.com/ds-jrg/TGNNSHAP",
+    "commit": "0d9bbb0236ac19cb3ba2541f6745f074d45ddf1d",
+    "python_sources_unchanged": true,
+    "status": "native host; synthetic pipeline passed"
+  },
+  "TempME": {
+    "path": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TempME",
+    "url": "https://github.com/Graph-and-Geometric-Learning/TempME",
+    "commit": "d241a24b859196e9768bc8f8b1490e82da33c477",
+    "python_sources_unchanged": true,
+    "status": "official CLI passed; common-host author adaptation import passed"
+  },
+  "CoDy": {
+    "path": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/CoDy",
+    "url": "https://github.com/daniel-gomm/CoDy",
+    "commit": "0a004c2ad171b7ded59751c2179b64bf7738693a",
+    "python_sources_unchanged": true,
+    "status": "official CLI passed; common-host integration pending"
+  },
+  "TemGX": {
+    "path": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/TemGX",
+    "url": "https://github.com/nicej1899/TemGX",
+    "commit": "3d2f2450889ab4e1a5564f709fd3553e0facd854",
+    "python_sources_unchanged": true,
+    "status": "official CLI passed; common-host integration pending"
+  }
+}

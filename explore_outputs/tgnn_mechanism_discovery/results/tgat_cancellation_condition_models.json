@@ -1,0 +1,86 @@
+{
+  "inputs_sha256": {
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/reddit_exact_cancellation_outcomes.json": "11dab3f8bb7a1a9a594923a4fb457cc2d5cb950512cbb11a6a18a182b92202f2",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/reddit_exact_cancellation_plans.json": "f8a5ed1e0640c6f360f1f847ca658465960e0271ea3080221a7ab9bdbb4de243",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_exact_cancellation_outcomes.json": "ddedcb26350d73af5ec65318bb28e3d16873dd4e10ae1347a2e8db85a12a30ad",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/results/wikipedia_exact_cancellation_plans.json": "dafafbde5206fd6f7c591fc22dd9a3e1822c18c0102a9c5b8e66df93e3a5a991"
+  },
+  "models": {
+    "baseline": {
+      "coefficients": [
+        -0.009462699619333223,
+        0.03148994261391245,
+        0.2597829405730546,
+        -0.04540780881352026
+      ],
+      "development_case_weighted_brier": 0.18030563073738576,
+      "eligible_queries": 200,
+      "event_count": 2862,
+      "features": [
+        "log_path_count",
+        "log_pair_frequency",
+        "log_focal_change_budget",
+        "log_other_change_budget"
+      ],
+      "intercept": -1.1651542983239376,
+      "iterations": 2000,
+      "l2": 0.01,
+      "mean": [
+        1.4130022927609531,
+        3.087882045951364,
+        0.24440201870331757,
+        0.14693948659003142
+      ],
+      "scale": [
+        0.41046299568068295,
+        1.4154353486202376,
+        0.16085996902473845,
+        0.09179210402950276
+      ],
+      "step": 0.1
+    },
+    "with_overlap": {
+      "coefficients": [
+        0.02135145002060952,
+        0.018824527880336263,
+        0.209819312479007,
+        -0.02419475671112882,
+        -0.12920176744474798
+      ],
+      "development_case_weighted_brier": 0.17991261029324307,
+      "eligible_queries": 200,
+      "event_count": 2862,
+      "features": [
+        "log_path_count",
+        "log_pair_frequency",
+        "log_focal_change_budget",
+        "log_other_change_budget",
+        "surrounding_overlap"
+      ],
+      "intercept": -1.1696729489634323,
+      "iterations": 2000,
+      "l2": 0.01,
+      "mean": [
+        1.4130022927609531,
+        3.087882045951364,
+        0.24440201870331757,
+        0.14693948659003142,
+        0.37042008957782374
+      ],
+      "scale": [
+        0.41046299568068295,
+        1.4154353486202376,
+        0.16085996902473845,
+        0.09179210402950276,
+        0.29227598858949116
+      ],
+      "step": 0.1
+    }
+  },
+  "protocol_sha256": "65cde0118e7190cb8347dc9b2970df2ff568e14c8e1c38b9d8ba5e254d62ea1f",
+  "source_sha256": "ad478bd14f08f87b999b6dd72c0c1df05074f04ac2450f93787b4018a449d571",
+  "thresholds": {
+    "reddit": 0.4625,
+    "wikipedia": 0.4892257742257743
+  }
+}

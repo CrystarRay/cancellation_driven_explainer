@@ -1,0 +1,11 @@
+{
+  "method": "cody",
+  "commit": "0a004c2ad171b7ded59751c2179b64bf7738693a",
+  "command": [
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+    "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/CoDy/scripts/evaluate_cf_explainer.py",
+    "--help"
+  ],
+  "track": "official native, separate from TGNNSHAP-host table",
+  "returncode": 1
+}

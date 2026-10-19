@@ -1,0 +1,78 @@
+category	title	status	url	read_for	boundary	reading_depth	local_text
+算法推理	Neural Execution of Graph Algorithms	ICLR 2020	https://arxiv.org/abs/1910.10593	逐步学习 BFS、最短路等算法的早期入口。	算法对齐的经验依据，不是任意算法学习保证。	A	
+算法推理	How Neural Networks Extrapolate: From Feedforward to Graph Neural Networks	ICLR 2021	https://arxiv.org/abs/2009.11848	理解外推与网络所需非线性结构的关系。	理论依赖具体网络与学习条件。	A	
+算法推理	The CLRS Algorithmic Reasoning Benchmark	ICML 2022	https://proceedings.mlr.press/v162/velickovic22a.html	算法任务、轨迹、encoder–processor–decoder 接口。	平均分不能代替独立的深度与结构泛化测试。	A	clrs
+算法推理	A Generalist Neural Algorithmic Learner	LoG 2022	https://proceedings.mlr.press/v198/ibarz22a.html	多算法共享处理器的训练和架构设计。	共享参数不自动意味着共享可解释算法原语。	A	
+算法推理	Graph Neural Networks are Dynamic Programmers	NeurIPS 2022	https://arxiv.org/abs/2203.15544	用代数与范畴视角刻画 GNN—动态规划联系。	结构联系与优化、训练成功不是同一结论。	A	
+算法推理	Neural Algorithmic Reasoning with Causal Regularisation	ICML 2023	https://proceedings.mlr.press/v202/bevilacqua23a.html	保持下一步算法行为不变的数据变换与 Hint-ReLIC。	需要可构造的算法相关变换，不是通用因果发现。	A	
+算法推理	SALSA-CLRS: A Sparse and Scalable Benchmark for Algorithmic Reasoning	LoG 2023 Extended Abstract	https://arxiv.org/abs/2309.12253	稀疏、可扩展算法执行的 benchmark。	稀疏接口与任务覆盖不能和原 CLRS 分数直接混比。	A	
+算法推理	Flood and Echo Net: Algorithmically Aligned GNNs that Generalize	2023 首发；此处引 arXiv 版本	https://arxiv.org/abs/2310.06970	把传播调度作为算法归纳偏置。	调度、起点与输入信息条件需单独控制。	A	
+算法推理	Latent Space Representations of Neural Algorithmic Reasoners	LoG 2023；PMLR 论文集 2024	https://proceedings.mlr.press/v231/mirjanic24a.html	表示动态、外推失败及由分析驱动的模型修改。	特定 processor 与任务，不是普适表示定理。	B	nar_latent
+算法推理	Discrete Neural Algorithmic Reasoning	ICML 2025	https://proceedings.mlr.press/v267/rodionov25a.html	离散状态、硬选择与选定算法的验证。	状态与 hints 条件重要；未覆盖所有 CLRS 算法。	B	discrete_nar
+算法推理	Primal-Dual Neural Algorithmic Reasoning	ICML 2025	https://arxiv.org/abs/2505.24067	原始—对偶算法与二部图模型对齐。	应区分模仿近似算法、求解质量与理论保证。	A	
+算法推理	Which Algorithms Can Graph Neural Networks Learn?	ICML 2026	https://proceedings.mlr.press/v306/wittig26a.html	从表达能力推进到可学习与泛化的充分条件。	训练集覆盖、Lipschitz 控制和误差条件不可省略。	B	learnable_algorithms
+算法推理	Fitting Every Hint Is Not Enough: Premature Floods in Recurrent Algorithmic Reasoners	2026-10 预印本	https://arxiv.org/abs/2610.14982	精确训练 hints 与错误递归行为的差距。	很新的受控结果，本次只核读摘要，不作定论。	A	
+组合优化与规划	Learning Combinatorial Optimization Algorithms over Graphs	NeurIPS 2017	https://arxiv.org/abs/1704.01665	图表示与 RL 学习构造解。	需要与传统启发式及完整求解时间比较。	A	
+组合优化与规划	Exact Combinatorial Optimization with Graph Convolutional Neural Networks	NeurIPS 2019	https://arxiv.org/abs/1906.01629	GNN 模仿 MILP 求解器的强分支决策。	精确性来自完整求解器，不是 GNN 单独提供。	A	
+组合优化与规划	DIFUSCO: Graph-based Diffusion Solvers for Combinatorial Optimization	NeurIPS 2023	https://arxiv.org/abs/2302.08224	扩散式组合解生成。	解码、采样与后处理都应计入预算。	A	
+组合优化与规划	Neural Algorithmic Reasoners are Implicit Planners	NeurIPS 2021	https://arxiv.org/abs/2110.05442	XLVIN：算法处理器与潜在规划结合。	局部实验表现不等于任意世界模型可规划。	A	
+组合优化与规划	World Model as a Graph: Learning Latent Landmarks for Planning	ICML 2021	https://arxiv.org/abs/2011.12491	以 landmark 与可达关系组织规划。	关注抽象状态与转移估计的误差。	A	
+组合优化与规划	Learning to Search and Searching to Learn for Generalization in Planning	2026；arXiv 标注 ICML 2026	https://arxiv.org/abs/2605.25720	关系模型、搜索数据与启发式学习。	关注环境范围、搜索预算和训练数据来源。	A	
+知识与关系推理	Differentiable Learning of Logical Rules for Knowledge Base Reasoning	NeurIPS 2017	https://arxiv.org/abs/1702.08367	Neural LP：学习规则结构和参数。	限定规则表示与推理形式，不是完整通用证明器。	A	
+知识与关系推理	CLUTRR: A Diagnostic Benchmark for Inductive Reasoning from Text	EMNLP-IJCNLP 2019	https://aclanthology.org/D19-1458/	用亲属关系与未见规则组合诊断系统性泛化。	文本解析与符号推理的信息条件要区分。	A	
+知识与关系推理	Query2box: Reasoning over Knowledge Graphs in Vector Space using Box Embeddings	ICLR 2020	https://arxiv.org/abs/2002.05969	用区域表示查询答案集合。	逻辑操作的表示与查询模板泛化应分别评价。	A	
+知识与关系推理	Beta Embeddings for Multi-Hop Logical Reasoning in Knowledge Graphs	NeurIPS 2020	https://arxiv.org/abs/2010.11465	BetaE：分布式查询表示与否定等操作。	算子支持不等于任意一阶逻辑推理完备性。	A	
+知识与关系推理	Neural Bellman-Ford Networks: A General Graph Neural Network Framework for Link Prediction	NeurIPS 2021	https://arxiv.org/abs/2106.06935	用路径聚合观点构建关系推理模型。	高分路径不自动构成完整忠实解释。	A	
+知识与关系推理	Neural-Symbolic Models for Logical Queries on Knowledge Graphs	ICML 2022	https://proceedings.mlr.press/v162/zhu22c.html	GNN-QE：关系投影与模糊逻辑组合。	不完整图上的推断与精确逻辑查询不同。	A	
+知识与关系推理	Towards Foundation Models for Knowledge Graph Reasoning	ICLR 2024	https://arxiv.org/abs/2310.04562	ULTRA：利用关系交互迁移到新图/词表。	分别检查结构迁移与语义迁移。	A	ultra
+知识与关系推理	A Foundation Model for Zero-shot Logical Query Reasoning	NeurIPS 2024	https://arxiv.org/abs/2404.07198	UltraQuery：跨图复杂查询推理。	新实体、新关系和新查询结构不是同一难度。	A	
+知识与关系推理	When No Paths Lead to Rome: Benchmarking Systematic Neural Relational Reasoning	NeurIPS 2025 Datasets and Benchmarks	https://papers.neurips.cc/paper_files/paper/2025/hash/167856a2bb094d44872c4a992bad49d0-Abstract-Datasets_and_Benchmarks_Track.html	超越关系路径组合的系统推理评测。	本次只核读任务动机与摘要，未复核各实验。	A	
+LLM 图推理	Talk like a Graph: Encoding Graphs for Large Language Models	ICLR 2024	https://arxiv.org/abs/2310.04560	图序列化对语言模型理解的影响。	编码收益不能当作深搜索能力证明。	A	
+LLM 图推理	GraphWiz: An Instruction-Following Language Model for Graph Problems	KDD 2024；会议题名含 Computational Problems	https://arxiv.org/abs/2402.16029	图指令数据、SFT 与偏好训练。	历史模型比较不能直接代表当前模型排名。	A	
+LLM 图推理	GraphArena: Evaluating and Exploring Large Language Models on Graph Computation	ICLR 2025	https://arxiv.org/abs/2407.00379	多类图计算任务的 benchmark。	需要拆开任务复杂度、规模与工具权限。	A	
+LLM 图推理	Transformers meet Neural Algorithmic Reasoners	CVPR 2024 MAR Workshop；此处引 arXiv 版本	https://arxiv.org/abs/2406.09308	TransNAR：语言表示与图算法处理器结合。	结构输入、预训练处理器和监督带来额外信息。	A	
+LLM 图推理	G1: Teaching LLMs to Reason on Graphs with Reinforcement Learning	NeurIPS 2025	https://arxiv.org/abs/2505.18499	可验证图任务 RL、任务难度和迁移。	奖励混合、SFT 起点、计算成本影响结论。	B	g1
+LLM 图推理	GraphEval36K: Benchmarking Coding and Reasoning Capabilities of Large Language Models on Graph Datasets	Findings NAACL 2025	https://aclanthology.org/2025.findings-naacl.452/	通过代码问题与测试用例评价图问题求解。	程序执行能力与内部图算法能力分开。	A	
+LLM 图推理	Rethinking and Benchmarking Large Language Models for Graph Reasoning	2025 预印本	https://arxiv.org/abs/2509.24260	GraphAlgorithm 与 reasoning-then-coding。	竞赛题、代码执行和测试覆盖影响解释。	B	graphalgorithm
+LLM 图推理	GRASP: Graph Reasoning via Agentic Solving and Probing of LLMs	ICML 2026	https://proceedings.mlr.press/v306/guo26t.html	主动邻域访问、代码工具与分阶段 RL。	百万节点展示涉及采样；应做同工具同预算比较。	B	grasp
+LLM 图推理	SLASH the Sink: Sharpening Structural Attention Inside LLMs	ICML 2026	https://proceedings.mlr.press/v306/liu26cq.html	结构 attention 观察与干预方法。	本次摘要级核查；需进一步检验结构先验和因果证据。	A	
+检索与图组织	From Local to Global: A Graph RAG Approach to Query-Focused Summarization	2024 首发；此处引 arXiv 版本	https://arxiv.org/abs/2404.16130	实体图、社区摘要与全局文档问答。	不是通用图算法求解 benchmark。	A	
+检索与图组织	G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering	NeurIPS 2024	https://arxiv.org/abs/2402.07630	文本属性图上的检索、子图与生成。	区分检索质量、语言生成和结构增益。	A	
+检索与图组织	GFM-RAG: Graph Foundation Model for Retrieval Augmented Generation	NeurIPS 2025	https://proceedings.neurips.cc/paper_files/paper/2025/hash/33ca0b1102b54c191a9a45a05adafaf4-Abstract-Conference.html	可迁移图检索器。	图构建噪声、文本基线与证据量需要控制。	A	
+检索与图组织	Think-on-Graph: Deep and Responsible Reasoning of Large Language Model on Knowledge Graph	ICLR 2024	https://arxiv.org/abs/2307.07697	LLM 迭代探索知识图谱。	展示路径不等于内部依赖已被识别。	A	
+检索与图组织	Graph-constrained Reasoning: Faithful Reasoning on Knowledge Graphs with Large Language Models	ICML 2025	https://proceedings.mlr.press/v267/luo25t.html	KG-Trie 约束生成合法图路径。	路径合法、知识真实、答案正确与内部忠实不同。	A	
+检索与图组织	Graph of Thoughts: Solving Elaborate Problems with Large Language Models	AAAI 2024	https://arxiv.org/abs/2308.09687	将推理过程组织成图。	这里 graph 是思路组织，不必是输入图。	A	
+解释方法	GNNExplainer: Generating Explanations for Graph Neural Networks	NeurIPS 2019	https://arxiv.org/abs/1903.03894	输入结构/特征 mask；另含多实例扩展。	紧凑依据不同于完整内部算法。	A	
+解释方法	Parameterized Explainer for Graph Neural Network	NeurIPS 2020	https://arxiv.org/abs/2011.04573	PGExplainer：摊销式参数化边选择。	全局共享参数不等于全局符号规则。	A	
+解释方法	Interpreting Graph Neural Networks for NLP With Differentiable Edge Masking	ICLR 2021	https://arxiv.org/abs/2010.00577	GraphMask：逐层 message gating。	层级计算边与输入边是不同解释单位。	A	
+解释方法	On Explainability of Graph Neural Networks via Subgraph Explorations	ICML 2021	https://proceedings.mlr.press/v139/yuan21c.html	SubgraphX：搜索与子图贡献。	联盟、背景与搜索预算需要明确。	A	
+解释方法	Higher-Order Explanations of Graph Neural Networks via Relevant Walks	2020 首发；此处引 arXiv 版本	https://arxiv.org/abs/2006.03589	GNN-LRP：walk 级高阶解释。	输出分解规则及实现条件影响含义。	A	
+解释方法	Interpretable and Generalizable Graph Learning via Stochastic Attention Mechanism	ICML 2022	https://arxiv.org/abs/2201.12987	GSAT：随机选择与信息瓶颈。	自解释架构仍需验证信息通道与充分性。	A	
+解释方法	Discovering Invariant Rationales for Graph Neural Networks	ICLR 2022	https://arxiv.org/abs/2201.12872	DIR：跨分布稳定的 rationale 学习。	因果叙述依赖数据与建模假设。	A	
+解释方法	Learning Causally Invariant Representations for Out-of-Distribution Generalization on Graphs	NeurIPS 2022	https://arxiv.org/abs/2202.05441	CIGA：面向图 OOD 的结构选择与表示。	预测不变性与正确识别真实原因不同。	A	
+解释方法	ProtGNN: Towards Self-Explaining Graph Neural Networks	AAAI 2022	https://arxiv.org/abs/2112.00911	原型式图预测解释。	需要检查原型落地与覆盖范围。	A	
+解释方法	GNNInterpreter: A Probabilistic Generative Model-Level Explanation for Graph Neural Networks	ICLR 2023	https://arxiv.org/abs/2209.07924	生成类别级图模式。	模型偏好的生成图不必有效或真实。	A	
+解释方法	CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks	AISTATS 2022	https://proceedings.mlr.press/v151/lucic22a.html	通过图编辑改变预测。	最小预测改变不自动构成可行现实干预。	A	
+解释方法	D4Explainer: In-Distribution GNN Explanations via Discrete Denoising Diffusion	NeurIPS 2023	https://arxiv.org/abs/2310.19321	生成式反事实和全局解释。	生成先验不是因果识别保证。	A	
+解释方法	Explaining Graph Neural Networks via Structure-aware Interaction Index	ICML 2024	https://proceedings.mlr.press/v235/bui24b.html	MAGE：图结构与交互贡献公理。	不要与同名 motif generation 方法混淆。	A	structure_interactions
+解释方法	Exact Computation of Any-Order Shapley Interactions for Graph Neural Networks	ICLR 2025	https://arxiv.org/abs/2501.16944	GraphSHAP-IQ：借助感受野结构计算交互。	线性 pooling/output 等条件与指数感受野成本。	B	graphshapiq
+解释方法	Algorithmic Concept-Based Explainable Reasoning	AAAI 2022	https://arxiv.org/abs/2107.07493	概念瓶颈、算法推理与逻辑形式。	预设概念与任务范围限制可表达内容。	A	
+解释方法	LogicXGNN: Grounded Logical Rules for Explaining Graph Neural Networks	ICLR 2026	https://arxiv.org/abs/2503.19476	将规则解释落地到实际有效子结构。	同时看最终 fidelity、coverage、validity。	B	logicxgnn
+解释方法	PaGE-Link: Path-based Graph Neural Network Explanation for Heterogeneous Link Prediction	WWW 2023	https://arxiv.org/abs/2302.12465	目标节点对之间的路径式解释。	路径可读性与完整模型忠实性应分开评价。	A	
+解释方法	TempME: Towards the Explainability of Temporal Graph Neural Networks via Motif Discovery	NeurIPS 2023	https://papers.neurips.cc/paper_files/paper/2023/file/5c5bc3553815adb4d1a8a5b8701e41a9-Paper-Conference.pdf	以时间 motif 组织动态模型解释。	删除事件与重放状态的干预语义需明确。	A	
+解释方法	Generating In-Distribution Proxy Graphs for Explaining Graph Neural Networks	ICML 2024	https://proceedings.mlr.press/v235/chen24bd.html	用 proxy 图缓解解释扰动的分布偏移。	proxy 生成质量与最终评测仍需验证。	A	
+解释方法	Multi-scale Explainer for Graph Neural Networks	ICML 2026	https://proceedings.mlr.press/v306/wu26j.html	多尺度 key/complement 子图与一致性。	本次摘要级核查；未复核全部理论与实验。	A	
+解释评价与理论	GraphFramEx: Towards Systematic Evaluation of Explainability Methods for Graph Neural Networks	LoG 2022	https://proceedings.mlr.press/v198/amara22a.html	解释目的、必要性/充分性与系统评价。	具体方法排名受节点分类与数据设定限制。	B	graphframex
+解释评价与理论	Evaluating explainability for graph neural networks	Scientific Data 2023	https://www.nature.com/articles/s41597-023-01974-x	GraphXAI 与 ShapeGGen 等评价资源。	数据生成 ground truth 不等于模型真实依据。	A	
+解释评价与理论	Towards Robust Fidelity for Evaluating Explainability of Graph Neural Networks	ICLR 2024	https://arxiv.org/abs/2310.01820	分析 fidelity 扰动中的分布偏移。	鲁棒性质依赖定义与统计条件。	B	robust_fidelity
+解释评价与理论	Reconsidering Faithfulness in Regular, Self-Explainable and Domain Invariant GNNs	ICLR 2025	https://arxiv.org/abs/2406.15156	指标非等价、严格忠实的条件、模块化信息路径。	单射（injective）网络等定理假设不可省略。	B	faithfulness
+解释评价与理论	Explaining GNN Explanations with Edge Gradients	KDD 2025	https://arxiv.org/abs/2508.01048	梯度与扰动解释之间的条件性联系。	线性、符号与逐层条件不等于一般联合删边。	B	edge_gradients
+解释评价与理论	Measuring What Matters: A Unified Evaluation Framework for GNN Explainability	2026-07 预印本	https://arxiv.org/abs/2607.04600	结构/特征分开评价与多指标权衡。	本次摘要级核查，不能当作成熟统一标准。	A	
+内部机制	Towards an Understanding of Stepwise Inference in Transformers: A Synthetic Graph Navigation Model	ICML 2024	https://proceedings.mlr.press/v235/khona24a.html	受控图导航与逐步推理表示。	小型合成环境结论需要独立迁移验证。	A	
+内部机制	Transformers Struggle to Learn to Search	ICLR 2025	https://arxiv.org/abs/2412.04703	lookahead、平衡训练分布与内部搜索。	不能把受控失败解释成架构绝对不可能性。	B	search_transformers
+内部机制	Spectral Journey: How Transformers Predict the Shortest Path	2025 预印本；ICLR 2025 workshop	https://arxiv.org/abs/2502.08794	line graph 谱表示与独立近似算法。	小图浅模型；相关性与完全因果等价不同。	B	spectral_journey
+内部机制	Towards Mechanistic Interpretability of Graph Transformers via Attention Graphs	2025 预印本；ICLR 2025 XAI4Science workshop	https://arxiv.org/abs/2502.12352	以 attention graph 观察不同策略。	主要是观察与机制假说，证据类型有别于电路重建。	B	attention_graphs
+内部机制	MINAR: Mechanistic Interpretability for Neural Algorithmic Reasoning	2026-02 预印本	https://arxiv.org/abs/2602.21442	GNN 神经元电路、训练剪枝与任务复用。	特定模型与干预配对；并非所有算法已完整还原。	B	minar
+内部机制	Combining Causal Models for More Accurate Abstractions of Neural Networks	CLeaR 2025	https://proceedings.mlr.press/v275/pislar25a.html	把模型计算与高层算法联系的因果抽象方法论。	是相邻方法论文，不专属于 graph reasoning。	A	
+表达能力与瓶颈	How Powerful are Graph Neural Networks?	ICLR 2019	https://arxiv.org/abs/1810.00826	GIN / 1-WL 表达能力基础。	区分表达能力、优化可学习性和 OOD 泛化。	A	
+表达能力与瓶颈	On the Bottleneck of Graph Neural Networks and its Practical Implications	ICLR 2021	https://arxiv.org/abs/2006.05205	长程消息汇聚的 oversquashing 问题。	它与 oversmoothing、训练不稳定并非同一机制。	A	

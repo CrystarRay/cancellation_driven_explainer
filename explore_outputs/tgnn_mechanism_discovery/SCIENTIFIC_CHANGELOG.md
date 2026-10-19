@@ -158,3 +158,360 @@
 - 独立算术脚本从 raw effects 重新验证结果和区间，并核对输入/源码 hashes。保存源码、
   配置及协议的精确归档和环境记录；Slurm 25999 COMPLETED，17:25。
 - 结论为有限跨模型支持及强度迁移失败，未声称 TGNN 普遍规律或共同主导机制。
+
+## 2026-10-14: TGAT-only Why path dissection
+
+- 根据用户优先级，仅研究 TGAT Why。澄清旧 `root_query` patch 同时修改 projected Q、
+  attention residual 与 merger root input；新增独立 hook，将这三条路径与 candidate K/V 分开。
+- 在新路径结果生成前冻结执行协议；同时披露已经检查过旧 2×2 raw profiles 的交互量，
+  不将这部分再分析冒称预注册，也不将已看过的 targets 当作 untouched holdout。
+- Wikipedia/Reddit 各 100 cases、原 joint-path 的 18-event non-boundary/no-backfill panel
+  完成。Value-only 距离减少 0.05048/0.03647，正向 88/85；Key-only 与 projected-Q-only
+  总体区间均跨零。Root bypasses 有恢复信号；所有路径联合重建旧 joint，均 99/100 正向。
+- Raw factorial interaction 沿自然响应变化的投影正负混合，不支持统一正 synergy 的解释。
+- 增加 normalized-mean 解析示例，展示等幅 crossing 下保留事件 excess=0.75 可以来自普通
+  归一化聚合；这不是新 TGAT 数据，也不能代替实际模型的 renormalization-path intervention。
+- 38/38 回归检查通过；200-case 三组 fresh reconstruction 与 native/self-patch 最大误差为零。
+  旧文件对照最大 drift 5.25e-6/3.93e-6，在预定 1e-5 范围内；没有修订数值 bounds。
+- 内部算术审计重算 NL1/raw L1、bootstrap、factorial 恒等式并验证输入/源码归档 hashes。
+  6 个 smoke cases 全字段重复。Slurm 26000 COMPLETED，单 CPU 9:02。
+- 当前 Why 定位到 Value 与 root-state 融合等充分恢复通道，保留唯一性、自然必要性及事前
+  强弱预测的缺口。细节见 `TGAT_WHY_PATHS_REPORT.md`。
+
+## 2026-10-14: prospective TGAT history-property prediction
+
+- 在提取 predictor 前冻结单一候选：跨界前、按 departing attention 加权的 incoming/departing
+  lower-history Value message contrast；方向固定为 contrast 越大、重组越强。另设 raw-edge、
+  root-lag、full-token 与 attention comparison scores，无后验特征或方向搜索。
+- 旧 Wikipedia/Reddit 各 100 cases 作 development；排除所有已有 selection manifests 的 contexts
+  和 targets，按原 structure-only hash 顺序分别选择全新 100 contexts。所有新 scores、组阈值及
+  ridge predictions 在任何新 deletion outcomes 前锁定。旧 Wikipedia 单独拟合两个固定 ridge。
+- 完整 non-boundary/no-backfill 面板，保留两个等幅时间 controls：新 Wiki rho=0.5206，CI
+  [0.3497,0.6655]；Reddit rho=0.4160，CI [0.2245,0.5862]。高/低 score groups 的 outcome
+  中位数为 0.1970/0.0762 与 0.1773/0.1096；均通过预先规定的预测 continuation gate。
+- Full-token contrast rho=0.4941/0.4841；加入 history 的 MAE 改善为 0.00233/-0.00004，
+  两个 paired 95% 区间均跨零。因此有事前预测候选，但未建立超出普通 replacement 的额外价值。
+- Raw L1 及 intersection-retained sensitivity 均保留正相关。41/41 regression checks 通过；
+  4 个 smoke cases 精确重复；400 feature rows、200 raw outcome profiles、源码/输入 hashes、
+  selection 排除、prediction lock 顺序与 bootstrap 经独立算术脚本复核。
+- Slurm 26002 COMPLETED，19:29，单计算线程，峰值约 2.07 GiB；无 TGAT 训练、TGN 实验
+  或 vendor 修改。报告 `TGAT_HISTORY_PREDICTION_REPORT.md`，保留全部 raw artifacts 与图。
+
+## 2026-10-14: matched-magnitude historical organization intervention
+
+- 冻结 `PREREG_TGAT_ORGANIZATION_MATCH.md`；在前轮已有 100+100 contexts 上，按 baseline
+  input geometry 选择 time-only rebinding。三种 Value/Key gap norms 都匹配≤2%，不按 outcome
+  选择。合格 Wiki 70/100、Reddit 81/100，未放宽 caliper；锁定 permutations 和 safe panels。
+- 使用 retained-root event 面板，排除所有 treated/departing lower packet events；自然 TGAT
+  no-backfill deletion 与 frozen-message replay 同事件、同 decoder、同 baseline 输入对照。
+- Full raw organization×crossing effect median 0.00710/0.00583 logit/readout；>0.01 为
+  24/70、17/81。未通过预设 median≥.01 且≥60% cases>.01 的 organization-strength gate。
+- Frozen effect median 0.00611/0.00408；paired full−frozen 为 0.00075/0.00096，虽 CI
+  下界为正但低于预设 .005，因此 replicated amplification gate 未通过。
+- Full/frozen eventwise interaction vectors仍有差异：其 control-adjusted residual norm
+  median 0.00455/0.00330，描述性 CI 均下界>0。这是路径调制读数，不替代 gate 或改称正协同。
+- Joint-null、inverse-equivalence、untouched top inputs、packet invariance 和 replay native
+  identity gates 通过；45/45 检查、4 smoke 重复、matching/source/input/archive/算术审计完成。
+- 26007 在任何新 behavioral output 前因 NumPy ID JSON 转换失败；只修复序列化，保留失败
+  archive/logs。26008 COMPLETED，6:34，单计算线程、约 2.02 GiB，无训练或 vendor 变更。
+- 结果限定于 input-selected、近似 norm-matched 的 activation-level 组织干预。保留 signed
+  raw profiles/interaction vectors；不声称自然可达性、方向预测或 temporal-specific novelty。
+
+## 2026-10-14: signed historical-path direction and directed intervention
+
+- 按用户授权完成一个固定候选的 bounded experiment；冻结协议、idea card/spec 和计算预算。
+  原 TGAT 两数据集 checkpoints，K10，两层；不训练或修改 vendor/TGN。
+- Wikipedia/Reddit 各 20 已看过的 development +100 新 query contexts；排除旧 context/target
+  318/349、200/200。Readout 为 crossing 两侧保留 root events 与 A/X 祖先之并集，排除 A/X；
+  新案例 2332/2189 个 readouts，9–37/15–37 per case，不与旧 full/safe panel 混用。
+- Predictor 是既有一阶 Jacobian 计算：top-only frozen deletion 加各 root/Key/Value 路径的
+  梯度×局部一层状态差。使用 inside AND outside baseline 与局部 masks，不是 raw-history
+  或 outside-only predictor。所有 features/对象/候选干预先于新 full-query outcomes 锁定。
+- 历史 residual R meaningful≥.01 的方向准确率为88.9%[87.1,90.6]/89.8%[88.2,91.5]，
+  两边100 contexts都有 meaningful events。相对方向随机化对照的 MAE 改善区间下界>0，
+  自然方向 gate 两边通过。完整 C 方向91.2%/93.6%，绝对重要性变化88.7%/91.4%。
+- Value-only 预测 R 仅65.1%/35.3%，root+Key 为68.8%/81.8%，联合较好。该删除保留 B 的
+  预测实验不是旧 candidate-Value transplantation 恢复量，不解释成因果贡献比例。
+- 匹配三种 replacement norm≤2% 的 event–lag rebinding 合格88/98，事前预测反转43/42。
+  实际对应反转仅10/43、10/42，两边均未过定向 gate；覆盖足够，不能称低样本未定。
+  所有 matched 中 meaningful shift 的方向50/58、52/59正确，仍不能保证跨零反转。
+- Outcome 后描述性时间 control 汇总：R crossing mean-abs norm median .03968/.03914，
+  casewise control-adjusted median .03412/.03371；两边100/100正。Flip失败分类也是事后
+  描述，不用于修改 forecasts、门槛或样本，不声明已解释其失败原因。
+- 51/51 检查、4 smoke 精确重复；native baseline error0，exact local recomposition error
+  ≤3.34e−6，coherent joint-null≤1.91e−6。Exact recomposition为identity而非forecast。
+  独立审计验证65个归档文件/输入hashes、term sums、selection、locks、cluster CI、
+  clamps、controls、反转与固定 gates。Slurm26024 COMPLETED，16:30，约2.12GiB，单线程。
+- 无失败主运行；完整保存raw profiles/选定反转失败/source archives。计算近似已验证，但
+  简洁历史发生条件、可靠定向控制和 Recent-K×多层 history 特有新颖性仍未建立。见
+  `TGAT_PATH_DIRECTION_REPORT.md`。
+
+## 2026-10-15: aggressive gate×clock falsification and finite reversal oracle
+
+- 研究者批准三步方案后，先于新off-diagonal结果冻结协议、唯一fanout条件及条件式新案例
+  规则。复用path-direction的100+100既有contexts，明确这是exploratory follow-up。
+- 强制旧/新root samples × 原4等幅times，所有递归depth的query-root窗口一致，其余
+  native sampling不改。每格测full与删除时lower-state-frozen的同B、no-backfill读数。
+  固定面板跨8格保留并排除A/X；Wiki2331、Reddit2189 readouts。
+- 自然C与固定时间admission G的完整向量cosine median=.9911/.9946，NL1=.06895/.05431。
+  递归gate×clock交互减time controls后，median=−.000089[−.000362,.000367] /
+  −.000083[−.000309,.000107]，>.01仅13/100、2/100；两组强特有效应gate均失败。
+- 不将无control扣除的非零I、自然large recursive residual或cosine=.99解释成特殊机制/
+  99%因果贡献。强机制主张停止推进，不声称严格等价或所有时间机制不存在。
+- Oracle冻结最多64候选池，沿用原input prefilter和native两时点≤2%norm calipers，
+  Wiki2102、Reddit3111个合格candidate/query pairs。Exact local recomposition为outcome
+  计算，并以native full masked query校验；不是forecast或新explainer。
+- 原预测反转43/42例：原锁定成功10/10；同B旧候选oracle10/12；任意B旧候选28/18；
+  完整池任意B30/21。全部100例中完整池机会35/25，均存在control-qualified反转。
+  保留原中性、符号错、无可用候选12/2与所有失败，不把oracle能力称预测成功率。
+- Stage C按既定规则跳过：SKIP_STRONG_INTERACTION_GATE_FAILED，无新100+100 outcomes，
+  无feature/阈值/方向救援搜索。固定retained-packet fanout非零0/8，也缺少预定split覆盖。
+- 58/58回归检查、8个smoke逐字段重复；baseline及自然diagonal masked误差0，全部数值
+  identities符合原bounds。独立脚本核对source/assets/70或71个archive files、锁定顺序、
+  raw factorial vectors、query bootstrap、fixed gates及全部oracle candidate/event算术。
+- 四个单线程jobs26350–26353均COMPLETED，分别5:08/5:56/7:35/10:01，峰值≤2.27GiB；
+  无失败科学运行、训练、vendor变更或TGN实验。独立后处理显式序列化NumPy scalars，
+  不修改已冻结模型计算或科学定义。旧结果/source archives保持不变。
+- 报告与图见`TGAT_GATE_CLOCK_REPORT.md`、`TGAT_GATE_CLOCK.{png,pdf}`、
+  `TGAT_REVERSAL_ORACLE.{png,pdf}`。结论是更强时间特有效应主张未获支持，原采样重组
+  行为和一般多路径依赖证据保留，不自动升级为新模型泛化或文献新颖性结论。
+
+## 2026-10-15: exact physical-history cancellation and new-query replication
+
+- 研究者批准新claim测试；这不是重启temporal-specificity路线。冻结全部8个R/K/V subsets
+  与一个input-selected stable physical-packet p/其补集；K/V不计两个物理copies。所有
+  干预只作用于B删除诱发状态变化，同context unmasked prediction完全不变。
+- 合格抵消要求物理复用≥2、两侧间接效应异号且各|e|≥.01、recursive和完整signed
+  deletion的绝对幅度blocking gain都≥.01。p由local-state-change norm选定，未看top
+  masked score/gradient/outcome；不按结果换路径。保留nonlinear J与所有失败。
+- 旧100+100 development：425/1907、248/955 eligible readouts合格；94/76 queries
+  至少1个，query-weighted rate22.6%/25.5%。Existence/prevalence gates均过。
+  同timestamp换邻居后，80/52 queries的抵消状态及gain发生规定幅度变化。
+- 按协议进入新100+100。排除所有旧context/target，Wiki418/449、Reddit300/300；
+  保留无eligible病例1/4，不换样。两数据集features、focal packets、scores与fitted
+  predictions先于任何新route outcomes全局锁定。
+- 新样本471/1826、283/1147合格，95/76 queries至少1个；eligible query-weighted
+  rate26.6%[23.5,29.7]/24.0%[20.0,28.1]。Existence与prevalence均复现；
+  固定时间admission在70/57 queries调制抵消。比例不是所有stream events或因果份额。
+- 唯一预定When（更大surrounding-history Jaccard overlap、更易抵消）失败。旧数据两个
+  case-weighted固定logistic诊断拟合后overlap系数−.1292；未反转方向。新正向AUC
+  .43784/.46619；在路径数、pair频率、local-change budgets控制上加overlap，Brier
+  改善.000380/.000168，95%区间均跨零。不改称反方向条件成功或宣称可靠When。
+- All8 projection effects和physical p/complement都用exact trained model计算，非一阶
+  gradient近似。新physical positives中437/471、273/283符合描述性近additive tag；
+  单一physical packet的projection抵消4/421、12/1101单列，不作为physical reuse证明。
+- Native full/frozen endpoints校验全部readouts；固定first3事件/context校验全部8+2
+  clamp干预。另在每个新positive query的首个positive做native重验95/76例，误差均
+  ≤1.91e−6；该结果后验证不改任何label、样本、门槛或选择，不作为预测成功。
+- 64 development/67 new-stage回归检查、8 smoke逐字段重复、两个内部独立audit通过。
+  校验CSV pair频率、physical结构、route算术、classifier2000步拟合、locked predictions、
+  query-bootstrap/rank AUC/Brier与source/asset/archive hashes。无numeric bound修改。
+- Jobs26354–26357均COMPLETED，2:44/3:01/7:18/7:46，单计算线程，峰值≤2.12GiB。
+  无失败科学运行、TGAT训练、vendor修改或TGN实验；仅按协议拟合两小型诊断classifier。
+- 支持的claim是TGAT中reused packets的条件计算效应可互相抵消且受context调制。
+  Hybrid可能off-manifold；不证明自然图可达性、唯一必要性、所有GNN泛化或研究新颖性。
+  报告`TGAT_EXACT_CANCELLATION_REPORT.md`，全部旧/新positive与negative artifacts保留。
+
+
+## 2026-10-15: top attention versus Value/root channels of exact cancellation
+
+- 用户批准三组实验；因原TGAT包含root residual/merger，事前扩为可审计W/V/R全部8格，
+  不遗漏root bypass或将Query与bypass混算。原模型与科学源文件不改，新模块独立。
+- 复用上一轮新100+100为development，再选context/target排除的新100+100复核。
+  全部两sets/数据集先全局lock，source/assets归档；同retained面板、固定p、同outside
+  时间旧/新root名单、no-backfill。未按channel outcomes选样或换p。
+- wikipedia: fixed-attention保留68.2% [61.8,74.2]、attention-only保留23.0% [17.5,28.7]；reddit: fixed-attention保留62.3% [53.8,70.9]、attention-only保留15.4% [9.8,21.5]。
+- 预定existence gates跨四组：attention_only=True, fixed_attention=True, root_only=True, value_only=True；substantial fixed-attention retention=
+  True。未把失败gate改名救援。
+- 同时保存single/pair/triple WVR交互与physical-path nonlinear J；分母为query-weighted
+  eligible-readouts或原full positives，各自明确，未解释为因果贡献份额。
+- 71项检查、四组smoke2完整重复；所有full readouts均对native masked model重验，
+  旧set full physical records精确重现；first3/p/c/all8cells/context的native hooks独立验证。
+  独立audit代数、source/archive/asset hashes、完整新选样与query-bootstrap/gates PASS。
+- 两个preparation jobs26358/26359和四个outcome jobs26360–26363，单线程CPU；
+  无训练、diagnostic fitting、vendor改动或TGN实验。范围只含顶层，底层attention仍变化。
+- 报告TGAT_CANCELLATION_CHANNELS_REPORT.md及PNG/PDF，旧overlap条件与时间特有机制
+  继续标记失败，When及novelty未建立。
+
+
+## 2026-10-15: downstream statistics/gate clamps and exact affine survival
+
+- 用户要求全部运行，事前冻结L/M/D全部8子集及正常/固定顶层attention2条件；相同400
+  既有queries、B面板、p/补集、outside旧/forced新context、no-backfill不变。明确不是新增
+  cohort；新干预结果出炉前锁定新源码/协议/模型assets和旧读数，未搜索新样本。
+- wikipedia在fixed-top-attention下再固定L/M/D，原fixed-attention抵消的同方向保留率85.6% [80.9,89.9]；reddit在fixed-top-attention下再固定L/M/D，原fixed-attention抵消的同方向保留率85.5% [79.4,91.0]。
+- 跨全部两datasets/两cohorts预设gate：dynamic_attention: 全固定substantial gate=True, 单独固定层的required gates={'freeze_ln': False, 'freeze_merger_relu': False, 'freeze_decoder_relu': False}；fixed_attention: 全固定substantial gate=True, 单独固定层的required gates={'freeze_ln': False, 'freeze_merger_relu': False, 'freeze_decoder_relu': False}。未将失败或反向结果更名为成功。
+- Oriented retention要求资格和p/c符号同向，不把新生成或反向抵消算保留。按query
+  bootstrap10000次，记录每cell的label-only retention、created cases、raw signed effects、
+  physical J、gate-flip/LN响应与freeze-factorial有限差分，不称因果贡献百分比。
+- Fixed-attention+LMD必须精确仿射、physical boundary changes可加，逐事件投影/加法
+  校验<=1e-5。额外native捕获解析矩阵连乘（不调用新replay/autograd）验证
+  772个readout/mode，误差2.32e-06。
+- 75项tests通过、4组smoke2完整重复、全事件旧baseline及nativefull重验、first3全16cells
+  native hooks和独立raw/provenance/bootstrap/gate审计PASS。测试API typo在pre-lock修正，
+  失败日志保留；无结果后科学源码或bound修改，无训练/vendor/TGN/classifier变更。
+- Jobs26364–26367单线程CPU。报告TGAT_CANCELLATION_NONLINEARITY_REPORT.md及PNG/PDF。
+  作用域是条件hybrid机制，未解释训练为何形成此方向，未建立When、新颖性或跨架构结论。
+
+- 本轮解释性澄清：间接/完整blocking-gain为两个独立max，最优阻断组可以不同；
+  不额外声称同一组同时实现两个gain，所有旧定义/labels/source保持不变。
+
+
+## 2026-10-15: shared-hidden history/readout direction factorial
+
+- 用户批准后冻结四格方向统一、primary p与一个input-only备用方向；保持每条delta/a norm，
+  主p作用不变。沿用全部400既有queries、B/p/no-backfill及fixed-clock两个contexts，
+  作用域为固定top attention+LMD的affine surrogate，不称新cohort/原网络全局线性。
+- wikipedia: 统一历史方向保留58.9% [51.9,65.9]、统一读出方向保留28.5% [22.3,35.2]；reddit: 统一历史方向保留58.5% [49.2,67.8]、统一读出方向保留36.3% [27.0,46.1]。异号保留（无幅度阈值）为64.0%/63.3% vs32.6%/43.4%。
+  两数据集/旧新sets和备用方向下paired ordering一致，比例随来源变化，主gate不靠备用救援。
+- 存在性和强readout-only persistence gate通过；strong history-only persistence失败；
+  focal干预下readout-direction dependence通过，history-direction dependence失败。
+  两方向同时统一后的零抵消只是代数sanity，不作新机制/非线性交互证据。
+- 保存全部53392对packet向量与explicit索引，独立audit重算112800个方向cell、norm/
+  labels/retention/来源覆盖/bootstrap/gates/全部source/archive hashes。81tests通过；
+  first3×两方向×4cells×p/c/all/context native验证，smoke2及向量prefix完全重复。
+- 独立common-hidden autograd核对1418系数/386读数，最大误差8.91e-08、
+  delta误差0。Householder等价activation实现与effective-readout干预的区别明确披露。
+- 仅审计代码修正JSON字典顺序检查并缓存NPZ解压，原helper/修正记录保留；未修改科学
+  source、数据、labels、门槛、选择或数值bounds。4个科学jobs26368–26371全部成功，
+  单线程CPU2:34–2:35；未有模型训练、vendor变更或TGN实验。
+- 结论限于不同路径读出差异可使同方向历史变化投到分数两侧，历史方向差异也支持子集。
+  不解释训练原因、When预测、temporal特有机制或新颖性。报告TGAT_CANCELLATION_GEOMETRY_REPORT.md。
+
+## 2026-10-15: prospective endpoint-reuse balance condition
+
+One fixed positive structural candidate after failed overlap; new100+100 contexts,
+same exact nonlinear label/control/focal procedure. Result:未通过两数据集预定条件门槛; score
+AUROC=0.6701/0.6403. Original mechanism
+replication is separate. No score reversal, feature search or training.84 checks
+and independent fit/label/membership/statistical audit pass. See
+[report](TGAT_CANCELLATION_BALANCE_REPORT.md).
+
+## 2026-10-15: balance sampler-intervention feasibility
+
+Fixed real-visible-event two-endpoint swaps, same total reuse/focal/B/direct mask;
+five2% T/C magnitude calipers. Structural coverage=34/14
+of100 per set; matched coverage=11/5, gate>=30 BOTH.
+Decision:NOT_RUN_FEASIBILITY_FAILED. A bounded design result, not a negative causal
+effect or mechanism refutation. No pool/caliper expansion or synthetic rescue.
+89 checks and independent structural/matching/native spot audit pass. See
+[report](TGAT_BALANCE_INTERVENTION_REPORT.md).
+
+## 2026-10-15: prospectively recruited balance-intervention subpopulation
+
+Same fixed sampler/caliper rules, new contexts/targets:390/1500 screened,
+31/46 admitted. All pairs locked before effects. Nonlinear primary FAIL:
+.1290 [0,.2903] / -.0652 [-.2174,.0870]. Separately frozen affine common-readout
+secondary PASS: paired contrast loss .1428 [.0221,.2596] / .2356 [.1297,.3397].
+The latter supports readout-direction dependence in this manipulable subset;
+it does not rescue the nonlinear gate or explain learning.92 regression checks,
+178 native descriptor checks and independent ledger/effect/statistical audit pass.
+Prior coverage/prediction failures preserved. [Report](TGAT_BALANCE_SUPPORT_REPORT.md).
+
+## 2026-10-15: local-history coherence prediction and nonlinear rotations
+
+One fixed positive score motivated only by old-development role geometry. First100
+outcome-unseen unmatched screened queries per dataset, complete feature/model/
+rotation lock before labels. Prediction FAIL:raw AUC.6875/.6395 and incremental
+Brier intervals both include0. Independent nonlinear rotation gate PASS on both:
+67/34 defined queries, high/low qualification26/8 and15/5; paired contrasts
+.2687 [.1493,.3881] / .2941 [.0882,.5000]. Packet norms/intra-endpoint geometry,
+membership/direct mask/baseline fixed, native top computation replayed. This is
+positive computational intervention evidence, not natural-history predictability
+or training-origin explanation.92+4 checks and independent400-query feature/
+refit/label/statistic plus101-case native rotation audit pass. Original frozen
+audit's batch-shape replay error is disclosed with preserved failure log and
+corrected audit; no experiment, raw outcome, tolerance or gate amendment.
+[Report](TGAT_HISTORY_COHERENCE_REPORT.md).
+
+## 2026-10-15: paired early-training origin and When boundaries
+
+Six paired real/shuffled-supervision trajectories,3 seeds per dataset,1024 updates,
+fixed0/1/8/64/256/1024 snapshots and32 membership-only selected cases/dataset.
+Shared exact initial states, inputs/negatives and per-step dropout; frozen global
+split/schedule/source/asset/probe lock before execution. Results: 反向读出比例稳定增加=FAIL；相对初始化R增加>=.20=FAIL；完整非线性强抵消增加=PASS；最终方向干预=PASS.
+No gate rescues another; all init/null/seed results retained.98 checks,72 checkpoint
+and independent raw role/label/performance/native replay audit pass. This is a
+bounded early-training objective intervention, not original-checkpoint provenance
+recovery or convergence/unique-cause/novelty evidence. Pre-mechanism GPU scheduling
+deviation uses smaller same-generation MIGs for unstarted pairs, documented with
+cancelled pending accounting and matched within-pair hardware. Prior experiments
+preserved. [Report](TGAT_TRAINING_ORIGIN_REPORT.md).
+# 2026-10-15: saved-state direction/magnitude/history follow-up
+
+Candidate-only finite intervention study, no additional training. Same32 old
+probes/Bs/focals, both datasets, three seeds, I/N/S states and two reference
+contrasts. Existing endpoint summaries were already seen; new intervention
+outputs were frozen separately, not a fresh cohort confirmation.
+
+Three-factor conditional u/n/d attribution: stable direction-to-normalized-C
+FAIL; magnitude-to-strong-recursive-rate PASS; d-to-C FAIL. All-order Shapley
+contributions retained, no attribution-order selection. Full nonlinear3x3
+interface/top-module swaps: interface-to-exact-qualified PASS; upper-to-qualified
+overall FAIL (Reddit seed101 I->N negative), although S->N separately PASS.
+Both module-to-C_native overall gates FAIL. No result rescues a previous gate.
+
+Wikipedia exact-qualified rises7.29%->31.25% while C_native falls.2479->.2152;
+thus functional threshold crossings do not establish stronger normalized
+cancellation. Norm effects include global and relative packet allocation;
+conditional factors are not independent network parameters. Full interface
+includes upper time/edge features and is broader than conditional d. Two levels
+must not be combined into a unique causal training mediation account.
+
+Six dedicated+92 regression checks; independent3072 factor/1728 native hybrid
+cell recomputations,8640 native logits plus540 fresh native replays,576 original
+diagonals. Frozen tolerances unchanged; all pass. Prior five complete bundles
+preserved. See [report](TGAT_TRAINING_FACTORS_REPORT.md).
+# 2026-10-17: calibrated signed-interaction pair explainer candidate
+
+Researcher changed application goal to explainer development. On isolated
+`exp/tgat-signed-explainer` branch, preserved previous TGAT mechanism evidence,
+released checkpoints and data. Candidate-only frozen six-event pair search on
+40 QIEA-TGX public target-list positives per Wikipedia/Reddit. New selection
+files were sealed before 1,200 native pair outcomes. Single-event native calls
+are identical for method/control; candidate adds model-derived first-layer
+response/top-layer interaction. No trained explainer weights.
+
+Pair-logit MAE improves on all40 queries in each dataset, full two-dataset
+bootstrap gate PASS. Counterfactual selected-pair probability-gain gate PASS
+both datasets; factual selected-pair error gate FAIL due Wikipedia. Most queries
+select the same pair; Wikipedia counterfactual mean is sensitive to one large
+gain. No cross-method SOTA, TGNN-general, larger-graph or causal-world claim.
+Full source/target/asset lock, 4 synthetic checks, 80-query/1200-pair independent
+arithmetic audit, 60 fresh native replays and320 selection checks PASS.
+See [report](TGAT_SIGNED_PAIR_EXPLAINER_REPORT.md).
+
+# 2026-10-17: disjoint eligible-target validation of signed-pair explainer
+
+Original all60-per-dataset validation failed input feasibility before selections or
+pair outcomes: Wikipedia target17069 has fewer than six distinct one-hop historical
+events. Preserved failure and opened a separately locked eligible-target protocol,
+with no replacement: Wikipedia59/60, Reddit60/60. Frozen pilot method, gates,
+budget and bootstrap seed were unchanged. Both selection files sealed before
+1,785 native pair evaluations. Pair-logit MAE and counterfactual selected-pair
+probability-gain gates PASS both datasets. Factual gate FAIL because Wikipedia
+query-bootstrap lower bound is negative. Reddit flip rate remains20%; Wikipedia
+counterfactual gain has a large influential case. Independent119-query/1,785-pair
+audit,60 fresh native replays and476 selection checks PASS. This is conditional
+validation, not completion of the failed all60 protocol or an external SOTA
+comparison. See [report](TGAT_SIGNED_PAIR_VALIDATION_REPORT.md).
+
+
+# 2026-10-18: prospective cancellation context diagnostic, gate NOT MET
+
+User approved a mechanism-first diagnostic utility experiment. Frozen TGAT,
+40 development and 60 preselected confirmation queries per dataset; baseline
+physical cancellation predicts change of an event's native deletion effect
+under three other-event masks. Original unretimed history, post-recent-K mask,
+no backfill. This is influence sensitivity, not error/robustness/fidelity.
+
+After a pre-outcome structural selection amendment documented in attempt0/,
+Wikipedia60 and Reddit59 eligible confirmation queries yield1,383 event/query
+pairs. Ridge/ExtraTrees add opposing sign and normalized released magnitude to
+strong path-amplitude controls. MSE reductions: Wiki -0.04%/-0.41%, Reddit
++0.54%/-0.22%. All four paired query-bootstrap95% intervals include zero;
+predeclared replicated gate NOT MET. No tuning or new candidates followed.
+
+All global prediction locks, native identities, independent replay and arithmetic
+checks PASS. Scientific negative evidence is retained separately from engineering
+success. [Report](context_diagnostic_v1/REPORT.md). No new model training.

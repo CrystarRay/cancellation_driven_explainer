@@ -1,0 +1,47 @@
+{
+  "deleted": [
+    69022,
+    69026
+  ],
+  "audit": {
+    "variant": "qiea_native_joint_response_directional_v1",
+    "native_full_calls_for_selection": 21,
+    "native_first_layer_batch_calls": 21,
+    "first_layer_context_count": 23,
+    "surrogate_top_layer_instances": 60,
+    "baseline_identity_error": 1.430511474609375e-06,
+    "singleton_identity_max_error": 2.86102294921875e-06,
+    "original_logit": 6.467194080352783,
+    "singleton_logits": [
+      6.465433120727539,
+      6.465231418609619,
+      6.464094638824463,
+      6.465346336364746,
+      6.45536470413208,
+      6.457484245300293,
+      6.443019866943359,
+      6.454102993011475,
+      6.463555335998535,
+      6.467101573944092,
+      6.5312066078186035,
+      6.524365425109863,
+      6.566884994506836,
+      6.526825904846191,
+      6.513165473937988,
+      6.336108207702637,
+      6.394623756408691,
+      6.477779865264893,
+      6.43466854095459,
+      6.382542610168457
+    ],
+    "prefix_surrogate_logits": [
+      6.336108207702637,
+      6.222368240356445
+    ],
+    "greedy_order": [
+      69022,
+      69026
+    ],
+    "chosen_prefix_size": 2
+  }
+}

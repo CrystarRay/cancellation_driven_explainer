@@ -1,0 +1,1 @@
+Initial preparation submission with --mem=6G rejected before any job started: scheduler node RealMemory=1M (placeholder), while host reports 37669MiB free. Follow existing jobs by omitting scheduler --mem; retain declared 6GiB/job actual RAM budget and verify MaxRSS after completion. No scientific source, selection, score, protocol or outcome changed.

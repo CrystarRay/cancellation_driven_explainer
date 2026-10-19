@@ -124,6 +124,7 @@ def run_case(frozen, case, patches=None):
         components=(
             PATCHES["candidate_content_time_and_root_query"]
             | frozenset({"attention_weights"})
+            | frozenset(component for group in patches.values() for component in group)
         ),
     )
     self_patch_identity_error = abs(self_patch.logit - inside.logit)

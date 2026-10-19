@@ -1,0 +1,11 @@
+{
+  "method": "tempme",
+  "commit": "d241a24b859196e9768bc8f8b1490e82da33c477",
+  "command": [
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TempME/temp_exp_main.py",
+    "--help"
+  ],
+  "track": "official native, separate from TGNNSHAP-host table",
+  "returncode": 0
+}

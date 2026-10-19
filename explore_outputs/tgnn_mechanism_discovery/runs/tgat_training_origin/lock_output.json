@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-10-16T00:13:13.345843+00:00",
+  "protocol_sha256": "5ebae3991dd986783895aa1ea9297c97a99153f5f5ec5e48ef67a0cde7c45348",
+  "datasets": {
+    "wikipedia": {
+      "plan_sha256": "9031332b7cd4d3773b2885ad9e5c488db65684f65c0d30674b21e78c665ca4bd",
+      "mechanism_queries": 32,
+      "training_events": 79202
+    },
+    "reddit": {
+      "plan_sha256": "34117b906491fb5206e690078b654728e22f13c9178687065cbfe3ea15b7da8a",
+      "mechanism_queries": 32,
+      "training_events": 389989
+    }
+  }
+}

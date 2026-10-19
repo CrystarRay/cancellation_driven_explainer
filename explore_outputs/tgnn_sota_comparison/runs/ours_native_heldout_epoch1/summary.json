@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "checkpoint_stage": "provisional",
+  "dataset": "wikipedia",
+  "model": "TGAT",
+  "seed": 0,
+  "target_count": 10,
+  "failed_targets": 0,
+  "metric": "fidelity_plus_logit",
+  "mean_fidelity": 4.112323439121246,
+  "query_standard_deviation_not_seed_std": 2.0429483191597657,
+  "threshold": 0.1720128329357613,
+  "candidate_count_min": 60,
+  "candidate_count_max": 324,
+  "singleton_identity_max_error": 9.5367431640625e-07,
+  "independent_native_replay_max_error": 3.634033198807174e-07,
+  "checkpoint_sha256": "dac0a954a4bc617f2c3eb3034c63918498106476726f1ab95f116d08160f62ba",
+  "targets_sha256": "6ca1204859c14a61828932da299c798b833cc1e1eee78a84a0132b6c3645ae75",
+  "candidate_sha256": "f6f5932b34a2e8e1f1913a1e890579841cd1e0d232d50ede77e4e70e873c7350",
+  "sota_comparison_performed": false
+}

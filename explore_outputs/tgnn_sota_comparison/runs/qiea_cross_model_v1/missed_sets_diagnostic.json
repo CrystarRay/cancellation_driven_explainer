@@ -1,0 +1,55 @@
+{
+  "posthoc_only": true,
+  "used_for_selection": false,
+  "script_sha256": "b2b84fdb2c9734ad480f1e1171af587ef38a19547088b1c0c3ebc61a88e55874",
+  "rows": [
+    {
+      "cell": "tgat_wikipedia",
+      "row_index": 7,
+      "event_id": 155806,
+      "qiea_fidelity_pp": 90.79943969845772,
+      "ours_fidelity_pp": 7.434099912643433,
+      "qiea_set_predicted_logit": -3.1159069538116455,
+      "original_proposal_predicted_logit": 3.083491563796997,
+      "surrogate_prefers_qiea_set": true,
+      "qiea_set_in_initial_search": false,
+      "qiea_set_native_scored_by_refinement": false
+    },
+    {
+      "cell": "tgat_reddit",
+      "row_index": 8,
+      "event_id": 196157,
+      "qiea_fidelity_pp": 98.11662966385484,
+      "ours_fidelity_pp": 96.99732437729836,
+      "qiea_set_predicted_logit": -4.074807643890381,
+      "original_proposal_predicted_logit": -3.192141056060791,
+      "surrogate_prefers_qiea_set": true,
+      "qiea_set_in_initial_search": false,
+      "qiea_set_native_scored_by_refinement": false
+    },
+    {
+      "cell": "tgn_wikipedia",
+      "row_index": 7,
+      "event_id": 96373,
+      "qiea_fidelity_pp": 46.064698696136475,
+      "ours_fidelity_pp": 1.8595457077026367,
+      "qiea_set_predicted_logit": -1.819008231163025,
+      "original_proposal_predicted_logit": -12.973355770111084,
+      "surrogate_prefers_qiea_set": false,
+      "qiea_set_in_initial_search": false,
+      "qiea_set_native_scored_by_refinement": false
+    },
+    {
+      "cell": "tgn_reddit",
+      "row_index": 8,
+      "event_id": 509361,
+      "qiea_fidelity_pp": 91.59979559481144,
+      "ours_fidelity_pp": 1.735079288482666,
+      "qiea_set_predicted_logit": 3.4117157459259033,
+      "original_proposal_predicted_logit": 2.7801766395568848,
+      "surrogate_prefers_qiea_set": false,
+      "qiea_set_in_initial_search": false,
+      "qiea_set_native_scored_by_refinement": false
+    }
+  ]
+}

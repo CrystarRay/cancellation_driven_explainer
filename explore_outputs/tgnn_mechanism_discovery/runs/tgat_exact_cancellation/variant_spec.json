@@ -1,0 +1,16 @@
+{
+  "current_research": "exp/sampling-cliff-pilot@54b6353 + archived gate-clock/path-direction runs",
+  "execution_kind": "non_training",
+  "task_family": "exact cancellation of historical influence through reused computational paths",
+  "datasets": ["wikipedia", "reddit"],
+  "evaluation_source": "PREREG_TGAT_EXACT_CANCELLATION.md",
+  "source_support": "repo_local_extracted: native TGAT factorization; previous exact cached reconstruction and route predictions",
+  "base_command": "python -m sampling_cliff.exact_cancellation",
+  "variant_axes": {"projection_subsets": [0,1,2,3,4,5,6,7], "physical_partition": ["input_selected_packet", "complement"], "context": ["old", "fixed_clock_new"]},
+  "max_variants": 20,
+  "compute_budget": {"development_jobs": 2, "optional_new_query_jobs": 2, "threads_per_job": 1, "minutes_per_job": 60, "gpu": 0},
+  "candidate_choice": "one physical-cancellation hypothesis; one surrounding-history-overlap condition; no adaptive route/feature search",
+  "primary_metric": "qualified physical-path cancellation coverage on examined development contexts",
+  "metric_goal": "maximize",
+  "novelty_status": "candidate only; generic contextual interference and K/V competition remain alternative explanations"
+}

@@ -1,0 +1,81 @@
+{
+  "datasets": {
+    "reddit": {
+      "all_cases": {
+        "capability_counts": {
+          "locked_actual_flip": 12,
+          "locked_corresponding_predicted_flip": 10,
+          "original8_any_event": 21,
+          "original8_same_focal": 14,
+          "pool64_any_event": 25,
+          "pool64_control_qualified": 25
+        },
+        "case_count": 100,
+        "eligible_candidate_total": 3111,
+        "no_eligible_cases": 2,
+        "original_tested_total": 747
+      },
+      "maximum_errors": {
+        "baseline_identity": 0.0,
+        "joint_null": 1.5497207641601562e-06,
+        "original_locked_repeat": 1.9073486328125e-06,
+        "selected_native_recomposition": 1.9073486328125e-06
+      },
+      "outcomes_sha256": "754d2d76a347d48e8a77c809bb637f2bba61546c2af56ec714b52e7fc0c95aaf",
+      "previous_predicted_flips": {
+        "capability_counts": {
+          "locked_actual_flip": 10,
+          "locked_corresponding_predicted_flip": 10,
+          "original8_any_event": 18,
+          "original8_same_focal": 12,
+          "pool64_any_event": 21,
+          "pool64_control_qualified": 21
+        },
+        "case_count": 42,
+        "eligible_candidate_total": 1384,
+        "no_eligible_cases": 0,
+        "original_tested_total": 319
+      },
+      "smoke_exact_repeat": true
+    },
+    "wikipedia": {
+      "all_cases": {
+        "capability_counts": {
+          "locked_actual_flip": 10,
+          "locked_corresponding_predicted_flip": 10,
+          "original8_any_event": 31,
+          "original8_same_focal": 10,
+          "pool64_any_event": 35,
+          "pool64_control_qualified": 35
+        },
+        "case_count": 100,
+        "eligible_candidate_total": 2102,
+        "no_eligible_cases": 12,
+        "original_tested_total": 648
+      },
+      "maximum_errors": {
+        "baseline_identity": 0.0,
+        "joint_null": 1.9073486328125e-06,
+        "original_locked_repeat": 1.9073486328125e-06,
+        "selected_native_recomposition": 2.86102294921875e-06
+      },
+      "outcomes_sha256": "6fcbfae6371a7b3f1f4267da5c7be2a0597e7afee64b832af645d2dc924d41a5",
+      "previous_predicted_flips": {
+        "capability_counts": {
+          "locked_actual_flip": 10,
+          "locked_corresponding_predicted_flip": 10,
+          "original8_any_event": 28,
+          "original8_same_focal": 10,
+          "pool64_any_event": 30,
+          "pool64_control_qualified": 30
+        },
+        "case_count": 43,
+        "eligible_candidate_total": 1005,
+        "no_eligible_cases": 0,
+        "original_tested_total": 321
+      },
+      "smoke_exact_repeat": true
+    }
+  },
+  "scope": "Outcome-informed finite-pool capability, not prediction performance."
+}

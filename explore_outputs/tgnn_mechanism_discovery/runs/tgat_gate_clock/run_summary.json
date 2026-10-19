@@ -1,0 +1,135 @@
+{
+  "artifacts_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_GATE_CLOCK.md": "1f0d04671885020c78857dc8a3c03c04e666396c8571e377b18e0302d34af1fd",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK.pdf": "d7c507da42efb3fda986bc6870488a5cca6cf8d8dfef3bed53b4a3d1831e2c88",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK.png": "34fe7e13d69548baa0d4568a11f184e608c99141b74a25efedb2923643427577",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK_REPORT.md": "bc537c9bbac4b7cd8a5e3bf7a8183aaad2c3e98dbfa6fd03cb12ddd549984e85",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_REVERSAL_ORACLE.pdf": "aa9f725fef499c38811a8be327766fd78bb52c06d5c69544c90bf3569d4113a8",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_REVERSAL_ORACLE.png": "cb4698a6ecf8412b5a6037d4bbf3eb3c797c3e5b8e5f66e0e872fade0941f28c",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_gate_clock_analysis.json": "fb03e55917dfda3c959cca3c37c5ebc30fda4a06c2292d803a47aaa9bf12bfd0",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_gate_clock_audit.json": "2fbcf25fa1e32510b9bdba557c4c7d9f5a791d5ba15f3d70395aed2e018cf14e",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_reversal_oracle_analysis.json": "be40957c172805873aab3090b736c90eb37330ed51a2a56fcf6e4445ca1d8e3b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/analyze.py": "168f58f25cf3cb8b3088118d7ac3180f6aa4642c4783d1946dd759ac4e0108fa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/audit.py": "137bfe85056181a0436c8c803a03a4070bbd8a6781ebc22ae057e71847b8981d",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/job_accounting.txt": "acdca2c5e03ad5a8891ecc66d19735ac726e0e59163bf34d4b650c3827ac4f92",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/plot.py": "d72a8485fb074bbaae9adde2f976659b4000ce6f2c444550e77bf294ee983ca6",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/postprocess.sh": "0bb902d7ca4fb715195622d6f775924fa00fe379b2d0b48d89276dba599d265a",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/tests.txt": "dd5b2b2fc6f743919b74b904b80fafb8c8528760b507daf495193cdeb5e2d80a",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_gate_clock/write_report.py": "a853508d38b7b01466dd283bd4d1ec0a0031c6da99c5c6539dcb39383f5f6662"
+  },
+  "audit_status": "PASS",
+  "datasets": {
+    "reddit": {
+      "natural_generic_full_cosine": 0.9945977104353476,
+      "oracle": {
+        "all_cases": {
+          "capability_counts": {
+            "locked_actual_flip": 12,
+            "locked_corresponding_predicted_flip": 10,
+            "original8_any_event": 21,
+            "original8_same_focal": 14,
+            "pool64_any_event": 25,
+            "pool64_control_qualified": 25
+          },
+          "case_count": 100,
+          "eligible_candidate_total": 3111,
+          "no_eligible_cases": 2,
+          "original_tested_total": 747
+        },
+        "maximum_errors": {
+          "baseline_identity": 0.0,
+          "joint_null": 1.5497207641601562e-06,
+          "original_locked_repeat": 1.9073486328125e-06,
+          "selected_native_recomposition": 1.9073486328125e-06
+        },
+        "outcomes_sha256": "754d2d76a347d48e8a77c809bb637f2bba61546c2af56ec714b52e7fc0c95aaf",
+        "previous_predicted_flips": {
+          "capability_counts": {
+            "locked_actual_flip": 10,
+            "locked_corresponding_predicted_flip": 10,
+            "original8_any_event": 18,
+            "original8_same_focal": 12,
+            "pool64_any_event": 21,
+            "pool64_control_qualified": 21
+          },
+          "case_count": 42,
+          "eligible_candidate_total": 1384,
+          "no_eligible_cases": 0,
+          "original_tested_total": 319
+        },
+        "smoke_exact_repeat": true
+      },
+      "primary_excess": {
+        "above_point01_count": 2,
+        "bootstrap_95_interval": [
+          -0.0003090606563040156,
+          0.00010713603761461051
+        ],
+        "case_count": 100,
+        "median": -8.2706542391526e-05,
+        "positive_count": 44
+      }
+    },
+    "wikipedia": {
+      "natural_generic_full_cosine": 0.9910768495304826,
+      "oracle": {
+        "all_cases": {
+          "capability_counts": {
+            "locked_actual_flip": 10,
+            "locked_corresponding_predicted_flip": 10,
+            "original8_any_event": 31,
+            "original8_same_focal": 10,
+            "pool64_any_event": 35,
+            "pool64_control_qualified": 35
+          },
+          "case_count": 100,
+          "eligible_candidate_total": 2102,
+          "no_eligible_cases": 12,
+          "original_tested_total": 648
+        },
+        "maximum_errors": {
+          "baseline_identity": 0.0,
+          "joint_null": 1.9073486328125e-06,
+          "original_locked_repeat": 1.9073486328125e-06,
+          "selected_native_recomposition": 2.86102294921875e-06
+        },
+        "outcomes_sha256": "6fcbfae6371a7b3f1f4267da5c7be2a0597e7afee64b832af645d2dc924d41a5",
+        "previous_predicted_flips": {
+          "capability_counts": {
+            "locked_actual_flip": 10,
+            "locked_corresponding_predicted_flip": 10,
+            "original8_any_event": 28,
+            "original8_same_focal": 10,
+            "pool64_any_event": 30,
+            "pool64_control_qualified": 30
+          },
+          "case_count": 43,
+          "eligible_candidate_total": 1005,
+          "no_eligible_cases": 0,
+          "original_tested_total": 321
+        },
+        "smoke_exact_repeat": true
+      },
+      "primary_excess": {
+        "above_point01_count": 13,
+        "bootstrap_95_interval": [
+          -0.000361807644367218,
+          0.0003666873679988332
+        ],
+        "case_count": 100,
+        "median": -8.938296163109397e-05,
+        "positive_count": 46
+      }
+    }
+  },
+  "jobs": [
+    26350,
+    26351,
+    26352,
+    26353
+  ],
+  "replicated_strong_interaction": false,
+  "stage_C_decision": "SKIP_STRONG_INTERACTION_GATE_FAILED",
+  "status": "complete",
+  "tests_passed": 58
+}

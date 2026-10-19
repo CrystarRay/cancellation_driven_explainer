@@ -1,0 +1,430 @@
+{
+  "status": "complete",
+  "candidate_only": true,
+  "training_updates": 0,
+  "dedicated_checks": 6,
+  "regression_checks": 92,
+  "audit": "PASS",
+  "verification_counts": {
+    "factor_cells": 3072,
+    "native_cells": 1728,
+    "stored_native_logits": 8640,
+    "fresh_native_logits": 540,
+    "diagonals": 576
+  },
+  "jobs": {
+    "wikipedia": "26400",
+    "reddit": "26401",
+    "audit": "26402"
+  },
+  "prior_evidence_preserved": true,
+  "scientific_or_resource_deviations": null,
+  "gates": {
+    "factors": {
+      "direction": {
+        "contrasts": {
+          "I": {
+            "datasets": {
+              "wikipedia": {
+                "values": [
+                  -0.01588451223913663,
+                  0.07492133089253203,
+                  -0.0387833577518831
+                ],
+                "mean": 0.006751153633837432,
+                "pass": false
+              },
+              "reddit": {
+                "values": [
+                  0.03464682256242275,
+                  0.025550594994628695,
+                  0.021476752781370595
+                ],
+                "mean": 0.027224723446140676,
+                "pass": false
+              }
+            },
+            "pass": false
+          },
+          "S": {
+            "datasets": {
+              "wikipedia": {
+                "values": [
+                  0.02515210223181598,
+                  -0.05195890260838652,
+                  -0.012558286443713366
+                ],
+                "mean": -0.013121695606761304,
+                "pass": false
+              },
+              "reddit": {
+                "values": [
+                  0.021963371047292037,
+                  0.030620227280209328,
+                  0.008021534060114032
+                ],
+                "mean": 0.0202017107958718,
+                "pass": false
+              }
+            },
+            "pass": false
+          }
+        },
+        "pass": false
+      },
+      "magnitude": {
+        "contrasts": {
+          "I": {
+            "datasets": {
+              "wikipedia": {
+                "values": [
+                  0.036458333333333336,
+                  0.10416666666666664,
+                  0.05729166666666667
+                ],
+                "mean": 0.06597222222222221,
+                "pass": true
+              },
+              "reddit": {
+                "values": [
+                  0.07291666666666666,
+                  0.10416666666666669,
+                  0.13541666666666666
+                ],
+                "mean": 0.10416666666666667,
+                "pass": true
+              }
+            },
+            "pass": true
+          },
+          "S": {
+            "datasets": {
+              "wikipedia": {
+                "values": [
+                  0.25520833333333337,
+                  0.28125,
+                  0.26562499999999994
+                ],
+                "mean": 0.2673611111111111,
+                "pass": true
+              },
+              "reddit": {
+                "values": [
+                  0.24479166666666663,
+                  0.21354166666666666,
+                  0.296875
+                ],
+                "mean": 0.2517361111111111,
+                "pass": true
+              }
+            },
+            "pass": true
+          }
+        },
+        "pass": true
+      },
+      "history": {
+        "contrasts": {
+          "I": {
+            "datasets": {
+              "wikipedia": {
+                "values": [
+                  0.0128249774247892,
+                  -0.02083540027464613,
+                  -0.022118473773376654
+                ],
+                "mean": -0.010042965541077862,
+                "pass": false
+              },
+              "reddit": {
+                "values": [
+                  0.05599730241687893,
+                  0.06264210811210283,
+                  -0.03173815804065414
+                ],
+                "mean": 0.02896708416277587,
+                "pass": false
+              }
+            },
+            "pass": false
+          },
+          "S": {
+            "datasets": {
+              "wikipedia": {
+                "values": [
+                  -0.02305023709982038,
+                  0.03201188872303466,
+                  -0.06031568933415043
+                ],
+                "mean": -0.01711801257031205,
+                "pass": false
+              },
+              "reddit": {
+                "values": [
+                  0.07983688741413476,
+                  0.10808543752990131,
+                  0.07064363835035704
+                ],
+                "mean": 0.08618865443146438,
+                "pass": true
+              }
+            },
+            "pass": false
+          }
+        },
+        "pass": false
+      }
+    },
+    "native_modules": {
+      "interface": {
+        "qualified": {
+          "contrasts": {
+            "I": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.125,
+                    0.15625,
+                    0.171875
+                  ],
+                  "mean": 0.15104166666666666,
+                  "pass": true
+                },
+                "reddit": {
+                  "values": [
+                    0.234375,
+                    0.15625,
+                    0.203125
+                  ],
+                  "mean": 0.19791666666666666,
+                  "pass": true
+                }
+              },
+              "pass": true
+            },
+            "S": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.09375,
+                    0.125,
+                    0.09375
+                  ],
+                  "mean": 0.10416666666666667,
+                  "pass": true
+                },
+                "reddit": {
+                  "values": [
+                    0.140625,
+                    0.15625,
+                    0.1875
+                  ],
+                  "mean": 0.16145833333333334,
+                  "pass": true
+                }
+              },
+              "pass": true
+            }
+          },
+          "pass": true
+        },
+        "C_native": {
+          "contrasts": {
+            "I": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.012952732673961714,
+                    -0.007945496533249413,
+                    0.0076476203152462535
+                  ],
+                  "mean": 0.0042182854853195185,
+                  "pass": false
+                },
+                "reddit": {
+                  "values": [
+                    0.08588050860406382,
+                    0.006392227332883416,
+                    0.02674518465673098
+                  ],
+                  "mean": 0.03967264019789274,
+                  "pass": false
+                }
+              },
+              "pass": false
+            },
+            "S": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.01143027660929051,
+                    -0.055599258818133684,
+                    -0.03384067574946814
+                  ],
+                  "mean": -0.026003219319437106,
+                  "pass": false
+                },
+                "reddit": {
+                  "values": [
+                    0.04472122046333174,
+                    0.06284056758123661,
+                    0.11422451710295803
+                  ],
+                  "mean": 0.0739287683825088,
+                  "pass": true
+                }
+              },
+              "pass": false
+            }
+          },
+          "pass": false
+        }
+      },
+      "upper": {
+        "qualified": {
+          "contrasts": {
+            "I": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.125,
+                    0.03125,
+                    0.109375
+                  ],
+                  "mean": 0.08854166666666667,
+                  "pass": true
+                },
+                "reddit": {
+                  "values": [
+                    -0.046875,
+                    0.09375,
+                    0.140625
+                  ],
+                  "mean": 0.0625,
+                  "pass": false
+                }
+              },
+              "pass": false
+            },
+            "S": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.28125,
+                    0.09375,
+                    0.25
+                  ],
+                  "mean": 0.20833333333333334,
+                  "pass": true
+                },
+                "reddit": {
+                  "values": [
+                    0.109375,
+                    0.1875,
+                    0.21875
+                  ],
+                  "mean": 0.171875,
+                  "pass": true
+                }
+              },
+              "pass": true
+            }
+          },
+          "pass": false
+        },
+        "C_native": {
+          "contrasts": {
+            "I": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.006684280062282,
+                    -0.050868883864860936,
+                    -0.06631246199481326
+                  ],
+                  "mean": -0.0368323552657974,
+                  "pass": false
+                },
+                "reddit": {
+                  "values": [
+                    -0.04462343523086082,
+                    0.04267928565610596,
+                    0.019372168202628826
+                  ],
+                  "mean": 0.005809339542624655,
+                  "pass": false
+                }
+              },
+              "pass": false
+            },
+            "S": {
+              "datasets": {
+                "wikipedia": {
+                  "values": [
+                    0.12692394422776554,
+                    -0.013806907913833849,
+                    0.025141591769886368
+                  ],
+                  "mean": 0.04608620936127269,
+                  "pass": false
+                },
+                "reddit": {
+                  "values": [
+                    0.01526891881143419,
+                    0.11909352436192235,
+                    0.1434414693766197
+                  ],
+                  "mean": 0.09260130418332542,
+                  "pass": true
+                }
+              },
+              "pass": false
+            }
+          },
+          "pass": false
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/analysis.json": "3524476281c9d71caa0d676ad04fa62165f618fa258f98adb9a0b2d9f428caed",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/audit.json": "3b88ee7b858e48942a9d8e5a1c4e77fb83be89d440f7676c875f8d551224a871",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/audit.py": "77f81f72aebcf6bd5e3aebf654262888c0beeab8458d1ff9f06f33151dc93e0a",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/audit.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/audit_command.sh": "3009c3825fed5d520fad65ecd775534444f526f953fbcc6339ccf789872f0a05",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/audit_output.txt": "0cbe983219f8d4bdcd89fcfd33d1b65cbc3e74fe6eaa801e0c2596b069667094",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/command.sh": "7ca8b76a28646fab331fa82a0843db73ebab1eee0ef99432b498be396f2e785b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/experiment.py": "d626248f648c6fbf1b9e63d05c1ba5590b62063b0dca1724128099a13841d585",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/final_checks.py": "1e4944c47326c0eb5aa66bec1ed44c485760ec9121eec250f71713dceb4f3cc8",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/git_status_before.txt": "b081f5842b1762620b4b2c1292362222bc78ca454b7482c5be311bdc1a6f669b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/idea_card.md": "e06dd38a91195960d2d7465e790f49d7ab3fc16d3c971d0c6034caaa08279874",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/job_accounting.txt": "b555f852f900166e645b61f02e899aab13ef2a609db3581bfb6a03fa6f10e5d4",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/jobs.json": "3145e59ff03cecfe7e6d240f28bd32bac49befe0d730b4518f1927ac99898c75",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/lock.json": "f072f350c19416dbd9a08f6b73a5b2014b06fcef7ff88a44dee9eae8e4d745fe",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/locked_sources.tar.gz": "938819ea1b6e3e7f247192cbf8b2316fb42b8c975dcb283ce200b7b0509bb772",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit.stdout": "ce9b6577e49fd0965b4f2c7576cc51aa05848801457fb8ae5c8520d2328f8389",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit_environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit_exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit_outcomes.json": "097cd5f4e7b7d298ca86dbb4f501ec5e60390845308bbcfe93d03ad8b50658bd",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit_status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/regression_tests.txt": "a42831f07696a25133213607ef3a4422326fd2410fdd1601408e2d5088cf612e",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/smoke_output.txt": "e533efbcd3ae21c58dd20627ee38c8d7b8ed9bfd1b87806b04a25dc3ce72de1e",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/submit_commands.txt": "a3bd39e8d75ac3cc27f3f986483f6cbb67bea2f5f1fd6eab62b62aca562bd1d7",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/test_checks.py": "a1a1fd63e99f1ed29d803f7f8f7aff21c62dea091ea09f794842bc69daa09d49",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/tests.txt": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/variant_spec.json": "b6bf4466d0893b9f046aef397e2b5b4e552fc4c049cbbd2e5279ceca8ab328a5",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia.stdout": "58b9fe9ff4d9b7d7b3eb48f9066b6c202563ccf6300dc7b21040aca9bfec8cb8",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia_environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia_exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia_outcomes.json": "ded0aa6afc7f21efd1aba1e8b8d2c71de5a646c4a43c14c55870a5b9368e00f2",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia_smoke2.json": "b1d01d25e070c654579d919f4f020bcf8a890aed39ef161a196bd6e22ee01b49",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia_status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/write_report.py": "0acd4f6c5c63df3d64a9a7501043620c396e03887905f926fe04c47f653ab742",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_TRAINING_FACTORS_REPORT.md": "a1f5440bdd9bf386d75a7d50f299aa624d7d87a45bbc7b4194b90e1056378488",
+    "explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_TRAINING_FACTORS.md": "cd6624d31f103b3f9e35e1f95bbfd8d9fc28735412b0b14df4daa9f6885167ef",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_TRAINING_FACTORS.png": "0d4c27e1d2d97661b7c2aa9357e956bbf1508e97a99032b31a54836473cf9814",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_TRAINING_FACTORS.pdf": "81a260f555fa5638c5a5a6985c9c8e87679900c552d9fef2f9b2b62b98ab9bf4"
+  }
+}

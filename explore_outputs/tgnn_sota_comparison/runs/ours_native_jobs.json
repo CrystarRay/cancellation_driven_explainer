@@ -1,0 +1,16 @@
+{
+  "training_job": 26532,
+  "original_selector_diagnostic_job": 26533,
+  "heldout_provisional_job": 26534,
+  "heldout_final_job": 26535,
+  "final_audit_and_report_job": 26536,
+  "dependencies": {
+    "26535": "afterok:26532",
+    "26536": "afterok:26535"
+  },
+  "provisional_report": "runs/ours_native_heldout_epoch1/REPORT.md",
+  "final_report": "runs/ours_native_heldout_complete/REPORT.md",
+  "candidate_source": "runs/ours_native_v1_locked/ours.py",
+  "target_manifest": "runs/native_wiki_heldout_targets.json",
+  "formal_sota_comparison_complete": false
+}

@@ -1,0 +1,11 @@
+{
+  "method": "temgx",
+  "commit": "3d2f2450889ab4e1a5564f709fd3553e0facd854",
+  "command": [
+    "/home/chenruizhang/.conda/envs/TemGX/bin/python3.10",
+    "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/TemGX/link/scripts/temgx.py",
+    "--help"
+  ],
+  "track": "official native, separate from TGNNSHAP-host table",
+  "returncode": 0
+}

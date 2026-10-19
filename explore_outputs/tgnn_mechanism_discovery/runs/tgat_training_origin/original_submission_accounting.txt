@@ -1,0 +1,7 @@
+JobID|JobName|State|ExitCode|Elapsed|AllocCPUS|MaxRSS
+26390|tgattrain-w-diag|CANCELLED by 1024|0:0|00:00:00|1|
+26391|tgattrain-r-diag|CANCELLED by 1024|0:0|00:00:00|1|
+26389_0|tgattrain-origin|COMPLETED|0:0|00:06:07|2|
+26389_0.batch|batch|COMPLETED|0:0|00:06:07|2|1605876K
+26389_0.extern|extern|COMPLETED|0:0|00:06:07|2|1664K
+26389_[1-5%3]|tgattrain-origin|CANCELLED by 1024|0:0|00:00:00|1|

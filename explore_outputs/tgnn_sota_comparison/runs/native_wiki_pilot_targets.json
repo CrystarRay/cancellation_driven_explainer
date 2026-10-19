@@ -1,0 +1,61 @@
+{
+  "dataset_config": "Wikipedia",
+  "data_sha256": [
+    "8618ca5ba54723ff35bdd957f7d83f4dbc20f47d73292ac86e160bafc60918fd",
+    "f601ac36dfaafdd78759d174611204a0660be70c93aa16f30edb56a7bc642b53",
+    "85f2054b5fe9d76188a5bf014232c81a64b3ffedb5a146ff30e1daa71215278b"
+  ],
+  "selection": "native select_test_edges, random.seed(42)",
+  "targets": [
+    {
+      "src": 3839,
+      "dst": 8501,
+      "timestamp": 892321.0
+    },
+    {
+      "src": 536,
+      "dst": 8711,
+      "timestamp": 265653.0
+    },
+    {
+      "src": 616,
+      "dst": 8973,
+      "timestamp": 1951184.0
+    },
+    {
+      "src": 1140,
+      "dst": 8509,
+      "timestamp": 1768551.0
+    },
+    {
+      "src": 610,
+      "dst": 8376,
+      "timestamp": 1638597.0
+    },
+    {
+      "src": 4476,
+      "dst": 8289,
+      "timestamp": 1096128.0
+    },
+    {
+      "src": 624,
+      "dst": 8383,
+      "timestamp": 819856.0
+    },
+    {
+      "src": 616,
+      "dst": 8973,
+      "timestamp": 692018.0
+    },
+    {
+      "src": 183,
+      "dst": 8367,
+      "timestamp": 2343532.0
+    },
+    {
+      "src": 441,
+      "dst": 8506,
+      "timestamp": 322595.0
+    }
+  ]
+}

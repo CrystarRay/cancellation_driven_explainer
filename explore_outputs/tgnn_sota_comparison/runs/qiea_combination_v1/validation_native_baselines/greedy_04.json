@@ -1,0 +1,102 @@
+{
+  "result": {
+    "method": "greedy",
+    "row_index": 4,
+    "source_row_index": 14,
+    "event_id": 14806,
+    "deleted": [
+      7374
+    ],
+    "p_deleted": 0.4895991086959839,
+    "fidelity_pp": 8.347636461257935,
+    "native_cap": 1,
+    "matches_common_cap": true,
+    "model_calls_recorded": 11
+  },
+  "native_result": [
+    [
+      1,
+      0.08347636461257935,
+      1,
+      0.20742297172546387
+    ]
+  ],
+  "native_loops": [
+    [
+      0.4895991086959839,
+      1,
+      0.5730754733085632,
+      11,
+      0.08365106582641602,
+      "7374"
+    ]
+  ],
+  "evaluations": [
+    {
+      "deleted": [
+        7729
+      ],
+      "probability": 0.582652747631073
+    },
+    {
+      "deleted": [
+        7725
+      ],
+      "probability": 0.5585717558860779
+    },
+    {
+      "deleted": [
+        7722
+      ],
+      "probability": 0.6114588975906372
+    },
+    {
+      "deleted": [
+        7716
+      ],
+      "probability": 0.5406509041786194
+    },
+    {
+      "deleted": [
+        7714
+      ],
+      "probability": 0.5958765149116516
+    },
+    {
+      "deleted": [
+        7374
+      ],
+      "probability": 0.4895991086959839
+    },
+    {
+      "deleted": [
+        7151
+      ],
+      "probability": 0.5119683146476746
+    },
+    {
+      "deleted": [
+        7111
+      ],
+      "probability": 0.6043457388877869
+    },
+    {
+      "deleted": [
+        7106
+      ],
+      "probability": 0.5879529118537903
+    },
+    {
+      "deleted": [
+        7082
+      ],
+      "probability": 0.7011610865592957
+    },
+    {
+      "deleted": [
+        3631
+      ],
+      "probability": 0.6055562496185303
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "purpose": "Supplementary manifest coverage audit; no target reselection or outcome use",
+  "datasets": {
+    "wikipedia": [
+      {
+        "file": "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_plan.json",
+        "sha256": "d5950db8eae0f6a954edce2a8f9d325e4329adc982baa1f6fd82dcca88529e8e",
+        "prior_target_count": 59,
+        "prior_context_count": 0,
+        "target_overlap": [],
+        "context_overlap": []
+      },
+      {
+        "file": "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_explainer/wikipedia_plan.json",
+        "sha256": "e6102817822234a7690092b31fda2cacec910b4307a5895bc08f82afa15ec359",
+        "prior_target_count": 40,
+        "prior_context_count": 0,
+        "target_overlap": [],
+        "context_overlap": []
+      },
+      {
+        "file": "explore_outputs/tgnn_mechanism_discovery/tgn_wikipedia_batch100_selection.json",
+        "sha256": "6acd762e2864d3639abd2c8029b592cb74f2a25fd39caa01ec8af4d374a91d98",
+        "prior_target_count": 100,
+        "prior_context_count": 100,
+        "target_overlap": [],
+        "context_overlap": []
+      },
+      {
+        "file": "explore_outputs/tgnn_mechanism_discovery/tgn_wikipedia_batch20_selection.json",
+        "sha256": "012a58fecc623e85486bb6f66beb54cde780e83879a0dbfa429c215319f0f914",
+        "prior_target_count": 20,
+        "prior_context_count": 20,
+        "target_overlap": [],
+        "context_overlap": []
+      }
+    ],
+    "reddit": [
+      {
+        "file": "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_plan.json",
+        "sha256": "41d590e2c2460dcd4003a066048467c9ab7b02df8efd62d5fb48f9a2ceaa2dbc",
+        "prior_target_count": 60,
+        "prior_context_count": 0,
+        "target_overlap": [],
+        "context_overlap": []
+      },
+      {
+        "file": "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_explainer/reddit_plan.json",
+        "sha256": "3a9013e940347f23af35de940915457cdf620c91815bf43c475fdda8acd3fd5e",
+        "prior_target_count": 40,
+        "prior_context_count": 0,
+        "target_overlap": [],
+        "context_overlap": []
+      }
+    ]
+  },
+  "pass": true
+}

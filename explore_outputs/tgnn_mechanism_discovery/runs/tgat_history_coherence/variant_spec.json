@@ -1,0 +1,11 @@
+{
+  "current_research": "completed exact/geometry/balance evidence and development-only role-map",
+  "task_family": "prospective cancellation prediction plus a separate conditional activation test",
+  "datasets": ["wikipedia", "reddit"],
+  "benchmark": "original frozen TGAT; first100 previously screened, outcome-unseen unmatched queries per dataset",
+  "evaluation_source": "PREREG_TGAT_HISTORY_COHERENCE.md",
+  "sota_reference": "original checkpoints; AtP*/IOI/copy suppression precedents; no SOTA/novelty claim",
+  "candidate": "positive normalized cross-endpoint dot product of summed local one-layer history changes",
+  "compute_budget": {"development_passes": 1, "feature_jobs": 2, "outcome_jobs": 2, "threads_per_job": 1, "minutes_per_job": 60, "actual_ram_gib_per_job": 6, "gpu": 0},
+  "old_failures_preserved": true
+}

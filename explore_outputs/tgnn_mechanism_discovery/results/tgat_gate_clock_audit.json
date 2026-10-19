@@ -1,0 +1,26 @@
+{
+  "datasets": {
+    "reddit": {
+      "case_count": 100,
+      "gate_smoke_exact": true,
+      "gate_source_archive_files": 70,
+      "locks_before_outcomes": true,
+      "oracle_nested_capabilities_verified": true,
+      "oracle_smoke_exact": true,
+      "oracle_source_archive_files": 71,
+      "strong_interaction_gate": false
+    },
+    "wikipedia": {
+      "case_count": 100,
+      "gate_smoke_exact": true,
+      "gate_source_archive_files": 70,
+      "locks_before_outcomes": true,
+      "oracle_nested_capabilities_verified": true,
+      "oracle_smoke_exact": true,
+      "oracle_source_archive_files": 71,
+      "strong_interaction_gate": false
+    }
+  },
+  "script_sha256": "137bfe85056181a0436c8c803a03a4070bbd8a6781ebc22ae057e71847b8981d",
+  "status": "PASS"
+}

@@ -1,0 +1,96 @@
+{
+  "methods": {
+    "mechanism_greedy": {
+      "deleted": [
+        20074
+      ],
+      "predicted_logit": 2.3224966526031494,
+      "predicted_directional_effect": 6.238978147506714
+    },
+    "mechanism_combination": {
+      "deleted": [
+        20074
+      ],
+      "predicted_logit": 2.3224966526031494,
+      "predicted_directional_effect": 6.238978147506714
+    },
+    "additive_combination": {
+      "deleted": [
+        20074
+      ],
+      "predicted_logit": 2.3224964141845703,
+      "predicted_directional_effect": 6.238978385925293
+    }
+  },
+  "mechanism_search": {
+    "old_greedy": [
+      1
+    ],
+    "greedy_path": [
+      [],
+      [
+        1
+      ]
+    ],
+    "unique_scored": 3,
+    "score_limit_reached": false,
+    "predicted_effect": 6.238978147506714,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 2,
+        "swap_proposals": 2,
+        "beam": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "unique_scored": 3
+      }
+    ]
+  },
+  "additive_search": {
+    "old_greedy": [
+      1
+    ],
+    "greedy_path": [
+      [],
+      [
+        1
+      ]
+    ],
+    "unique_scored": 3,
+    "score_limit_reached": false,
+    "predicted_effect": 6.238978385925293,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 2,
+        "swap_proposals": 2,
+        "beam": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "unique_scored": 3
+      }
+    ]
+  },
+  "singleton_logits": [
+    8.639742851257324,
+    2.3224964141845703
+  ],
+  "original_logit": 8.561474800109863,
+  "identity_max_error": 9.5367431640625e-07,
+  "native_full_calls": 3,
+  "native_first_layer_batch_calls": 3,
+  "first_layer_context_count": 7,
+  "surrogate_top_layer_instances": 6,
+  "selection_seconds": 0.03825254179537296
+}

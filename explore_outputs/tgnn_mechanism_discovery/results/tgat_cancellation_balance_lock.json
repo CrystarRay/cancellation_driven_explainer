@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-10-15T22:05:01.281100+00:00",
+  "datasets": {
+    "reddit": {
+      "case_count": 100,
+      "features_sha256": "f7846526bc9d49a8ffb79ac6ef03606158c473c779bae1a7592ef96d0b060809"
+    },
+    "wikipedia": {
+      "case_count": 100,
+      "features_sha256": "781317520b2f9bfec960ae0b3378982086b94afa4399e05d297fdb88140b1157"
+    }
+  },
+  "git_branch": "exp/tgat-cancellation-when-balance",
+  "git_head": "54b635326c82fb6a4a5dc70fe52073c666aa0fe3",
+  "model_sha256": "102af98675d7490e3b6f39fec8d3b194182d2fee0074e5b4ddd7a68cee03d6e8",
+  "protocol_sha256": "39ea8b4853133d707ad009e44c9a13b1385d908befc8747f95aefa2aea117071"
+}

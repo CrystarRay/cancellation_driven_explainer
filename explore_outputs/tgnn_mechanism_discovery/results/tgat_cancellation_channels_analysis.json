@@ -1,0 +1,2817 @@
+{
+  "datasets": {
+    "reddit": {
+      "development": {
+        "new": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.12064698066739109,
+                  0.17336194231143678
+                ],
+                "context_count": 95,
+                "mean": 0.14673981183175705
+              },
+              "qualified_events": 151,
+              "qualified_queries": 67,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.1130389214209237,
+                  0.16402201251631074
+                ],
+                "context_count": 95,
+                "mean": 0.13841190781825746
+              },
+              "retained_full_positive_events": 67,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.18119510582010584,
+                  0.3027884920634921
+                ],
+                "context_count": 75,
+                "mean": 0.2395714285714286
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.14679646156292067,
+                  0.21409285132952524
+                ],
+                "context_count": 95,
+                "mean": 0.1791594707034002
+              },
+              "qualified_events": 175,
+              "qualified_queries": 65,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.12643497769343803,
+                  0.18558562066529466
+                ],
+                "context_count": 95,
+                "mean": 0.15512224001454822
+              },
+              "retained_full_positive_events": 105,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.278353835978836,
+                  0.42821746031746033
+                ],
+                "context_count": 75,
+                "mean": 0.35280423280423284
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.21332723941518733,
+                  0.30701531406987786
+                ],
+                "context_count": 95,
+                "mean": 0.25876419415803903
+              },
+              "qualified_events": 223,
+              "qualified_queries": 78,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19447348749922455,
+                  0.2858155359152078
+                ],
+                "context_count": 95,
+                "mean": 0.2384544215975739
+              },
+              "retained_full_positive_events": 143,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.45562182539682544,
+                  0.6249701058201058
+                ],
+                "context_count": 75,
+                "mean": 0.5406455026455026
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 1088,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 95,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 95,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 75,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.21393117784553972,
+                  0.3057203713864976
+                ],
+                "context_count": 95,
+                "mean": 0.25930718673279995
+              },
+              "qualified_events": 278,
+              "qualified_queries": 66,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19260257315199628,
+                  0.2833346311764253
+                ],
+                "context_count": 95,
+                "mean": 0.23721989595014037
+              },
+              "retained_full_positive_events": 193,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.5638830687830688,
+                  0.7241386243386244
+                ],
+                "context_count": 75,
+                "mean": 0.6462328042328042
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.23497728816917304,
+                  0.31901814797524514
+                ],
+                "context_count": 95,
+                "mean": 0.2755919047368187
+              },
+              "qualified_events": 285,
+              "qualified_queries": 75,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.209872388853719,
+                  0.29307224416370165
+                ],
+                "context_count": 95,
+                "mean": 0.2506455639371329
+              },
+              "retained_full_positive_events": 285,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 75,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.006581574839426803,
+                  0.016945021892578058
+                ],
+                "context_count": 95,
+                "mean": 0.011497372007304633
+              },
+              "qualified_events": 19,
+              "qualified_queries": 16,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.005705219047242837,
+                  0.015572322111666502
+                ],
+                "context_count": 95,
+                "mean": 0.010293381639227576
+              },
+              "retained_full_positive_events": 16,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.016443915343915344,
+                  0.04776746031746031
+                ],
+                "context_count": 75,
+                "mean": 0.03124867724867725
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 1088,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.04010421053442565,
+                  0.07980776279141046
+                ],
+                "context_count": 95,
+                "mean": 0.059077425264006264
+              },
+              "qualified_events": 67,
+              "qualified_queries": 34,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.03465334312524352,
+                  0.07289100978555477
+                ],
+                "context_count": 95,
+                "mean": 0.05287455965369757
+              },
+              "retained_full_positive_events": 41,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.06709444444444444,
+                  0.1547313492063492
+                ],
+                "context_count": 75,
+                "mean": 0.10883597883597884
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "new",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.13524968624114994,
+              "median_absolute": 0.029990077018737793,
+              "median_signed": 0.0005481243133544922
+            },
+            "2": {
+              "absolute_p90": 0.16977003812789934,
+              "median_absolute": 0.03357207775115967,
+              "median_signed": 0.0007266998291015625
+            },
+            "3": {
+              "absolute_p90": 0.018912053108215348,
+              "median_absolute": 0.0026915669441223145,
+              "median_signed": -6.92605972290039e-05
+            },
+            "4": {
+              "absolute_p90": 0.19558682441711442,
+              "median_absolute": 0.03963327407836914,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.018910017609596253,
+              "median_absolute": 0.002156376838684082,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.02433308362960816,
+              "median_absolute": 0.0017203092575073242,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.010711717605590823,
+              "median_absolute": 0.0008193254470825195,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.2863603174603175,
+              0.5190222222222222
+            ],
+            "context_count": 75,
+            "mean": 0.40666137566137567
+          },
+          "maximum_errors": {
+            "full_native": 3.159046173095703e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 60,
+              "queries": 40
+            },
+            "attention_root": {
+              "events": 82,
+              "queries": 43
+            },
+            "attention_value": {
+              "events": 119,
+              "queries": 51
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 129,
+              "queries": 54
+            },
+            "full": {
+              "events": 134,
+              "queries": 57
+            },
+            "root_only": {
+              "events": 6,
+              "queries": 6
+            },
+            "value_only": {
+              "events": 56,
+              "queries": 32
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        },
+        "old": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.13415993712769525,
+                  0.20364185235169519
+                ],
+                "context_count": 96,
+                "mean": 0.16738073751198349
+              },
+              "qualified_events": 170,
+              "qualified_queries": 70,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.12831608142819714,
+                  0.1984740036496453
+                ],
+                "context_count": 96,
+                "mean": 0.1617407611688821
+              },
+              "retained_full_positive_events": 69,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.17355811403508772,
+                  0.3088506422305764
+                ],
+                "context_count": 76,
+                "mean": 0.23876879699248113
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.15193824306834702,
+                  0.22572602088822255
+                ],
+                "context_count": 96,
+                "mean": 0.1874995801463831
+              },
+              "qualified_events": 188,
+              "qualified_queries": 68,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.13817702201780066,
+                  0.20907422320397223
+                ],
+                "context_count": 96,
+                "mean": 0.17280880755885805
+              },
+              "retained_full_positive_events": 110,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.2827678571428571,
+                  0.4357612781954887
+                ],
+                "context_count": 76,
+                "mean": 0.3583803258145364
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.192281737026575,
+                  0.26521506022297753
+                ],
+                "context_count": 96,
+                "mean": 0.22819745593915372
+              },
+              "qualified_events": 237,
+              "qualified_queries": 72,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.16596065794816722,
+                  0.23868831795767784
+                ],
+                "context_count": 96,
+                "mean": 0.20133019726139456
+              },
+              "retained_full_positive_events": 159,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.49796170112781957,
+                  0.6606680764411027
+                ],
+                "context_count": 76,
+                "mean": 0.5795895989974937
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 1147,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 96,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 96,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 76,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.1893234894298914,
+                  0.27948179451325594
+                ],
+                "context_count": 96,
+                "mean": 0.23294935961843452
+              },
+              "qualified_events": 260,
+              "qualified_queries": 69,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.17485790456640493,
+                  0.26255410110525723
+                ],
+                "context_count": 96,
+                "mean": 0.2174483016372907
+              },
+              "retained_full_positive_events": 191,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.5890973527568922,
+                  0.7396804511278194
+                ],
+                "context_count": 76,
+                "mean": 0.6656484962406014
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.2181299745078045,
+                  0.2996273315290791
+                ],
+                "context_count": 96,
+                "mean": 0.2581031152624633
+              },
+              "qualified_events": 283,
+              "qualified_queries": 76,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.20034484087592366,
+                  0.28077322149135564
+                ],
+                "context_count": 96,
+                "mean": 0.2397755445912233
+              },
+              "retained_full_positive_events": 283,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 76,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0066918896488642856,
+                  0.016453196665885815
+                ],
+                "context_count": 96,
+                "mean": 0.011360749964490373
+              },
+              "qualified_events": 21,
+              "qualified_queries": 19,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.006521171033832212,
+                  0.015829871959467546
+                ],
+                "context_count": 96,
+                "mean": 0.010907851413765735
+              },
+              "retained_full_positive_events": 17,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.01994047619047619,
+                  0.056359649122807005
+                ],
+                "context_count": 76,
+                "mean": 0.03673245614035087
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 1147,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.03542536881734419,
+                  0.07249583472038013
+                ],
+                "context_count": 96,
+                "mean": 0.052923010427844384
+              },
+              "qualified_events": 74,
+              "qualified_queries": 36,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.03175679205197394,
+                  0.06714408451457479
+                ],
+                "context_count": 96,
+                "mean": 0.048478006731921576
+              },
+              "retained_full_positive_events": 45,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.08726464598997492,
+                  0.19436207706766914
+                ],
+                "context_count": 76,
+                "mean": 0.137312030075188
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "old",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.12673516273498542,
+              "median_absolute": 0.026248455047607422,
+              "median_signed": 1.1026859283447266e-05
+            },
+            "2": {
+              "absolute_p90": 0.1657296180725098,
+              "median_absolute": 0.030922412872314453,
+              "median_signed": 0.002851247787475586
+            },
+            "3": {
+              "absolute_p90": 0.019662189483642577,
+              "median_absolute": 0.0025574862957000732,
+              "median_signed": -2.384185791015625e-06
+            },
+            "4": {
+              "absolute_p90": 0.1844036102294922,
+              "median_absolute": 0.03135406970977783,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.01847069263458253,
+              "median_absolute": 0.0018550753593444824,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.023727178573608416,
+              "median_absolute": 0.001206040382385254,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.010629320144653322,
+              "median_absolute": 0.0007802248001098633,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.3179350720551379,
+              0.5260808270676691
+            ],
+            "context_count": 76,
+            "mean": 0.4268796992481203
+          },
+          "maximum_errors": {
+            "full_native": 3.159046173095703e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 60,
+              "queries": 40
+            },
+            "attention_root": {
+              "events": 82,
+              "queries": 43
+            },
+            "attention_value": {
+              "events": 119,
+              "queries": 51
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 129,
+              "queries": 54
+            },
+            "full": {
+              "events": 134,
+              "queries": 57
+            },
+            "root_only": {
+              "events": 6,
+              "queries": 6
+            },
+            "value_only": {
+              "events": 56,
+              "queries": 32
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        }
+      },
+      "replication": {
+        "new": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.08698206339588221,
+                  0.15581144517330445
+                ],
+                "context_count": 97,
+                "mean": 0.11967520063875117
+              },
+              "qualified_events": 109,
+              "qualified_queries": 51,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.08220918225163704,
+                  0.15055394160936855
+                ],
+                "context_count": 97,
+                "mean": 0.11454530697325217
+              },
+              "retained_full_positive_events": 42,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.08425350443207585,
+                  0.1860031436817151
+                ],
+                "context_count": 77,
+                "mean": 0.13236961451247165
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.164233637653892,
+                  0.25161553311711893
+                ],
+                "context_count": 97,
+                "mean": 0.20539221367420107
+              },
+              "qualified_events": 166,
+              "qualified_queries": 67,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.149283031253403,
+                  0.23027234540526703
+                ],
+                "context_count": 97,
+                "mean": 0.18792667143926112
+              },
+              "retained_full_positive_events": 93,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.2786337868480725,
+                  0.42623337971552244
+                ],
+                "context_count": 77,
+                "mean": 0.3501443001443001
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.22513638119286636,
+                  0.3258415281856763
+                ],
+                "context_count": 97,
+                "mean": 0.27372382537775136
+              },
+              "qualified_events": 209,
+              "qualified_queries": 75,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19250112055135704,
+                  0.2857820863493168
+                ],
+                "context_count": 97,
+                "mean": 0.23753300669446342
+              },
+              "retained_full_positive_events": 141,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.4183082096474954,
+                  0.5742066068851782
+                ],
+                "context_count": 77,
+                "mean": 0.4961245104102247
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 961,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 97,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 97,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 77,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.20787611403111333,
+                  0.3055413477751777
+                ],
+                "context_count": 97,
+                "mean": 0.2553220882491748
+              },
+              "qualified_events": 234,
+              "qualified_queries": 65,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.18704318182703336,
+                  0.28358245909348945
+                ],
+                "context_count": 97,
+                "mean": 0.23367083035476952
+              },
+              "retained_full_positive_events": 178,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.550230364873222,
+                  0.7179603432282002
+                ],
+                "context_count": 77,
+                "mean": 0.6353329210472067
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.2776891354245951,
+                  0.3776599145990686
+                ],
+                "context_count": 97,
+                "mean": 0.3264430777374253
+              },
+              "qualified_events": 269,
+              "qualified_queries": 77,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.24970221449274,
+                  0.35030221372219
+                ],
+                "context_count": 97,
+                "mean": 0.29825219319141333
+              },
+              "retained_full_positive_events": 269,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 77,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.005893478842404883,
+                  0.015235700307091628
+                ],
+                "context_count": 97,
+                "mean": 0.01040911213947322
+              },
+              "qualified_events": 18,
+              "qualified_queries": 17,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.005893478842404883,
+                  0.015235700307091628
+                ],
+                "context_count": 97,
+                "mean": 0.01040911213947322
+              },
+              "retained_full_positive_events": 14,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.016702612863327148,
+                  0.04763450834879406
+                ],
+                "context_count": 77,
+                "mean": 0.031127602556173983
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 961,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.02966918856967053,
+                  0.06252237378644734
+                ],
+                "context_count": 97,
+                "mean": 0.0451162323350535
+              },
+              "qualified_events": 66,
+              "qualified_queries": 29,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.02752654961169982,
+                  0.05851272707858053
+                ],
+                "context_count": 97,
+                "mean": 0.0421371672290215
+              },
+              "retained_full_positive_events": 35,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.06096127087198516,
+                  0.15182050092764376
+                ],
+                "context_count": 77,
+                "mean": 0.10236033807462379
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "new",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.12842774391174316,
+              "median_absolute": 0.02656775712966919,
+              "median_signed": 0.00045990943908691406
+            },
+            "2": {
+              "absolute_p90": 0.16358304023742676,
+              "median_absolute": 0.035065650939941406,
+              "median_signed": 0.00112152099609375
+            },
+            "3": {
+              "absolute_p90": 0.017298638820648193,
+              "median_absolute": 0.0029523372650146484,
+              "median_signed": -1.9550323486328125e-05
+            },
+            "4": {
+              "absolute_p90": 0.2049274444580078,
+              "median_absolute": 0.03698301315307617,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.019728243350982666,
+              "median_absolute": 0.001911163330078125,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.022807598114013672,
+              "median_absolute": 0.0017309188842773438,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.01215517520904541,
+              "median_absolute": 0.000882267951965332,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.401344696969697,
+              0.600909090909091
+            ],
+            "context_count": 77,
+            "mean": 0.5029633065347351
+          },
+          "maximum_errors": {
+            "full_native": 3.6954879760742188e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 41,
+              "queries": 30
+            },
+            "attention_root": {
+              "events": 56,
+              "queries": 38
+            },
+            "attention_value": {
+              "events": 106,
+              "queries": 54
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 104,
+              "queries": 45
+            },
+            "full": {
+              "events": 126,
+              "queries": 61
+            },
+            "root_only": {
+              "events": 9,
+              "queries": 5
+            },
+            "value_only": {
+              "events": 43,
+              "queries": 22
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        },
+        "old": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.10288840035720571,
+                  0.17808216200622215
+                ],
+                "context_count": 98,
+                "mean": 0.13840076839382642
+              },
+              "qualified_events": 118,
+              "qualified_queries": 53,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0945439048681453,
+                  0.16935236029015868
+                ],
+                "context_count": 98,
+                "mean": 0.1297625114453243
+              },
+              "retained_full_positive_events": 47,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.09822002923976607,
+                  0.21547766195792512
+                ],
+                "context_count": 76,
+                "mean": 0.15369294448241816
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.1589435947276793,
+                  0.24413654947302274
+                ],
+                "context_count": 98,
+                "mean": 0.20043737457325492
+              },
+              "qualified_events": 161,
+              "qualified_queries": 69,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.13559986636247628,
+                  0.20675590271332683
+                ],
+                "context_count": 98,
+                "mean": 0.17054617422294985
+              },
+              "retained_full_positive_events": 92,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.2703689621781727,
+                  0.41852870813397125
+                ],
+                "context_count": 76,
+                "mean": 0.3423577884104199
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.20875135464335173,
+                  0.3067021468755299
+                ],
+                "context_count": 98,
+                "mean": 0.2562730807454795
+              },
+              "qualified_events": 201,
+              "qualified_queries": 72,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.17876838781611282,
+                  0.27078914619912015
+                ],
+                "context_count": 98,
+                "mean": 0.22352369352125337
+              },
+              "retained_full_positive_events": 137,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.4372967693855852,
+                  0.5986074086731981
+                ],
+                "context_count": 76,
+                "mean": 0.518288144603934
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 958,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 98,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 98,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 76,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.21201929486158594,
+                  0.3145168310541752
+                ],
+                "context_count": 98,
+                "mean": 0.2621698972263563
+              },
+              "qualified_events": 251,
+              "qualified_queries": 63,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19645662389003815,
+                  0.29585388695629566
+                ],
+                "context_count": 98,
+                "mean": 0.24470322423471014
+              },
+              "retained_full_positive_events": 180,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.5381120058669401,
+                  0.7088374344953291
+                ],
+                "context_count": 76,
+                "mean": 0.6234881711855396
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.24964082061071016,
+                  0.3521626600876518
+                ],
+                "context_count": 98,
+                "mean": 0.2988062727334606
+              },
+              "qualified_events": 262,
+              "qualified_queries": 76,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.23401684370719797,
+                  0.3318036047015277
+                ],
+                "context_count": 98,
+                "mean": 0.28119097505651036
+              },
+              "retained_full_positive_events": 262,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 76,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.009322831680343764,
+                  0.02215468518453528
+                ],
+                "context_count": 98,
+                "mean": 0.015478331034816786
+              },
+              "qualified_events": 22,
+              "qualified_queries": 20,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.007988765862523917,
+                  0.019494293255755073
+                ],
+                "context_count": 98,
+                "mean": 0.01342334237268527
+              },
+              "retained_full_positive_events": 13,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.014577850877192985,
+                  0.04732691102756892
+                ],
+                "context_count": 76,
+                "mean": 0.029720133667502088
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 958,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.034153209882511124,
+                  0.06680426588980405
+                ],
+                "context_count": 98,
+                "mean": 0.049938053075620256
+              },
+              "qualified_events": 73,
+              "qualified_queries": 33,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.031108110717504956,
+                  0.06266479553054632
+                ],
+                "context_count": 98,
+                "mean": 0.04629841040536534
+              },
+              "retained_full_positive_events": 40,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0787593984962406,
+                  0.1787599206349206
+                ],
+                "context_count": 76,
+                "mean": 0.12591374269005845
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "old",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.13526020050048837,
+              "median_absolute": 0.027966618537902832,
+              "median_signed": 0.0011497139930725098
+            },
+            "2": {
+              "absolute_p90": 0.1696489214897156,
+              "median_absolute": 0.03421616554260254,
+              "median_signed": 0.0
+            },
+            "3": {
+              "absolute_p90": 0.019335246086120618,
+              "median_absolute": 0.002713501453399658,
+              "median_signed": -0.00018745660781860352
+            },
+            "4": {
+              "absolute_p90": 0.19800808131694797,
+              "median_absolute": 0.03550565242767334,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.017436099052429214,
+              "median_absolute": 0.00213700532913208,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.021158981323242218,
+              "median_absolute": 0.0015930458903312683,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.011026653647422792,
+              "median_absolute": 0.0008633136749267578,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.35864661654135344,
+              0.5787213298397509
+            ],
+            "context_count": 76,
+            "mean": 0.4697952267031214
+          },
+          "maximum_errors": {
+            "full_native": 3.6954879760742188e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 41,
+              "queries": 30
+            },
+            "attention_root": {
+              "events": 56,
+              "queries": 38
+            },
+            "attention_value": {
+              "events": 106,
+              "queries": 54
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 104,
+              "queries": 45
+            },
+            "full": {
+              "events": 126,
+              "queries": 61
+            },
+            "root_only": {
+              "events": 9,
+              "queries": 5
+            },
+            "value_only": {
+              "events": 43,
+              "queries": 22
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        }
+      }
+    },
+    "wikipedia": {
+      "development": {
+        "new": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.11896571434674603,
+                  0.15825963653247405
+                ],
+                "context_count": 99,
+                "mean": 0.13833219901170543
+              },
+              "qualified_events": 226,
+              "qualified_queries": 83,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.1091252573963257,
+                  0.1481472479595331
+                ],
+                "context_count": 99,
+                "mean": 0.1281997234448882
+              },
+              "retained_full_positive_events": 92,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.16063600090385804,
+                  0.2530989546168117
+                ],
+                "context_count": 91,
+                "mean": 0.20430521859093284
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.16301805818410778,
+                  0.21520853500123444
+                ],
+                "context_count": 99,
+                "mean": 0.1886975963672184
+              },
+              "qualified_events": 300,
+              "qualified_queries": 91,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.14878134932924553,
+                  0.19623143908454124
+                ],
+                "context_count": 99,
+                "mean": 0.17213179899728234
+              },
+              "retained_full_positive_events": 135,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.25622897935397937,
+                  0.3728212957677243
+                ],
+                "context_count": 91,
+                "mean": 0.31232497661069086
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.22069406304647898,
+                  0.27921296603263196
+                ],
+                "context_count": 99,
+                "mean": 0.2485277287522698
+              },
+              "qualified_events": 384,
+              "qualified_queries": 88,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19040945382464153,
+                  0.2489460330661111
+                ],
+                "context_count": 99,
+                "mean": 0.21848417239642667
+              },
+              "retained_full_positive_events": 264,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.47997006961292676,
+                  0.6130403326831899
+                ],
+                "context_count": 91,
+                "mean": 0.5472305472305472
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 1801,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 99,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 99,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 91,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.23949928843404183,
+                  0.3041453972287857
+                ],
+                "context_count": 99,
+                "mean": 0.2712730066572668
+              },
+              "qualified_events": 454,
+              "qualified_queries": 90,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.2142306724594232,
+                  0.27625398501365733
+                ],
+                "context_count": 99,
+                "mean": 0.2446242339271484
+              },
+              "retained_full_positive_events": 344,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.6629752489573918,
+                  0.7740933867719583
+                ],
+                "context_count": 91,
+                "mean": 0.7201810094667238
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.25455817493865285,
+                  0.31711461344222563
+                ],
+                "context_count": 99,
+                "mean": 0.285924012663258
+              },
+              "qualified_events": 459,
+              "qualified_queries": 91,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.2246431146675005,
+                  0.2867393323032005
+                ],
+                "context_count": 99,
+                "mean": 0.2556575831566075
+              },
+              "retained_full_positive_events": 459,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 91,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.009603329404499445,
+                  0.01995678260984965
+                ],
+                "context_count": 99,
+                "mean": 0.014570701692589165
+              },
+              "qualified_events": 29,
+              "qualified_queries": 26,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.009603329404499445,
+                  0.01995678260984965
+                ],
+                "context_count": 99,
+                "mean": 0.014570701692589165
+              },
+              "retained_full_positive_events": 22,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.021493982208267925,
+                  0.05720826792255363
+                ],
+                "context_count": 91,
+                "mean": 0.0380952380952381
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 1801,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.12062879215657614,
+                  0.16702900747059884
+                ],
+                "context_count": 99,
+                "mean": 0.14313078184607894
+              },
+              "qualified_events": 266,
+              "qualified_queries": 75,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.11127186277392101,
+                  0.1573542150258833
+                ],
+                "context_count": 99,
+                "mean": 0.1336658786362481
+              },
+              "retained_full_positive_events": 168,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.2618086873444016,
+                  0.380912876805734
+                ],
+                "context_count": 91,
+                "mean": 0.32025474525474523
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "new",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.12995052337646484,
+              "median_absolute": 0.02033400535583496,
+              "median_signed": 0.0007576942443847656
+            },
+            "2": {
+              "absolute_p90": 0.24920320510864258,
+              "median_absolute": 0.0408477783203125,
+              "median_signed": 0.0006611347198486328
+            },
+            "3": {
+              "absolute_p90": 0.04778289794921875,
+              "median_absolute": 0.0024641752243041992,
+              "median_signed": -0.00012636184692382812
+            },
+            "4": {
+              "absolute_p90": 0.19943667948246002,
+              "median_absolute": 0.023823142051696777,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.017024517059326172,
+              "median_absolute": 0.000705718994140625,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.03127181529998779,
+              "median_absolute": 0.00101470947265625,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.01279139518737793,
+              "median_absolute": 0.0004105567932128906,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.43600602770245633,
+              0.592624518338804
+            ],
+            "context_count": 91,
+            "mean": 0.5158757908757908
+          },
+          "maximum_errors": {
+            "full_native": 3.814697265625e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 136,
+              "queries": 55
+            },
+            "attention_root": {
+              "events": 147,
+              "queries": 63
+            },
+            "attention_value": {
+              "events": 186,
+              "queries": 67
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 201,
+              "queries": 69
+            },
+            "full": {
+              "events": 194,
+              "queries": 70
+            },
+            "root_only": {
+              "events": 10,
+              "queries": 10
+            },
+            "value_only": {
+              "events": 135,
+              "queries": 54
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        },
+        "old": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.11542705012226877,
+                  0.1602874429642877
+                ],
+                "context_count": 99,
+                "mean": 0.13702033924763846
+              },
+              "qualified_events": 240,
+              "qualified_queries": 79,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.10850297157032564,
+                  0.15093891904230788
+                ],
+                "context_count": 99,
+                "mean": 0.12908502202215794
+              },
+              "retained_full_positive_events": 99,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.14816310663021184,
+                  0.24512517964491648
+                ],
+                "context_count": 95,
+                "mean": 0.19501854870275925
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.1646347588046943,
+                  0.2148148161704325
+                ],
+                "context_count": 99,
+                "mean": 0.18977848359708202
+              },
+              "qualified_events": 308,
+              "qualified_queries": 88,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.15227805125929916,
+                  0.20008082158836846
+                ],
+                "context_count": 99,
+                "mean": 0.17621262979729466
+              },
+              "retained_full_positive_events": 160,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.28406077548182807,
+                  0.3991751881159776
+                ],
+                "context_count": 95,
+                "mean": 0.3406281437860385
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.22101628577076235,
+                  0.2832580815738293
+                ],
+                "context_count": 99,
+                "mean": 0.25085523299730184
+              },
+              "qualified_events": 394,
+              "qualified_queries": 92,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19737520866525676,
+                  0.2588983931045913
+                ],
+                "context_count": 99,
+                "mean": 0.226976197914395
+              },
+              "retained_full_positive_events": 278,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.4880093583317269,
+                  0.6230951417004048
+                ],
+                "context_count": 95,
+                "mean": 0.5556545209176788
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 1826,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 99,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 99,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 95,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.24692382249399306,
+                  0.31221281008273793
+                ],
+                "context_count": 99,
+                "mean": 0.27998082468334096
+              },
+              "qualified_events": 480,
+              "qualified_queries": 88,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.22335371140267007,
+                  0.29051223486281164
+                ],
+                "context_count": 99,
+                "mean": 0.2569408402868381
+              },
+              "retained_full_positive_events": 366,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.6614442677205834,
+                  0.7883313411734465
+                ],
+                "context_count": 95,
+                "mean": 0.7266788766788767
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.2571946562191143,
+                  0.3189239440020154
+                ],
+                "context_count": 99,
+                "mean": 0.28802023602156523
+              },
+              "qualified_events": 471,
+              "qualified_queries": 95,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.23535782609961814,
+                  0.29748881723671816
+                ],
+                "context_count": 99,
+                "mean": 0.266192710394578
+              },
+              "retained_full_positive_events": 471,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 95,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.010167566792877294,
+                  0.023613578416565178
+                ],
+                "context_count": 99,
+                "mean": 0.016471729076451433
+              },
+              "qualified_events": 29,
+              "qualified_queries": 23,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.00944593419613012,
+                  0.022345368631540234
+                ],
+                "context_count": 99,
+                "mean": 0.015450017709912483
+              },
+              "retained_full_positive_events": 24,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.02510092100881575,
+                  0.06198825954747007
+                ],
+                "context_count": 95,
+                "mean": 0.04215512557617822
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 1826,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.1245748982265285,
+                  0.17341243081183347
+                ],
+                "context_count": 99,
+                "mean": 0.14849703461373953
+              },
+              "qualified_events": 277,
+              "qualified_queries": 77,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.11605145490037276,
+                  0.1640333800122563
+                ],
+                "context_count": 99,
+                "mean": 0.13962001249522812
+              },
+              "retained_full_positive_events": 183,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.291578549374602,
+                  0.4176413381939697
+                ],
+                "context_count": 95,
+                "mean": 0.35358930543141076
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "old",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.13683366775512695,
+              "median_absolute": 0.020570039749145508,
+              "median_signed": 0.0010889768600463867
+            },
+            "2": {
+              "absolute_p90": 0.2723175808787346,
+              "median_absolute": 0.0449187308549881,
+              "median_signed": 0.0
+            },
+            "3": {
+              "absolute_p90": 0.04774653911590576,
+              "median_absolute": 0.002626180648803711,
+              "median_signed": -7.371604442596436e-05
+            },
+            "4": {
+              "absolute_p90": 0.19440913200378418,
+              "median_absolute": 0.021141186356544495,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.014924287796020508,
+              "median_absolute": 0.0005845427513122559,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.0268116295337677,
+              "median_absolute": 0.0008400045335292816,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.012465715408325195,
+              "median_absolute": 0.0003110170364379883,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.44138212153343725,
+              0.6156143228116913
+            ],
+            "context_count": 95,
+            "mean": 0.5316603279761174
+          },
+          "maximum_errors": {
+            "full_native": 3.814697265625e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 136,
+              "queries": 55
+            },
+            "attention_root": {
+              "events": 147,
+              "queries": 63
+            },
+            "attention_value": {
+              "events": 186,
+              "queries": 67
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 201,
+              "queries": 69
+            },
+            "full": {
+              "events": 194,
+              "queries": 70
+            },
+            "root_only": {
+              "events": 10,
+              "queries": 10
+            },
+            "value_only": {
+              "events": 135,
+              "queries": 54
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        }
+      },
+      "replication": {
+        "new": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.11767746266629169,
+                  0.15838513704757173
+                ],
+                "context_count": 100,
+                "mean": 0.13749530115050024
+              },
+              "qualified_events": 202,
+              "qualified_queries": 85,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.10179289584528405,
+                  0.14094926716151496
+                ],
+                "context_count": 100,
+                "mean": 0.12069342148561744
+              },
+              "retained_full_positive_events": 86,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.15891787775716346,
+                  0.24870530263387405
+                ],
+                "context_count": 91,
+                "mean": 0.20204993419279133
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.1764723880811385,
+                  0.23256642192226762
+                ],
+                "context_count": 100,
+                "mean": 0.20339478189138163
+              },
+              "qualified_events": 290,
+              "qualified_queries": 93,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.15950784862132353,
+                  0.21068827689404784
+                ],
+                "context_count": 100,
+                "mean": 0.18414615061782771
+              },
+              "retained_full_positive_events": 142,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.296872423211709,
+                  0.4212629434058006
+                ],
+                "context_count": 91,
+                "mean": 0.35848318348318353
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.2205084331303152,
+                  0.27519520932277514
+                ],
+                "context_count": 100,
+                "mean": 0.2470755650803346
+              },
+              "qualified_events": 379,
+              "qualified_queries": 94,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.20157604253165343,
+                  0.25348203723834595
+                ],
+                "context_count": 100,
+                "mean": 0.22661232882448065
+              },
+              "retained_full_positive_events": 256,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.5110744315208602,
+                  0.6369188252223967
+                ],
+                "context_count": 91,
+                "mean": 0.5737849452135166
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 1726,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 100,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 100,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 91,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.22889891540594365,
+                  0.29283034045160666
+                ],
+                "context_count": 100,
+                "mean": 0.2598508289472488
+              },
+              "qualified_events": 421,
+              "qualified_queries": 90,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.20552027783441634,
+                  0.2651591392614653
+                ],
+                "context_count": 100,
+                "mean": 0.23436018227337305
+              },
+              "retained_full_positive_events": 331,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.6361669283097855,
+                  0.7532274669774669
+                ],
+                "context_count": 91,
+                "mean": 0.6954208489922776
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.24820564536896264,
+                  0.3074629699735747
+                ],
+                "context_count": 100,
+                "mean": 0.2768956963075079
+              },
+              "qualified_events": 440,
+              "qualified_queries": 91,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.22185248546301184,
+                  0.2774222572862044
+                ],
+                "context_count": 100,
+                "mean": 0.24857019124026117
+              },
+              "retained_full_positive_events": 440,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 91,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.012317405305794777,
+                  0.024520979947076957
+                ],
+                "context_count": 100,
+                "mean": 0.01812104443627214
+              },
+              "qualified_events": 28,
+              "qualified_queries": 27,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.010897499658653595,
+                  0.022771422286863463
+                ],
+                "context_count": 100,
+                "mean": 0.01652382221404992
+              },
+              "retained_full_positive_events": 23,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.03404849119134833,
+                  0.09027636054421767
+                ],
+                "context_count": 91,
+                "mean": 0.05914006628292343
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 1726,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.12318179965288306,
+                  0.17839164128897123
+                ],
+                "context_count": 100,
+                "mean": 0.14950725730547926
+              },
+              "qualified_events": 252,
+              "qualified_queries": 76,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.11271587433934739,
+                  0.16639117323957453
+                ],
+                "context_count": 100,
+                "mean": 0.1380519075980891
+              },
+              "retained_full_positive_events": 168,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.27409248489605637,
+                  0.3976003857253857
+                ],
+                "context_count": 91,
+                "mean": 0.33467009181294893
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "new",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.12030529975891113,
+              "median_absolute": 0.018181025981903076,
+              "median_signed": 0.0014407038688659668
+            },
+            "2": {
+              "absolute_p90": 0.19281351566314697,
+              "median_absolute": 0.03275066614151001,
+              "median_signed": -0.0003197193145751953
+            },
+            "3": {
+              "absolute_p90": 0.04286050796508789,
+              "median_absolute": 0.002063274383544922,
+              "median_signed": -9.34600830078125e-05
+            },
+            "4": {
+              "absolute_p90": 0.17070114612579346,
+              "median_absolute": 0.021660923957824707,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.016379520297050476,
+              "median_absolute": 0.0006749629974365234,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.028381407260894775,
+              "median_absolute": 0.0007164478302001953,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.012073695659637451,
+              "median_absolute": 0.0002956390380859375,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.42984536297036285,
+              0.5594300738943596
+            ],
+            "context_count": 91,
+            "mean": 0.49337091479948625
+          },
+          "maximum_errors": {
+            "full_native": 4.291534423828125e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 93,
+              "queries": 52
+            },
+            "attention_root": {
+              "events": 126,
+              "queries": 72
+            },
+            "attention_value": {
+              "events": 198,
+              "queries": 68
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 225,
+              "queries": 78
+            },
+            "full": {
+              "events": 245,
+              "queries": 78
+            },
+            "root_only": {
+              "events": 12,
+              "queries": 11
+            },
+            "value_only": {
+              "events": 149,
+              "queries": 57
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        },
+        "old": {
+          "arms": {
+            "attention_only": {
+              "bits": 1,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.12161073774350917,
+                  0.16686726971400995
+                ],
+                "context_count": 100,
+                "mean": 0.14382581026472321
+              },
+              "qualified_events": 214,
+              "qualified_queries": 84,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.10765819444425907,
+                  0.15030380057205503
+                ],
+                "context_count": 100,
+                "mean": 0.12853453266895984
+              },
+              "retained_full_positive_events": 81,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.1747198754053593,
+                  0.28736056804605187
+                ],
+                "context_count": 93,
+                "mean": 0.22970333131623455
+              }
+            },
+            "attention_root": {
+              "bits": 5,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.17436015332719035,
+                  0.22690321545464304
+                ],
+                "context_count": 100,
+                "mean": 0.19991937952326777
+              },
+              "qualified_events": 303,
+              "qualified_queries": 94,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.16045930890374235,
+                  0.20539018994642635
+                ],
+                "context_count": 100,
+                "mean": 0.18258032777407668
+              },
+              "retained_full_positive_events": 165,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.359882610668901,
+                  0.47265979689366777
+                ],
+                "context_count": 93,
+                "mean": 0.41551614454840263
+              }
+            },
+            "attention_value": {
+              "bits": 3,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.20455615778000208,
+                  0.25692261313920833
+                ],
+                "context_count": 100,
+                "mean": 0.2301422349346376
+              },
+              "qualified_events": 368,
+              "qualified_queries": 91,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.17958093206378684,
+                  0.22895508161344286
+                ],
+                "context_count": 100,
+                "mean": 0.2035574857468766
+              },
+              "retained_full_positive_events": 239,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.4646523510838027,
+                  0.5948536633617277
+                ],
+                "context_count": 93,
+                "mean": 0.5305974491458363
+              }
+            },
+            "direct_only": {
+              "bits": 0,
+              "eligible_events": 1815,
+              "existence_gate": false,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 100,
+                "mean": 0.0
+              },
+              "qualified_events": 0,
+              "qualified_queries": 0,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 100,
+                "mean": 0.0
+              },
+              "retained_full_positive_events": 0,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.0,
+                  0.0
+                ],
+                "context_count": 93,
+                "mean": 0.0
+              }
+            },
+            "fixed_attention": {
+              "bits": 6,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.21850620483853048,
+                  0.27657426239439037
+                ],
+                "context_count": 100,
+                "mean": 0.2473232638334375
+              },
+              "qualified_events": 424,
+              "qualified_queries": 93,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.19755224974264385,
+                  0.2533939054916648
+                ],
+                "context_count": 100,
+                "mean": 0.22488949945364461
+              },
+              "retained_full_positive_events": 310,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.6178267118186473,
+                  0.7424562347747831
+                ],
+                "context_count": 93,
+                "mean": 0.6817619357941939
+              }
+            },
+            "full": {
+              "bits": 7,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.23360028498623325,
+                  0.2883330036553173
+                ],
+                "context_count": 100,
+                "mean": 0.2604463876454906
+              },
+              "qualified_events": 434,
+              "qualified_queries": 93,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.2044398296806601,
+                  0.25332580473046146
+                ],
+                "context_count": 100,
+                "mean": 0.2284733587003776
+              },
+              "retained_full_positive_events": 434,
+              "retention": {
+                "bootstrap_95_interval": [
+                  1.0,
+                  1.0
+                ],
+                "context_count": 93,
+                "mean": 1.0
+              }
+            },
+            "root_only": {
+              "bits": 4,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.010238345101358461,
+                  0.020929937880748255
+                ],
+                "context_count": 100,
+                "mean": 0.015371233883885315
+              },
+              "qualified_events": 28,
+              "qualified_queries": 27,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.009921311692872258,
+                  0.020419365502437205
+                ],
+                "context_count": 100,
+                "mean": 0.014971233883885316
+              },
+              "retained_full_positive_events": 21,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.025643774534903567,
+                  0.07623335893497184
+                ],
+                "context_count": 93,
+                "mean": 0.047559310462536274
+              }
+            },
+            "value_only": {
+              "bits": 2,
+              "eligible_events": 1815,
+              "existence_gate": true,
+              "meaningful_opposition_rate": {
+                "bootstrap_95_interval": [
+                  0.12078260540418975,
+                  0.16905009217034378
+                ],
+                "context_count": 100,
+                "mean": 0.1442500888844136
+              },
+              "qualified_events": 252,
+              "qualified_queries": 76,
+              "rate": {
+                "bootstrap_95_interval": [
+                  0.10742679541972379,
+                  0.154008649821917
+                ],
+                "context_count": 100,
+                "mean": 0.12988867468975376
+              },
+              "retained_full_positive_events": 154,
+              "retention": {
+                "bootstrap_95_interval": [
+                  0.26942575718785394,
+                  0.38719330400782
+                ],
+                "context_count": 93,
+                "mean": 0.3275330105975267
+              }
+            }
+          },
+          "case_count": 100,
+          "context": "old",
+          "factorial_ea_logit_descriptive": {
+            "1": {
+              "absolute_p90": 0.11387028694152847,
+              "median_absolute": 0.017069339752197266,
+              "median_signed": 0.0012784004211425781
+            },
+            "2": {
+              "absolute_p90": 0.18919019699096684,
+              "median_absolute": 0.03423666954040527,
+              "median_signed": 0.0
+            },
+            "3": {
+              "absolute_p90": 0.04107475280761722,
+              "median_absolute": 0.0019888877868652344,
+              "median_signed": -7.796287536621094e-05
+            },
+            "4": {
+              "absolute_p90": 0.16004369258880616,
+              "median_absolute": 0.017998933792114258,
+              "median_signed": 0.0
+            },
+            "5": {
+              "absolute_p90": 0.014727282524108888,
+              "median_absolute": 0.00047028064727783203,
+              "median_signed": 0.0
+            },
+            "6": {
+              "absolute_p90": 0.026860523223876956,
+              "median_absolute": 0.0006365776062011719,
+              "median_signed": 0.0
+            },
+            "7": {
+              "absolute_p90": 0.010883283615112307,
+              "median_absolute": 0.0002225935459136963,
+              "median_signed": 0.0
+            }
+          },
+          "fixed_attention_minus_attention_only_retention": {
+            "bootstrap_95_interval": [
+              0.36088474995733055,
+              0.5400723246287762
+            ],
+            "context_count": 93,
+            "mean": 0.45205860447795937
+          },
+          "maximum_errors": {
+            "full_native": 4.291534423828125e-06,
+            "native_channels": 0.0,
+            "prior_full": 0.0,
+            "unmasked_identity": 0.0,
+            "zero_direct": 0.0
+          },
+          "sampling_modulation": {
+            "attention_only": {
+              "events": 93,
+              "queries": 52
+            },
+            "attention_root": {
+              "events": 126,
+              "queries": 72
+            },
+            "attention_value": {
+              "events": 198,
+              "queries": 68
+            },
+            "direct_only": {
+              "events": 0,
+              "queries": 0
+            },
+            "fixed_attention": {
+              "events": 225,
+              "queries": 78
+            },
+            "full": {
+              "events": 245,
+              "queries": 78
+            },
+            "root_only": {
+              "events": 12,
+              "queries": 11
+            },
+            "value_only": {
+              "events": 149,
+              "queries": 57
+            }
+          },
+          "substantial_fixed_attention_retention_gate": true
+        }
+      }
+    }
+  },
+  "fixed_attention_retention_consistently_higher_than_attention_only": true,
+  "lock_sha256": "7523568b58d0a02c368ac210c4cbff75effda10d3b51152ad60e101fa36f5800",
+  "replicated_existence_gates": {
+    "attention_only": true,
+    "fixed_attention": true,
+    "root_only": true,
+    "value_only": true
+  },
+  "replicated_substantial_fixed_attention_retention": true
+}

@@ -1,0 +1,112 @@
+{
+  "datasets": {
+    "reddit": {
+      "case_count": 81,
+      "cross_layer_amplification_gate": false,
+      "frozen": {
+        "count": 81,
+        "maximum": 0.04028962042770888,
+        "median": 0.004080513590260557,
+        "median_bootstrap_95_interval": [
+          0.00303576389948527,
+          0.005613810137698525
+        ],
+        "minimum": -0.0008290692379600121,
+        "q25": 0.0019078438098614034,
+        "q75": 0.00781923532485962
+      },
+      "full": {
+        "count": 81,
+        "maximum": 0.0434734444869192,
+        "median": 0.005834870868259007,
+        "median_bootstrap_95_interval": [
+          0.0045960214402940534,
+          0.007192410920795642
+        ],
+        "minimum": -0.0001742808442366751,
+        "q25": 0.0034500172263697577,
+        "q75": 0.009353424373425935
+      },
+      "full_effect_gt_01_count": 17,
+      "full_greater_than_frozen_count": 68,
+      "full_minus_frozen": {
+        "count": 81,
+        "maximum": 0.020274890096564042,
+        "median": 0.0009637255417673206,
+        "median_bootstrap_95_interval": [
+          0.0006919534582840773,
+          0.0015602575408087834
+        ],
+        "minimum": -0.0036287813594466766,
+        "q25": 0.0003272453943888344,
+        "q75": 0.0030411042665180413
+      },
+      "joint_null_maximum_effect": 7.881058586968316e-07,
+      "maximum_errors": {
+        "frozen_baseline": 0.0,
+        "inverse_equivalence": 1.9073486328125e-06,
+        "joint_null": 2.384185791015625e-06,
+        "native_identity": 0.0,
+        "safe_packet": 0.0,
+        "unaffected_top_inputs": 0.0
+      },
+      "organization_gate": false,
+      "source_sha256": "7958ac05c2a61b131495ea6ed3b9fbb3a58a06685c6d04ebd5cdb0c5b7f98879"
+    },
+    "wikipedia": {
+      "case_count": 70,
+      "cross_layer_amplification_gate": false,
+      "frozen": {
+        "count": 70,
+        "maximum": 0.07130906161139994,
+        "median": 0.006114442097513299,
+        "median_bootstrap_95_interval": [
+          0.005360150633499636,
+          0.008311801518385228
+        ],
+        "minimum": 0.0002929634518093532,
+        "q25": 0.002653116458340695,
+        "q75": 0.010413543017287002
+      },
+      "full": {
+        "count": 70,
+        "maximum": 0.119735787896549,
+        "median": 0.007102596207789564,
+        "median_bootstrap_95_interval": [
+          0.005844190670609843,
+          0.00927081538571252
+        ],
+        "minimum": -0.0004887580871582031,
+        "q25": 0.003542195286667138,
+        "q75": 0.01097640042242251
+      },
+      "full_effect_gt_01_count": 24,
+      "full_greater_than_frozen_count": 45,
+      "full_minus_frozen": {
+        "count": 70,
+        "maximum": 0.04842672628514906,
+        "median": 0.000745205278683426,
+        "median_bootstrap_95_interval": [
+          0.00012881531004320162,
+          0.0015584870040068152
+        ],
+        "minimum": -0.04031906442509757,
+        "q25": -0.000485334584587498,
+        "q75": 0.002610775854503899
+      },
+      "joint_null_maximum_effect": 1.6614794731140137e-06,
+      "maximum_errors": {
+        "frozen_baseline": 0.0,
+        "inverse_equivalence": 2.384185791015625e-06,
+        "joint_null": 1.9073486328125e-06,
+        "native_identity": 0.0,
+        "safe_packet": 0.0,
+        "unaffected_top_inputs": 0.0
+      },
+      "organization_gate": false,
+      "source_sha256": "b3304b750efab0df5a90dc25b3edebbff7eb0b79e3f9203c7a2e468e4e3cf047"
+    }
+  },
+  "replicated_amplification_candidate": false,
+  "replicated_organization_candidate": false
+}

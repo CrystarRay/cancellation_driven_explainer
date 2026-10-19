@@ -1,0 +1,16 @@
+JobID|JobName|State|ExitCode|Elapsed|AllocCPUS|MaxRSS
+26523|pair-wikipedia-explain|COMPLETED|0:0|00:00:08|2|
+26523.batch|batch|COMPLETED|0:0|00:00:08|2|1664K
+26523.extern|extern|COMPLETED|0:0|00:00:08|2|1664K
+26524|pair-reddit-explain|COMPLETED|0:0|00:00:10|2|
+26524.batch|batch|COMPLETED|0:0|00:00:10|2|1664K
+26524.extern|extern|COMPLETED|0:0|00:00:10|2|1664K
+26525|pair-wikipedia-evaluate|COMPLETED|0:0|00:00:09|2|
+26525.batch|batch|COMPLETED|0:0|00:00:09|2|1664K
+26525.extern|extern|COMPLETED|0:0|00:00:09|2|1664K
+26526|pair-reddit-evaluate|COMPLETED|0:0|00:00:12|2|
+26526.batch|batch|COMPLETED|0:0|00:00:12|2|1664K
+26526.extern|extern|COMPLETED|0:0|00:00:12|2|1664K
+26527|pair-explainer-audit|COMPLETED|0:0|00:00:10|2|
+26527.batch|batch|COMPLETED|0:0|00:00:10|2|1664K
+26527.extern|extern|COMPLETED|0:0|00:00:10|2|1664K

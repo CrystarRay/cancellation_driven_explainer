@@ -1,0 +1,17 @@
+{
+  "current_research": "exp/sampling-cliff-pilot@54b6353 + TGAT_ORGANIZATION_MATCH_REPORT.md and frozen original checkpoints",
+  "execution_kind": "non_training",
+  "task_family": "TGAT retained-event dependency recomposition mechanism",
+  "datasets": ["wikipedia", "reddit"],
+  "evaluation_source": "PREREG_TGAT_PATH_DIRECTION.md",
+  "source_support": "repo_local_extracted: native two-layer TGAT factorization; organization_match.py frozen replay; existing path-dissection and organization-match evidence",
+  "novelty_status": "candidate only; Jacobian approximation and signed cancellation are established computational principles",
+  "base_command": "python -m sampling_cliff.path_direction",
+  "variant_axes": {"prediction": ["signed_paths", "frozen_only", "Value_only", "no_Value", "direction_scrambled"]},
+  "max_variants": 5,
+  "compute_budget": {"threads": 1, "gpu": 0, "main_job_minutes": 60},
+  "implementation_gate": "source-backed exact two-layer decomposition and numerical identities before predictions",
+  "candidate_choice": "one signed history-path alignment candidate; no adaptive candidate ranking or tuning",
+  "primary_metric": "query-clustered meaningful recursive-residual direction accuracy",
+  "metric_goal": "maximize"
+}

@@ -1,0 +1,13 @@
+{
+  "current_research": "exp/sampling-cliff-pilot@54b635326c82fb6a4a5dc70fe52073c666aa0fe3 plus archived working-tree source and completed geometry study",
+  "branch": "exp/tgat-cancellation-when-balance",
+  "task_family": "prospective prediction of physical-history-path cancellation",
+  "datasets": ["wikipedia", "reddit"],
+  "benchmark": "original TGAT checkpoints; new structure-admissible query contexts",
+  "evaluation_source": "PREREG_TGAT_CANCELLATION_BALANCE.md",
+  "sota_reference": "original checkpoints and exact-cancellation definition; no SOTA comparison",
+  "candidate_ideas": ["positive endpoint-reuse count balance"],
+  "execution_kind": "non_training",
+  "compute_budget": {"jobs": 4, "threads_per_job": 1, "minutes_per_job": 60, "ram_gib_per_job": 6, "gpu": 0},
+  "novelty_status": "unverified candidate; general cancellation has prior art"
+}

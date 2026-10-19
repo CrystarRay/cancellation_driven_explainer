@@ -1,0 +1,172 @@
+{"audited": "wikipedia", "queries": 100, "panel_events": 2270, "eligible_events": 1822, "positive_queries": 87, "qualified_events": 455, "score_groups": {"low": {"queries": 90, "events": 922, "qualification_rate": 0.12364425162689804}, "high": {"queries": 66, "events": 900, "qualification_rate": 0.3788888888888889}}, "auroc": {"score": {"auroc": 0.6874522697492704, "bootstrap_95_interval": [0.6518774574351691, 0.7204463365105359]}, "baseline": {"auroc": 0.7184642716464223, "bootstrap_95_interval": [0.687587004021574, 0.7475601062627313]}, "with_coherence": {"auroc": 0.7235705041118355, "bootstrap_95_interval": [0.6925592051857022, 0.7531994545284639]}}, "query_mean_brier": {"baseline": 0.1701792995877075, "with_coherence": 0.16847327794361064}, "incremental_brier": {"mean": 0.0017060216440968822, "bootstrap_95_interval": [-3.716417744628749e-05, 0.0034247014748866513], "query_count": 100}, "prediction_gate": false, "rotation": {"mean": 0.26865671641791045, "bootstrap_95_interval": [0.14925373134328357, 0.3880597014925373], "query_count": 67}, "rotation_gate": true, "rotation_qualified": {"high": 26, "low": 8}, "rotation_contrast_counts": {"-1": 2, "0": 45, "1": 20}, "max_replay_errors": {"clamp": 2.86102294921875e-06, "frozen": 0, "full_native": 4.291534423828125e-06, "unmasked": 0}, "outcomes_sha256": "2edc296c9ac66cca09fb3545fe3e920800aae25c7588e877197347ff65859da4", "smoke_exact_repeat": true}
+{"audited": "reddit", "queries": 100, "panel_events": 2110, "eligible_events": 978, "positive_queries": 79, "qualified_events": 261, "score_groups": {"low": {"queries": 96, "events": 546, "qualification_rate": 0.1813186813186813}, "high": {"queries": 34, "events": 432, "qualification_rate": 0.375}}, "auroc": {"score": {"auroc": 0.639518107055259, "bootstrap_95_interval": [0.5960490822584957, 0.6788749271946922]}, "baseline": {"auroc": 0.6698354681329721, "bootstrap_95_interval": [0.629566139928979, 0.7073646464056254]}, "with_coherence": {"auroc": 0.6685209231739314, "bootstrap_95_interval": [0.6270818278531352, 0.7074761021934513]}}, "query_mean_brier": {"baseline": 0.1892962220501079, "with_coherence": 0.18914306178084575}, "incremental_brier": {"mean": 0.00015316026926213454, "bootstrap_95_interval": [-0.0011039305836707015, 0.0014676337539334967], "query_count": 100}, "prediction_gate": false, "rotation": {"mean": 0.29411764705882354, "bootstrap_95_interval": [0.08823529411764706, 0.5], "query_count": 34}, "rotation_gate": true, "rotation_qualified": {"high": 15, "low": 5}, "rotation_contrast_counts": {"-1": 3, "0": 18, "1": 13}, "max_replay_errors": {"clamp": 2.384185791015625e-06, "frozen": 0, "full_native": 1.9073486328125e-06, "unmasked": 0}, "outcomes_sha256": "c5162a2517d3a2760ce36600dfc3484ad1bc83100c2f39ca37eff7a21ac5f8b0", "smoke_exact_repeat": true}
+{
+  "datasets": {
+    "wikipedia": {
+      "queries": 100,
+      "panel_events": 2270,
+      "eligible_events": 1822,
+      "positive_queries": 87,
+      "qualified_events": 455,
+      "score_groups": {
+        "low": {
+          "queries": 90,
+          "events": 922,
+          "qualification_rate": 0.12364425162689804
+        },
+        "high": {
+          "queries": 66,
+          "events": 900,
+          "qualification_rate": 0.3788888888888889
+        }
+      },
+      "auroc": {
+        "score": {
+          "auroc": 0.6874522697492704,
+          "bootstrap_95_interval": [
+            0.6518774574351691,
+            0.7204463365105359
+          ]
+        },
+        "baseline": {
+          "auroc": 0.7184642716464223,
+          "bootstrap_95_interval": [
+            0.687587004021574,
+            0.7475601062627313
+          ]
+        },
+        "with_coherence": {
+          "auroc": 0.7235705041118355,
+          "bootstrap_95_interval": [
+            0.6925592051857022,
+            0.7531994545284639
+          ]
+        }
+      },
+      "query_mean_brier": {
+        "baseline": 0.1701792995877075,
+        "with_coherence": 0.16847327794361064
+      },
+      "incremental_brier": {
+        "mean": 0.0017060216440968822,
+        "bootstrap_95_interval": [
+          -3.716417744628749e-05,
+          0.0034247014748866513
+        ],
+        "query_count": 100
+      },
+      "prediction_gate": false,
+      "rotation": {
+        "mean": 0.26865671641791045,
+        "bootstrap_95_interval": [
+          0.14925373134328357,
+          0.3880597014925373
+        ],
+        "query_count": 67
+      },
+      "rotation_gate": true,
+      "rotation_qualified": {
+        "high": 26,
+        "low": 8
+      },
+      "rotation_contrast_counts": {
+        "-1": 2,
+        "0": 45,
+        "1": 20
+      },
+      "max_replay_errors": {
+        "clamp": 2.86102294921875e-06,
+        "frozen": 0,
+        "full_native": 4.291534423828125e-06,
+        "unmasked": 0
+      },
+      "outcomes_sha256": "2edc296c9ac66cca09fb3545fe3e920800aae25c7588e877197347ff65859da4",
+      "smoke_exact_repeat": true
+    },
+    "reddit": {
+      "queries": 100,
+      "panel_events": 2110,
+      "eligible_events": 978,
+      "positive_queries": 79,
+      "qualified_events": 261,
+      "score_groups": {
+        "low": {
+          "queries": 96,
+          "events": 546,
+          "qualification_rate": 0.1813186813186813
+        },
+        "high": {
+          "queries": 34,
+          "events": 432,
+          "qualification_rate": 0.375
+        }
+      },
+      "auroc": {
+        "score": {
+          "auroc": 0.639518107055259,
+          "bootstrap_95_interval": [
+            0.5960490822584957,
+            0.6788749271946922
+          ]
+        },
+        "baseline": {
+          "auroc": 0.6698354681329721,
+          "bootstrap_95_interval": [
+            0.629566139928979,
+            0.7073646464056254
+          ]
+        },
+        "with_coherence": {
+          "auroc": 0.6685209231739314,
+          "bootstrap_95_interval": [
+            0.6270818278531352,
+            0.7074761021934513
+          ]
+        }
+      },
+      "query_mean_brier": {
+        "baseline": 0.1892962220501079,
+        "with_coherence": 0.18914306178084575
+      },
+      "incremental_brier": {
+        "mean": 0.00015316026926213454,
+        "bootstrap_95_interval": [
+          -0.0011039305836707015,
+          0.0014676337539334967
+        ],
+        "query_count": 100
+      },
+      "prediction_gate": false,
+      "rotation": {
+        "mean": 0.29411764705882354,
+        "bootstrap_95_interval": [
+          0.08823529411764706,
+          0.5
+        ],
+        "query_count": 34
+      },
+      "rotation_gate": true,
+      "rotation_qualified": {
+        "high": 15,
+        "low": 5
+      },
+      "rotation_contrast_counts": {
+        "-1": 3,
+        "0": 18,
+        "1": 13
+      },
+      "max_replay_errors": {
+        "clamp": 2.384185791015625e-06,
+        "frozen": 0,
+        "full_native": 1.9073486328125e-06,
+        "unmasked": 0
+      },
+      "outcomes_sha256": "c5162a2517d3a2760ce36600dfc3484ad1bc83100c2f39ca37eff7a21ac5f8b0",
+      "smoke_exact_repeat": true
+    }
+  },
+  "pooled_coherence_coefficient": 0.2905936036200807,
+  "prediction_result": "FAIL",
+  "rotation_result": "PASS"
+}
+Independent coherence audit PASS

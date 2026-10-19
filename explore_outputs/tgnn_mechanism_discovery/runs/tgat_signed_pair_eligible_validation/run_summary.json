@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "candidate_only": true,
+  "model_training_updates": 0,
+  "datasets": [
+    "wikipedia",
+    "reddit"
+  ],
+  "remaining_denominator_per_dataset": 60,
+  "eligible_counts": {
+    "wikipedia": 59,
+    "reddit": 60
+  },
+  "ineligible_target_ids": {
+    "wikipedia": [
+      17069
+    ],
+    "reddit": []
+  },
+  "pool_size": 6,
+  "audit": "PASS",
+  "counts": {
+    "queries": 119,
+    "pairs": 1785,
+    "fresh_pair_replays": 60,
+    "selection_checks": 476
+  },
+  "gates": {
+    "pair_mae": true,
+    "factual": false,
+    "counterfactual": true
+  },
+  "bounded_eligible_validation_better": true,
+  "jobs": {
+    "wikipedia_explain": "26528",
+    "reddit_explain": "26529",
+    "wikipedia_evaluate": "26530",
+    "reddit_evaluate": "26531"
+  },
+  "all60_protocol_status": "input_feasibility_failed",
+  "prior_evidence_preserved": true,
+  "scientific_or_resource_deviations": null,
+  "artifacts_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/analysis.json": "726f0a6e14a2bd0bf4396c04416e3c933583db454b273183953f663c8ddb919d",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/analyze.py": "e6365cea211f0c6b541657e71f57467014841f0bc50079874588ab5058a0eb78",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/audit.json": "33652b895db31bbcdc862fca54e6e2cefe61cccf18caac99599db5e7ae8fa336",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/audit.py": "06a5e09a23556fde75081005ad3decf99cfa748183f98292819f275b9c841028",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/command.sh": "27f13b77f2d8e91afdf32e6eff03fd8a64f6233700fd3efe87b820e0eda59dd9",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/final_checks.py": "fc35b98f3a57b183e619b2fc9bb61bfd6e05bdb085d0d085f99be0cfd3e79908",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/idea_card.md": "c85669f897916a9c60d4dc6bd55e107b6f12d0e9fdaa6d4d37396dcb85da497d",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/job_accounting.txt": "1488610d54e13a59e179e8a22bed263fef47aac275fa96153eab320fb8bd8bac",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/jobs.json": "318ad0dbefc5dea19fd75e22bb1103c9346e79d77b44a4fa2d0ec526da330c5b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/lock.json": "3ac38c8aac1b86f7f6ee54abb52cf768bffb0ded470dd13be35e756046525ba1",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/locked_sources.tar.gz": "673f2b22ac1db6a067814b8b034d4f67f4b3a3b9d00ac62fcb3bd09d5f9d421d",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/prepare_output.txt": "f39ec354dfb82c2f101ef1df004fc8305b660f60b9282b8f7ad730f3c02eed81",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_evaluate.slurm.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_evaluate.slurm.out": "633f8753bcd2c6e210b750d36fb44ff23696efa0d90e869e5ea958c2b4b19f7c",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_evaluate_environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_evaluate_exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_evaluate_status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_explain.slurm.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_explain.slurm.out": "443d52b7c8a0c81e03487d9f9a7764623757285a062634064f2acbeb82c5274a",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_explain_environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_explain_exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_explain_status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_outcomes.json": "3f2c55021d60cb36055403f5656fb81178adc643589463785241b53a234f11f3",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_plan.json": "41d590e2c2460dcd4003a066048467c9ab7b02df8efd62d5fb48f9a2ceaa2dbc",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/reddit_selections.json": "729104be454ac54ce83d6aa7e217be314846a9c2f0d2cdf8f897e90df041b6b6",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/selections_manifest.json": "ac595eb7d11ef47f2fc5ec81bf9f8b2c95225bebcfb1fa17ae9ef319e628d8e3",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/validation.py": "557f1f3cd0d463e4fe82d65c0731b67835b0bbd50dab70aeaa0a31ba50abecb3",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/variant_spec.json": "9d765f8fa1e2e5559e1bc40613c72f0e618c199575c5b5dfdf0799a76f256db4",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_evaluate.slurm.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_evaluate.slurm.out": "caf42ce741ae0c1b7edc5c126766fbbda47d2267d2a0c74ec9cd4c2ca3f3dd7a",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_evaluate_environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_evaluate_exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_evaluate_status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_explain.slurm.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_explain.slurm.out": "5c16bb2240ac355a745d1f8a00fb4fabb758e3b261020de6ddf2283da0b5d152",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_explain_environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_explain_exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_explain_status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_outcomes.json": "937264c1bac1e06f2075dec13cd6469c3f209c87256532fa8eef860b5739b231",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_plan.json": "d5950db8eae0f6a954edce2a8f9d325e4329adc982baa1f6fd82dcca88529e8e",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_eligible_validation/wikipedia_selections.json": "cdf34cb26b0df203892771d2ac6a26ce1a56225d04c02a2ca0bc2902f7e4d42c",
+    "explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_SIGNED_PAIR_ELIGIBLE_VALIDATION.md": "89fed800c5a2520d177d5d4a53679c7d50ff8e5912b6894a850870d5f4e74722",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_SIGNED_PAIR_VALIDATION_REPORT.md": "94c3a08cc676fe433a7bbb046a1912ee243be2a18115c363f07ece58359c2694"
+  }
+}

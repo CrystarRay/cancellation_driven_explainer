@@ -1,0 +1,1 @@
+Interrupted the auxiliary coefficient audit before a result was produced because indexing NpzFile re-decompressed the full array for every packet. Changed only the audit I/O to cache each unchanged array once; formula, checked cases, tolerances and scientific outputs unchanged. Original helper is preserved as audit_coefficients_before_cache.py.

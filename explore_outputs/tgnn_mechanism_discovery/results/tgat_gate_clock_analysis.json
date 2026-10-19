@@ -1,0 +1,898 @@
+{
+  "analysis_script_sha256": "168f58f25cf3cb8b3088118d7ac3180f6aa4642c4783d1946dd759ac4e0108fa",
+  "datasets": {
+    "reddit": {
+      "case_count": 100,
+      "event_count": 2189,
+      "fanout_development_rho": 0.30263682890449534,
+      "fanout_median": 0.0,
+      "fanout_nonzero": 8,
+      "fanout_split_high_count": 8,
+      "fanout_split_low_count": 92,
+      "fanout_values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "maximum_errors": {
+        "baseline_identity": 0.0,
+        "exact_recomposition": 2.86102294921875e-06,
+        "natural_diagonal_masked": 0.0
+      },
+      "natural_generic": {
+        "frozen": {
+          "generic_natural_norm_ratio": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.9866095149338105,
+              1.0076947846834636
+            ],
+            "case_count": 100,
+            "median": 0.999881095813676,
+            "positive_count": 100
+          },
+          "natural_generic_cosine": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.99359467836874,
+              0.9976877291696522
+            ],
+            "case_count": 100,
+            "median": 0.9956448148432397,
+            "positive_count": 100
+          },
+          "natural_generic_nl1": {
+            "above_point01_count": 97,
+            "bootstrap_95_interval": [
+              0.03909594500316257,
+              0.06379540408033176
+            ],
+            "case_count": 100,
+            "median": 0.04834870482420124,
+            "positive_count": 100
+          },
+          "natural_generic_raw_mean_distance": {
+            "above_point01_count": 13,
+            "bootstrap_95_interval": [
+              0.003031986347143201,
+              0.004506570473313332
+            ],
+            "case_count": 100,
+            "median": 0.0034757376109298905,
+            "positive_count": 100
+          }
+        },
+        "full": {
+          "generic_natural_norm_ratio": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.9977297362593243,
+              1.013022614066138
+            ],
+            "case_count": 100,
+            "median": 1.0035480629750801,
+            "positive_count": 100
+          },
+          "natural_generic_cosine": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.9924279326119383,
+              0.9965774262859326
+            ],
+            "case_count": 100,
+            "median": 0.9945977104353476,
+            "positive_count": 100
+          },
+          "natural_generic_nl1": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.047168677674060557,
+              0.06365012119355536
+            ],
+            "case_count": 100,
+            "median": 0.0543119928285859,
+            "positive_count": 100
+          },
+          "natural_generic_raw_mean_distance": {
+            "above_point01_count": 30,
+            "bootstrap_95_interval": [
+              0.0045865272220812344,
+              0.007271163993411594
+            ],
+            "case_count": 100,
+            "median": 0.006143285985867037,
+            "positive_count": 100
+          }
+        },
+        "recursive": {
+          "generic_natural_norm_ratio": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.9957958915418246,
+              1.011105320396709
+            ],
+            "case_count": 100,
+            "median": 1.0062259641595641,
+            "positive_count": 100
+          },
+          "natural_generic_cosine": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.989390209625365,
+              0.9955012549452574
+            ],
+            "case_count": 100,
+            "median": 0.9914072166029211,
+            "positive_count": 100
+          },
+          "natural_generic_nl1": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.04932813545484009,
+              0.07027083519043915
+            ],
+            "case_count": 100,
+            "median": 0.06435819918170466,
+            "positive_count": 100
+          },
+          "natural_generic_raw_mean_distance": {
+            "above_point01_count": 18,
+            "bootstrap_95_interval": [
+              0.0035785983659719165,
+              0.005937064948834871
+            ],
+            "case_count": 100,
+            "median": 0.004724268542420595,
+            "positive_count": 100
+          }
+        }
+      },
+      "outcomes_sha256": "54ef57613fb1bd7565d199c0da6c6564064a539916139e0804bba8593c6bcb25",
+      "primary_recursive_excess": {
+        "above_point01_count": 2,
+        "bootstrap_95_interval": [
+          -0.0003090606563040156,
+          0.00010713603761461051
+        ],
+        "case_count": 100,
+        "median": -8.2706542391526e-05,
+        "positive_count": 44
+      },
+      "smoke_exact_repeat": true,
+      "strong_interaction_gate": false,
+      "summary": {
+        "frozen": {
+          "C": {
+            "above_point01_count": 96,
+            "bootstrap_95_interval": [
+              0.03348088264465332,
+              0.04697826173570421
+            ],
+            "case_count": 100,
+            "median": 0.037351749445262705,
+            "positive_count": 100
+          },
+          "G": {
+            "above_point01_count": 96,
+            "bootstrap_95_interval": [
+              0.03262467043740409,
+              0.04827237460348341
+            ],
+            "case_count": 100,
+            "median": 0.03704892718478253,
+            "positive_count": 100
+          },
+          "I": {
+            "above_point01_count": 12,
+            "bootstrap_95_interval": [
+              0.0030527114868164062,
+              0.004451737592094823
+            ],
+            "case_count": 100,
+            "median": 0.0034664125614362667,
+            "positive_count": 100
+          },
+          "T": {
+            "above_point01_count": 8,
+            "bootstrap_95_interval": [
+              0.0,
+              0.00035694572660658095
+            ],
+            "case_count": 100,
+            "median": 0.0,
+            "positive_count": 45
+          },
+          "inside_control": {
+            "above_point01_count": 3,
+            "bootstrap_95_interval": [
+              0.002768827112097489,
+              0.003672362270211815
+            ],
+            "case_count": 100,
+            "median": 0.003156751864834836,
+            "positive_count": 100
+          },
+          "outside_control": {
+            "above_point01_count": 5,
+            "bootstrap_95_interval": [
+              0.002769001599015861,
+              0.003960258082339638
+            ],
+            "case_count": 100,
+            "median": 0.0033006668090820312,
+            "positive_count": 100
+          }
+        },
+        "full": {
+          "C": {
+            "above_point01_count": 99,
+            "bootstrap_95_interval": [
+              0.05120899017526247,
+              0.0666668713092804
+            ],
+            "case_count": 100,
+            "median": 0.05558240903835548,
+            "positive_count": 100
+          },
+          "G": {
+            "above_point01_count": 99,
+            "bootstrap_95_interval": [
+              0.05207904812391506,
+              0.0674818679690361
+            ],
+            "case_count": 100,
+            "median": 0.057824479906182544,
+            "positive_count": 100
+          },
+          "I": {
+            "above_point01_count": 24,
+            "bootstrap_95_interval": [
+              0.004619506689218374,
+              0.0068699972970145086
+            ],
+            "case_count": 100,
+            "median": 0.005838467086616316,
+            "positive_count": 100
+          },
+          "T": {
+            "above_point01_count": 9,
+            "bootstrap_95_interval": [
+              0.0,
+              0.0005432756036840459
+            ],
+            "case_count": 100,
+            "median": 0.0,
+            "positive_count": 45
+          },
+          "inside_control": {
+            "above_point01_count": 16,
+            "bootstrap_95_interval": [
+              0.004258275032043457,
+              0.006035743882416417
+            ],
+            "case_count": 100,
+            "median": 0.005338912832325902,
+            "positive_count": 100
+          },
+          "outside_control": {
+            "above_point01_count": 17,
+            "bootstrap_95_interval": [
+              0.004347114970809534,
+              0.005777823297600997
+            ],
+            "case_count": 100,
+            "median": 0.004889236323782343,
+            "positive_count": 100
+          }
+        },
+        "recursive": {
+          "C": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.03581162691116333,
+              0.044370826921964944
+            ],
+            "case_count": 100,
+            "median": 0.039140352130764056,
+            "positive_count": 100
+          },
+          "G": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.03471841695734146,
+              0.044474200198524876
+            ],
+            "case_count": 100,
+            "median": 0.038761553940949614,
+            "positive_count": 100
+          },
+          "I": {
+            "above_point01_count": 16,
+            "bootstrap_95_interval": [
+              0.0035785983659719165,
+              0.005466229527448926
+            ],
+            "case_count": 100,
+            "median": 0.00461422534365403,
+            "positive_count": 100
+          },
+          "T": {
+            "above_point01_count": 6,
+            "bootstrap_95_interval": [
+              0.0,
+              0.00037995749904263403
+            ],
+            "case_count": 100,
+            "median": 0.0,
+            "positive_count": 45
+          },
+          "inside_control": {
+            "above_point01_count": 9,
+            "bootstrap_95_interval": [
+              0.003175830841064453,
+              0.004826093328995602
+            ],
+            "case_count": 100,
+            "median": 0.0039237612172176965,
+            "positive_count": 100
+          },
+          "outside_control": {
+            "above_point01_count": 6,
+            "bootstrap_95_interval": [
+              0.003248646990573558,
+              0.0044161645989669
+            ],
+            "case_count": 100,
+            "median": 0.0037697177342694214,
+            "positive_count": 100
+          }
+        }
+      }
+    },
+    "wikipedia": {
+      "case_count": 100,
+      "event_count": 2331,
+      "fanout_development_rho": null,
+      "fanout_median": 0.0,
+      "fanout_nonzero": 0,
+      "fanout_split_high_count": 0,
+      "fanout_split_low_count": 100,
+      "fanout_values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maximum_errors": {
+        "baseline_identity": 0.0,
+        "exact_recomposition": 3.337860107421875e-06,
+        "natural_diagonal_masked": 0.0
+      },
+      "natural_generic": {
+        "frozen": {
+          "generic_natural_norm_ratio": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.966689703648465,
+              0.9983417240170128
+            ],
+            "case_count": 100,
+            "median": 0.9901548439953746,
+            "positive_count": 100
+          },
+          "natural_generic_cosine": {
+            "above_point01_count": 99,
+            "bootstrap_95_interval": [
+              0.9796399970666816,
+              0.9962914449166071
+            ],
+            "case_count": 100,
+            "median": 0.9905763848432312,
+            "positive_count": 99
+          },
+          "natural_generic_nl1": {
+            "above_point01_count": 97,
+            "bootstrap_95_interval": [
+              0.05540703093995059,
+              0.10695802495739344
+            ],
+            "case_count": 100,
+            "median": 0.08269992099484749,
+            "positive_count": 100
+          },
+          "natural_generic_raw_mean_distance": {
+            "above_point01_count": 23,
+            "bootstrap_95_interval": [
+              0.0031052695380316842,
+              0.004591147104899089
+            ],
+            "case_count": 100,
+            "median": 0.0038260433408949107,
+            "positive_count": 100
+          }
+        },
+        "full": {
+          "generic_natural_norm_ratio": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.976092364221493,
+              0.998322543702269
+            ],
+            "case_count": 100,
+            "median": 0.9902819639985074,
+            "positive_count": 100
+          },
+          "natural_generic_cosine": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.9862826642259903,
+              0.9957258153591761
+            ],
+            "case_count": 100,
+            "median": 0.9910768495304826,
+            "positive_count": 100
+          },
+          "natural_generic_nl1": {
+            "above_point01_count": 99,
+            "bootstrap_95_interval": [
+              0.05467805479099008,
+              0.085459240684608
+            ],
+            "case_count": 100,
+            "median": 0.06894674052303673,
+            "positive_count": 100
+          },
+          "natural_generic_raw_mean_distance": {
+            "above_point01_count": 33,
+            "bootstrap_95_interval": [
+              0.004554477002885606,
+              0.00760813859792856
+            ],
+            "case_count": 100,
+            "median": 0.005876806521809649,
+            "positive_count": 100
+          }
+        },
+        "recursive": {
+          "generic_natural_norm_ratio": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.970286073966567,
+              1.0046247295823683
+            ],
+            "case_count": 100,
+            "median": 0.9881215049033334,
+            "positive_count": 100
+          },
+          "natural_generic_cosine": {
+            "above_point01_count": 100,
+            "bootstrap_95_interval": [
+              0.9856972795941533,
+              0.9949906563558882
+            ],
+            "case_count": 100,
+            "median": 0.9911493706276795,
+            "positive_count": 100
+          },
+          "natural_generic_nl1": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.056362274473391046,
+              0.09241678567041821
+            ],
+            "case_count": 100,
+            "median": 0.0740002419818614,
+            "positive_count": 100
+          },
+          "natural_generic_raw_mean_distance": {
+            "above_point01_count": 25,
+            "bootstrap_95_interval": [
+              0.003668030103047689,
+              0.0067862629121731195
+            ],
+            "case_count": 100,
+            "median": 0.004819265478068874,
+            "positive_count": 100
+          }
+        }
+      },
+      "outcomes_sha256": "c8a21f3c02c711e1419d85b100f8cb78fae68ddb85577cf26fd2818448125668",
+      "primary_recursive_excess": {
+        "above_point01_count": 13,
+        "bootstrap_95_interval": [
+          -0.000361807644367218,
+          0.0003666873679988332
+        ],
+        "case_count": 100,
+        "median": -8.938296163109397e-05,
+        "positive_count": 46
+      },
+      "smoke_exact_repeat": true,
+      "strong_interaction_gate": false,
+      "summary": {
+        "frozen": {
+          "C": {
+            "above_point01_count": 90,
+            "bootstrap_95_interval": [
+              0.02323978477054172,
+              0.03458668904215967
+            ],
+            "case_count": 100,
+            "median": 0.028741650526819665,
+            "positive_count": 100
+          },
+          "G": {
+            "above_point01_count": 90,
+            "bootstrap_95_interval": [
+              0.02185674058066474,
+              0.03106434200372961
+            ],
+            "case_count": 100,
+            "median": 0.027115164017768655,
+            "positive_count": 100
+          },
+          "I": {
+            "above_point01_count": 19,
+            "bootstrap_95_interval": [
+              0.0028333608750943785,
+              0.004105753368801541
+            ],
+            "case_count": 100,
+            "median": 0.0035721993446350096,
+            "positive_count": 100
+          },
+          "T": {
+            "above_point01_count": 21,
+            "bootstrap_95_interval": [
+              0.0006626093829119647,
+              0.001809749220098768
+            ],
+            "case_count": 100,
+            "median": 0.0012160071304866246,
+            "positive_count": 78
+          },
+          "inside_control": {
+            "above_point01_count": 8,
+            "bootstrap_95_interval": [
+              0.0022613349476177705,
+              0.0037004822178890832
+            ],
+            "case_count": 100,
+            "median": 0.002893851138651371,
+            "positive_count": 100
+          },
+          "outside_control": {
+            "above_point01_count": 9,
+            "bootstrap_95_interval": [
+              0.0023979686555408294,
+              0.0038245853624845807
+            ],
+            "case_count": 100,
+            "median": 0.003199342886606852,
+            "positive_count": 100
+          }
+        },
+        "full": {
+          "C": {
+            "above_point01_count": 99,
+            "bootstrap_95_interval": [
+              0.04309277380666425,
+              0.06048678979277611
+            ],
+            "case_count": 100,
+            "median": 0.04926306697038504,
+            "positive_count": 100
+          },
+          "G": {
+            "above_point01_count": 99,
+            "bootstrap_95_interval": [
+              0.040810589279447286,
+              0.05304579147034221
+            ],
+            "case_count": 100,
+            "median": 0.046580050423828484,
+            "positive_count": 100
+          },
+          "I": {
+            "above_point01_count": 31,
+            "bootstrap_95_interval": [
+              0.004539654805110051,
+              0.007326033982363614
+            ],
+            "case_count": 100,
+            "median": 0.005692984140108503,
+            "positive_count": 100
+          },
+          "T": {
+            "above_point01_count": 25,
+            "bootstrap_95_interval": [
+              0.0011498523609978811,
+              0.0031322630950146252
+            ],
+            "case_count": 100,
+            "median": 0.0019638684160750487,
+            "positive_count": 78
+          },
+          "inside_control": {
+            "above_point01_count": 18,
+            "bootstrap_95_interval": [
+              0.0036079883575439453,
+              0.006341814994812012
+            ],
+            "case_count": 100,
+            "median": 0.004945513274934556,
+            "positive_count": 100
+          },
+          "outside_control": {
+            "above_point01_count": 17,
+            "bootstrap_95_interval": [
+              0.004321204291449653,
+              0.006602904277188421
+            ],
+            "case_count": 100,
+            "median": 0.005077346395223569,
+            "positive_count": 100
+          }
+        },
+        "recursive": {
+          "C": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.03232845987277057,
+              0.047186346990721564
+            ],
+            "case_count": 100,
+            "median": 0.039682948204778856,
+            "positive_count": 100
+          },
+          "G": {
+            "above_point01_count": 98,
+            "bootstrap_95_interval": [
+              0.03192810217539469,
+              0.04410789489746094
+            ],
+            "case_count": 100,
+            "median": 0.03718113468752967,
+            "positive_count": 100
+          },
+          "I": {
+            "above_point01_count": 24,
+            "bootstrap_95_interval": [
+              0.003609915574391683,
+              0.006213494975652013
+            ],
+            "case_count": 100,
+            "median": 0.004896635428453103,
+            "positive_count": 100
+          },
+          "T": {
+            "above_point01_count": 24,
+            "bootstrap_95_interval": [
+              0.0008589487427893072,
+              0.0021664229306307707
+            ],
+            "case_count": 100,
+            "median": 0.0012871205806732177,
+            "positive_count": 78
+          },
+          "inside_control": {
+            "above_point01_count": 14,
+            "bootstrap_95_interval": [
+              0.0034782464305559793,
+              0.005206655405941066
+            ],
+            "case_count": 100,
+            "median": 0.004343658064802488,
+            "positive_count": 100
+          },
+          "outside_control": {
+            "above_point01_count": 12,
+            "bootstrap_95_interval": [
+              0.003656746964705618,
+              0.0047724533081054685
+            ],
+            "case_count": 100,
+            "median": 0.004343801074557834,
+            "positive_count": 100
+          }
+        }
+      }
+    }
+  },
+  "replicated_strong_interaction": false,
+  "stage_C_decision": "SKIP_STRONG_INTERACTION_GATE_FAILED",
+  "stage_C_eligible": false
+}

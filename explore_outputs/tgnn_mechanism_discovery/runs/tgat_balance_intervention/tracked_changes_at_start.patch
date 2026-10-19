@@ -1,0 +1,1500 @@
+diff --git a/README.md b/README.md
+index cc9c8da..ffff606 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,13 @@
+ # TGNN Mechanism Discovery
+ 
++最新完成When候选的新100+100案例检验：跨预测端点的历史复用均衡度未通过两数据集预定条件门槛，
++正向score AUROC=0.6701/0.6403。
++原始抵消机制复现与发生条件预测分开报告，见
++[跨端点复用条件报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_BALANCE_REPORT.md)。
++
++通俗进度总结见[研究交接文档第 29 节：目前我们知道了什么](RESEARCH_HANDOFF_ZH.md)。
++该节集中说明已验证的现象、抵消如何产生，以及 Why / When / 泛化尚未解决的部分。
++
+ 这个仓库用于受控诊断 TGNN 如何使用历史信息，不开发新 explainer，也不复用旧的
+ Operation-Aware 研究主张。2026-10-13 闭环确认了两个有明确适用范围的行为：冻结 TGAT 上的
+ **Sampling-Gated Historical Dependency Recomposition**，以及冻结 TGN replay 估计量上的
+@@ -12,6 +20,70 @@ controls、no-backfill、排除边界事件对。TGN excess 中位数 0.01234，
+ 上强而稳定的重组泛化成所有 TGNN 的规律。见
+ [TGN 采样重组报告](explore_outputs/tgnn_mechanism_discovery/TGN_BOUNDARY100_REPORT.md)。
+ 
++此前聚焦 TGAT 的 Why。新增 Wikipedia/Reddit 各 100-case 路径拆分：candidate Value-only
++移植分别有 88/100、85/100 正向恢复，距离减少中位数 0.05048/0.03647；Key-only 与纯
++projected-Query-only 的总体区间均跨零。旧 `root_query` 实际同时改动 Query、attention
++residual 与 merger 输入，新实验将三者分开。归一化聚合本身可产生此类上下文依赖；目前
++定位到充分计算路径，尚未建立唯一机制。见
++[TGAT Why 报告](explore_outputs/tgnn_mechanism_discovery/TGAT_WHY_PATHS_REPORT.md)。
++
++新增 TGAT 事前强弱预测：在两个数据集各 100 个全新 context 上，跨界前测得的 historical
++message contrast 与重组强度相关，Spearman rho=0.5206/0.4160，均通过预定预测门槛。
++但完整 token contrast 同样能预测，加入 history 的回归误差改善区间均跨零，尚不能支持历史
++组织特有的解释。所有预测先于新 outcomes 锁定；41/41 检查及独立算术审计通过。见
++[历史属性预测报告](explore_outputs/tgnn_mechanism_discovery/TGAT_HISTORY_PREDICTION_REPORT.md)。
++
++进一步完成历史组织干预：70/100 Wiki、81/100 Reddit cases 在 Value/Key replacement gap
++幅度误差≤2% 下，改变 lower-history 的 event–lag 配对。Full TGAT 的 raw interaction
++中位数为 0.00710/0.00583 logit/readout，低于本轮预设 0.01 强度门槛；相对 frozen-message
++comparator 的幅度增量为 0.00075/0.00096，未通过 amplification gate。事件级 interaction
++向量仍有 control-adjusted 差异，不能将幅度相近解释为历史路径无关。45/45 检查和算术审计
++通过，见 [组织干预报告](explore_outputs/tgnn_mechanism_discovery/TGAT_ORGANIZATION_MATCH_REPORT.md)。
++
++此前完成 TGAT 带符号历史路径预测：Wikipedia/Reddit 各 100 个全新 contexts，先锁定
++局部 Jacobian 预测与干预对象，再测完整 deletion outcomes。历史路径 residual R 的方向
++准确率为 88.9%/89.8%，完整 signed crossing change 为 91.2%/93.6%；单用 Value 预测 R
++仅 65.1%/35.3%。自然方向 gate 两边通过，但预选反转干预仅成功 10/43、10/42，定向
++干预 gate 两边失败。该预测使用 outside/inside baseline 和局部历史删除计算，**不是原始
++历史上的简单发生条件，也不是 outside-only 预测**。51/51 检查、4 smoke 重复和独立
++算术审计通过，见 [路径方向报告](explore_outputs/tgnn_mechanism_discovery/TGAT_PATH_DIRECTION_REPORT.md)。
++
++2026-10-15 完成 aggressive 四格反证：在上述已有 100+100 contexts 上，拆开 root admission
++与时间变化。固定时间换入同一事件，与自然 crossing 的完整作用变化向量 cosine 中位数
++0.9911/0.9946；递归 gate×clock interaction 扣除等幅时间 controls 后，中位数
++−0.000089/−0.000083，区间均跨零，两组强特有效应 gate 失败。按事先约定停止强化这一
++主张，不启动新的 100+100 条件预测。另做有限 oracle，最多64个候选、norm calipers不放宽，
++仅35/100、25/100案例存在可反转的某个 B；这是事后能力诊断，不是预测成功率。58/58检查、
++8个smoke重复和独立审计通过，见 [四格对照与反转诊断报告](explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK_REPORT.md)。
++
++随后按用户新授权检验“复用历史路径之间的抵消”，没有重启时间特有效应主张。Exact
++physical-packet干预在200个旧contexts及200个新contexts上完成；新Wiki/Reddit分别有
++95/100、76/100 queries出现合格抵消，eligible event–query读数的query-weighted比例为
++26.6%/24.0%。删除B时阻断一个路径组，能使其完整删除效应幅度增加≥.01 logit，同时
++两组间接效应符号相反；67项检查和独立审计通过。保持时间不变的换邻居，在70/57个新
++queries改变抵消状态。不过预定“周围历史overlap越大越易抵消”条件失败，AUC=.438/.466，
++控制频率/路径数/变化幅度后的Brier增益区间均跨零。当前支持明确的条件计算行为，尚无
++可靠简洁When或跨架构新颖性结论。见[精确抵消与新案例报告](explore_outputs/tgnn_mechanism_discovery/TGAT_EXACT_CANCELLATION_REPORT.md)。
++
++随后按用户授权完成顶层attention/content/root-bypass拆分：复用上一轮新100+100作为
++本轮development，另选100+100未用context/target复核。三通道W/V/R全部8格、同p/补集/
++全部physical packets、同fixed-clock旧/新context；wikipedia: fixed-attention保留68.2% [61.8,74.2]、attention-only保留23.0% [17.5,28.7]；reddit: fixed-attention保留62.3% [53.8,70.9]、attention-only保留15.4% [9.8,21.5]。
++三通道分别指顶层attention分布、neighbor Value内容、root residual+merger，根节点进入
++Query的变化归W。只冻结顶层权重，底层attention仍正常重算；不把retention当因果份额。
++71项检查与独立审计通过，见[顶层通道拆分报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_CHANNELS_REPORT.md)。
++
++再按用户授权运行全部LayerNorm/merger-ReLU/decoder-ReLU冻结组合，正常与固定顶层
++attention均测，在既有400 queries上完成。wikipedia在fixed-top-attention下再固定L/M/D，原fixed-attention抵消的同方向保留率85.6% [80.9,89.9]；reddit在fixed-top-attention下再固定L/M/D，原fixed-attention抵消的同方向保留率85.5% [79.4,91.0]。
++同方向保留要求原qualified状态及p/c符号均保留，比例不是因果份额。这些是已有cohorts的
++新干预结果，并非又一批新样本复现；75项检查、raw审计和native捕获后的独立解析系数
++校验通过。见[下游非线性拆分报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY_REPORT.md)。
++
++最新完成history-change direction × effective-readout direction的2×2norm-preserving
++干预，仍是同400 queries的fixed-attention+LMD模型：wikipedia: 统一历史方向保留58.9% [51.9,65.9]、统一读出方向保留28.5% [22.3,35.2]；reddit: 统一历史方向保留58.5% [49.2,67.8]、统一读出方向保留36.3% [27.0,46.1]。
++主路径作用保持不变，幅度控制与无阈值异号指标都保存；备用方向排序一致但比例变化，
++不称唯一/普遍必要机制。81项tests、全部53392对packet向量及独立1418个系数核对通过，
++见[历史方向与读出方向报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_GEOMETRY_REPORT.md)。
++
+ ## 已实现的最小 pipeline
+ 
+ 1. 严格加载 Wikipedia、TGAT checkpoint 和 QIEA recent-K sampler；
+@@ -55,6 +127,20 @@ PYTHONPATH=src /home/chenruizhang/.conda/envs/TemGX/bin/python \
+ - TGN 采样重组：新增 100-case 匹配复现有较弱信号，原定强度门槛未通过；与上面的
+   memory-interference endpoint 分开报告。运行入口为 `sampling_cliff.tgn_boundary`，配置为
+   `configs/tgn_wikipedia_boundary100.yaml`，35/35 回归检查通过。
++- TGAT Why：两个数据集各 100-case 探索性路径拆分完成；当前 38/38 回归检查通过。
++  机制读数沿用旧 joint-path 的 18-event non-boundary panel，未与 full-panel 行为读数混用。
++- TGAT prediction：新增 200 个全新 context 的 prospective test，完整 non-boundary/no-backfill
++  面板、原时间 controls；历史 message contrast 有预测性，额外解释价值未建立。当前检查 41/41。
++- TGAT organization：151 个 matched cases 的安全保留 root-event 面板，history rebinding 有
++  可测响应，但强度/放大 gates 均未通过；区分幅度增量与事件级向量调制。当前检查 45/45。
++- TGAT direction：200 个新 contexts，root + Key + Value 的局部计算近似可预测历史路径
++  residual 及完整变化方向；预选反转成功率约 24%，不能声称可靠控制。当前检查 51/51。
++- TGAT specificity：新增 gate×clock 对照在原200例上未支持强时间×递归历史特有效应；
++  同事件对固定时间替换已重现主要模式。强机制路线停止，保留普通替换下的多路径作用。
++  Oracle有限池能力与预测成功分开；当前检查58/58。
++- TGAT exact cancellation：独立的新200 queries复现物理历史packet间抵消与context调制，
++  unmasked baseline固定，native干预重验。预定overlap发生条件失败，不反转方向救援；
++  保留activation-hybrid、targeted panel与原checkpoint范围。当前检查67/67。
+ 
+ 2026-10-13 历史闭环结论见
+ `explore_outputs/tgnn_mechanism_discovery/FINAL_CLOSURE_REPORT.md`，独立审计见
+diff --git a/RESEARCH_HANDOFF_ZH.md b/RESEARCH_HANDOFF_ZH.md
+index 4029e3b..5b46746 100644
+--- a/RESEARCH_HANDOFF_ZH.md
++++ b/RESEARCH_HANDOFF_ZH.md
+@@ -3,8 +3,10 @@
+ > 用途：提供给其他 AI 或研究者讨论，无需阅读聊天记录。
+ > 实验记录日期：2026-10-13。
+ > 追加更新：2026-10-14 TGN 同口径采样重组复现，结果见第 19 节。
++> 当前优先级：TGAT When。第30节完成跨预测端点复用均衡度的新100+100案例预测检验，未通过两数据集预定条件门槛；原抵消机制证据、发生条件预测及训练起源分开判断。
+ > 状态：已完成一轮受控诊断、跨数据集 TGAT 复现、机制定位及独立 TGN holdout 验证。
+ > 本文区分实际结果、解释假设和未来实验，不将候选机制或原创性判断当作已证实结论。
++> 最新通俗总结：见第 29 节“目前我们知道了什么”，集中说明现象、抵消机制、证据和未解决问题。
+ 
+ ## 1. 我需要讨论什么
+ 
+@@ -16,7 +18,7 @@
+ 
+ 1. 为什么会发生？attention 竞争、历史表示、root query 与下游非线性分别贡献多少？
+ 2. 什么条件决定重组的强弱、方向和消失？
+-3. 能否事先预测新 case 的行为，而不只事后解释？
++3. 已有 historical message contrast 能事先预测新 case 强弱，但如何超出普通 message replacement？
+ 4. 这些结果超出一般非线性交互常识的研究价值在哪里？
+ 5. 与已有 temporal sampling、事件交互及 memory explanation 工作相比，创新边界是什么？
+ 
+@@ -27,8 +29,8 @@
+ - 本项目研究模型行为和机制，不以提出新 Explainer 为当前目标。
+ - Operation-Aware 是之前另一个项目，本项目仅复用了必要模型、数据和基础设施，没有将其研究主张作为本项目贡献。
+ - 原始候选包括 Sampling Cliff、Memory Compensation、Explanation–Prediction Decoupling、Historical Influence Reactivation、Temporal Memory Dominance。
+-- 当前主线检验 sampling-gated historical dependency recomposition 能否从 TGAT 推广到 TGN；
+-  TGN memory 干预保留为独立历史支线，本轮仅测采样重组。
++- 当前主线为 TGAT 的机制与发生条件。TGN 同口径复现已经完成，强度门槛未通过；
++  TGN memory 干预保留为独立历史支线，当前暂不推进 TGN。
+ - Historical Influence Reactivation 尚未完成受控机制验证。
+ 
+ ## 3. 核心行为：进入一个事件，改变其他事件的作用
+@@ -556,3 +558,713 @@ identity error 为零；3 个 smoke case 在完整运行中精确重复。源码
+ [预注册](explore_outputs/tgnn_mechanism_discovery/PREREG_TGN_BOUNDARY100.md)、
+ [原始结果](explore_outputs/tgnn_mechanism_discovery/results/tgn_boundary100.json)、
+ [算术复核](explore_outputs/tgnn_mechanism_discovery/results/tgn_boundary100_audit.json)。
++
++## 20. 2026-10-14：仅推进 TGAT Why，拆分实际计算路径
++
++用户决定暂时不推进 TGN。新增 Wikipedia、Reddit 各 100-case TGAT 路径诊断，继续使用
++旧 joint-path 的固定 18-event non-boundary/no-backfill panel。既有 targets 已看过，本轮是
++探索性机制 follow-up。没有将该面板冒称 full receptive-field。
++
++代码审计澄清：原 `root_query` patch 修改的是 root 的 lower historical state，其同时进入
++projected Query、attention residual 和 merger 的 root 输入，不能全部称为 query/key 匹配。
++本轮分开三条 root 路径，同时分开 candidate Key/Value。
++
++| Patch | Wikipedia 距离减少中位数 / 正向数 | Reddit 距离减少中位数 / 正向数 |
++|---|---|---|
++| Candidate Key only | 0.00027 / 52 | 0.00087 / 51 |
++| Candidate Value only | 0.05048 / 88 | 0.03647 / 85 |
++| Projected Query only | -0.00008 / 47 | 0.00050 / 55 |
++| Root residual + merger 输入 | 0.00250 / 63 | 0.01835 / 69 |
++| Candidate K/V + 三条 root 路径 | 0.12065 / 99 | 0.14650 / 99 |
++
++所有计数分母为 100。距离减少为 outside-reference profile NL1 的恢复量，和行为主读数的
++control-adjusted excess 不同。Key-only、projected-Q-only 的 median 区间均跨零；Value-only
++区间均在零上方，且 raw L1 读数也正向。Value-only 保持 recipient attention 权重计算不变。
++
++原始响应的 2×2 事后分解显示，root×candidate 交互沿自然变化方向的投影正负混合：
++Wikipedia 59 正/41 负，Reddit 41 正/59 负。因此不支持用“统一正 synergy”解释联合恢复。
++
++基础 Why 可以由归一化聚合直接说明：对简化单头 attention，
++`δ_B = α_B/(1−α_B) × (v_B−h)`。B 的删除效应依赖整体背景 h；另一个 token 的 value
++改变即可改变 δ_B。一个 recent-3 均匀平均的解析示例也能产生保留事件 excess=0.75，
++不与 TGAT 数值合并。这个粗粒度现象本身不能作为尚无解释的新机制。
++
++当前支持的具体解释：admission 换入历史内容，Value 改变聚合背景，root residual/merger
++调制下游响应，从而改变保留事件的条件删除响应。尚未区分真实 TGAT 中重新归一化、
++LayerNorm、merger/decoder 非线性和递归状态各自的必要性；不声称唯一自然机制。
++
++38/38 回归检查通过；200-case 三组路径重建、native/self-patch 误差均为零；6 个 smoke
++case 在完整运行中精确重复。内部算术复核验证了响应、bootstrap、向量恒等式及 hashes。
++Slurm 26000 COMPLETED，9:02。源码/测试/协议归档，基于 commit `54b6353`。
++
++详见 [TGAT_WHY_PATHS_REPORT.md](explore_outputs/tgnn_mechanism_discovery/TGAT_WHY_PATHS_REPORT.md)、
++[执行协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_WHY_PATHS.md)、
++[算术复核](explore_outputs/tgnn_mechanism_discovery/results/tgat_why_paths_audit.json)。
++
++## 21. 新 contexts 的事前历史属性预测（2026-10-14）
++
++用户授权尝试识别一个能预测 crossing 强弱的历史属性。本轮只检验一个事先选择的属性：
++incoming 与 departing event 的 lower-history representation 经顶层 Value 投影后的差异，
++按 outside 时 departing event 的逐 head attention 加权，并用 outside 全窗口 message norm
++统一归一化。仅计算 outside 条件和 incoming 节点在 outside cutoff 的历史，不使用 inside
++输出、deletion、预测跳变或梯度作为特征。这是 learned message contrast，不是时间组织指标。
++
++两个数据集旧 100 cases 作 development；排除已有 manifest 的 contexts 和 targets，按原
++structure-only SHA256 优先级选择各 100 个新 contexts。全部 200 个新 scores、组阈值、
++回归 predictions 先于任何新 deletion outcomes 锁定。Wikipedia 排除旧 218 contexts/249
++targets；Reddit 排除旧 100/100；与已有同数据集 case artifacts 也无重叠。
++
++主读数是完整感受野 non-boundary/no-backfill NL1 crossing excess，保留两个等幅时间 controls。
++
++| 新案例 | History score Spearman rho [95% CI] | 低/高 score 组 outcome 中位数 |
++|---|---:|---:|
++| Wikipedia，100 | 0.5206 [0.3497,0.6655] | 0.0762 / 0.1970 |
++| Reddit，100 | 0.4160 [0.2245,0.5862] | 0.1096 / 0.1773 |
++
++两边均通过预定 rho≥.30、相关区间下界>0、高减低中位数区间下界>0 的 continuation gate。
++Raw L1 与 intersection-retained 面板同样保留正相关。新 cases 的 outcome 中位数为
++0.1338/0.1380；没有对失败、负数或小值换样。
++
++**关键限制：** full-token contrast 同样能预测，rho=0.4941/0.4841；event/time/attention
++baseline 加入 history 后 MAE 改善 0.00233/-0.00004，两边区间都跨零。不能据此认定
++历史组织拥有独立的额外预测价值，也未证明 Recent-K×多层 history 的特有效应。
++
++当前结论是已有一个事前预测候选；仍需匹配总体 replacement 幅度，检验历史组织或共享祖先等
++更具体属性，并通过干预验证方向/强弱变化。本轮未做此类干预，不继续自动扩大 feature 搜索。
++共享历史事件/端点、单 checkpoint、相同 test 时间段等边界仍在；这是新 query contexts 的
++预测，不是新模型或未来时间泛化。
++
++41/41 检查通过，4 smoke cases 精确重复；独立脚本复核所有 feature/outcome 算术、selection、
++prediction lock 顺序、bootstrap、source/archive/input hashes。Slurm 26002 COMPLETED，
++19:29，单线程，约 2.07 GiB；没有 TGAT 训练、TGN 实验或 vendor 修改。
++
++详见 [预测报告](explore_outputs/tgnn_mechanism_discovery/TGAT_HISTORY_PREDICTION_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_HISTORY_PREDICTION.md)、
++[事前预测锁定](explore_outputs/tgnn_mechanism_discovery/results/tgat_history_prediction_lock.json)、
++[独立算术复核](explore_outputs/tgnn_mechanism_discovery/results/tgat_history_prediction_audit.json)。
++
++## 22. 匹配 replacement 幅度的历史组织干预（2026-10-14）
++
++按用户授权，检验在 scalar replacement size 接近时，lower-history event–lag 配对是否仍
++改变 crossing response。使用第 21 节的 100+100 contexts 做已看过的 exploratory follow-up，
++不是 untouched holdout。只在 entering event 的一个 lower attention 分支重排 encoded lags；
++event content、lag multiset、mask/count、当前 edge feature、root lag 和 weights 固定。
++
++每例最多 64 个确定性 permutations，仅用 baseline activation geometry，匹配 original 的
++full Value-gap、outside attention 加权的 Value-gap、Key-gap norm，误差都≤2%；加权 Value
++向量变化至少 5%。在合格项中选方向变化最大者，并在两个 inside 时间点 native 重验 caliper。
++所有选择和面板先于新 deletion outcomes 锁定。Wiki 70/100、Reddit 81/100 合格；其他保留
++排除理由，没有放宽阈值或按 outcomes 换 permutation。
++
++主面板为两侧 crossing 都保留的 root event IDs，排除 boundary pair 与 A/X lower-history
++事件；实际大小 Wiki 9–19、Reddit 11–19。所有 deletion 均 no-backfill，逐例验证 treated
++packet 未变。这比之前完整 non-boundary 面板更窄，数值不能直接混为同一估计量。
++
++主 interaction 为逐事件 raw deletion vector 上的 organization × crossing 差分，再用其
++mean absolute norm 减最大等幅时间 control norm，单位 logit/readout，不是 NL1 百分比。
++
++| 数据集 | Full effect median [95% CI] | Frozen-message median | Paired full−frozen median [95% CI] |
++|---|---:|---:|---:|
++| Wiki，70 | 0.00710 [0.00584,0.00927] | 0.00611 | 0.00075 [0.00013,0.00156] |
++| Reddit，81 | 0.00583 [0.00460,0.00719] | 0.00408 | 0.00096 [0.00069,0.00156] |
++
++Frozen-message comparator 在每个 condition/organization 缓存两个 root 的原始顶层输入，
++保留原 trained top attention、LayerNorm、mergers 和 decoder，仅在 deletion 时冻结所有
++lower representations/root states，并在顶层 mask 该事件。Baseline 与 native 重建误差为零。
++它保留普通 aggregation/renormalization 和非线性，是计算路径对照，不是另训的一层模型。
++
++**两个预定 gates 都未通过。** Full median 未达 .01 且 >.01 仅 24/70、17/81（要求≥60%）；
++paired amplitude increment 虽区间下界>0，但未达预定 .005。不能将非零解释为 strong synergy。
++
++**幅度相近不代表事件级模式相同。** `I_full−I_frozen` crossing 向量 mean-abs median 为
++0.00798/0.00595；减去各自时间 control 后为 0.00455 [0.00297,0.00514] 与
++0.00330 [0.00241,0.00401]。这是已保留向量读数的描述性汇总，不替换 primary gates；支持
++该计算对照下的 path modulation，尚未得到能预测增强/抑制方向的历史条件或独特自然机制。
++
++Joint permutation null effect 最大约 1.66e−6/7.88e−7；native/replay identity、safe packet、
++untouched top inputs 误差均为零；joint/inverse equivalence 最大≤2.39e−6。45/45 检查及独立
++算术审计通过，4 smoke cases 精确重复，所有 source/input/archive hashes 与锁定顺序复核。
++初次 26007 因 NumPy event ID 序列化中止，未生成 behavioral outcomes；只修复 int 转换，
++失败源码/logs 保留。26008 COMPLETED，6:34，单线程、约 2.02 GiB，无 model training/TGN。
++
++该干预为局部分支 activation rebinding，可能 off-manifold；scalar norm 匹配近似且不固定
++向量方向/attention matching。Matched subset 按输入选择，不能当作自然 prevalence。
++下一研究缺口仍是具体 historical property 的方向预测及新 cases 验证；不能把本轮 gate
++失败改称普遍正 amplification，也不能因幅度接近便称 multilayer history 完全无关。
++
++详见 [组织干预报告](explore_outputs/tgnn_mechanism_discovery/TGAT_ORGANIZATION_MATCH_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_ORGANIZATION_MATCH.md)、
++[选择锁定](explore_outputs/tgnn_mechanism_discovery/results/tgat_organization_match_lock.json)、
++[算术审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_organization_match_audit.json)。
++
++## 23. 带符号历史路径预测与定向反转（2026-10-14）
++
++用户要求继续完成下一轮实验。本轮只检验一个固定候选：同一保留事件经不同 lower-history
++路径传递的变化，乘以顶层得分对该路径的敏感度后，带符号合成能否预测 crossing response？
++使用已知的一阶 Jacobian 近似，不拟合系数、不翻转 predictor 方向，也不声称这是新算法。
++
++旧 contexts 各取 20 作描述性 development；另外各选 100 个全新 query contexts，排除全部
++已有 selection 中的 contexts 和 targets。Wiki 排除 318/349 个旧 contexts/targets，Reddit
++排除 200/200。所有 features、readout panel、permutation 与 focal B 在任何新 full-query
++deletion outcome 前锁定。面板为 crossing 两侧保留的 root events 与 A/X lower-history
++祖先事件之并集，排除 A/X；Wiki 9–37、Reddit 15–37 events/case。该 targeted 面板包含
++shared/deep ancestors，与第 22 节 safe root panel 及第 21 节 full panel 均不同。
++
++对每个 B，先做仅顶层删除、下层历史表示固定的 replay，得到 frozen 直接效应。对该 replay
++分别计算 root historical state、neighbor-Key、neighbor-Value 梯度，再在各个一层历史分支
++局部删除 B，得到局部状态差。梯度乘状态差并求和，是历史路径部分的一阶预测。Root 路径
++含 projected Q、residual 与 merger 输入，不能全叫 attention Query。Root/Key/Value
++预测项可相互增强或抵消；coherence 是这些预测项的代数描述，不是另一个独立验证。
++
++**三个 endpoint 分开：** `d=baseline logit−masked logit`；完整 signed crossing change
++`C=d_inside−d_outside`；历史路径 residual `R=C−C_frozen`；绝对重要性变化为
++`|d_inside|−|d_outside|`。主 gate 针对 R，不能把 R 成功直接称为完整重要性预测。
++
++| 全新 query sets，各 100 | R 方向准确率 [95% query-cluster CI] | 完整 C 方向准确率 | 绝对重要性变化方向准确率 |
++|---|---:|---:|---:|
++| Wikipedia | 88.9% [87.1,90.6]，1590 meaningful /2332 events | 91.2% | 88.7% |
++| Reddit | 89.8% [88.2,91.5]，1665 meaningful /2189 events | 93.6% | 91.4% |
++
++方向准确率只针对实际目标绝对值≥.01 logit 的 events；每组 100 contexts 都有 meaningful R。
++所有事件仍保留在 MAE、三分类与 raw profiles 中，bootstrap 按完整 query 重采样。
++R case-mean MAE 为 .02970/.02200；相比逐路径幅度保留、方向随机化的对照，MAE 改善
++.03844 [.03197,.04554] / .03446 [.03041,.03873]，自然方向 gate 两边通过。完整 C 的
++MAE 相对 frozen-only 改善 .02056 [.01555,.02603] / .02003 [.01693,.02333]。
++
++**How 不能简化为 Value。** 仅 Value 预测 R 的方向为 65.1%/35.3%；root+Key 为
++68.8%/81.8%；三类路径联合为 88.9%/89.8%。诊断子面板上的实际 Value/root restoration
++方向预测约 93%/90%，支持近似项对应具体计算路径。旧 Value-only 88/100、85/100 的
++恢复实验是改变 entering packet 后恢复整组 profile，与本轮删除保留 B 的路径分解不是同一
++干预/指标；不能视为贡献比例或把两个百分比直接比较。
++
++定向干预只改变 X 的一个 lower-history 分支中的 event–lag 配对；三种 replacement gap
++norm 都匹配≤2%，加权 Value 向量变化≥5%，内容与 lag multiset 固定。先预测最多八个
++合格 permutations 的所有 B，再锁定最强预测反转；没有预测反转则选最大预测 shift。
++实际删除时按 EVENT ID 保持每个幸存事件的 lag 配对，避免删除导致数组移位而另改历史。
++
++| 新案例 | 合格干预 | 预选反转 | 实际对应反转 [95% CI] | 定向 gate |
++|---|---:|---:|---:|---|
++| Wikipedia | 88/100 | 43 | 10/43=23.3% [11.6,37.2] | 失败 |
++| Reddit | 98/100 | 42 | 10/42=23.8% [11.9,38.1] | 失败 |
++
++两边预选数量均超过要求的 20，失败原因是成功率不足，不是覆盖不足。目标必须在原始和
++rebound 两侧都≥.01 并符合事先预测符号；中性和错误结果都算失败。所有 matched cases
++中实际 shift≥.01 的方向准确率为 50/58=86.2%、52/59=88.1%，但不足以可靠预测反转。
++反转失败分类为 outcome 后描述性诊断，未改 gate：Wiki 原始中性10、rebound中性4、
++原始符号错6、rebound符号错13；Reddit 对应6/3/9/14。不能据此断言具体非线性原因。
++
++预定四条件的 raw profiles 全部保留。Outcome 后增加的描述性汇总显示，历史 residual
++crossing norm median 为 .03968/.03914；减去较大等幅时间 control 后的 casewise excess
++median 为 .03412 [.02776,.04194] / .03371 [.03073,.03913]，均100/100为正。这不是新
++continuation gate，不与第 22 节 organization×crossing interaction 的数值混用。
++
++**证据范围：** 本轮预测需同时使用 outside、inside 未删除的 baseline、顶层删除 replay、
++以及局部一层删除计算；不使用待预测的 full masked-query logit。它是部分模型计算的一阶
++近似，不是仅凭原始历史的简洁规律，也不是第 21 节那种 outside-only 预测。方向近似能
++解释自然 response，但反转干预失败；尚未建立可靠控制、Recent-K×多层 history 特有的
++自然机制、独立于普通非线性聚合的新颖性，或跨 checkpoint/架构泛化。数据集与 checkpoint
++和 test-frame 不变，历史事件/端点仍可能重叠，激活级重配时间可能 off-manifold。
++
++51/51 回归检查通过，覆盖 separate Key/Value replay、有限差分、空窗口 native padding、
++coherent ancestor deletion、窄路径 restoration 及 feature planning 禁止 full masked-query。
++4 smoke cases 完整重复，baseline identity 误差0；exact local recomposition 最大误差
++3.34e−6/2.86e−6，joint-null 最大1.91e−6/1.61e−6。重建 identity 是 outcome 后验证，
++没有冒充一阶预测。独立脚本重算路径项、selection、锁定顺序、cluster metrics/CI、
++route clamps、时间 controls、反转成功与全部固定 gates，并验证65个归档文件及输入 hashes。
++Slurm 26024 COMPLETED，16:30，单计算线程、峰值约2.12GiB；本轮没有失败主运行、模型
++训练、vendor 修改或 TGN 实验。
++
++详见 [路径方向报告](explore_outputs/tgnn_mechanism_discovery/TGAT_PATH_DIRECTION_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_PATH_DIRECTION.md)、
++[预测锁定](explore_outputs/tgnn_mechanism_discovery/results/tgat_path_direction_lock.json)、
++[独立算术审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_path_direction_audit.json)。
++
++## 24. Aggressive gate×clock 反证与有限反转 oracle（2026-10-15）
++
++研究者明确批准三步方案：直接检验普通替换解释、诊断反转失败、只有强机制得到支持时才
++继续新的100+100历史条件验证。先于新off-diagonal outcomes冻结全部协议/阈值/预算。
++本轮复用第23节的100+100已看过contexts，是新counterfactual follow-up，不是新holdout。
++新源码独立，旧source artifacts和模型资产未改动。
++
++主实验拆开两个变量：root样本名单gate=旧/新，X时间=四个原等幅条件，共8格；每格均有
++完整删除和删除时冻结lower states的读数。强制名单同时作用于顶层与lower root-state
++分支，其他递归查询仍用native recent-K；只允许timestamp严格早于cutoff的事件。删除
++在固定名单后mask/pad，无backfill。它是same-A/X、fixed-clock admission对照，不代表
++所有普通GNN或所有可能的邻居替换。
++
++固定面板为自然root保留事件与A/X lower ancestors之并集，再取全部8格field交集并排除
++A/X。Wiki2331 readouts、每例9–37；Reddit2189、每例15–37。比第23节只少1个Wiki
++readout；所有full/frozen/time cells用相同B面板，不按outcome筛事件。
++
++定义d(g,t)=baseline logit−masked logit。自然crossing C=d(1,t2)−d(0,t1)，普通强制换入
++G=d(1,t1)−d(0,t1)，关门时间变化T=d(0,t2)−d(0,t1)，交互I=[d(1,t2)−d(0,t2)]−G；
++逐事件验证C=G+T+I。每个recursive vector=full vector−frozen vector。主读数是I_recursive
++的mean-abs norm减去两侧等幅时间interaction controls中较大者，单位raw logit/readout。
++
++| 原100例 | 自然完整C norm中位数 | 固定时间G norm中位数 | C/G cosine中位数 | C/G NL1中位数 | 主excess中位数[95% CI] | >.01 |
++|---|---:|---:|---:|---:|---:|---:|
++| Wiki | .04926 | .04658 | .9911 | .06895 | −.000089 [−.000362,.000367] | 13/100 |
++| Reddit | .05558 | .05782 | .9946 | .05431 | −.000083 [−.000309,.000107] | 2/100 |
++
++**两组强度gate均失败。** 预定要求median≥.01、至少60/100 cases>.01、median区间下界>0。
++Recursive I norm本身为.00490/.00461，但时间controls也有类似幅度；不能拿未减control的
++非零效应救援结论。自然recursive C norm=.03968/.03914，fixed-clock G_recursive
++norm=.03718/.03876，说明多层历史参与并不等于时间×gate有额外强机制。
++
++固定时间换入同一事件已得到与真实crossing接近的依赖变化模式。Cosine接近.99不是解释
++99%的因果比例，不证明严格等价或所有时间机制不存在；少数cases的额外效应保留。当前
++证据更支持采样换入触发的一般上下文变化，不能将行为名字当作TGAT特有新机制。
++
++第二条线在原先冻结最多64个permutations中检查所有通过原input screen与两个inside
++时点≤2% norm calipers的候选，保持≥5% weighted-Value-vector change、移动至少半数
++有效slots、event-ID-coherent lag assignment。Wiki有2102个合格candidate/query pairs，
++Reddit3111；原最多8候选分别648/747 pairs。没有放宽阈值。Exact local-state replay用作
++真实outcome计算，以native full query校验每例oracle选择及原锁定选择，不能叫forecast。
++
++| 原先预测反转的固定cases | 原锁定成功 | 固定原B，旧候选事后最优 | 旧候选任意B事后最优 | 全部合格池任意B最优 |
++|---|---:|---:|---:|---:|
++| Wiki，43 | 10/43 | 10/43 | 28/43 | 30/43 |
++| Reddit，42 | 10/42 | 12/42 | 18/42 | 21/42 |
++
++全部100例中有限池能使某个B反转的为35/100、25/100，均存在相应control-qualified
++反转。原选B在原候选中能反转的为10/100、14/100。保持B时换重排补救空间有限；改变B
++选择有更多机会，但这是outcome-informed能力，不是新预测成功率，也不是任意历史干预
++下反转的全局上界。反转要求两侧R绝对值≥.01且符号相反；与完整C及绝对重要性分开。
++
++**Stage C按协议跳过。** 决策`SKIP_STRONG_INTERACTION_GATE_FAILED`。不消耗新100+100
++holdout，不追加替代特征/方向/阈值搜索。唯一固定结构候选是retained root-neighbor
++packets在给定retiming下的lower event-ID SET fanout，非零仅Wiki0/100、Reddit8/100；
++它也不具备每组至少20低/高case的variation条件。这不是所有lower packets均不变的结论。
++
++58/58回归检查通过，新增强制gate跨depth一致、严格visibility、no-backfill、自然diagonal
++masked等价、finite-pool oracle与factorial恒等式等检查。两阶段×两数据集各2个smoke，
++共8个完整重复。Gate baseline/native diagonal masked误差均0；exact recomposition最大
++3.34e−6/2.86e−6。Oracle原锁定选择重复误差≤1.91e−6，选定例native重建≤2.86e−6，
++joint-null≤1.91e−6。独立脚本重算全部raw vectors、bootstrap、固定gates、每个oracle
++candidate/event、匹配calipers、source/asset/archive hashes和锁定顺序；内部审计PASS。
++
++四个单线程CPU任务均COMPLETED：26350 Wiki gate5:08，26351 Reddit gate5:56，
++26352 Wiki oracle7:35，26353 Reddit oracle10:01；峰值约.85/2.02/.94/2.27GiB，
++无失败科学运行、训练、vendor变更或TGN实验。后处理用显式NumPy scalar JSON serializer
++写出冻结汇总，不更改任何数值定义或bounds；完整命令见postprocess.sh。
++
++详见[四格对照与oracle报告](explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_GATE_CLOCK.md)、
++[主分析](explore_outputs/tgnn_mechanism_discovery/results/tgat_gate_clock_analysis.json)、
++[oracle分析](explore_outputs/tgnn_mechanism_discovery/results/tgat_reversal_oracle_analysis.json)、
++[独立审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_gate_clock_audit.json)。
++
++## 25. Exact physical-history cancellation与新queries验证（2026-10-15）
++
++第24节否定强时间特有效应后，研究者要求新的候选claim，并批准检验：同一历史事件B经
++不同lower-history packets进入模型时，路径作用能否互相抵消；阻断一组路径反而能使B的
++完整删除效应变大；固定时间的邻居替换能否改变这种抵消。该新假设不救援temporal-specific
++路线，也未声明新原理、已验证新颖性或跨TGNN泛化。
++
++先在第24节的旧100+100 queries上冻结并运行exact干预；沿用跨8格保留且排除A/X的
++targeted面板2331/2189。每例只比较outside时间的旧gate与forced新gate。所有route干预
++只改变删除B时的状态，单个context内unmasked logit保持完全相同；不同context的baseline
++可变化。Deletion都是no-backfill。直接顶层B mask在所有干预中一致。
++
++第一层粒度为R/K/V：完整root-state（含Q/residual/merger）、neighbor Key、neighbor Value，
++全部8个子集用exact trained model求值。K/V共享同一个lower representation，其对立本身
++不能证明物理history复用抵消。第二层粒度为physical packet：每个包含B的root或neighbor
++一层packet只计一次，排除直接被top mask掉的B自己的neighbor slot。
++
++每个B先从稳定packet（root或两gate都保留且非A/X的neighbor）中，按局部删除状态差的
++L2 norm选一个p，ties按group/row；此时不计算top masked score/梯度/route outcomes。
++锁定该p，再比较仅p变化、除p外全变化、全部变化。Neighbor packet的K和V始终一起变，
++root packet变完整root route；没有按结果搜索更好的p。
++
++记d0为冻结lower状态的top-only deletion，dp/dc/da分别为p、其补集、全部变化下的完整
++deletion effect；ep=dp−d0、ec=dc−d0、ea=da−d0。Qualified physical cancellation要求：
++至少2个物理packet；ep/ec异号且绝对值均≥.01；max(|ep|,|ec|)−|ea|≥.01；以及
++max(|dp|,|dc|)−|da|≥.01。因此既要间接抵消，也必须使**完整**事件作用在阻断一路后更大。
++不是仅找异号gradient项，也不把signed变化与absolute importance混用。
++
++| 旧100例 | Eligible event–query读数 | Qualified | Queries至少1个 | Query-weighted合格率[95% CI] |
++|---|---:|---:|---:|---:|
++| Wiki | 1907 | 425 | 94/100 | 22.6% [19.9,25.5] |
++| Reddit | 955 | 248 | 76/100 | 25.5% [21.0,30.3] |
++
++预定existence gate（每组≥10 queries）与更强prevalence descriptor（≥30 queries、
++eligible query-weighted rate≥20%、区间下界>10%）都通过。固定时间换邻居后，旧/新
++qualified状态改变且recursive blocking-gain变化≥.01的queries为80/100、52/100；
++modulation gate（≥10 queries）均通过。两个half的score有足够variation，按原计划进入
++新query验证。
++
++唯一When候选为surrounding-history Jaccard overlap，排除B自身；p vs其他每个physical
++packet取平均，方向事先固定为正。用旧200例拟合两个case-weighted logistic诊断模型，
++baseline为log路径数、pair过去交互频率、p/其补集的归一化local-state-change budgets；
++另一个只加overlap。参数固定L2=.01、2000步、step=.1、旧数据standardization，无调参。
++这是小型诊断拟合，不是TGAT训练或新explainer。拟合overlap系数−.1292，先于任何新
++outcomes已知，因此正向条件的该gate分量已不成立；仍按预定阶段独立复现causal现象并
++测冻结predictors，不翻score方向或换属性救援。
++
++新100+100按原structure-only SHA256顺序选择，排除全部旧selection与继承排除记录：
++Wiki418contexts/449targets，Reddit300/300。两数据集所有features、p、scores、classifier
++predictions和旧median阈值先于任何新route outcomes全局锁定。所有cases保留，Wiki1例、
++Reddit4例无eligible共享packet，也未换样。新targeted panels共2247/2249，per-query范围
++9–36/15–35；同checkpoint/test时间段允许共享其他历史事件/端点。
++
++| 新100例 | Eligible读数 | Qualified | Queries至少1个 | Query-weighted合格率[95% CI] | Context调制queries |
++|---|---:|---:|---:|---:|---:|
++| Wiki | 1826 | 471 | 95/100 | 26.6% [23.5,29.7] | 70/100 |
++| Reddit | 1147 | 283 | 76/100 | 24.0% [20.0,28.1] | 57/100 |
++
++新两组existence、prevalence和modulation gates均通过。合格比例指eligible event–query
++readouts，不是所有历史事件prevalence或因果贡献占比；置信区间按query重采样10000次。
++新集release/onset readout pairs为100/94与66/68，同query可含多个事件。
++
++一个按固定query/event顺序取到的Reddit新例：query603230，B465737，p=`0/event:466203`。
++d0=.08580，dp=.12708，dc=.03895，da=.07939；ep=+.04128、ec=−.04686，两路对立。
++保留p的删除变化、阻断其补集变化后，完整作用从.07939升至.12708，gain=.04769。
++这是结果后的说明例，不是预测成功案例；对每个新qualifying query的第一个positive额外
++做native hook重验，共95/76queries，最大误差均≤1.91e−6，不改任何主label/threshold。
++
++**预定When条件失败。** 正向overlap AUROC=.43784 [.39971,.47485] /
++.46619 [.41812,.50984]，低于预设.65。Controls+overlap Brier改善.000380
++[−.000756,.001531] / .000168 [−.001767,.002129]，两边区间跨零。Low/high组的
++query-weighted cancellation为30.6%/19.5%、28.5%/17.4%；不将观察到的反方向当作
++预注册成功。实际新分组始终用旧阈值.4892258/.4625；nested exact-summary helper中的
++`overlap_development_median`只是当前set描述性median，未用于prediction或grouping。
++
++约additive的physical positives（|J|≤25%孤立路径effect预算，J=ea−ep−ec）为437/471、
++273/283；nonlinear剩余保留，非另一个主gate。Single-physical-path读数中的projection
++cancellation也有4/421、12/1101，不将physical单路径零发生率当成reuse独特因果证据。
++本轮是明确的条件计算干预：hybrid可off-manifold，不证明自然可达图修改、唯一必要性，
++也未排除一般非线性aggregation/attention机制或已有interference原理。
++
++64项development检查、67项new-query前检查、8个smoke完整重复，所有数值bounds保持。
++新unmasked/frozen identity误差0；full native endpoint误差≤3.82e−6，native route clamps
++≤1.91e−6。独立脚本核对physical packet/selection、CSV pair频率、route算术、fixed gates、
++classifier2000步拟合、所有新predictions、rank-statistic AUC/query-bootstrap、Brier、source/
++asset/archive hashes与全局锁序；两个audit均PASS。四jobs26354–26357 COMPLETED，
++2:44/3:01/7:18/7:46，单线程、峰值≤2.12GiB，未有失败科学运行、TGAT训练或vendor改动。
++
++可辩护claim为：**在这些TGAT设置中，同一历史事件经多个physical history packets传递的
++删除变化可相互抑制；阻断一路可使完整删除效应变大，采样context变化可调制这一抵消。**
++这支持明确的计算How及新query复现；简单When、cross-architecture泛化与研究新颖性仍
++未建立，不重新宣称第24节已失败的强时间特有机制。
++
++详见[Exact cancellation报告](explore_outputs/tgnn_mechanism_discovery/TGAT_EXACT_CANCELLATION_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_EXACT_CANCELLATION.md)、
++[新案例全局预测锁](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_condition_lock.json)、
++[新案例分析](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_condition_analysis.json)、
++[独立审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_condition_audit.json)。
++
++
++## 26. 顶层 attention / Value / root bypass：完整通道拆分（2026-10-15）
++
++用户授权完成“正常、固定attention、固定内容”实验。模型包含root residual和merger直连，
++因此拆为W/V/R三通道全部8格：W=top Query/Key计算的attention分布；V=neighbor投影
++Value内容；R=root进入attention residual及merger。Root进入Query归W，不能与R混算。
++Bits W1/V2/R4；full7、fixed-attention6、attention-only1、value-only2、root-only4。
++
++只控制顶层如何消费lower history；底层attention在删除B时仍原样重算。冻结分布取direct-only
++删除参考（top删除B、lower不变），不是含B的unmasked weights；direct mask/renormalization
++在所有arms一致。每个context内unmasked prediction完全相同，all-zero=d0，all-on=原模型。
++Physical p由局部delta norm事前选定，保持上一轮稳定p、retained面板及no-backfill定义。
++
++Development复用上一轮condition的100+100已知full-label queries，明确不是独立复现。
++本轮replication另从同SHA256排序/同时间段选100+100，排除全部旧context/target及继承
++排除。所有数据集/两set先全局锁定样本、源代码、协议和assets，再出任何channel outcomes。
++Wiki排除518contexts/549targets，Reddit400/400。新面板2264/2162，eligible1815/958。
++
++| 新100例 | 通道 | Qualified/eligible | 有抵消queries | Query-weighted rate [95% CI] | 原full positives的保留率 [95% CI] |
++|---|---|---:|---:|---|---|
++| wikipedia | full | 434/1815 | 93/100 | 22.8% [20.4,25.3] | 100.0% [100.0,100.0] |
++| wikipedia | fixed_attention | 424/1815 | 93/100 | 22.5% [19.8,25.3] | 68.2% [61.8,74.2] |
++| wikipedia | attention_only | 214/1815 | 84/100 | 12.9% [10.8,15.0] | 23.0% [17.5,28.7] |
++| wikipedia | value_only | 252/1815 | 76/100 | 13.0% [10.7,15.4] | 32.8% [26.9,38.7] |
++| wikipedia | root_only | 28/1815 | 27/100 | 1.5% [1.0,2.0] | 4.8% [2.6,7.6] |
++| reddit | full | 262/958 | 76/100 | 28.1% [23.4,33.2] | 100.0% [100.0,100.0] |
++| reddit | fixed_attention | 251/958 | 63/100 | 24.5% [19.6,29.6] | 62.3% [53.8,70.9] |
++| reddit | attention_only | 118/958 | 53/100 | 13.0% [9.5,16.9] | 15.4% [9.8,21.5] |
++| reddit | value_only | 73/958 | 33/100 | 4.6% [3.1,6.3] | 12.6% [7.9,17.9] |
++| reddit | root_only | 22/958 | 20/100 | 1.3% [0.8,1.9] | 3.0% [1.5,4.7] |
++
++保留率分母是每query原full-qualified读数，先query内平均再跨有positive的queries平均，
++不是模型因果贡献比例；rate以每query eligible读数为分母。原full-positive某arm仍qualified
++并不证明各路径数值或符号完全不变，更不证明某通道是唯一自然机制。
++预设existence gates（每dataset/set>=10queries）：attention_only=True, fixed_attention=True, root_only=True, value_only=True。
++Substantial fixed-attention retention gate（>=30full-positive queries、mean>=50%、下界>30%）
++跨两数据集/旧新两sets：True。
++固定attention保留率是否稳定高于attention-only（所有paired95%下界>0）：
++True。
++
++保存所有8cells的dp/dc/da、间接ep/ec/ea、physical interaction J和WVR factorial单项/
++二阶/三阶有限差分。Value+root组合合格、两个单项均不合格，不自动等于大非线性交互。
++Fixed-clock旧/forced新context调制与另一个context的rate另列，未追加结果后成功门槛。
++
++71项回归测试通过。全部事件/context full deletion对native no-backfill重验；development
++还与上一轮physical和native记录对照。每query/context固定first3事件的p/c/all、全部8格
++用native模块hooks独立重验；smoke2完整重复。独立audit检查source/assets/archive、
++全部raw代数/label/focal、选样完整顺序、query-bootstrap/paired区间及固定gates。
++无TGAT训练、classifier拟合、TGN实验或vendor改动。内部hybrid可off-manifold；不证明
++全部softmax均无关、TGAT特有、跨架构泛化或研究新颖性。When预测问题仍未解决。
++
++见[通道拆分报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_CHANNELS_REPORT.md)、
++[协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_CANCELLATION_CHANNELS.md)、
++[分析](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_channels_analysis.json)、
++[审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_channels_audit.json)。
++
++
++## 27. 抵消是否依赖动态归一化和ReLU门控？（2026-10-15）
++
++用户要求把三个未测操作“都运行”。原模型不改，新增独立模块
++`sampling_cliff.cancellation_nonlinearity`。L固定顶层两个endpoint的LayerNorm均值/方差，
++M固定两个top root-merger的ReLU masks，D固定最终affinity/readout ReLU mask；
++L1/M2/D4全部8组合，交叉正常及固定顶层attention，共16个cells，逐p/c/all评估。
++Lower attention/非线性仍正常重算；fixed-attention+LMD才可从physical变化一路到logit
++形成精确仿射关系。正常attention+LMD的上游softmax/Value乘积仍可产生physical J。
++
++沿用第26节全部development/replication cases（各dataset各100，总400），以及相同B
++面板/稳定p/补集/no-backfill、同outside时间旧/forced新context。两个cohorts的旧完整及
++通道labels都已知，因此只是既有sets上的新intervention结果，不称本轮新样本预测复现。
++新clamp outcomes前全局冻结源代码、测试、协议、assets和旧inputs，无结果后换样/换p。
++
++共同anchor是direct-only删除（top mask B、lower状态冻结）。冻结LN用native输出加
++(z-z0)*gamma/sqrt(var0+eps)，保持anchor浮点值精确；ReLU按anchor开关乘当前input，
++不是冻结输出，所以开门units在counterfactual中可以传负值。所有cells保持native factual
++logit及共同d0；这是删除条件下的hybrid，不是一整个全局线性训练模型或自然可达历史。
++
++| 既有replication集 | Attention | 固定操作 | 合格/eligible | 有抵消queries | 对该attention native-downstream的同方向保留率 | 对原完整TGAT的同方向保留率（描述性） |
++|---|---|---|---:|---:|---|---|
++| wikipedia | dynamic_attention | freeze_ln | 437/1815 | 94 | 83.8% [78.5,88.6] | 83.8% [78.5,88.6] |
++| wikipedia | dynamic_attention | freeze_merger_relu | 429/1815 | 92 | 92.7% [88.8,96.0] | 92.7% [88.8,96.0] |
++| wikipedia | dynamic_attention | freeze_decoder_relu | 485/1815 | 92 | 94.0% [90.8,96.7] | 94.0% [90.8,96.7] |
++| wikipedia | dynamic_attention | freeze_all | 478/1815 | 93 | 82.0% [76.5,87.1] | 82.0% [76.5,87.1] |
++| wikipedia | fixed_attention | freeze_ln | 421/1815 | 92 | 87.1% [82.4,91.4] | 66.5% [60.0,72.7] |
++| wikipedia | fixed_attention | freeze_merger_relu | 413/1815 | 93 | 93.8% [90.9,96.3] | 66.6% [60.3,72.6] |
++| wikipedia | fixed_attention | freeze_decoder_relu | 478/1815 | 93 | 94.3% [91.7,96.6] | 70.8% [64.3,76.9] |
++| wikipedia | fixed_attention | freeze_all | 461/1815 | 94 | 85.6% [80.9,89.9] | 66.6% [60.1,72.8] |
++| reddit | dynamic_attention | freeze_ln | 258/958 | 72 | 76.8% [68.4,84.6] | 76.8% [68.4,84.6] |
++| reddit | dynamic_attention | freeze_merger_relu | 263/958 | 76 | 94.3% [89.9,97.8] | 94.3% [89.9,97.8] |
++| reddit | dynamic_attention | freeze_decoder_relu | 271/958 | 75 | 90.3% [83.9,95.5] | 90.3% [83.9,95.5] |
++| reddit | dynamic_attention | freeze_all | 278/958 | 73 | 81.4% [73.9,88.2] | 81.4% [73.9,88.2] |
++| reddit | fixed_attention | freeze_ln | 252/958 | 64 | 86.5% [80.1,92.2] | 58.4% [49.5,67.2] |
++| reddit | fixed_attention | freeze_merger_relu | 253/958 | 65 | 96.8% [94.4,98.8] | 65.1% [56.6,73.5] |
++| reddit | fixed_attention | freeze_decoder_relu | 260/958 | 65 | 94.3% [89.9,97.8] | 61.4% [52.9,69.6] |
++| reddit | fixed_attention | freeze_all | 264/958 | 65 | 85.5% [79.4,91.0] | 58.2% [49.4,66.8] |
++
++沿用的两个blocking-gain条件分别取max：间接gain和完整效应gain的最优阻断组可以不同。
++本轮不额外声称同一阻断同时达到两种gain，也没有在结果后修改该资格定义。
++
++Oriented retention先在每query的该attention-mode native-downstream positives内计算，
++再跨有positive的queries平均；要求qualified且p/c符号方向保留。Created positives、
++仅标签保留、对原full-model positives保留率和all-eligible rate均单列，不混分母/因果份额。
++预定gates跨两数据集/两sets：dynamic_attention: 全固定substantial gate=True, 单独固定层的required gates={'freeze_ln': False, 'freeze_merger_relu': False, 'freeze_decoder_relu': False}；fixed_attention: 全固定substantial gate=True, 单独固定层的required gates={'freeze_ln': False, 'freeze_merger_relu': False, 'freeze_decoder_relu': False}。
++Single-clamp required gate只指该条件干预下retention<=50%且95%上界<70%，不能把某些
++readouts消失推成该层在原自然计算中“首次创造了反向作用”。
++
++全部固定后，系数g由仿射surrogate推导，ep=g·(x0-xp)、ec=g·(x0-xc)，x拼接两个
++endpoint的pre-LN和root-merger输入。它不是原LayerNorm动态统计的自然Jacobian，
++也不是之前局部预测成功率。固定attention后物理boundary delta可加，J应在浮点误差内为0。
++全部raw readouts均校验此identity。独立脚本不调用新replay/gradient函数，使用native
++捕获的masks、原权重矩阵逐层解析推导g，检验首2query/每set/dataset/两个context全部
++B：772个readout/mode，最大投影误差
++2.32e-06 logit。支持的是明确的条件计算解释，不证明
++为何训练得到该读出方向，也未找到raw-history发生条件或恢复temporal-specific claim。
++
++75项回归检查全部通过；pre-lock曾因测试中不存在的torch.flatnonzero API失败，改为
++已有torch.nonzero后全量重跑，原失败日志保留，科学outcomes前修正。所有原native cells
++与第26节逐事件p/c/all重现；完整删除对native no-backfill逐事件检验。每query/context
++first3 events、p/c/all、全部16 cells运行native hooks独立验证。Smoke2完整重复，原bound
++不放宽；raw代数/qualified/orientation/query-bootstrap/gates/source/archive审计均PASS。
++四个单线程CPU jobs26364–26367；无训练、vendor改动、TGN实验或classifier拟合。
++
++见[下游非线性报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_CANCELLATION_NONLINEARITY.md)、
++[结果](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_nonlinearity_analysis.json)、
++[解析系数审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_nonlinearity_affine_audit.json)。
++
++
++## 28. 是历史变化方向不同，还是不同路径读法不同？（2026-10-15）
++
++按研究者授权做2×2norm-preserving干预，固定top attention/LayerNorm统计量/merger及
++prediction ReLU masks（第27节已验证的affine surrogate）。旧400 queries、相同B/p/
++补集/retained面板、no-backfill和fixed-clock两context均保留，无新cohort或训练。
++
++关键改进是在共同的一层TGAT编码器输出空间中，明确每个physical packet的delta_j与
++有效读出a_j，e_j=a_j·delta_j；不把root/pre-LN两种不等坐标直接混着做方向比较。
++Root的a来自raw-query residual首d维加merger-root，neighbor的a来自固定head attention、
++output及Value投影；source/destination均包括。Keys在固定attention下无导数。
++
++四cell为actual、只统一delta方向、只统一a方向、同时统一。每条向量的L2 norm不变，
++零向量保持零。主要公共方向来自既有locked focal p，所以p的标量效应在四cell完全
++不变。一个事前备用来源为旧context中在新context也存在的最大local-change nonfocal
++packet，ties group/row；不按结果换来源。两者都统一后没有异号是数学必然，只是sanity。
++
++读出方向干预作用于effective affine coefficient，不伪装成修改一个全局共享decoder。
++Native验证用等价Householder activation旋转实现Q^T a=统一后的a，保存原始模型参数；
++数学factorization保持原delta，等价native实现会旋转activation，二者区别已披露。
++这仍是内部hybrid，可off-manifold，不证明自然历史变更、原网络唯一机制或训练原因。
++
++| 既有replication集 | 公共方向来源 | Cell | Qualified/defined eligible | 原affine positives同方向资格保留 | 异号保留（无幅度阈值） |
++|---|---|---|---:|---|---|
++| wikipedia | focal | actual | 461/1815 | 100.0% [100.0,100.0] | 100.0% [100.0,100.0] |
++| wikipedia | focal | same_history_direction | 455/1815 | 58.9% [51.9,65.9] | 64.0% [57.1,70.7] |
++| wikipedia | focal | same_readout_direction | 213/1815 | 28.5% [22.3,35.2] | 32.6% [26.1,39.3] |
++| wikipedia | focal | both_same | 0/1815 | 0.0% [0.0,0.0] | 0.0% [0.0,0.0] |
++| wikipedia | alternate | actual | 455/1617 | 100.0% [100.0,100.0] | 100.0% [100.0,100.0] |
++| wikipedia | alternate | same_history_direction | 438/1617 | 54.4% [48.0,60.9] | 62.6% [55.9,69.2] |
++| wikipedia | alternate | same_readout_direction | 228/1617 | 24.6% [18.1,31.5] | 31.8% [25.4,38.6] |
++| wikipedia | alternate | both_same | 0/1617 | 0.0% [0.0,0.0] | 0.0% [0.0,0.0] |
++| reddit | focal | actual | 264/958 | 100.0% [100.0,100.0] | 100.0% [100.0,100.0] |
++| reddit | focal | same_history_direction | 256/958 | 58.5% [49.2,67.8] | 63.3% [53.7,72.5] |
++| reddit | focal | same_readout_direction | 123/958 | 36.3% [27.0,46.1] | 43.4% [33.9,53.4] |
++| reddit | focal | both_same | 0/958 | 0.0% [0.0,0.0] | 0.0% [0.0,0.0] |
++| reddit | alternate | actual | 254/857 | 100.0% [100.0,100.0] | 100.0% [100.0,100.0] |
++| reddit | alternate | same_history_direction | 237/857 | 50.0% [40.6,59.1] | 55.9% [46.3,65.4] |
++| reddit | alternate | same_readout_direction | 116/857 | 29.5% [20.6,38.9] | 31.9% [22.6,41.8] |
++| reddit | alternate | both_same | 0/857 | 0.0% [0.0,0.0] | 0.0% [0.0,0.0] |
++
++资格和p/c符号均保留才算oriented retention；分母是该affine actual positives，先query内
++平均再跨positive queries平均，不是原完整nonlinear model positives或因果贡献份额。
++额外保留不带.01阈值的异号、meaningful opposition、normalized cancellation C、预算比例、
++created positives和未定义来源。旧两个blocking gains各自取max，不假定同组阻断最优。
++
++主来源下，Wiki/Reddit既有replication异号保留为统一历史64.0%/63.3%、统一读出
++32.6%/43.4%，说明区别不只是跨过资格阈值。对应scalar预算readout median ratio约
++.998/.972和1.228/1.006；固定向量norm不等于固定投影，个案幅度变化仍须保留。
++主/备用来源、两数据集、两sets，统一历史减统一读出的paired retention差区间均>0；
++但备用方向改变具体比例（有的统一历史mean<50%），不声称与来源无关的多数定律。
++
++预设primary gates：
++- heterogeneous_readouts_alone_exist: True
++- heterogeneous_histories_alone_exist: True
++- strong_readout_only_persistence: True
++- strong_history_only_persistence: False
++- history_direction_dependence_under_focal_intervention: False
++- readout_direction_dependence_under_focal_intervention: True
++- both_uniform_algebraic_sanity: True
++
++因此支持的解释是：**不同路径的有效读出方向差异，可以让同方向的历史变化产生正负
++相反作用；历史方向差异也能单独维持一部分。** 统一读出方向会使更多既有对抗消失，
++但不能称其每例唯一必要原因或把保留率当贡献占比。训练为何学到这些方向、raw-history
++何时触发、TGAT/temporal特有性均未建立，原overlap/强时间机制失败保持。
++
++主来源old-context物理eligible读数无undefined。备用来源Wiki dev/rep缺99/198读数、
++2/6个affine positives；Reddit缺170/101读数、8/10 positives。逐组分母披露，不换样。
++所有向量保存压缩NPZ（全53392组a/delta），每条有explicit vector_index和SHA256。
++81项回归检查、4组smoke2病例及向量前缀精确重复；全事件actual p/c/all/d0匹配第27节。
++First3/readout/context、两方向来源、全部4cell、p/c/all经native hooks独立验证。
++原模型shared-hidden输入的独立autograd核对386读数、
++1418路径，最大a误差8.91e-08，
++历史delta误差0；全向量重算、资格/方向/来源选择、bootstrap/gates/provenance audit PASS。
++
++审计工程修正单独保留：最初误要求JSON字符串迭代顺序等于numeric vector顺序，改为
++explicit indices唯一且完整覆盖；系数audit的NPZ反复解压缓存化后重跑。不改任何科学
++源码、向量、选择、labels或bounds。四CPU jobs26368–26371均COMPLETED，2:34–2:35，
++单线程，峰值<=2.21GiB。无失败科学运行、训练、vendor改动或TGN实验。
++
++见[方向拆分报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_GEOMETRY_REPORT.md)、
++[冻结协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_CANCELLATION_GEOMETRY.md)、
++[分析](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_geometry_analysis.json)、
++[全向量审计](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_geometry_audit.json)、
++[独立系数核对](explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_geometry_coefficient_audit.json)。
++
++## 29. 目前我们知道了什么：通俗总结（2026-10-15）
++
++**目前最稳妥的结论：在我们测试的 TGAT 中，同一历史事件经不同中间表示传播时，可以产生相反且相互抵消的预测作用；路径读出方式的差异，是这种抵消的重要来源。采样改变后，这种平衡也可能改变。**
++
++本节整理已有结果，不新增实验或修改此前的指标、资格定义和结论。
++
++### 29.1 现象：改变采样，会改变模型如何依赖其他历史
++
++一条事件跨过 Recent-K 的采样边界后，变化不只发生在它自己身上。
++其他仍被保留的事件，对预测的影响也可能改变。这就是最初观察到的“历史依赖重组”。
++等幅时间 control、no-backfill 和排除边界事件后的保留事件读数，支持这一现象。
++但固定时间的普通邻居替换也几乎复现了 crossing 的变化，因此尚不能把它归为
++Recent-K 边界与时间计算共同产生的独有效应（见第 24 节及四格对照报告）。
++
++### 29.2 抵消：整体影响较小，也可能是不同路径互相削弱
++
++“不同历史路径”指同一事件 B 被模型多处使用，例如同时进入当前节点和邻居的历史表示。
++删除 B 后，这些中间表示都会变化，但经各自路径映射到最终预测时，作用方向可能相反。
++
++以下是 Reddit 的一个实际受控案例（query 624789，B 501392），数值来自固定顶层
++attention、LayerNorm 统计量及下游 ReLU 开关后的仿射对照，**不是原完整模型的总删除效应**：
++
++| 间接作用 | 数值（logit） |
++|---|---:|
++| 经焦点历史表示传播 | −0.015861 |
++| 经其他历史表示传播，合计 | +0.036046 |
++| 两组汇合后的间接作用 | +0.020185 |
++
++整体影响较小，不代表每条路径的影响都小，也可能是较大的相反作用互相削弱。
++这里的正负指删除效应中的间接作用方向，不是说历史信息本身天然为正或负。
++抵消可以是部分抵消，不要求总作用等于零；在完整非线性模型中，两组作用还可能有交互项。
++我们已在 Wikipedia、Reddit 的另一批查询中复现合格抵消，但没有证明抵消解释了全部采样重组。
++
++### 29.3 How：固定的路径映射本身，就足以产生相反作用
++
++固定顶层 attention 权重，以及下游归一化统计量和激活开关后，很多抵消仍然存在。
++因此，在这些受控条件下，不需要顶层 attention 每次重新分配或下游非线性切换，
++固定的路径映射就足以让不同历史变化产生相反作用。底层历史计算仍正常重算。
++
++### 29.4 计算层面的 Why：不同路径可以把同方向的历史变化读成“一推一拉”
++
++最新实验在共同的一层历史表示空间中，分别统一“历史变化方向”和“有效读出方向”，
++保留每条向量各自的长度。这里的“读法”是从某个中间表示到最终分数的有效路径映射，
++不是仅指一个共享 decoder 参数矩阵。
++
++| 干预 | Wikipedia 抵消同方向保留率 | Reddit 抵消同方向保留率 |
++|---|---:|---:|
++| 统一历史变化方向，保留不同读法 | 58.9% | 58.5% |
++| 统一读法，保留不同历史变化方向 | 28.5% | 36.3% |
++
++分母为既有 replication cohort 中原仿射对照的合格抵消读数；先在每个 query 内计算比例，
++再跨有合格读数的 queries 平均。保留要求资格及两组符号方向均保留，**不是机制贡献比例**，
++也不是全部事件中的发生率。本轮沿用此前 400 queries，没有新增独立样本。
++
++结果支持：不同路径的读法差异，是抵消的重要来源；即使历史沿同一方向变化，
++不同路径仍能给出相反作用。历史变化方向的差异也能单独维持一部分抵消。
++去掉幅度资格阈值后，异号指标仍支持这个比较；换用事前备用公共方向，排序一致但比例变化。
++所以不能把读出差异称为每个案例唯一必要的原因。两种方向同时统一后的零抵消是数学必然，
++只作检查，不作为新机制发现。向量长度不变也不等于投影到分数后的幅度不变。
++
++### 29.5 还没回答什么
++
++| 问题 | 当前进度 |
++|---|---|
++| What：发生了什么？ | 已观察并复现采样后的历史依赖重组，以及复用历史路径之间的抵消。 |
++| How：怎样产生？ | 已定位到多条历史表示路径的相反作用；固定顶层 attention 和下游状态后仍可产生。 |
++| Why：为什么会有相反作用？ | 对训练好的模型，读出方向差异可以解释一部分；训练为什么学出这些方向尚未检验。 |
++| When：哪些未见历史会发生强抵消？ | 第30节新检验跨端点复用均衡度，未通过两数据集预定条件门槛；此前正向历史重叠指标失败。此前 message contrast 预测重组强弱，与抵消条件分开。 |
++| 泛化与独特性 | 当前抵消机制证据限于所测 TGAT 的两个数据集/checkpoints；未建立跨架构规律、时间机制独特性或文献新颖性。 |
++
++上述机制干预是内部受控混合状态，不保证能由自然历史变更实现。
++下一层未解决的解释，是训练如何形成相反读出，以及如何在未见历史上预判强抵消；
++不能把这些待验证问题写成已有结论。
++
++证据见[精确抵消报告](explore_outputs/tgnn_mechanism_discovery/TGAT_EXACT_CANCELLATION_REPORT.md)、
++[顶层通道拆分报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_CHANNELS_REPORT.md)、
++[下游非线性报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY_REPORT.md)、
++[历史方向与读出方向报告](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_GEOMETRY_REPORT.md)
++及[四格对照报告](explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK_REPORT.md)。
++
++## 30. When：跨预测端点的历史复用均衡度（2026-10-15）
++
++按用户“进行下一步”的授权，优先检验一个新的When候选：同一历史事件在目标两端
++physical packets中的复用越均衡，越容易强抵消。只选一个固定正向分数
++2min(n0,n1)/(n0+n1)，固定high>=.5；不使用完整删除结果、梯度或带符号路径读出作为特征。
++沿用原非线性TGAT、原qualified定义、focal路径及四个对照，旧100+100拟合两个小型
++logistic诊断，随后锁定新100+100 contexts的全部特征和预测再测结果。
++
++**结果：未通过两数据集预定条件门槛。** Wiki/Reddit原始正向score AUROC分别为
++0.6701 [0.6348, 0.7028] /
++0.6403 [0.5979, 0.6779]；加入balance的Brier改善为
++0.0082 [0.0044, 0.0120] / 0.0069 [0.0004, 0.0138]。
++开发集标准化balance系数0.409902，所有规则先于新结果锁定，无反转分数或换属性救援。
++两边都有正向区分信号且在固定对照之外改善Brier；唯一未达项是Reddit原始score
++AUROC=.6403<.65。它是初步预测候选，尚未达到预定的两数据集可靠性门槛。
++
++原抵消机制在新queries中有91/100、
++79/100出现；这与When条件门槛分开判断。
++Score本身是采样路径结构属性，但focal选择和预算对照使用局部一层删除，因此完整流程
++仍是model-assisted；关联不等于因果条件，更不解释训练起源或证明TGNN特有性/新颖性。
++此前overlap失败保持。84项检查、全部新query原生membership重建、独立拟合及统计审计通过。
++
++报告：[跨端点复用条件实验](explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_BALANCE_REPORT.md)。
+diff --git a/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md b/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md
+index f0a7505..9ce7aa0 100644
+--- a/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md
++++ b/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md
+@@ -63,3 +63,269 @@ TGAT primary median 0.13440（100/100 positive）；TGN 0.01234，CI
+ 
+ 这是同一数据集、同一批结构案例上的模型设置比较；模型参数与状态也随模型改变，不能
+ 解释为只改变架构的因果效应。没有建立第二个 TGN checkpoint/数据集或所有 TGNN 泛化。
++
++## 2026-10-14: TGAT-only Why path follow-up
++
++这轮只有 TGAT，Wikipedia/Reddit 各 100 个既有 cases。路径拆分使用旧 joint-path 的
++18-event non-boundary/no-backfill 面板；与 full-panel crossing excess 分开报告。
++主读数为 outside-reference profile NL1 的距离减少，不是时间 control-adjusted excess。
++
++Candidate Key/Value 与 root 的 projected Q、attention residual、merger input 在同一
++recipient/donor policy 下拆分。K+V、三条 root paths、全部五条路径，分别精确重建旧
++content+time、root-state、joint 的 fresh-run 对照，避免改动多个通路后误称单一 query 机制。
++Value-only 和 bypasses 保留 recipient attention 权重计算；代码测试与距离不变量复核通过。
++
++全部 targets 已在先前研究中使用；这是探索性机制 follow-up。每个 mask 都重新捕获匹配
++donor。恢复证据受 hybrid/off-manifold 与 direct top-root 范围限制，不证明自然必要性或
++唯一性。旧 artifact 再分析、fresh path interventions 和解析 mean toy 分开保存与解释。
++本轮没有进行 TGN 实验、训练、新模型泛化或 novelty claim。
++
++## 2026-10-14: prospective history-property prediction
++
++本轮预测 endpoint 回到完整感受野、non-boundary、mask-after-K/no-backfill 的 crossing NL1
++减去最大等幅时间 control；它不是上轮 18-event 路径恢复量。Development labels 复用旧
++full-panel fixed-window 文件；新 100+100 cases 的面板不设 cap，事件数范围为 22–161/53–213。
++
++新 contexts/targets 与旧 selection manifests 和已有同数据集 case artifacts 无交集，所有预测
++在新 outcomes 前锁定。但 datasets、原 checkpoint、test-frame 时间范围仍相同，历史事件及
++其他端点可能共享；不等价于新模型、训练节点或未来时间泛化。Case bootstrap 为描述性区间。
++
++主 score 只使用 outside forward、incoming 节点在 outside cutoff 的历史与现有 Value weights。
++它量化表示差异，不隔离历史 count、内容/时间组织或共享祖先。对 raw edge、lag 和 full-token
++使用相同注意力权重与同一 full-message 分母，保留 projected delta vector 的抵消。
++
++History contrast 在两组新案例上通过预定预测 gate，但 full-token contrast 同样有预测性；
++旧 Wiki 拟合的 baseline+history 相对 event/time/attention baseline 的 MAE 改善区间均跨零。
++本轮没有干预历史组织、匹配 replacement 幅度或建立自然必要性；不声称 boundary×history
++特有机制。见 `TGAT_HISTORY_PREDICTION_REPORT.md` 和独立 raw arithmetic audit。
++
++## 2026-10-14: norm-matched organization follow-up
++
++前轮 100+100 contexts 已看过 outcomes，本轮是 exploratory intervention，不是新 holdout。
++仅对 X 的一个 lower attention branch 重排 time encodings；内容、lag multiset、count/mask、
++当前 raw edge 与 root lag 固定。匹配 full Value、attention-weighted Value、Key gap norm≤2%，
++选择最大方向变化的可用 permutation，因此不估计随机重排或自然历史的 prevalence。
++
++安全面板是 crossing 两侧 root windows 都保留的事件，移除 boundary 与 A/X lower packet
++事件；大小 9–19/11–19。它不是前轮完整感受野 non-boundary panel。本轮主量是 raw
++organization×crossing vector 的 mean-abs norm 减时间 controls，单位 logit/readout；与旧
++NL1 excess 或 outside-reference patch recovery 数值不能直接作强弱比较。
++
++Frozen-message replay 每个 baseline 重建 native TGAT，保留原 top attention/normalization/
++merger/decoder，只在 masks 下冻结 lower representations/root states。不是训练的一层模型、
++自然历史干预或单独架构因果效应。标量幅度近似匹配不固定 message direction；frozen 对照
++也可产生 organization response。只有在明确 gate 下才能称 full 比 frozen 放大。
++
++两组 organization-strength 与 amplification gates 均失败。Full−frozen 的幅度差虽较小，
++但其事件级 interaction residual 仍超过时间 controls；这表明该对照下的路径调制，不等于
++自然机制唯一性、全 TGAT 普遍规律或新的 temporal-specific 定律。见
++`TGAT_ORGANIZATION_MATCH_REPORT.md`。所有排除、失败初次运行和不同读数均独立保留。
++
++## 2026-10-14: signed path-direction follow-up
++
++两组各100个全新 query contexts/targets 与旧 selection 无交集；各20个旧 contexts 为描述性
++development，无拟合/方向/阈值调优。仍为原 checkpoint 和 test 时间段，允许共享历史事件
++或端点，不是新 checkpoint/未来时段/全 TGNN 泛化。所有新 features、permutation、focal B
++先于完整 deletion outcomes 锁定，smoke cases 保留在完整100中。
++
++Targeted panel 是 crossing 两侧保留的 root events 与 A/X lower-history 祖先的并集，排除
++A/X，并纳入 shared/deep ancestors。它不是第21轮完整感受野或上轮 safe root 面板；范围
++Wiki9–37、Reddit15–37 events/case。Retained B 删除采用 no-backfill，四条件等幅 controls。
++
++主目标 R 是完整 signed deletion crossing change C 减去 top-only frozen-history C；另报
++完整 C 与 |d_inside|−|d_outside|，不把有符号变化当成绝对重要性变化。梯度×局部状态差
++预测需 outside/inside baseline、top-only masks 与 lower one-layer counterfactuals，明确
++比 outside-only contrast 使用更多模型计算。Exact recomposition为outcome后identity，
++不是forecast。Root梯度含Q/residual/merger；Key、Value leaf分别记录并经有限差分验证。
++
++Value-only恢复旧profile与当前删除保留B的方向预测回答不同问题。单路径forecast不代表
++自然因果贡献占比。Frozen-only对照沿用trained top aggregation/normalization/decoder，
++不是重新训练的浅层网络。Path-count/attention-exposure仅作原方向的简单未拟合参考，不能
++把它们的不同单位MAE、计算预算或低准确率当成公平学习模型比较或时间特有新颖性。
++
++定向干预按输入+锁定预测选择最强反转，无反转则最大shift；≤2% norm calipers 在两个
++inside条件native重验。它不是随机重排 prevalence。Deletion时按event ID固定幸存内容与
++lag配对；joint-null重排幸存pairs，不因祖先B删除而重新分配其他事件时间。激活级干预
++可能off-manifold，norm匹配不固定方向/attention。预测反转43/42，实际成功10/10；覆盖
++足够但成功率低，两组定向gate失败。自然R方向gate两组通过，不能替代定向gate。
++
++Accuracy只报实际幅度≥.01事件的方向，同时保留覆盖量、all-event MAE、三分类、中性及
++失败。按query-cluster bootstrap，不将readout events当独立contexts。报告的time-control
++median汇总和flip失败分类在label后增加，仅属描述性分析，未改任何预定主gate。全部
++sources、raw outcomes、预测锁与内部独立审计保存；未声称外部复现或已知新颖性边界完整。
++
++## 2026-10-15: forced admission×clock and outcome-informed reversal oracle
++
++Stage A/B使用上一轮100+100已观察contexts。新off-diagonal counterfactuals在冻结方案后
++计算，但不是新query holdout。所有case保留，Stage C依事先强度gate失败而跳过，不进行
++新的条件预测或holdout rescue。固定结构fanout条件不替换、不调方向。
++
++同一对A/X，root sample membership强制为outside/inside名单，在四个等幅time条件交叉。
++强制逻辑作用于相同query (node,cutoff) 的每个depth，包括lower root state；其余lower
++查询native recent-K。只允许strict-before-cutoff可见事件；deletion在固定K后mask并pad，
++不backfill。这个对照包含人为强制gate，不必自然可达；只代表同事件对fixed-clock
++admission，不代表一切generic neighbor replacement或所有GNN架构。
++
++主面板为自然保留root与A/X祖先并集再取全部8格field交集，排除A/X，Wiki9–37、
++Reddit15–37 events/case。相比上一轮2332/2189读数，本轮2331/2189；不是full-stream
++或旧safe panel。相同固定B面板用于8格、full/frozen与time controls，避免支持集变化。
++
++指标为signed deletion vector上的factorial分解：自然C=固定clock admission G+closed-gate
++clock T+gate×clock I。Recursive vector=full−frozen，先做vector差再取mean-abs norm，
++不是两个norm之差。主excess再减较大等幅time-control interaction norm，单位raw logit/
++readout；不是NL1 behavior excess、organization×crossing effect或patch recovery。
++Cosine、NL1和norm ratio仅作描述性接近度，不是归因百分比。Full/frozen使用同trained
++upper attention/merger/decoder；frozen在每个baseline删除时冻结lower states，而非跨
++conditions固定所有表示，也不是另训浅层模型。
++
++两组强度gate失败，control-adjusted median区间均跨零。保留13/2个>.01 cases与小非零
++effects，不把gate失败升级成等价检验、所有时间机制不存在或否认历史路径参与。当前
++same-pair fixed-clock替换与自然crossing接近，削弱强temporal-specific机制主张。
++
++Oracle与Stage A使用不同的原path-direction panel（2332/2189），不混同分母。候选池
++事先固定为原最多64个permutations，保留原input screen、两inside时点<=2%norm calipers
++及原crossing_inside向量变化/moved slots约束。所有合格候选/所有原panel事件都做exact
++outcome计算；这不是prediction-only计算。旧最多8候选与完整池分开，保持原B或重选B
++分开，原预测反转子集43/42与全部100分开，反转R、完整signed C和绝对重要性分开。
++
++有限池oracle证明机会存在于这个activation-rebinding集合，不能当预测成功率、自然历史
++prevalence、全干预空间上界或为何一阶近似失败的充分证明。原counterfactual/time-control
++语义、event-ID-coherent assignment、joint-null和数值bounds不放宽。每例oracle选择及
++旧锁定选择经native full query重验，选择本身明确outcome-informed。资料、归档、原始
++vectors、8个smoke重复、58个检查和独立算术审计均保留，无外部复现或新颖性保证。
++
++## 2026-10-15: exact physical-history route cancellation
++
++本轮是经研究者新授权的一个候选，不将gate-clock失败重新解释为时间特有机制。旧100+100
++为examined development；两个全新100-context集是同checkpoint/test frame下的prospective
++replication，排除所有旧context/target。可以共享历史事件/其他端点，不代表新模型或未来
++时间泛化。No-eligible queries1/4保留于100，不靠配额换样或按结果扩容。
++
++只用两个fixed-clock contexts（旧/forced新root名单），不是再次比较不同timestamp。
++稳定B面板沿用跨原8格保留、排除A/X的targeted定义；旧2331/2189、新2247/2249个
++event–query readouts。不是所有stream events、旧full receptive field或safe-root面板。
++Qualified event比例按query内eligible readout平均，再跨eligible queries平均；query
++至少1个qualified的比例另列，不把重复event IDs当独立cases。
++
++保持每context的unmasked computation固定，只让B删除诱发的lower-state差异通过R、K、V
++的某些路线传递。直接top B mask在所有comparisons中不变；R含Q/residual/merger。
++K/V两个投影不能算独立physical histories。Physical test一次改变整个一层packet：
++neighbor的K/V一起变，root的完整root route一起变。p来自稳定packets的最大local-change
++norm，事前无top masked logit/梯度/route outcomes；新context按相同event-ID semantic
++packet对齐，不看结果换p。其补集可含多packets，不将两group当独立同分布自然处理。
++
++主效应是对照d0后两physical route groups的signed indirect effects异号、各≥.01，以及
++阻断一路能使recursive和完整deletion-effect的绝对值都增加≥.01。它不等于投影权重比例、
++单个gradient项相消、删除前后预测跳变或crossing residual反转。|J|<=25% tag仅为描述性
++approx-additivity；不强行additive attribution，不将physical-single-use的结构性零发生率
++当reuse唯一机制证据。首次positive例为结果后说明，native复核不是新预测成功。
++
++干预使用native factual/masked local states形成hybrid，所以是一种条件计算路径的因果
++操作，未证明同一counterfactual可通过自然图修改实现。它测得特定模型的路径竞争，不
++排除普通aggregation、normalization或已有神经网络interference原理，不保证literature
++novelty。No TGAT training/vendor changes；两个logistic诊断拟合明确披露。
++
++预定唯一When score是p与其他B-containing packets周围event IDs的mean Jaccard，去掉B。
++它虽为结构度量，p的选择仍用局部一层删除计算，不是整套过程纯raw-history-only。四个
++control features为路径数、过去pair frequency、p/补集的归一化local-change budgets；
++classifier case weights和标准化只用旧development，参数固定不调。两数据集新features/
++predictions与旧阈值先于新labels全局锁定；不使用新集median分组。继承的nested helper
++键`overlap_development_median`只是该set描述，实际prediction threshold另有冻结字段。
++
++新causal existence/prevalence与context modulation gates通过；正向overlap condition gate
++失败。Coefficient−.1292在新labels前已知，仍依原计划独立复现causal效应；新AUC低于
++预定.65，加overlap的Brier改善区间跨零，不把反方向或仅有causal存在换称可靠发生条件。
++所有source/asset/archive hashes、native endpoints/clamps、64/67 tests、8 smoke及两种
++独立算术audit保存，明确内部复核而非外部重复。强temporal-specific claim仍保持失败。
++
++
++## 2026-10-15: channel intervention follow-up
++
++本轮所有结果都是冻结原TGAT内activation干预。W只控制顶层attention分布，V只控制
++neighbor Value内容，R控制root residual+merger；root Query变化属于W。底层attention
++正常重算，不能将fixed-W结果概括成“所有Softmax均无关”。以top direct-only mask参考
++冻结权重，保证各cell直接删除与支持集相同；未把含B的权重复制到已删除支持上。
++
++Development是上一轮新query集合的再分析，只有本轮另选100+100能算该实验的新query
++复核。选样排除全部旧context/target及继承排除，保持旧同checkpoint/test frame/目标事件
++类型，允许共享其他历史和端点。Targeted retained panel、局部norm固定p、no-backfill及
++>=.01的完整/间接gain标准不变。未以arm-specific面板替代共同eligible分母。
++
++Rate先每query计算eligible事件合格比例，再跨queries平均；retention先每query计算
++原full positives在某arm仍合格比例，再跨有full positives的queries平均。两者分母不同，
++都不是模型解释贡献份额。保留qualified标签不自动说明路径符号/量值保持一致。所有CI
++按query重采样；fixed-W与W-only对比使用paired差值，未凭重叠CI下结论。
++
++保存all8cells，区分W-only、V-only、R-only以及V+R、W+V、W+R和三者；两个singleton
++不合格而组合合格可能来自相反线性效应，并非自动证明非线性交互。Exact factorial项和
++physical J只作为条件有限差分，不作唯一additive causal attribution。内部hybrid可不对应
++自然可达历史；未证明top routing不重要、跨架构普遍性或novelty，原When失败保持。
++
++全部新source/assets/协议和两sets先于任何channel outcomes全局锁定；71项tests、native
++endpoint/逐cell hooks、smoke repeat和独立raw/selection/bootstrap/provenance audit PASS。
++无main-model训练、classifier fitting、vendor修改或新增TGN结果。
++
++
++## 2026-10-15: nonlinear-operation clamp interpretation boundaries
++
++本轮使用第26节相同400 queries，development/replication是既有cohort名称，不声称新选样
++或全新独立泛化。正常/固定顶层attention交叉L/M/D全部8子集；L固定mean+variance，
++M/D分别固定top root-merger和affinity ReLU开关，不固定其输出，不改learned参数。
++
++以direct-only删除为anchor、factual logit保持native，各cell共同d0。固定LN采用native
++anchor输出加固定scale乘delta，避免reference浮点偏移；ReLU=anchor gate×当前input。
++该模型依赖B/anchor且只作用于删除条件，是activation hybrid，不是自然可达历史、一整个
++全局线性模型、原网络的唯一causal attribution或所有lower softmax均被关闭。
++
++Fixed attention+全部下游clamps才有从physical packet delta到score的精确仿射关系，
++normal attention+LMD仅在post-attention boundary之后仿射，上游可以仍交互。解析系数
++不是原动态LayerNorm的local Jacobian；投影吻合是解释surrogate代数，而非预测新labels。
++
++Oriented retention相对同attention模式native-downstream positives，要求同B/p的资格和
++效应符号都保留。对原full positives保留率、label-only保留、created positives与all-eligible
++率另列。失去某些抵消只说明对clamp有条件依赖，不证明层首次创造对立或唯一必要性。
++所有阈值/门槛预设，query作为bootstrap单位；不把比例当贡献份额或生成新的When成功。
++75tests、全部原native identities、first3全16cells hook验证、raw审计及独立native捕获
++矩阵连乘affine audit通过；旧报告/源资产显式hash未变。
++
++本轮报告另澄清：沿用的间接与完整blocking gains各自取max，两个argmax不必是同一阻断组。
++未把原指标升级为“同一次阻断同时提高两者”，不更改任何旧label、source或门槛。
++
++
++## 2026-10-15: common-hidden direction interventions
++
++在原一层shared TGAT encoder的共同feature坐标中分解e_j=a_j·delta_j，固定top attention、
++top LN statistics及两种ReLU masks。不是在不等宽的root/pre-LN拼接坐标中统一方向，
++也不是完整nonlinear模型的新global decoder。lower计算仍native，anchor依赖B/direct mask。
++保持每个a/delta欧氏norm和主p效应，primary donor是既有norm-selected p；备用方向来自
++事前最大old-norm且跨context稳定的nonfocal。无undefined替换、无新增cohort，旧400cases
++完整保留。备用分母与positive损失逐组披露，不救援primary失败门槛。
++
++Effective-readout统一以原delta作数学因子，native验证使用等价Householder activation
++旋转；不声称全局tied参数编辑或自然可达历史。共同正交坐标变化下结果不变，但未声明
++在任意改变norm metric的可逆重参数化下不变。两方向统一后的零对抗是代数预期。
++
++Retention相对实际affine positives，要求资格和原p/c符号；同样报告不带.01阈值的异号、
++C变化及投影预算。固定向量norm不保证scalar magnitude不变，资格丢失不自动等于方向
++对抗消失。比例不为原完整模型的解释份额；两个blocking gains取独立max，不加强为
++同一组阻断同时最优。paired比较以query为bootstrap单位，不以readout独立计算。
++
++Readout差异单独支持更多抵消，不等于每个自然模型例子的唯一/主导原因。方向来源改变
++比例，尤其备用某些历史统一均值<50%；保留来源敏感性，不升级为普遍多数定律。
++81tests、全向量/来源/统计/provenance audit、native实现和独立hidden-gradient核对通过。
++原source/assets/旧报告显式hash不变。审计索引遍历与NPZ缓存工程修正保留旧helper；
++科学计算与阈值未动。旧When和temporal-specificity失败仍保持，无training/novelty结论。
++
++## 2026-10-15: endpoint-balanced reuse, prospective condition
++
++Original checkpoints, positive query frame, K10, targeted retained-event panel,
++no-backfill, stable focal and .01 nonlinear exact qualification retained. This
++changes one positive historical-property hypothesis, not the mechanism or labels.
++Two frozen small logistic diagnostics fit on original exact100+100 development;
++new100+100 contexts/targets exclude every prior query-bearing dataset artifact.
++Node/history overlap can remain; no future-time/new-model/general-TGNN claim.
++Raw balance uses sampled memberships; full eligibility and controls remain
++model-assisted. AUC pools eligible events with query-cluster uncertainty; Brier
++and group rates are query-weighted. Source-locked actual working-tree bytes
++archive the dirty anchor. No new SOTA/causal-condition/novelty claim. See
++[report](TGAT_CANCELLATION_BALANCE_REPORT.md).
+diff --git a/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md b/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md
+index af72e6f..4a27b6d 100644
+--- a/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md
++++ b/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md
+@@ -158,3 +158,231 @@
+ - 独立算术脚本从 raw effects 重新验证结果和区间，并核对输入/源码 hashes。保存源码、
+   配置及协议的精确归档和环境记录；Slurm 25999 COMPLETED，17:25。
+ - 结论为有限跨模型支持及强度迁移失败，未声称 TGNN 普遍规律或共同主导机制。
++
++## 2026-10-14: TGAT-only Why path dissection
++
++- 根据用户优先级，仅研究 TGAT Why。澄清旧 `root_query` patch 同时修改 projected Q、
++  attention residual 与 merger root input；新增独立 hook，将这三条路径与 candidate K/V 分开。
++- 在新路径结果生成前冻结执行协议；同时披露已经检查过旧 2×2 raw profiles 的交互量，
++  不将这部分再分析冒称预注册，也不将已看过的 targets 当作 untouched holdout。
++- Wikipedia/Reddit 各 100 cases、原 joint-path 的 18-event non-boundary/no-backfill panel
++  完成。Value-only 距离减少 0.05048/0.03647，正向 88/85；Key-only 与 projected-Q-only
++  总体区间均跨零。Root bypasses 有恢复信号；所有路径联合重建旧 joint，均 99/100 正向。
++- Raw factorial interaction 沿自然响应变化的投影正负混合，不支持统一正 synergy 的解释。
++- 增加 normalized-mean 解析示例，展示等幅 crossing 下保留事件 excess=0.75 可以来自普通
++  归一化聚合；这不是新 TGAT 数据，也不能代替实际模型的 renormalization-path intervention。
++- 38/38 回归检查通过；200-case 三组 fresh reconstruction 与 native/self-patch 最大误差为零。
++  旧文件对照最大 drift 5.25e-6/3.93e-6，在预定 1e-5 范围内；没有修订数值 bounds。
++- 内部算术审计重算 NL1/raw L1、bootstrap、factorial 恒等式并验证输入/源码归档 hashes。
++  6 个 smoke cases 全字段重复。Slurm 26000 COMPLETED，单 CPU 9:02。
++- 当前 Why 定位到 Value 与 root-state 融合等充分恢复通道，保留唯一性、自然必要性及事前
++  强弱预测的缺口。细节见 `TGAT_WHY_PATHS_REPORT.md`。
++
++## 2026-10-14: prospective TGAT history-property prediction
++
++- 在提取 predictor 前冻结单一候选：跨界前、按 departing attention 加权的 incoming/departing
++  lower-history Value message contrast；方向固定为 contrast 越大、重组越强。另设 raw-edge、
++  root-lag、full-token 与 attention comparison scores，无后验特征或方向搜索。
++- 旧 Wikipedia/Reddit 各 100 cases 作 development；排除所有已有 selection manifests 的 contexts
++  和 targets，按原 structure-only hash 顺序分别选择全新 100 contexts。所有新 scores、组阈值及
++  ridge predictions 在任何新 deletion outcomes 前锁定。旧 Wikipedia 单独拟合两个固定 ridge。
++- 完整 non-boundary/no-backfill 面板，保留两个等幅时间 controls：新 Wiki rho=0.5206，CI
++  [0.3497,0.6655]；Reddit rho=0.4160，CI [0.2245,0.5862]。高/低 score groups 的 outcome
++  中位数为 0.1970/0.0762 与 0.1773/0.1096；均通过预先规定的预测 continuation gate。
++- Full-token contrast rho=0.4941/0.4841；加入 history 的 MAE 改善为 0.00233/-0.00004，
++  两个 paired 95% 区间均跨零。因此有事前预测候选，但未建立超出普通 replacement 的额外价值。
++- Raw L1 及 intersection-retained sensitivity 均保留正相关。41/41 regression checks 通过；
++  4 个 smoke cases 精确重复；400 feature rows、200 raw outcome profiles、源码/输入 hashes、
++  selection 排除、prediction lock 顺序与 bootstrap 经独立算术脚本复核。
++- Slurm 26002 COMPLETED，19:29，单计算线程，峰值约 2.07 GiB；无 TGAT 训练、TGN 实验
++  或 vendor 修改。报告 `TGAT_HISTORY_PREDICTION_REPORT.md`，保留全部 raw artifacts 与图。
++
++## 2026-10-14: matched-magnitude historical organization intervention
++
++- 冻结 `PREREG_TGAT_ORGANIZATION_MATCH.md`；在前轮已有 100+100 contexts 上，按 baseline
++  input geometry 选择 time-only rebinding。三种 Value/Key gap norms 都匹配≤2%，不按 outcome
++  选择。合格 Wiki 70/100、Reddit 81/100，未放宽 caliper；锁定 permutations 和 safe panels。
++- 使用 retained-root event 面板，排除所有 treated/departing lower packet events；自然 TGAT
++  no-backfill deletion 与 frozen-message replay 同事件、同 decoder、同 baseline 输入对照。
++- Full raw organization×crossing effect median 0.00710/0.00583 logit/readout；>0.01 为
++  24/70、17/81。未通过预设 median≥.01 且≥60% cases>.01 的 organization-strength gate。
++- Frozen effect median 0.00611/0.00408；paired full−frozen 为 0.00075/0.00096，虽 CI
++  下界为正但低于预设 .005，因此 replicated amplification gate 未通过。
++- Full/frozen eventwise interaction vectors仍有差异：其 control-adjusted residual norm
++  median 0.00455/0.00330，描述性 CI 均下界>0。这是路径调制读数，不替代 gate 或改称正协同。
++- Joint-null、inverse-equivalence、untouched top inputs、packet invariance 和 replay native
++  identity gates 通过；45/45 检查、4 smoke 重复、matching/source/input/archive/算术审计完成。
++- 26007 在任何新 behavioral output 前因 NumPy ID JSON 转换失败；只修复序列化，保留失败
++  archive/logs。26008 COMPLETED，6:34，单计算线程、约 2.02 GiB，无训练或 vendor 变更。
++- 结果限定于 input-selected、近似 norm-matched 的 activation-level 组织干预。保留 signed
++  raw profiles/interaction vectors；不声称自然可达性、方向预测或 temporal-specific novelty。
++
++## 2026-10-14: signed historical-path direction and directed intervention
++
++- 按用户授权完成一个固定候选的 bounded experiment；冻结协议、idea card/spec 和计算预算。
++  原 TGAT 两数据集 checkpoints，K10，两层；不训练或修改 vendor/TGN。
++- Wikipedia/Reddit 各 20 已看过的 development +100 新 query contexts；排除旧 context/target
++  318/349、200/200。Readout 为 crossing 两侧保留 root events 与 A/X 祖先之并集，排除 A/X；
++  新案例 2332/2189 个 readouts，9–37/15–37 per case，不与旧 full/safe panel 混用。
++- Predictor 是既有一阶 Jacobian 计算：top-only frozen deletion 加各 root/Key/Value 路径的
++  梯度×局部一层状态差。使用 inside AND outside baseline 与局部 masks，不是 raw-history
++  或 outside-only predictor。所有 features/对象/候选干预先于新 full-query outcomes 锁定。
++- 历史 residual R meaningful≥.01 的方向准确率为88.9%[87.1,90.6]/89.8%[88.2,91.5]，
++  两边100 contexts都有 meaningful events。相对方向随机化对照的 MAE 改善区间下界>0，
++  自然方向 gate 两边通过。完整 C 方向91.2%/93.6%，绝对重要性变化88.7%/91.4%。
++- Value-only 预测 R 仅65.1%/35.3%，root+Key 为68.8%/81.8%，联合较好。该删除保留 B 的
++  预测实验不是旧 candidate-Value transplantation 恢复量，不解释成因果贡献比例。
++- 匹配三种 replacement norm≤2% 的 event–lag rebinding 合格88/98，事前预测反转43/42。
++  实际对应反转仅10/43、10/42，两边均未过定向 gate；覆盖足够，不能称低样本未定。
++  所有 matched 中 meaningful shift 的方向50/58、52/59正确，仍不能保证跨零反转。
++- Outcome 后描述性时间 control 汇总：R crossing mean-abs norm median .03968/.03914，
++  casewise control-adjusted median .03412/.03371；两边100/100正。Flip失败分类也是事后
++  描述，不用于修改 forecasts、门槛或样本，不声明已解释其失败原因。
++- 51/51 检查、4 smoke 精确重复；native baseline error0，exact local recomposition error
++  ≤3.34e−6，coherent joint-null≤1.91e−6。Exact recomposition为identity而非forecast。
++  独立审计验证65个归档文件/输入hashes、term sums、selection、locks、cluster CI、
++  clamps、controls、反转与固定 gates。Slurm26024 COMPLETED，16:30，约2.12GiB，单线程。
++- 无失败主运行；完整保存raw profiles/选定反转失败/source archives。计算近似已验证，但
++  简洁历史发生条件、可靠定向控制和 Recent-K×多层 history 特有新颖性仍未建立。见
++  `TGAT_PATH_DIRECTION_REPORT.md`。
++
++## 2026-10-15: aggressive gate×clock falsification and finite reversal oracle
++
++- 研究者批准三步方案后，先于新off-diagonal结果冻结协议、唯一fanout条件及条件式新案例
++  规则。复用path-direction的100+100既有contexts，明确这是exploratory follow-up。
++- 强制旧/新root samples × 原4等幅times，所有递归depth的query-root窗口一致，其余
++  native sampling不改。每格测full与删除时lower-state-frozen的同B、no-backfill读数。
++  固定面板跨8格保留并排除A/X；Wiki2331、Reddit2189 readouts。
++- 自然C与固定时间admission G的完整向量cosine median=.9911/.9946，NL1=.06895/.05431。
++  递归gate×clock交互减time controls后，median=−.000089[−.000362,.000367] /
++  −.000083[−.000309,.000107]，>.01仅13/100、2/100；两组强特有效应gate均失败。
++- 不将无control扣除的非零I、自然large recursive residual或cosine=.99解释成特殊机制/
++  99%因果贡献。强机制主张停止推进，不声称严格等价或所有时间机制不存在。
++- Oracle冻结最多64候选池，沿用原input prefilter和native两时点≤2%norm calipers，
++  Wiki2102、Reddit3111个合格candidate/query pairs。Exact local recomposition为outcome
++  计算，并以native full masked query校验；不是forecast或新explainer。
++- 原预测反转43/42例：原锁定成功10/10；同B旧候选oracle10/12；任意B旧候选28/18；
++  完整池任意B30/21。全部100例中完整池机会35/25，均存在control-qualified反转。
++  保留原中性、符号错、无可用候选12/2与所有失败，不把oracle能力称预测成功率。
++- Stage C按既定规则跳过：SKIP_STRONG_INTERACTION_GATE_FAILED，无新100+100 outcomes，
++  无feature/阈值/方向救援搜索。固定retained-packet fanout非零0/8，也缺少预定split覆盖。
++- 58/58回归检查、8个smoke逐字段重复；baseline及自然diagonal masked误差0，全部数值
++  identities符合原bounds。独立脚本核对source/assets/70或71个archive files、锁定顺序、
++  raw factorial vectors、query bootstrap、fixed gates及全部oracle candidate/event算术。
++- 四个单线程jobs26350–26353均COMPLETED，分别5:08/5:56/7:35/10:01，峰值≤2.27GiB；
++  无失败科学运行、训练、vendor变更或TGN实验。独立后处理显式序列化NumPy scalars，
++  不修改已冻结模型计算或科学定义。旧结果/source archives保持不变。
++- 报告与图见`TGAT_GATE_CLOCK_REPORT.md`、`TGAT_GATE_CLOCK.{png,pdf}`、
++  `TGAT_REVERSAL_ORACLE.{png,pdf}`。结论是更强时间特有效应主张未获支持，原采样重组
++  行为和一般多路径依赖证据保留，不自动升级为新模型泛化或文献新颖性结论。
++
++## 2026-10-15: exact physical-history cancellation and new-query replication
++
++- 研究者批准新claim测试；这不是重启temporal-specificity路线。冻结全部8个R/K/V subsets
++  与一个input-selected stable physical-packet p/其补集；K/V不计两个物理copies。所有
++  干预只作用于B删除诱发状态变化，同context unmasked prediction完全不变。
++- 合格抵消要求物理复用≥2、两侧间接效应异号且各|e|≥.01、recursive和完整signed
++  deletion的绝对幅度blocking gain都≥.01。p由local-state-change norm选定，未看top
++  masked score/gradient/outcome；不按结果换路径。保留nonlinear J与所有失败。
++- 旧100+100 development：425/1907、248/955 eligible readouts合格；94/76 queries
++  至少1个，query-weighted rate22.6%/25.5%。Existence/prevalence gates均过。
++  同timestamp换邻居后，80/52 queries的抵消状态及gain发生规定幅度变化。
++- 按协议进入新100+100。排除所有旧context/target，Wiki418/449、Reddit300/300；
++  保留无eligible病例1/4，不换样。两数据集features、focal packets、scores与fitted
++  predictions先于任何新route outcomes全局锁定。
++- 新样本471/1826、283/1147合格，95/76 queries至少1个；eligible query-weighted
++  rate26.6%[23.5,29.7]/24.0%[20.0,28.1]。Existence与prevalence均复现；
++  固定时间admission在70/57 queries调制抵消。比例不是所有stream events或因果份额。
++- 唯一预定When（更大surrounding-history Jaccard overlap、更易抵消）失败。旧数据两个
++  case-weighted固定logistic诊断拟合后overlap系数−.1292；未反转方向。新正向AUC
++  .43784/.46619；在路径数、pair频率、local-change budgets控制上加overlap，Brier
++  改善.000380/.000168，95%区间均跨零。不改称反方向条件成功或宣称可靠When。
++- All8 projection effects和physical p/complement都用exact trained model计算，非一阶
++  gradient近似。新physical positives中437/471、273/283符合描述性近additive tag；
++  单一physical packet的projection抵消4/421、12/1101单列，不作为physical reuse证明。
++- Native full/frozen endpoints校验全部readouts；固定first3事件/context校验全部8+2
++  clamp干预。另在每个新positive query的首个positive做native重验95/76例，误差均
++  ≤1.91e−6；该结果后验证不改任何label、样本、门槛或选择，不作为预测成功。
++- 64 development/67 new-stage回归检查、8 smoke逐字段重复、两个内部独立audit通过。
++  校验CSV pair频率、physical结构、route算术、classifier2000步拟合、locked predictions、
++  query-bootstrap/rank AUC/Brier与source/asset/archive hashes。无numeric bound修改。
++- Jobs26354–26357均COMPLETED，2:44/3:01/7:18/7:46，单计算线程，峰值≤2.12GiB。
++  无失败科学运行、TGAT训练、vendor修改或TGN实验；仅按协议拟合两小型诊断classifier。
++- 支持的claim是TGAT中reused packets的条件计算效应可互相抵消且受context调制。
++  Hybrid可能off-manifold；不证明自然图可达性、唯一必要性、所有GNN泛化或研究新颖性。
++  报告`TGAT_EXACT_CANCELLATION_REPORT.md`，全部旧/新positive与negative artifacts保留。
++
++
++## 2026-10-15: top attention versus Value/root channels of exact cancellation
++
++- 用户批准三组实验；因原TGAT包含root residual/merger，事前扩为可审计W/V/R全部8格，
++  不遗漏root bypass或将Query与bypass混算。原模型与科学源文件不改，新模块独立。
++- 复用上一轮新100+100为development，再选context/target排除的新100+100复核。
++  全部两sets/数据集先全局lock，source/assets归档；同retained面板、固定p、同outside
++  时间旧/新root名单、no-backfill。未按channel outcomes选样或换p。
++- wikipedia: fixed-attention保留68.2% [61.8,74.2]、attention-only保留23.0% [17.5,28.7]；reddit: fixed-attention保留62.3% [53.8,70.9]、attention-only保留15.4% [9.8,21.5]。
++- 预定existence gates跨四组：attention_only=True, fixed_attention=True, root_only=True, value_only=True；substantial fixed-attention retention=
++  True。未把失败gate改名救援。
++- 同时保存single/pair/triple WVR交互与physical-path nonlinear J；分母为query-weighted
++  eligible-readouts或原full positives，各自明确，未解释为因果贡献份额。
++- 71项检查、四组smoke2完整重复；所有full readouts均对native masked model重验，
++  旧set full physical records精确重现；first3/p/c/all8cells/context的native hooks独立验证。
++  独立audit代数、source/archive/asset hashes、完整新选样与query-bootstrap/gates PASS。
++- 两个preparation jobs26358/26359和四个outcome jobs26360–26363，单线程CPU；
++  无训练、diagnostic fitting、vendor改动或TGN实验。范围只含顶层，底层attention仍变化。
++- 报告TGAT_CANCELLATION_CHANNELS_REPORT.md及PNG/PDF，旧overlap条件与时间特有机制
++  继续标记失败，When及novelty未建立。
++
++
++## 2026-10-15: downstream statistics/gate clamps and exact affine survival
++
++- 用户要求全部运行，事前冻结L/M/D全部8子集及正常/固定顶层attention2条件；相同400
++  既有queries、B面板、p/补集、outside旧/forced新context、no-backfill不变。明确不是新增
++  cohort；新干预结果出炉前锁定新源码/协议/模型assets和旧读数，未搜索新样本。
++- wikipedia在fixed-top-attention下再固定L/M/D，原fixed-attention抵消的同方向保留率85.6% [80.9,89.9]；reddit在fixed-top-attention下再固定L/M/D，原fixed-attention抵消的同方向保留率85.5% [79.4,91.0]。
++- 跨全部两datasets/两cohorts预设gate：dynamic_attention: 全固定substantial gate=True, 单独固定层的required gates={'freeze_ln': False, 'freeze_merger_relu': False, 'freeze_decoder_relu': False}；fixed_attention: 全固定substantial gate=True, 单独固定层的required gates={'freeze_ln': False, 'freeze_merger_relu': False, 'freeze_decoder_relu': False}。未将失败或反向结果更名为成功。
++- Oriented retention要求资格和p/c符号同向，不把新生成或反向抵消算保留。按query
++  bootstrap10000次，记录每cell的label-only retention、created cases、raw signed effects、
++  physical J、gate-flip/LN响应与freeze-factorial有限差分，不称因果贡献百分比。
++- Fixed-attention+LMD必须精确仿射、physical boundary changes可加，逐事件投影/加法
++  校验<=1e-5。额外native捕获解析矩阵连乘（不调用新replay/autograd）验证
++  772个readout/mode，误差2.32e-06。
++- 75项tests通过、4组smoke2完整重复、全事件旧baseline及nativefull重验、first3全16cells
++  native hooks和独立raw/provenance/bootstrap/gate审计PASS。测试API typo在pre-lock修正，
++  失败日志保留；无结果后科学源码或bound修改，无训练/vendor/TGN/classifier变更。
++- Jobs26364–26367单线程CPU。报告TGAT_CANCELLATION_NONLINEARITY_REPORT.md及PNG/PDF。
++  作用域是条件hybrid机制，未解释训练为何形成此方向，未建立When、新颖性或跨架构结论。
++
++- 本轮解释性澄清：间接/完整blocking-gain为两个独立max，最优阻断组可以不同；
++  不额外声称同一组同时实现两个gain，所有旧定义/labels/source保持不变。
++
++
++## 2026-10-15: shared-hidden history/readout direction factorial
++
++- 用户批准后冻结四格方向统一、primary p与一个input-only备用方向；保持每条delta/a norm，
++  主p作用不变。沿用全部400既有queries、B/p/no-backfill及fixed-clock两个contexts，
++  作用域为固定top attention+LMD的affine surrogate，不称新cohort/原网络全局线性。
++- wikipedia: 统一历史方向保留58.9% [51.9,65.9]、统一读出方向保留28.5% [22.3,35.2]；reddit: 统一历史方向保留58.5% [49.2,67.8]、统一读出方向保留36.3% [27.0,46.1]。异号保留（无幅度阈值）为64.0%/63.3% vs32.6%/43.4%。
++  两数据集/旧新sets和备用方向下paired ordering一致，比例随来源变化，主gate不靠备用救援。
++- 存在性和强readout-only persistence gate通过；strong history-only persistence失败；
++  focal干预下readout-direction dependence通过，history-direction dependence失败。
++  两方向同时统一后的零抵消只是代数sanity，不作新机制/非线性交互证据。
++- 保存全部53392对packet向量与explicit索引，独立audit重算112800个方向cell、norm/
++  labels/retention/来源覆盖/bootstrap/gates/全部source/archive hashes。81tests通过；
++  first3×两方向×4cells×p/c/all/context native验证，smoke2及向量prefix完全重复。
++- 独立common-hidden autograd核对1418系数/386读数，最大误差8.91e-08、
++  delta误差0。Householder等价activation实现与effective-readout干预的区别明确披露。
++- 仅审计代码修正JSON字典顺序检查并缓存NPZ解压，原helper/修正记录保留；未修改科学
++  source、数据、labels、门槛、选择或数值bounds。4个科学jobs26368–26371全部成功，
++  单线程CPU2:34–2:35；未有模型训练、vendor变更或TGN实验。
++- 结论限于不同路径读出差异可使同方向历史变化投到分数两侧，历史方向差异也支持子集。
++  不解释训练原因、When预测、temporal特有机制或新颖性。报告TGAT_CANCELLATION_GEOMETRY_REPORT.md。
++
++## 2026-10-15: prospective endpoint-reuse balance condition
++
++One fixed positive structural candidate after failed overlap; new100+100 contexts,
++same exact nonlinear label/control/focal procedure. Result:未通过两数据集预定条件门槛; score
++AUROC=0.6701/0.6403. Original mechanism
++replication is separate. No score reversal, feature search or training.84 checks
++and independent fit/label/membership/statistical audit pass. See
++[report](TGAT_CANCELLATION_BALANCE_REPORT.md).
+diff --git a/src/sampling_cliff/component_patching.py b/src/sampling_cliff/component_patching.py
+index 139f051..e3f4c8f 100644
+--- a/src/sampling_cliff/component_patching.py
++++ b/src/sampling_cliff/component_patching.py
+@@ -124,6 +124,7 @@ def run_case(frozen, case, patches=None):
+         components=(
+             PATCHES["candidate_content_time_and_root_query"]
+             | frozenset({"attention_weights"})
++            | frozenset(component for group in patches.values() for component in group)
+         ),
+     )
+     self_patch_identity_error = abs(self_patch.logit - inside.logit)
+diff --git a/src/sampling_cliff/root_attention.py b/src/sampling_cliff/root_attention.py
+index db0dec4..e0164ff 100644
+--- a/src/sampling_cliff/root_attention.py
++++ b/src/sampling_cliff/root_attention.py
+@@ -16,6 +16,11 @@ _VALID_COMPONENTS = frozenset(
+         "time_encoding",
+         "root_query",
+         "attention_weights",
++        "projected_query",
++        "candidate_key",
++        "candidate_value",
++        "attention_residual",
++        "merger_root_state",
+     }
+ )
+ 
+@@ -92,7 +97,10 @@ def run_with_root_attention(
+     unknown = components - _VALID_COMPONENTS
+     if unknown:
+         raise ValueError(f"Unknown patch components: {sorted(unknown)}")
+-    patching_token = bool(components - {"root_query"})
++    patching_token = bool(components & {
++        "neighbor_representation", "edge_feature", "time_encoding",
++        "attention_weights", "candidate_key", "candidate_value",
++    })
+     if components and donor is None:
+         raise ValueError("A donor state is required when components are patched")
+     if patching_token and (donor_event_id is None or recipient_event_id is None):
+@@ -224,6 +232,72 @@ def run_with_root_attention(
+         return torch.bmm(patched, value), patched
+ 
+     attention_module = model.attn_model_list[frozen_model.num_layers - 1]
++    path_handles = []
++    path_counts = {name: 0 for name in components & {
++        "projected_query", "candidate_key", "candidate_value",
++        "attention_residual", "merger_root_state",
++    }}
++    projected_value_output = None
++
++    def donor_query(reference):
++        src = donor.src.to(device=reference.device, dtype=reference.dtype).unsqueeze(1)
++        src_t = donor.src_t.to(device=reference.device, dtype=reference.dtype)
++        return torch.cat([src, torch.zeros_like(src), src_t], dim=2)
++
++    def projection_hook(component):
++        def hook(_module, args):
++            if call_count - 1 != side_index:
++                return None
++            path_counts[component] += 1
++            if component == "projected_query":
++                return (donor_query(args[0]),)
++            token = torch.cat([
++                donor.seq[:, donor_slot, :], donor.seq_e[:, donor_slot, :],
++                donor.seq_t[:, donor_slot, :],
++            ], dim=-1).to(device=args[0].device, dtype=args[0].dtype)
++            value = args[0].clone()
++            value[:, recipient_slot, :] = token
++            return (value,)
++        return hook
++
++    def capture_projected_value(_module, _args, output):
++        nonlocal projected_value_output
++        if call_count - 1 == side_index:
++            projected_value_output = output
++
++    def residual_hook(_module, args):
++        if call_count - 1 != side_index:
++            return None
++        if projected_value_output is None:
++            raise RuntimeError("Attention output projection was not captured")
++        path_counts["attention_residual"] += 1
++        # Eval dropout is identity. Reconstruct the addition exactly, rather
++        # than subtracting an already-rounded recipient residual from its sum.
++        return (projected_value_output + donor_query(args[0]),)
++
++    def merger_hook(_module, args):
++        if call_count - 1 != side_index:
++            return None
++        path_counts["merger_root_state"] += 1
++        return args[0], donor.src.to(device=args[1].device, dtype=args[1].dtype)
++
++    for component, projection_name in (
++        ("projected_query", "w_qs"),
++        ("candidate_key", "w_ks"),
++        ("candidate_value", "w_vs"),
++    ):
++        if component in components:
++            projection = getattr(attention_module.multi_head_target, projection_name)
++            path_handles.append(projection.register_forward_pre_hook(projection_hook(component)))
++    if "attention_residual" in components:
++        path_handles.append(attention_module.multi_head_target.fc.register_forward_hook(
++            capture_projected_value
++        ))
++        path_handles.append(attention_module.multi_head_target.layer_norm.register_forward_pre_hook(
++            residual_hook
++        ))
++    if "merger_root_state" in components:
++        path_handles.append(attention_module.merger.register_forward_pre_hook(merger_hook))
+     pre_handle = attention_module.register_forward_pre_hook(pre_hook)
+     post_handle = attention_module.register_forward_hook(post_hook)
+     attention_handle = None
+@@ -246,6 +320,8 @@ def run_with_root_attention(
+         post_handle.remove()
+         if attention_handle is not None:
+             attention_handle.remove()
++        for handle in path_handles:
++            handle.remove()
+ 
+     if call_count != 2:
+         raise RuntimeError(f"Expected exactly two top-layer attention calls; got {call_count}")
+@@ -266,6 +342,8 @@ def run_with_root_attention(
+             f"Expected {expected_attention_patch_count} attention patches; "
+             f"got {attention_patch_count}"
+         )
++    if any(count != 1 for count in path_counts.values()):
++        raise RuntimeError(f"Expected exactly one patch per selected path: {path_counts}")
+     src, src_t, seq, seq_t, seq_e, mask = captured_inputs
+     local, attention = captured_output
+     state = RootAttentionState(

@@ -1,0 +1,86 @@
+{
+  "datasets": {
+    "wikipedia": {
+      "case_count": 100,
+      "event_count": 2331,
+      "eligible_events": 1907,
+      "eligible_contexts": 100,
+      "qualified_events": 425,
+      "qualified_contexts": 94,
+      "eligible_query_weighted_rate": {
+        "mean": 0.22555222776336464,
+        "bootstrap_95_interval": [
+          0.19887038003485127,
+          0.25454371773517404
+        ],
+        "context_count": 100
+      },
+      "causal_existence_gate": true,
+      "prevalence_gate": true,
+      "modulation_contexts": 80,
+      "modulation_gate": true,
+      "released_event_contexts": 102,
+      "onset_event_contexts": 101,
+      "qualified_approximately_additive_events": 394,
+      "projection_qualified_events": 712,
+      "single_physical_path_projection_cancellation": {
+        "qualified": 9,
+        "events": 422
+      },
+      "overlap_development_median": 0.4892257742257743,
+      "overlap_low_contexts": 100,
+      "overlap_high_contexts": 92,
+      "maximum_errors": {
+        "frozen_replay": 0.0,
+        "full_native": 3.337860107421875e-06,
+        "native_clamps": 1.9073486328125e-06,
+        "unmasked_identity": 0.0
+      },
+      "smoke_exact_repeat": true,
+      "outcomes_sha256": "ddedcb26350d73af5ec65318bb28e3d16873dd4e10ae1347a2e8db85a12a30ad"
+    },
+    "reddit": {
+      "case_count": 100,
+      "event_count": 2189,
+      "eligible_events": 955,
+      "eligible_contexts": 100,
+      "qualified_events": 248,
+      "qualified_contexts": 76,
+      "eligible_query_weighted_rate": {
+        "mean": 0.25492786790989774,
+        "bootstrap_95_interval": [
+          0.20964754864582852,
+          0.30277329317025753
+        ],
+        "context_count": 100
+      },
+      "causal_existence_gate": true,
+      "prevalence_gate": true,
+      "modulation_contexts": 52,
+      "modulation_gate": true,
+      "released_event_contexts": 61,
+      "onset_event_contexts": 53,
+      "qualified_approximately_additive_events": 242,
+      "projection_qualified_events": 385,
+      "single_physical_path_projection_cancellation": {
+        "qualified": 9,
+        "events": 1234
+      },
+      "overlap_development_median": 0.4625,
+      "overlap_low_contexts": 99,
+      "overlap_high_contexts": 58,
+      "maximum_errors": {
+        "frozen_replay": 0.0,
+        "full_native": 2.6226043701171875e-06,
+        "native_clamps": 1.430511474609375e-06,
+        "unmasked_identity": 0.0
+      },
+      "smoke_exact_repeat": true,
+      "outcomes_sha256": "11dab3f8bb7a1a9a594923a4fb457cc2d5cb950512cbb11a6a18a182b92202f2"
+    }
+  },
+  "replicated_causal_existence": true,
+  "replicated_modulation": true,
+  "prospective_stage_eligible": true,
+  "prospective_decision": "PROCEED_FIXED_OVERLAP"
+}

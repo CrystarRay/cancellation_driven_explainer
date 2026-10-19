@@ -1,0 +1,267 @@
+diff --git a/README.md b/README.md
+index cc9c8da..416beaf 100644
+--- a/README.md
++++ b/README.md
+@@ -12,6 +12,13 @@ controls、no-backfill、排除边界事件对。TGN excess 中位数 0.01234，
+ 上强而稳定的重组泛化成所有 TGNN 的规律。见
+ [TGN 采样重组报告](explore_outputs/tgnn_mechanism_discovery/TGN_BOUNDARY100_REPORT.md)。
+ 
++当前聚焦 TGAT 的 Why。新增 Wikipedia/Reddit 各 100-case 路径拆分：candidate Value-only
++移植分别有 88/100、85/100 正向恢复，距离减少中位数 0.05048/0.03647；Key-only 与纯
++projected-Query-only 的总体区间均跨零。旧 `root_query` 实际同时改动 Query、attention
++residual 与 merger 输入，新实验将三者分开。归一化聚合本身可产生此类上下文依赖；目前
++定位到充分计算路径，尚未建立唯一机制。见
++[TGAT Why 报告](explore_outputs/tgnn_mechanism_discovery/TGAT_WHY_PATHS_REPORT.md)。
++
+ ## 已实现的最小 pipeline
+ 
+ 1. 严格加载 Wikipedia、TGAT checkpoint 和 QIEA recent-K sampler；
+@@ -55,6 +62,8 @@ PYTHONPATH=src /home/chenruizhang/.conda/envs/TemGX/bin/python \
+ - TGN 采样重组：新增 100-case 匹配复现有较弱信号，原定强度门槛未通过；与上面的
+   memory-interference endpoint 分开报告。运行入口为 `sampling_cliff.tgn_boundary`，配置为
+   `configs/tgn_wikipedia_boundary100.yaml`，35/35 回归检查通过。
++- TGAT Why：两个数据集各 100-case 探索性路径拆分完成；当前 38/38 回归检查通过。
++  机制读数沿用旧 joint-path 的 18-event non-boundary panel，未与 full-panel 行为读数混用。
+ 
+ 2026-10-13 历史闭环结论见
+ `explore_outputs/tgnn_mechanism_discovery/FINAL_CLOSURE_REPORT.md`，独立审计见
+diff --git a/RESEARCH_HANDOFF_ZH.md b/RESEARCH_HANDOFF_ZH.md
+index 4029e3b..e6abb6b 100644
+--- a/RESEARCH_HANDOFF_ZH.md
++++ b/RESEARCH_HANDOFF_ZH.md
+@@ -3,6 +3,7 @@
+ > 用途：提供给其他 AI 或研究者讨论，无需阅读聊天记录。
+ > 实验记录日期：2026-10-13。
+ > 追加更新：2026-10-14 TGN 同口径采样重组复现，结果见第 19 节。
++> 当前优先级：仅推进 TGAT Why；新的路径拆分与解释见第 20 节。
+ > 状态：已完成一轮受控诊断、跨数据集 TGAT 复现、机制定位及独立 TGN holdout 验证。
+ > 本文区分实际结果、解释假设和未来实验，不将候选机制或原创性判断当作已证实结论。
+ 
+@@ -556,3 +557,45 @@ identity error 为零；3 个 smoke case 在完整运行中精确重复。源码
+ [预注册](explore_outputs/tgnn_mechanism_discovery/PREREG_TGN_BOUNDARY100.md)、
+ [原始结果](explore_outputs/tgnn_mechanism_discovery/results/tgn_boundary100.json)、
+ [算术复核](explore_outputs/tgnn_mechanism_discovery/results/tgn_boundary100_audit.json)。
++
++## 20. 2026-10-14：仅推进 TGAT Why，拆分实际计算路径
++
++用户决定暂时不推进 TGN。新增 Wikipedia、Reddit 各 100-case TGAT 路径诊断，继续使用
++旧 joint-path 的固定 18-event non-boundary/no-backfill panel。既有 targets 已看过，本轮是
++探索性机制 follow-up。没有将该面板冒称 full receptive-field。
++
++代码审计澄清：原 `root_query` patch 修改的是 root 的 lower historical state，其同时进入
++projected Query、attention residual 和 merger 的 root 输入，不能全部称为 query/key 匹配。
++本轮分开三条 root 路径，同时分开 candidate Key/Value。
++
++| Patch | Wikipedia 距离减少中位数 / 正向数 | Reddit 距离减少中位数 / 正向数 |
++|---|---|---|
++| Candidate Key only | 0.00027 / 52 | 0.00087 / 51 |
++| Candidate Value only | 0.05048 / 88 | 0.03647 / 85 |
++| Projected Query only | -0.00008 / 47 | 0.00050 / 55 |
++| Root residual + merger 输入 | 0.00250 / 63 | 0.01835 / 69 |
++| Candidate K/V + 三条 root 路径 | 0.12065 / 99 | 0.14650 / 99 |
++
++所有计数分母为 100。距离减少为 outside-reference profile NL1 的恢复量，和行为主读数的
++control-adjusted excess 不同。Key-only、projected-Q-only 的 median 区间均跨零；Value-only
++区间均在零上方，且 raw L1 读数也正向。Value-only 保持 recipient attention 权重计算不变。
++
++原始响应的 2×2 事后分解显示，root×candidate 交互沿自然变化方向的投影正负混合：
++Wikipedia 59 正/41 负，Reddit 41 正/59 负。因此不支持用“统一正 synergy”解释联合恢复。
++
++基础 Why 可以由归一化聚合直接说明：对简化单头 attention，
++`δ_B = α_B/(1−α_B) × (v_B−h)`。B 的删除效应依赖整体背景 h；另一个 token 的 value
++改变即可改变 δ_B。一个 recent-3 均匀平均的解析示例也能产生保留事件 excess=0.75，
++不与 TGAT 数值合并。这个粗粒度现象本身不能作为尚无解释的新机制。
++
++当前支持的具体解释：admission 换入历史内容，Value 改变聚合背景，root residual/merger
++调制下游响应，从而改变保留事件的条件删除响应。尚未区分真实 TGAT 中重新归一化、
++LayerNorm、merger/decoder 非线性和递归状态各自的必要性；不声称唯一自然机制。
++
++38/38 回归检查通过；200-case 三组路径重建、native/self-patch 误差均为零；6 个 smoke
++case 在完整运行中精确重复。内部算术复核验证了响应、bootstrap、向量恒等式及 hashes。
++Slurm 26000 COMPLETED，9:02。源码/测试/协议归档，基于 commit `54b6353`。
++
++详见 [TGAT_WHY_PATHS_REPORT.md](explore_outputs/tgnn_mechanism_discovery/TGAT_WHY_PATHS_REPORT.md)、
++[执行协议](explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_WHY_PATHS.md)、
++[算术复核](explore_outputs/tgnn_mechanism_discovery/results/tgat_why_paths_audit.json)。
+diff --git a/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md b/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md
+index f0a7505..f103ea6 100644
+--- a/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md
++++ b/explore_outputs/tgnn_mechanism_discovery/COMPARABILITY_REPORT.md
+@@ -63,3 +63,19 @@ TGAT primary median 0.13440（100/100 positive）；TGN 0.01234，CI
+ 
+ 这是同一数据集、同一批结构案例上的模型设置比较；模型参数与状态也随模型改变，不能
+ 解释为只改变架构的因果效应。没有建立第二个 TGN checkpoint/数据集或所有 TGNN 泛化。
++
++## 2026-10-14: TGAT-only Why path follow-up
++
++这轮只有 TGAT，Wikipedia/Reddit 各 100 个既有 cases。路径拆分使用旧 joint-path 的
++18-event non-boundary/no-backfill 面板；与 full-panel crossing excess 分开报告。
++主读数为 outside-reference profile NL1 的距离减少，不是时间 control-adjusted excess。
++
++Candidate Key/Value 与 root 的 projected Q、attention residual、merger input 在同一
++recipient/donor policy 下拆分。K+V、三条 root paths、全部五条路径，分别精确重建旧
++content+time、root-state、joint 的 fresh-run 对照，避免改动多个通路后误称单一 query 机制。
++Value-only 和 bypasses 保留 recipient attention 权重计算；代码测试与距离不变量复核通过。
++
++全部 targets 已在先前研究中使用；这是探索性机制 follow-up。每个 mask 都重新捕获匹配
++donor。恢复证据受 hybrid/off-manifold 与 direct top-root 范围限制，不证明自然必要性或
++唯一性。旧 artifact 再分析、fresh path interventions 和解析 mean toy 分开保存与解释。
++本轮没有进行 TGN 实验、训练、新模型泛化或 novelty claim。
+diff --git a/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md b/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md
+index af72e6f..182eea1 100644
+--- a/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md
++++ b/explore_outputs/tgnn_mechanism_discovery/SCIENTIFIC_CHANGELOG.md
+@@ -158,3 +158,22 @@
+ - 独立算术脚本从 raw effects 重新验证结果和区间，并核对输入/源码 hashes。保存源码、
+   配置及协议的精确归档和环境记录；Slurm 25999 COMPLETED，17:25。
+ - 结论为有限跨模型支持及强度迁移失败，未声称 TGNN 普遍规律或共同主导机制。
++
++## 2026-10-14: TGAT-only Why path dissection
++
++- 根据用户优先级，仅研究 TGAT Why。澄清旧 `root_query` patch 同时修改 projected Q、
++  attention residual 与 merger root input；新增独立 hook，将这三条路径与 candidate K/V 分开。
++- 在新路径结果生成前冻结执行协议；同时披露已经检查过旧 2×2 raw profiles 的交互量，
++  不将这部分再分析冒称预注册，也不将已看过的 targets 当作 untouched holdout。
++- Wikipedia/Reddit 各 100 cases、原 joint-path 的 18-event non-boundary/no-backfill panel
++  完成。Value-only 距离减少 0.05048/0.03647，正向 88/85；Key-only 与 projected-Q-only
++  总体区间均跨零。Root bypasses 有恢复信号；所有路径联合重建旧 joint，均 99/100 正向。
++- Raw factorial interaction 沿自然响应变化的投影正负混合，不支持统一正 synergy 的解释。
++- 增加 normalized-mean 解析示例，展示等幅 crossing 下保留事件 excess=0.75 可以来自普通
++  归一化聚合；这不是新 TGAT 数据，也不能代替实际模型的 renormalization-path intervention。
++- 38/38 回归检查通过；200-case 三组 fresh reconstruction 与 native/self-patch 最大误差为零。
++  旧文件对照最大 drift 5.25e-6/3.93e-6，在预定 1e-5 范围内；没有修订数值 bounds。
++- 内部算术审计重算 NL1/raw L1、bootstrap、factorial 恒等式并验证输入/源码归档 hashes。
++  6 个 smoke cases 全字段重复。Slurm 26000 COMPLETED，单 CPU 9:02。
++- 当前 Why 定位到 Value 与 root-state 融合等充分恢复通道，保留唯一性、自然必要性及事前
++  强弱预测的缺口。细节见 `TGAT_WHY_PATHS_REPORT.md`。
+diff --git a/src/sampling_cliff/component_patching.py b/src/sampling_cliff/component_patching.py
+index 139f051..e3f4c8f 100644
+--- a/src/sampling_cliff/component_patching.py
++++ b/src/sampling_cliff/component_patching.py
+@@ -124,6 +124,7 @@ def run_case(frozen, case, patches=None):
+         components=(
+             PATCHES["candidate_content_time_and_root_query"]
+             | frozenset({"attention_weights"})
++            | frozenset(component for group in patches.values() for component in group)
+         ),
+     )
+     self_patch_identity_error = abs(self_patch.logit - inside.logit)
+diff --git a/src/sampling_cliff/root_attention.py b/src/sampling_cliff/root_attention.py
+index db0dec4..e0164ff 100644
+--- a/src/sampling_cliff/root_attention.py
++++ b/src/sampling_cliff/root_attention.py
+@@ -16,6 +16,11 @@ _VALID_COMPONENTS = frozenset(
+         "time_encoding",
+         "root_query",
+         "attention_weights",
++        "projected_query",
++        "candidate_key",
++        "candidate_value",
++        "attention_residual",
++        "merger_root_state",
+     }
+ )
+ 
+@@ -92,7 +97,10 @@ def run_with_root_attention(
+     unknown = components - _VALID_COMPONENTS
+     if unknown:
+         raise ValueError(f"Unknown patch components: {sorted(unknown)}")
+-    patching_token = bool(components - {"root_query"})
++    patching_token = bool(components & {
++        "neighbor_representation", "edge_feature", "time_encoding",
++        "attention_weights", "candidate_key", "candidate_value",
++    })
+     if components and donor is None:
+         raise ValueError("A donor state is required when components are patched")
+     if patching_token and (donor_event_id is None or recipient_event_id is None):
+@@ -224,6 +232,72 @@ def run_with_root_attention(
+         return torch.bmm(patched, value), patched
+ 
+     attention_module = model.attn_model_list[frozen_model.num_layers - 1]
++    path_handles = []
++    path_counts = {name: 0 for name in components & {
++        "projected_query", "candidate_key", "candidate_value",
++        "attention_residual", "merger_root_state",
++    }}
++    projected_value_output = None
++
++    def donor_query(reference):
++        src = donor.src.to(device=reference.device, dtype=reference.dtype).unsqueeze(1)
++        src_t = donor.src_t.to(device=reference.device, dtype=reference.dtype)
++        return torch.cat([src, torch.zeros_like(src), src_t], dim=2)
++
++    def projection_hook(component):
++        def hook(_module, args):
++            if call_count - 1 != side_index:
++                return None
++            path_counts[component] += 1
++            if component == "projected_query":
++                return (donor_query(args[0]),)
++            token = torch.cat([
++                donor.seq[:, donor_slot, :], donor.seq_e[:, donor_slot, :],
++                donor.seq_t[:, donor_slot, :],
++            ], dim=-1).to(device=args[0].device, dtype=args[0].dtype)
++            value = args[0].clone()
++            value[:, recipient_slot, :] = token
++            return (value,)
++        return hook
++
++    def capture_projected_value(_module, _args, output):
++        nonlocal projected_value_output
++        if call_count - 1 == side_index:
++            projected_value_output = output
++
++    def residual_hook(_module, args):
++        if call_count - 1 != side_index:
++            return None
++        if projected_value_output is None:
++            raise RuntimeError("Attention output projection was not captured")
++        path_counts["attention_residual"] += 1
++        # Eval dropout is identity. Reconstruct the addition exactly, rather
++        # than subtracting an already-rounded recipient residual from its sum.
++        return (projected_value_output + donor_query(args[0]),)
++
++    def merger_hook(_module, args):
++        if call_count - 1 != side_index:
++            return None
++        path_counts["merger_root_state"] += 1
++        return args[0], donor.src.to(device=args[1].device, dtype=args[1].dtype)
++
++    for component, projection_name in (
++        ("projected_query", "w_qs"),
++        ("candidate_key", "w_ks"),
++        ("candidate_value", "w_vs"),
++    ):
++        if component in components:
++            projection = getattr(attention_module.multi_head_target, projection_name)
++            path_handles.append(projection.register_forward_pre_hook(projection_hook(component)))
++    if "attention_residual" in components:
++        path_handles.append(attention_module.multi_head_target.fc.register_forward_hook(
++            capture_projected_value
++        ))
++        path_handles.append(attention_module.multi_head_target.layer_norm.register_forward_pre_hook(
++            residual_hook
++        ))
++    if "merger_root_state" in components:
++        path_handles.append(attention_module.merger.register_forward_pre_hook(merger_hook))
+     pre_handle = attention_module.register_forward_pre_hook(pre_hook)
+     post_handle = attention_module.register_forward_hook(post_hook)
+     attention_handle = None
+@@ -246,6 +320,8 @@ def run_with_root_attention(
+         post_handle.remove()
+         if attention_handle is not None:
+             attention_handle.remove()
++        for handle in path_handles:
++            handle.remove()
+ 
+     if call_count != 2:
+         raise RuntimeError(f"Expected exactly two top-layer attention calls; got {call_count}")
+@@ -266,6 +342,8 @@ def run_with_root_attention(
+             f"Expected {expected_attention_patch_count} attention patches; "
+             f"got {attention_patch_count}"
+         )
++    if any(count != 1 for count in path_counts.values()):
++        raise RuntimeError(f"Expected exactly one patch per selected path: {path_counts}")
+     src, src_t, seq, seq_t, seq_e, mask = captured_inputs
+     local, attention = captured_output
+     state = RootAttentionState(

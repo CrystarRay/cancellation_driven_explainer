@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "script_sha256": "7e93531a97e131c72a16ec4ebbed165d79d396afde009d046515d0c6b738d6e0",
+  "analysis_sha256": "0142a35b75e28900c0530d0340fce56458348c3808b445c3723837b7ac9b7f08",
+  "datasets": {
+    "wikipedia": {
+      "new_queries": 100,
+      "native_memberships_checked": 2173,
+      "score_auc": 0.6700612410480333,
+      "condition_gate": true,
+      "prior_artifacts_checked": 78,
+      "excluded_contexts": 618,
+      "excluded_targets": 649,
+      "smoke_exact_repeat": true
+    },
+    "reddit": {
+      "new_queries": 100,
+      "native_memberships_checked": 2224,
+      "score_auc": 0.6403167788349965,
+      "condition_gate": false,
+      "prior_artifacts_checked": 55,
+      "excluded_contexts": 500,
+      "excluded_targets": 500,
+      "smoke_exact_repeat": true
+    }
+  }
+}

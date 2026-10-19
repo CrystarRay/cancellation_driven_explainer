@@ -1,0 +1,187 @@
+{
+  "methods": {
+    "mechanism_greedy": {
+      "deleted": [
+        40126,
+        40133
+      ],
+      "predicted_logit": 4.173005104064941,
+      "predicted_directional_effect": 2.240375518798828
+    },
+    "mechanism_combination": {
+      "deleted": [
+        40126,
+        40133
+      ],
+      "predicted_logit": 4.173005104064941,
+      "predicted_directional_effect": 2.240375518798828
+    },
+    "additive_combination": {
+      "deleted": [
+        40106,
+        40133
+      ],
+      "predicted_logit": 5.239981651306152,
+      "predicted_directional_effect": 1.1733989715576172
+    }
+  },
+  "mechanism_search": {
+    "old_greedy": [
+      18,
+      19
+    ],
+    "greedy_path": [
+      [],
+      [
+        19
+      ],
+      [
+        18,
+        19
+      ]
+    ],
+    "unique_scored": 211,
+    "score_limit_reached": false,
+    "predicted_effect": 2.240375518798828,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 20,
+        "swap_proposals": 20,
+        "beam": [
+          [
+            19
+          ],
+          [
+            16
+          ],
+          [
+            18
+          ],
+          [
+            15
+          ]
+        ],
+        "unique_scored": 40
+      },
+      {
+        "size": 2,
+        "add_proposals": 190,
+        "swap_proposals": 85,
+        "beam": [
+          [
+            18,
+            19
+          ],
+          [
+            16,
+            19
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "unique_scored": 211
+      }
+    ]
+  },
+  "additive_search": {
+    "old_greedy": [
+      16,
+      19
+    ],
+    "greedy_path": [
+      [],
+      [
+        19
+      ],
+      [
+        16,
+        19
+      ]
+    ],
+    "unique_scored": 211,
+    "score_limit_reached": false,
+    "predicted_effect": 1.1733989715576172,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 20,
+        "swap_proposals": 20,
+        "beam": [
+          [
+            19
+          ],
+          [
+            16
+          ],
+          [
+            18
+          ],
+          [
+            15
+          ]
+        ],
+        "unique_scored": 40
+      },
+      {
+        "size": 2,
+        "add_proposals": 190,
+        "swap_proposals": 85,
+        "beam": [
+          [
+            16,
+            19
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            9,
+            19
+          ]
+        ],
+        "unique_scored": 211
+      }
+    ]
+  },
+  "singleton_logits": [
+    6.420452117919922,
+    6.408881664276123,
+    6.422870635986328,
+    6.434278964996338,
+    6.414114952087402,
+    6.417218208312988,
+    6.4096198081970215,
+    6.414617538452148,
+    6.443821430206299,
+    6.398900985717773,
+    6.489223480224609,
+    6.846202850341797,
+    6.485002040863037,
+    6.50045108795166,
+    6.483043670654297,
+    6.377033233642578,
+    5.993982315063477,
+    6.482215881347656,
+    6.184542179107666,
+    5.659379959106445
+  ],
+  "original_logit": 6.4133806228637695,
+  "identity_max_error": 3.337860107421875e-06,
+  "native_full_calls": 21,
+  "native_first_layer_batch_calls": 21,
+  "first_layer_context_count": 23,
+  "surrogate_top_layer_instances": 232,
+  "selection_seconds": 0.3524671411141753
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_validation/validation.py", line 78, in <module>
+    if a.stage=='prepare':prepare()
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_validation/validation.py", line 60, in prepare
+    for ds in e.DATASETS:e.save(RUN/f'{ds}_plan.json',remainder(ds))
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_signed_pair_validation/validation.py", line 42, in remainder
+    if chosen is None:raise RuntimeError(f'Remaining target has fewer than6 candidates: {target.event_id}')
+RuntimeError: Remaining target has fewer than6 candidates: 17069

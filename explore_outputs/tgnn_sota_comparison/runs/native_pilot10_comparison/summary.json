@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "targets": 10,
+  "seed": 0,
+  "metric": "fidelity_plus_logit",
+  "threshold": 0.1720128329357613,
+  "checkpoint_sha256": "751e8f762d400273ee6a2bf129e39dbf9a372cbace7b7846654bf41efbd64776",
+  "targets_sha256": "6ca1204859c14a61828932da299c798b833cc1e1eee78a84a0132b6c3645ae75",
+  "results": {
+    "ours": {
+      "mean_fidelity": 8.89581241607666,
+      "ours_mean_difference": 0.0,
+      "ours_target_wins": 0,
+      "max_native_replay_error": 8.410644518619392e-07,
+      "run": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete",
+      "native_evaluations_replayed": 520
+    },
+    "shapley_event": {
+      "mean_fidelity": 3.2049521923065187,
+      "ours_mean_difference": 5.690860223770142,
+      "ours_target_wins": 10,
+      "max_native_replay_error": 4.7589111318302457e-07,
+      "run": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0",
+      "native_evaluations_replayed": 520
+    },
+    "qiea": {
+      "mean_fidelity": 2.8164800643920898,
+      "ours_mean_difference": 6.07933235168457,
+      "ours_target_wins": 10,
+      "max_native_replay_error": 4.71679687308324e-07,
+      "run": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0",
+      "native_evaluations_replayed": 520
+    }
+  },
+  "ours_beats_completed_baselines": true,
+  "missing_requested_baselines": [
+    "temgx",
+    "tempme",
+    "tgnn",
+    "cody"
+  ],
+  "ours_beats_all_requested_baselines": false,
+  "scope": "Exploratory ten-target single-seed comparison; no generalization claim."
+}

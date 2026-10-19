@@ -1,0 +1,54 @@
+{
+  "result": {
+    "method": "greedy",
+    "row_index": 9,
+    "source_row_index": 19,
+    "event_id": 49472,
+    "deleted": [
+      49465
+    ],
+    "p_deleted": 0.9989922642707825,
+    "fidelity_pp": 0.0733494758605957,
+    "native_cap": 1,
+    "matches_common_cap": true,
+    "model_calls_recorded": 3
+  },
+  "native_result": [
+    [
+      0,
+      0.000733494758605957,
+      1,
+      0.1307966709136963
+    ]
+  ],
+  "native_loops": [
+    [
+      0.9989922642707825,
+      1,
+      0.9997257590293884,
+      3,
+      0.02308487892150879,
+      "49465"
+    ]
+  ],
+  "evaluations": [
+    {
+      "deleted": [
+        49465
+      ],
+      "probability": 0.9989922642707825
+    },
+    {
+      "deleted": [
+        49449
+      ],
+      "probability": 0.9996638298034668
+    },
+    {
+      "deleted": [
+        49417
+      ],
+      "probability": 0.999454915523529
+    }
+  ]
+}

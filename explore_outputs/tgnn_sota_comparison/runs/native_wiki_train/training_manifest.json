@@ -1,0 +1,56 @@
+{
+  "host": {
+    "repository": "https://github.com/ds-jrg/TGNNSHAP",
+    "commit": "0d9bbb0236ac19cb3ba2541f6745f074d45ddf1d",
+    "evaluator_sha256": "9cc4b9dfa9c1f7d17088275b2b9f3bab2d324a906defa664440dfdf7ed28b302"
+  },
+  "model": {
+    "model_name": "TGAT",
+    "device": "cuda:0",
+    "num_neighbors": 20,
+    "sample_neighbor_strategy": "recent",
+    "time_scaling_factor": "1e-6",
+    "num_walk_heads": 8,
+    "num_heads": 2,
+    "num_layers": 2,
+    "num_reg_layers": 2,
+    "hidden_reg_layers_dim": 172,
+    "node_dim": 172,
+    "walk_length": 2,
+    "time_gap": 100,
+    "time_feat_dim": 100,
+    "position_feat_dim": 16,
+    "patch_size": 1,
+    "channel_embedding_dim": 64,
+    "max_input_sequence_length": 32,
+    "dropout": 0.1,
+    "task": "classification",
+    "trained_model_path": "Saved_models/wikipedia/TGAT/TGAT_seed0.pkl",
+    "omit_normalization": false
+  },
+  "train": {
+    "num_epochs": 100,
+    "batch_size": 200,
+    "optimizer": "Adam",
+    "weight_decay": 0.0,
+    "patience": 15,
+    "learning_rate": 0.0001,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "num_runs": 1,
+    "test_interval_epochs": 10
+  },
+  "data": {
+    "dataset_name": "wikipedia",
+    "folder": "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/cleaner_pipline_for_tgat/data/wikipedia",
+    "is_directed": false,
+    "edge_feat_file": "/ml_wikipedia.npy",
+    "node_feat_file": "/ml_wikipedia_node.npy",
+    "index_file": "/ml_wikipedia.csv",
+    "feature_names_file": "",
+    "node_names_file": ""
+  },
+  "status": "complete",
+  "training_source_sha256": "0d128d31621bc0a826c0a047626536a84cf7eb65955cbdc9ee8007cb0bdb4abb",
+  "checkpoint_sha256": "751e8f762d400273ee6a2bf129e39dbf9a372cbace7b7846654bf41efbd64776"
+}

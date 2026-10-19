@@ -1,0 +1,38 @@
+{
+  "dynamic_attention": {
+    "existence": {
+      "native": true,
+      "freeze_ln": true,
+      "freeze_merger_relu": true,
+      "freeze_decoder_relu": true,
+      "freeze_ln_merger": true,
+      "freeze_ln_decoder": true,
+      "freeze_both_relus": true,
+      "freeze_all": true
+    },
+    "substantial_all_frozen_oriented_retention": true,
+    "substantially_required": {
+      "freeze_ln": false,
+      "freeze_merger_relu": false,
+      "freeze_decoder_relu": false
+    }
+  },
+  "fixed_attention": {
+    "existence": {
+      "native": true,
+      "freeze_ln": true,
+      "freeze_merger_relu": true,
+      "freeze_decoder_relu": true,
+      "freeze_ln_merger": true,
+      "freeze_ln_decoder": true,
+      "freeze_both_relus": true,
+      "freeze_all": true
+    },
+    "substantial_all_frozen_oriented_retention": true,
+    "substantially_required": {
+      "freeze_ln": false,
+      "freeze_merger_relu": false,
+      "freeze_decoder_relu": false
+    }
+  }
+}

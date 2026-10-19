@@ -1,0 +1,375 @@
+{
+  "status": "COMPLETE",
+  "cohort": "validation",
+  "plan_sha256": "5636a058fb641d7591966d6c6b89a21480229cc22434ea2d58ba9d334fffc74c",
+  "lock_sha256": "88db2f43dd04db023370b1d86cfc7cc2ea25fac825ae7bb855056c5f21973230",
+  "results": [
+    {
+      "row_index": 0,
+      "event_id": 40152,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            40126,
+            40133
+          ],
+          "p_deleted": 0.9733491539955139,
+          "fidelity_pp": 2.501404285430908
+        },
+        "mechanism_combination": {
+          "deleted": [
+            40126,
+            40133
+          ],
+          "p_deleted": 0.9733491539955139,
+          "fidelity_pp": 2.501404285430908
+        },
+        "additive_combination": {
+          "deleted": [
+            40106,
+            40133
+          ],
+          "p_deleted": 0.9954423904418945,
+          "fidelity_pp": 0.2920806407928467
+        }
+      },
+      "selection_sha256": "8ea9cb1bb5b19556ba2524526e0c06dc17d50c93318b6bce15506ed60dd57812"
+    },
+    {
+      "row_index": 1,
+      "event_id": 51519,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            51463,
+            51480,
+            51484
+          ],
+          "p_deleted": 0.3563585579395294,
+          "fidelity_pp": 43.41905415058136
+        },
+        "mechanism_combination": {
+          "deleted": [
+            51463,
+            51480,
+            51484
+          ],
+          "p_deleted": 0.3563585579395294,
+          "fidelity_pp": 43.41905415058136
+        },
+        "additive_combination": {
+          "deleted": [
+            31964,
+            51463,
+            51484
+          ],
+          "p_deleted": 0.5003265142440796,
+          "fidelity_pp": 29.022258520126343
+        }
+      },
+      "selection_sha256": "e74db1f6dacb7af91c604a4dbc14b23db7c87bf9c00a2a5e56e2856043bf64cf"
+    },
+    {
+      "row_index": 2,
+      "event_id": 64344,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            63088,
+            64152,
+            64211,
+            64300,
+            64340
+          ],
+          "p_deleted": 0.3092341125011444,
+          "fidelity_pp": 68.32664906978607
+        },
+        "mechanism_combination": {
+          "deleted": [
+            64211,
+            64277,
+            64294,
+            64300,
+            64340
+          ],
+          "p_deleted": 0.19082458317279816,
+          "fidelity_pp": 80.1676020026207
+        },
+        "additive_combination": {
+          "deleted": [
+            61519,
+            63088,
+            64172,
+            64211,
+            64340
+          ],
+          "p_deleted": 0.3962319791316986,
+          "fidelity_pp": 59.62686240673065
+        }
+      },
+      "selection_sha256": "039662fb57aeed445677ebe1daf36ac2744bf0bdd34330545eca79430215ca68"
+    },
+    {
+      "row_index": 3,
+      "event_id": 155647,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            135528,
+            141576,
+            141590
+          ],
+          "p_deleted": 0.9890278577804565,
+          "fidelity_pp": 0.8442401885986328
+        },
+        "mechanism_combination": {
+          "deleted": [
+            155610,
+            155614,
+            155633
+          ],
+          "p_deleted": 0.950984537601471,
+          "fidelity_pp": 4.648572206497192
+        },
+        "additive_combination": {
+          "deleted": [
+            135528,
+            141576,
+            155633
+          ],
+          "p_deleted": 0.9897910952568054,
+          "fidelity_pp": 0.7679164409637451
+        }
+      },
+      "selection_sha256": "3b285bf9f64d1f86441071efafde701aee32de259a61625b5333084610bc930b"
+    },
+    {
+      "row_index": 4,
+      "event_id": 14806,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            7374
+          ],
+          "p_deleted": 0.4895991086959839,
+          "fidelity_pp": 8.347636461257935
+        },
+        "mechanism_combination": {
+          "deleted": [
+            7374
+          ],
+          "p_deleted": 0.4895991086959839,
+          "fidelity_pp": 8.347636461257935
+        },
+        "additive_combination": {
+          "deleted": [
+            7374
+          ],
+          "p_deleted": 0.4895991086959839,
+          "fidelity_pp": 8.347636461257935
+        }
+      },
+      "selection_sha256": "debe541826ad138bb558b0bdedc1dfbd827528e058928f290ebaa90733f72e33"
+    },
+    {
+      "row_index": 5,
+      "event_id": 56332,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            22473,
+            26413,
+            32135,
+            37258,
+            39123,
+            48484,
+            48852,
+            49196
+          ],
+          "p_deleted": 0.2154475301504135,
+          "fidelity_pp": 64.79945927858353
+        },
+        "mechanism_combination": {
+          "deleted": [
+            22473,
+            26413,
+            32135,
+            37258,
+            39123,
+            48484,
+            48852,
+            49196
+          ],
+          "p_deleted": 0.2154475301504135,
+          "fidelity_pp": 64.79945927858353
+        },
+        "additive_combination": {
+          "deleted": [
+            22473,
+            32135,
+            37258,
+            39123,
+            39131,
+            48701,
+            48830,
+            48852
+          ],
+          "p_deleted": 0.5318992137908936,
+          "fidelity_pp": 33.15429091453552
+        }
+      },
+      "selection_sha256": "300bbfef0629b3dd6a06e815459b2304dcd8f6f93f33c4d66a0e6b79d66fe185"
+    },
+    {
+      "row_index": 6,
+      "event_id": 109271,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            108534,
+            109237,
+            109239
+          ],
+          "p_deleted": 0.0006242298986762762,
+          "fidelity_pp": 65.61901664827019
+        },
+        "mechanism_combination": {
+          "deleted": [
+            108534,
+            109237,
+            109239
+          ],
+          "p_deleted": 0.0006242298986762762,
+          "fidelity_pp": 65.61901664827019
+        },
+        "additive_combination": {
+          "deleted": [
+            108534,
+            109237,
+            109239
+          ],
+          "p_deleted": 0.0006242298986762762,
+          "fidelity_pp": 65.61901664827019
+        }
+      },
+      "selection_sha256": "f58a53fc028ae5c28f229129af00c22769aca4e0bacb6fc02f3bd0208ae79254"
+    },
+    {
+      "row_index": 7,
+      "event_id": 66556,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            1727,
+            10261,
+            17853,
+            18326,
+            22089,
+            22910,
+            27436,
+            27755,
+            28498,
+            29959,
+            35426,
+            60195
+          ],
+          "p_deleted": 0.02094833180308342,
+          "fidelity_pp": 73.5115546733141
+        },
+        "mechanism_combination": {
+          "deleted": [
+            1727,
+            10261,
+            17853,
+            18326,
+            22089,
+            22910,
+            27436,
+            27755,
+            28498,
+            29959,
+            35426,
+            60195
+          ],
+          "p_deleted": 0.02094833180308342,
+          "fidelity_pp": 73.5115546733141
+        },
+        "additive_combination": {
+          "deleted": [
+            921,
+            1727,
+            10261,
+            17853,
+            18326,
+            22089,
+            22910,
+            27436,
+            27746,
+            27755,
+            28498,
+            55045
+          ],
+          "p_deleted": 0.03427776321768761,
+          "fidelity_pp": 72.17861153185368
+        }
+      },
+      "selection_sha256": "247e9dfc216024bdf0de21331f708a3530b8555654f1c93969d3e43c747d11fc"
+    },
+    {
+      "row_index": 8,
+      "event_id": 20084,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            20074
+          ],
+          "p_deleted": 0.9107231497764587,
+          "fidelity_pp": 8.908557891845703
+        },
+        "mechanism_combination": {
+          "deleted": [
+            20074
+          ],
+          "p_deleted": 0.9107231497764587,
+          "fidelity_pp": 8.908557891845703
+        },
+        "additive_combination": {
+          "deleted": [
+            20074
+          ],
+          "p_deleted": 0.9107231497764587,
+          "fidelity_pp": 8.908557891845703
+        }
+      },
+      "selection_sha256": "844f131e35106441abbeb5a37ecabba8de1102c7fa0fb9576ff67bb84e242b48"
+    },
+    {
+      "row_index": 9,
+      "event_id": 49472,
+      "methods": {
+        "mechanism_greedy": {
+          "deleted": [
+            49465
+          ],
+          "p_deleted": 0.9989922642707825,
+          "fidelity_pp": 0.0733494758605957
+        },
+        "mechanism_combination": {
+          "deleted": [
+            49465
+          ],
+          "p_deleted": 0.9989922642707825,
+          "fidelity_pp": 0.0733494758605957
+        },
+        "additive_combination": {
+          "deleted": [
+            49465
+          ],
+          "p_deleted": 0.9989922642707825,
+          "fidelity_pp": 0.0733494758605957
+        }
+      },
+      "selection_sha256": "49b2e18ad4bf12ee85c34dbd38e2915119458ca03f92e024214e5620dfdb79f6"
+    }
+  ]
+}

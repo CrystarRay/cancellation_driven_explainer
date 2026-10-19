@@ -1,0 +1,170 @@
+{
+  "tgat_wikipedia": {
+    "corrected": {
+      "mean_seconds": 8.411145136132836,
+      "mean_native_selection_calls": 413.5,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": 80.0,
+      "mean_top_layer_proposals": 11653.7,
+      "score_ceiling_cases": 2
+    },
+    "qiea": {
+      "mean_seconds": 4.284048367245123,
+      "mean_native_selection_calls": 501.0,
+      "max_native_selection_calls": 501,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "greedy": {
+      "mean_seconds": 1.7493949157651514,
+      "mean_native_selection_calls": 190.2,
+      "max_native_selection_calls": 644,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "cody": {
+      "mean_seconds": 1.6597626290284098,
+      "mean_native_selection_calls": 184.8,
+      "max_native_selection_calls": 201,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "random": {
+      "mean_seconds": 4.013367812242359,
+      "mean_native_selection_calls": 500.0,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    }
+  },
+  "tgat_reddit": {
+    "corrected": {
+      "mean_seconds": 30.643037107074633,
+      "mean_native_selection_calls": 500.0,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": 257.8,
+      "mean_top_layer_proposals": 47045.2,
+      "score_ceiling_cases": 7
+    },
+    "qiea": {
+      "mean_seconds": 6.171119150100276,
+      "mean_native_selection_calls": 501.0,
+      "max_native_selection_calls": 501,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "greedy": {
+      "mean_seconds": 18.20892071938142,
+      "mean_native_selection_calls": 1859.8,
+      "max_native_selection_calls": 3750,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "cody": {
+      "mean_seconds": 2.415809801733121,
+      "mean_native_selection_calls": 201.0,
+      "max_native_selection_calls": 201,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "random": {
+      "mean_seconds": 4.738063049642369,
+      "mean_native_selection_calls": 500.0,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    }
+  },
+  "tgn_wikipedia": {
+    "corrected": {
+      "mean_seconds": 21.999611030705275,
+      "mean_native_selection_calls": 487.9,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": 76.6,
+      "mean_top_layer_proposals": 41991.0,
+      "score_ceiling_cases": 5
+    },
+    "qiea": {
+      "mean_seconds": 4.218351254751906,
+      "mean_native_selection_calls": 501.0,
+      "max_native_selection_calls": 501,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "greedy": {
+      "mean_seconds": 4.207560315495357,
+      "mean_native_selection_calls": 529.4,
+      "max_native_selection_calls": 1188,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "cody": {
+      "mean_seconds": 1.6393861824646592,
+      "mean_native_selection_calls": 169.9,
+      "max_native_selection_calls": 201,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "random": {
+      "mean_seconds": 4.081208193814382,
+      "mean_native_selection_calls": 500.0,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    }
+  },
+  "tgn_reddit": {
+    "corrected": {
+      "mean_seconds": 32.567308225063606,
+      "mean_native_selection_calls": 500.0,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": 161.6,
+      "mean_top_layer_proposals": 60161.6,
+      "score_ceiling_cases": 10
+    },
+    "qiea": {
+      "mean_seconds": 5.733533602906391,
+      "mean_native_selection_calls": 501.0,
+      "max_native_selection_calls": 501,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "greedy": {
+      "mean_seconds": 22.253472555149347,
+      "mean_native_selection_calls": 2505.9,
+      "max_native_selection_calls": 3420,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "cody": {
+      "mean_seconds": 2.2837918375618758,
+      "mean_native_selection_calls": 201.0,
+      "max_native_selection_calls": 201,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    },
+    "random": {
+      "mean_seconds": 4.527870705956593,
+      "mean_native_selection_calls": 500.0,
+      "max_native_selection_calls": 500,
+      "mean_first_layer_batch_calls": null,
+      "mean_top_layer_proposals": null,
+      "score_ceiling_cases": null
+    }
+  }
+}

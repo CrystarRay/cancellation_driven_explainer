@@ -1,0 +1,20 @@
+{
+  "gates": {
+    "pair_mae": true,
+    "factual": false,
+    "counterfactual": true
+  },
+  "bounded_pilot_better": true,
+  "means": {
+    "wikipedia": {
+      "pair_mae": 0.11983554549515248,
+      "factual": -0.0005031283423004046,
+      "counterfactual": 0.044986640086234486
+    },
+    "reddit": {
+      "pair_mae": 0.0721672710031271,
+      "factual": 0.0024478994532252637,
+      "counterfactual": 0.010791437182088156
+    }
+  }
+}

@@ -1,0 +1,17 @@
+PASS test_cancellation_channels.py::test_attention_value_and_root_switches_are_independent
+PASS test_cancellation_channels.py::test_factorial_inversion_recovers_nonlinear_two_and_three_way_terms
+PASS test_cancellation_channels.py::test_top_channel_all_on_and_zero_match_native_even_with_all_masked_side
+PASS test_cancellation_channels.py::test_top_channel_native_hooks_match_every_cell_and_physical_group
+PASS test_cancellation_condition.py::test_case_weighted_classifier_does_not_change_when_one_query_is_duplicated_internally
+PASS test_cancellation_condition.py::test_cluster_auc_handles_ties_and_resamples_whole_queries
+PASS test_cancellation_nonlinearity.py::test_all_frozen_is_exact_affine_for_large_boundary_changes
+Traceback (most recent call last):
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/tests/run_tests.py", line 26, in <module>
+    main()
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/tests/run_tests.py", line 19, in main
+    function()
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/tests/test_cancellation_nonlinearity.py", line 48, in test_fixed_relu_is_a_gate_not_a_frozen_output_or_fresh_relu
+    active=torch.flatnonzero(anchor['sides'][0]['merger_gate'][0])
+  File "/home/chenruizhang/.conda/envs/TemGX/lib/python3.10/site-packages/torch/__init__.py", line 2562, in __getattr__
+    raise AttributeError(f"module '{__name__}' has no attribute '{name}'")
+AttributeError: module 'torch' has no attribute 'flatnonzero'

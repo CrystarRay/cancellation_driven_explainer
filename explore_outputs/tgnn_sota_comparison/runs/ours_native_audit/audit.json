@@ -1,0 +1,57 @@
+{
+  "candidate_count": 8,
+  "candidate_events": [
+    5992,
+    5993,
+    5995,
+    5996,
+    5997,
+    5998,
+    5999,
+    6000
+  ],
+  "original_logit": 0.06366508454084396,
+  "baseline_identity_error": 0.0,
+  "singleton_identity_max_error": 0.0,
+  "singleton_logits": [
+    0.06371185928583145,
+    0.06238768249750137,
+    0.06451945006847382,
+    0.06470188498497009,
+    0.07918792217969894,
+    0.04674758389592171,
+    0.07925944030284882,
+    0.04691683501005173
+  ],
+  "singleton_signed_effects": [
+    -4.677474498748779e-05,
+    0.0012774020433425903,
+    -0.0008543655276298523,
+    -0.0010368004441261292,
+    -0.01552283763885498,
+    0.016917500644922256,
+    -0.015594355762004852,
+    0.016748249530792236
+  ],
+  "selected_surrogate_logits_by_size": [
+    0.04674758389592171,
+    0.02999931201338768,
+    0.029986273497343063,
+    0.029986243695020676,
+    0.029986228793859482,
+    0.030076589435338974,
+    0.04661870375275612,
+    0.08550626039505005
+  ],
+  "native_model_instances_for_selection": 9,
+  "surrogate_model_instances": 45,
+  "seconds": 0.025950510054826736,
+  "variant": "native_v1_all_events_greedy_abs_deletion",
+  "status": "PASS",
+  "kind": "synthetic_port_audit_not_benchmark",
+  "evaluated_budget_points": 52,
+  "native_mask_evaluation_max_error": 0.0,
+  "model_weights_unchanged": true,
+  "hooks_removed_on_success_and_error": true,
+  "candidate_sha256": "f6f5932b34a2e8e1f1913a1e890579841cd1e0d232d50ede77e4e70e873c7350"
+}

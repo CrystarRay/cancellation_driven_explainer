@@ -1,0 +1,31 @@
+{
+  "current_research": "exp/sampling-cliff-pilot@54b6353 plus archived exact-cancellation study",
+  "execution_kind": "non_training",
+  "datasets": [
+    "wikipedia",
+    "reddit"
+  ],
+  "evaluation_source": "PREREG_TGAT_CANCELLATION_CHANNELS.md",
+  "sota_reference": "existing original TGAT checkpoints; no performance comparison",
+  "variant_axes": {
+    "channels": "all8 WVR subsets",
+    "physical_subset": [
+      "none",
+      "focal",
+      "complement",
+      "all"
+    ],
+    "context": [
+      "old",
+      "fixed_clock_new"
+    ]
+  },
+  "compute_budget": {
+    "preparation_jobs": 2,
+    "outcome_jobs": 4,
+    "threads_per_job": 1,
+    "minutes_per_job": 60,
+    "gpu": 0
+  },
+  "novelty_status": "candidate mechanism only"
+}

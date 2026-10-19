@@ -1,0 +1,247 @@
+{
+  "datasets": {
+    "reddit": {
+      "auc": {
+        "baseline": {
+          "auc": 0.5643158617981939,
+          "cluster_bootstrap_95_interval": [
+            0.5252124458209527,
+            0.6032518402935254
+          ],
+          "negative_events": 864,
+          "positive_events": 283
+        },
+        "score": {
+          "auc": 0.4661897984556995,
+          "cluster_bootstrap_95_interval": [
+            0.4181241579569343,
+            0.5098441882282947
+          ],
+          "negative_events": 864,
+          "positive_events": 283
+        },
+        "with_overlap": {
+          "auc": 0.5471551498494961,
+          "cluster_bootstrap_95_interval": [
+            0.5066430493339328,
+            0.5909689931423783
+          ],
+          "negative_events": 864,
+          "positive_events": 283
+        }
+      },
+      "baseline_brier": {
+        "bootstrap_95_interval": [
+          0.16070518360561123,
+          0.20539128585435426
+        ],
+        "context_count": 96,
+        "mean": 0.18265838221370415
+      },
+      "brier_improvement": {
+        "bootstrap_95_interval": [
+          -0.0017671475732084043,
+          0.0021294622838028666
+        ],
+        "context_count": 96,
+        "mean": 0.00016827387707294477
+      },
+      "condition_gate": false,
+      "exact_cancellation": {
+        "case_count": 100,
+        "causal_existence_gate": true,
+        "eligible_contexts": 96,
+        "eligible_events": 1147,
+        "eligible_query_weighted_rate": {
+          "bootstrap_95_interval": [
+            0.20034484087592366,
+            0.28077322149135564
+          ],
+          "context_count": 96,
+          "mean": 0.2397755445912233
+        },
+        "event_count": 2249,
+        "maximum_errors": {
+          "frozen_replay": 0.0,
+          "full_native": 3.159046173095703e-06,
+          "native_clamps": 1.6689300537109375e-06,
+          "unmasked_identity": 0.0
+        },
+        "modulation_contexts": 57,
+        "modulation_gate": true,
+        "onset_event_contexts": 68,
+        "overlap_development_median": 0.5,
+        "overlap_high_contexts": 57,
+        "overlap_low_contexts": 95,
+        "prevalence_gate": true,
+        "projection_qualified_events": 452,
+        "qualified_approximately_additive_events": 273,
+        "qualified_contexts": 76,
+        "qualified_events": 283,
+        "released_event_contexts": 66,
+        "single_physical_path_projection_cancellation": {
+          "events": 1101,
+          "qualified": 12
+        }
+      },
+      "fitted_overlap_coefficient": -0.12920176744474798,
+      "group_contexts": {
+        "high": 64,
+        "low": 95
+      },
+      "group_query_weighted_rates": {
+        "high": {
+          "bootstrap_95_interval": [
+            0.12496306413919006,
+            0.23019434230113225
+          ],
+          "context_count": 64,
+          "mean": 0.17429272524860762
+        },
+        "low": {
+          "bootstrap_95_interval": [
+            0.2356703559168729,
+            0.33879903210824264
+          ],
+          "context_count": 95,
+          "mean": 0.2854990279758082
+        }
+      },
+      "outcomes_sha256": "e88fd8b3720e77388471c207f850f947bcda124ec1749aa8449a391de2448e11",
+      "smoke_exact_repeat": true,
+      "threshold": 0.4625,
+      "with_overlap_brier": {
+        "bootstrap_95_interval": [
+          0.16109043115047206,
+          0.2046215985091912
+        ],
+        "context_count": 96,
+        "mean": 0.18249010833663118
+      }
+    },
+    "wikipedia": {
+      "auc": {
+        "baseline": {
+          "auc": 0.6084957027914228,
+          "cluster_bootstrap_95_interval": [
+            0.5819225920710168,
+            0.6360844391058555
+          ],
+          "negative_events": 1355,
+          "positive_events": 471
+        },
+        "score": {
+          "auc": 0.43784128924091786,
+          "cluster_bootstrap_95_interval": [
+            0.3997116248055069,
+            0.4748525288487319
+          ],
+          "negative_events": 1355,
+          "positive_events": 471
+        },
+        "with_overlap": {
+          "auc": 0.5970761745834019,
+          "cluster_bootstrap_95_interval": [
+            0.5642480386894301,
+            0.6307564633041814
+          ],
+          "negative_events": 1355,
+          "positive_events": 471
+        }
+      },
+      "baseline_brier": {
+        "bootstrap_95_interval": [
+          0.17698118095877946,
+          0.20861371943049314
+        ],
+        "context_count": 99,
+        "mean": 0.19254865966356868
+      },
+      "brier_improvement": {
+        "bootstrap_95_interval": [
+          -0.0007564346742695015,
+          0.0015306134488763641
+        ],
+        "context_count": 99,
+        "mean": 0.00037965541818509675
+      },
+      "condition_gate": false,
+      "exact_cancellation": {
+        "case_count": 100,
+        "causal_existence_gate": true,
+        "eligible_contexts": 99,
+        "eligible_events": 1826,
+        "eligible_query_weighted_rate": {
+          "bootstrap_95_interval": [
+            0.23535782609961814,
+            0.29748881723671816
+          ],
+          "context_count": 99,
+          "mean": 0.266192710394578
+        },
+        "event_count": 2247,
+        "maximum_errors": {
+          "frozen_replay": 0.0,
+          "full_native": 3.814697265625e-06,
+          "native_clamps": 1.9073486328125e-06,
+          "unmasked_identity": 0.0
+        },
+        "modulation_contexts": 70,
+        "modulation_gate": true,
+        "onset_event_contexts": 94,
+        "overlap_development_median": 0.4787878787878788,
+        "overlap_high_contexts": 93,
+        "overlap_low_contexts": 99,
+        "prevalence_gate": true,
+        "projection_qualified_events": 744,
+        "qualified_approximately_additive_events": 437,
+        "qualified_contexts": 95,
+        "qualified_events": 471,
+        "released_event_contexts": 100,
+        "single_physical_path_projection_cancellation": {
+          "events": 421,
+          "qualified": 4
+        }
+      },
+      "fitted_overlap_coefficient": -0.12920176744474798,
+      "group_contexts": {
+        "high": 92,
+        "low": 99
+      },
+      "group_query_weighted_rates": {
+        "high": {
+          "bootstrap_95_interval": [
+            0.15273522241311058,
+            0.23960833019151767
+          ],
+          "context_count": 92,
+          "mean": 0.19518585382177386
+        },
+        "low": {
+          "bootstrap_95_interval": [
+            0.26981329021930045,
+            0.34132369980888855
+          ],
+          "context_count": 99,
+          "mean": 0.30568004044985125
+        }
+      },
+      "outcomes_sha256": "a1b24676458d4deeb90a78d2063abbdb1f848bc194446b7a02101c2045c73d40",
+      "smoke_exact_repeat": true,
+      "threshold": 0.4892257742257743,
+      "with_overlap_brier": {
+        "bootstrap_95_interval": [
+          0.17629963465734672,
+          0.2083529508480251
+        ],
+        "context_count": 99,
+        "mean": 0.19216900424538363
+      }
+    }
+  },
+  "model_sha256": "4caaa7930983ca04d88f3006fe1d81ccecc9e236fd24ab1ae9ccf6199e360bd3",
+  "replicated_causal_existence": true,
+  "replicated_condition": false,
+  "replicated_modulation": true,
+  "replicated_prevalence": true
+}

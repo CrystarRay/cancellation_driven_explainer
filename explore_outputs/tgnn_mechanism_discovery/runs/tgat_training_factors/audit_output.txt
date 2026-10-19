@@ -1,0 +1,25 @@
+Audited wikipedia seed101: all factor/hybrid arithmetic and fresh native replays
+Audited wikipedia seed202: all factor/hybrid arithmetic and fresh native replays
+Audited wikipedia seed303: all factor/hybrid arithmetic and fresh native replays
+Audited reddit seed101: all factor/hybrid arithmetic and fresh native replays
+Audited reddit seed202: all factor/hybrid arithmetic and fresh native replays
+Audited reddit seed303: all factor/hybrid arithmetic and fresh native replays
+{
+  "status": "PASS",
+  "finished_at": "2026-10-16T01:05:28.799619+00:00",
+  "counts": {
+    "factor_cells": 3072,
+    "native_cells": 1728,
+    "stored_native_logits": 8640,
+    "fresh_native_logits": 540,
+    "diagonals": 576
+  },
+  "max_stored_native_error": 0.0,
+  "max_fresh_native_error": 0.0,
+  "outputs": {
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/wikipedia_outcomes.json": "ded0aa6afc7f21efd1aba1e8b8d2c71de5a646c4a43c14c55870a5b9368e00f2",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_training_factors/reddit_outcomes.json": "097cd5f4e7b7d298ca86dbb4f501ec5e60390845308bbcfe93d03ad8b50658bd"
+  },
+  "analysis_sha256": "3524476281c9d71caa0d676ad04fa62165f618fa258f98adb9a0b2d9f428caed",
+  "lock_sha256": "f072f350c19416dbd9a08f6b73a5b2014b06fcef7ff88a44dee9eae8e4d745fe"
+}

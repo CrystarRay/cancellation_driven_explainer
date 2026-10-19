@@ -1,0 +1,103 @@
+{
+  "methods": {
+    "mechanism_greedy": {
+      "deleted": [
+        49465
+      ],
+      "predicted_logit": 6.899051666259766,
+      "predicted_directional_effect": 1.3022394180297852
+    },
+    "mechanism_combination": {
+      "deleted": [
+        49465
+      ],
+      "predicted_logit": 6.899051666259766,
+      "predicted_directional_effect": 1.3022394180297852
+    },
+    "additive_combination": {
+      "deleted": [
+        49465
+      ],
+      "predicted_logit": 6.899051666259766,
+      "predicted_directional_effect": 1.3022394180297852
+    }
+  },
+  "mechanism_search": {
+    "old_greedy": [
+      2
+    ],
+    "greedy_path": [
+      [],
+      [
+        2
+      ]
+    ],
+    "unique_scored": 4,
+    "score_limit_reached": false,
+    "predicted_effect": 1.3022394180297852,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 3,
+        "swap_proposals": 3,
+        "beam": [
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "unique_scored": 4
+      }
+    ]
+  },
+  "additive_search": {
+    "old_greedy": [
+      2
+    ],
+    "greedy_path": [
+      [],
+      [
+        2
+      ]
+    ],
+    "unique_scored": 4,
+    "score_limit_reached": false,
+    "predicted_effect": 1.3022394180297852,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 3,
+        "swap_proposals": 3,
+        "beam": [
+          [
+            2
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "unique_scored": 4
+      }
+    ]
+  },
+  "singleton_logits": [
+    7.514068603515625,
+    7.997480392456055,
+    6.899051666259766
+  ],
+  "original_logit": 8.20129108428955,
+  "identity_max_error": 9.5367431640625e-07,
+  "native_full_calls": 4,
+  "native_first_layer_batch_calls": 4,
+  "first_layer_context_count": 9,
+  "surrogate_top_layer_instances": 8,
+  "selection_seconds": 0.049054003320634365
+}

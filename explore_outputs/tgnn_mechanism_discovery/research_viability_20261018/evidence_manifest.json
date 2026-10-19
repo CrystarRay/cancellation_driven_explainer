@@ -1,0 +1,85 @@
+{
+  "assessment_date": "2026-10-18",
+  "scope": "Existing evidence and targeted primary literature review; no new experiments or statistical analyses.",
+  "local_inputs": [
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_BALANCE_INTERVENTION_REPORT.md",
+      "sha256": "7fd028512554e43837b6db080dc459a5c0622739220c172bf6ef7cc1225ff4ae"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_BALANCE_SUPPORT_REPORT.md",
+      "sha256": "ba89eabc95095277941a995884b774ffd6ccd071a6fafd7a729c0b31bb82a80e"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_BALANCE_REPORT.md",
+      "sha256": "f75b20897bb718d971b5147a0be853c2c2ec86b5621b4ede4fba5d8db298378e"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY_REPORT.md",
+      "sha256": "f95cebc121ba687079ab501b1f8a1bfacbc29d7fe91033988ded7b8efd01173a"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_EXACT_CANCELLATION_REPORT.md",
+      "sha256": "43c9424ccc1a667a3bc9d8f99bd3ad1fc446febbe824ec8524a009f1ad3d5078"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_GATE_CLOCK_REPORT.md",
+      "sha256": "bc537c9bbac4b7cd8a5e3bf7a8183aaad2c3e98dbfa6fd03cb12ddd549984e85"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_SIGNED_PAIR_VALIDATION_REPORT.md",
+      "sha256": "94c3a08cc676fe433a7bbb046a1912ee243be2a18115c363f07ece58359c2694"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/TGAT_TRAINING_FACTORS_REPORT.md",
+      "sha256": "a1f5440bdd9bf386d75a7d50f299aa624d7d87a45bbc7b4194b90e1056378488"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/PROTOCOL.md",
+      "sha256": "a5fa2f8d714db64af3689da35fea62a5283f40c8063119f4dc8f3cbb8df739b0"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/REPORT.md",
+      "sha256": "526903a5474c97a5d88db079368e5b957cd8af061a18e09b250968b7510feaba"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/analysis.json",
+      "sha256": "90f11a95a0ee66c271c87a0822e28a728e75610b21dfe796f46d74ebba4bbdcf"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/analyze.py",
+      "sha256": "a25d7afbff3faaabbfe8c9a8b43842e9fe8ef1c99b58a2206b5aebe9171382a1"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/audit.json",
+      "sha256": "7c437acca2846ab365a10f74d72cc6a0df679e80688971c4de8fdcea1cbb573e"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/experiment.py",
+      "sha256": "52aaedfd572acde4dad500539a363e4a41e54ec74824b5c6db0576a8b9123406"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/prediction_lock.json",
+      "sha256": "637ce04270f2c4f6e971ca175fb0acdbfda9ec4c40800bfdd89ad31fe146755b"
+    },
+    {
+      "path": "explore_outputs/tgnn_mechanism_discovery/context_diagnostic_v1/source_lock.json",
+      "sha256": "a16b1aa63feff0768f90b9d0dc3ed862fc145ef715d3a8483a43989f0e3d164e"
+    },
+    {
+      "path": "explore_outputs/tgnn_sota_comparison/runs/qiea_cross_model_v2/REPORT.md",
+      "sha256": "c2f7ab1a034336273f1207d01a5fcb459a118bd9ac79e50a344e5ac26162c018"
+    }
+  ],
+  "primary_source_urls": [
+    "https://proceedings.mlr.press/v70/shrikumar17a.html",
+    "https://arxiv.org/abs/2006.03589",
+    "https://arxiv.org/abs/2212.00952",
+    "https://proceedings.mlr.press/v202/xiong23b.html",
+    "https://proceedings.mlr.press/v235/bui24b.html",
+    "https://proceedings.iclr.cc/paper_files/paper/2025/hash/59b9582cd35f555ea8415030073e7b22-Abstract-Conference.html",
+    "https://arxiv.org/abs/2307.15771",
+    "https://arxiv.org/abs/2610.04017"
+  ],
+  "literature_search": "Bounded, not exhaustive; exact novelty not certified."
+}

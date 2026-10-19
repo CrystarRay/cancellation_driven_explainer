@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETE",
+  "branch": "exp/qiea-cross-model-cf-v1",
+  "prepare_job": 26564,
+  "identity_smoke_job": 26571,
+  "identity_cases": 40,
+  "identity_max_error": 7.62939453125e-06,
+  "development_jobs": [
+    26572,
+    26573,
+    26574,
+    26575
+  ],
+  "attempt0_jobs_preserved": [
+    26565,
+    26566,
+    26567,
+    26568
+  ],
+  "confirmation_rows": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "development_audit_job": 26592,
+  "corrected_development_jobs": [
+    26578,
+    26579,
+    26580,
+    26581
+  ],
+  "corrected_development_audit_job": 26593,
+  "confirmation_jobs": [
+    26582,
+    26583,
+    26584,
+    26585
+  ],
+  "joint_recomposition_job": 26577,
+  "audit_import_failures": [
+    26576,
+    26586
+  ],
+  "audit_retry_jobs": [
+    26592,
+    26593,
+    26594
+  ],
+  "cancelled_pending_audit": 26587,
+  "finalizer_job": 26596,
+  "extension": "qiea_cross_model_v2 (separate frozen search-budget candidate)",
+  "audit": "PASS",
+  "confirmation_audit_job": 26594,
+  "target_met": false,
+  "confirmation_cells_beating_all": 1,
+  "total_replays_across_audits": 600
+}

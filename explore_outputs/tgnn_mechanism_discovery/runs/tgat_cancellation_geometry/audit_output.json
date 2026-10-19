@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "datasets": {
+    "wikipedia": {
+      "source_archive_files": 83,
+      "splits": {
+        "development": {
+          "raw_direction_cells_audited": 31792,
+          "packet_vectors_audited": 18066,
+          "outcomes_sha256": "5548e4d73f4408448d950c14e06dd5995bfc2dd1e51b75a635b05f3fa88120b4",
+          "vectors_sha256": "6accdf2535e7fb3459e768f4e184ffaff4aa5eb960ef8a2a5fc8f2a9d173d525",
+          "smoke_prefix_exact": true
+        },
+        "replication": {
+          "raw_direction_cells_audited": 31048,
+          "packet_vectors_audited": 17501,
+          "outcomes_sha256": "0933f70a06f2c4d270feb1409cfbcd67d0fd808463fbd583d779196523f59b9c",
+          "vectors_sha256": "6442f111395676d18610ffd93ecd47d2f653e990db89b9d570e9a6a514a62439",
+          "smoke_prefix_exact": true
+        }
+      }
+    },
+    "reddit": {
+      "source_archive_files": 83,
+      "splits": {
+        "development": {
+          "raw_direction_cells_audited": 25808,
+          "packet_vectors_audited": 9191,
+          "outcomes_sha256": "97eaab9d7b5b668d8a718e8e8d80e1d0f8563e0b6101d406d096db7459b3b9f2",
+          "vectors_sha256": "75f01b4ccd2c5efc88e711a91f64969916a90cdff1d52fc31b9f33bb83cad792",
+          "smoke_prefix_exact": true
+        },
+        "replication": {
+          "raw_direction_cells_audited": 24152,
+          "packet_vectors_audited": 8634,
+          "outcomes_sha256": "3a2b61a07b217543c3e661bd001d68c681cfa043c67d466b53f8ac69ae1e2202",
+          "vectors_sha256": "6e2c13fe90841a04f8543bb95d74e4b2036fd21b992bbf23078e6c50d12c1b15",
+          "smoke_prefix_exact": true
+        }
+      }
+    }
+  },
+  "script_sha256": "d95846ab5f9d871444931e78f5a773497c248d01e8ce17d37faa9217c3377660",
+  "analysis_sha256": "9119490c593eee723d6d2afc9c0380f7af8595bf1eaeade416e7c15d65b40617"
+}

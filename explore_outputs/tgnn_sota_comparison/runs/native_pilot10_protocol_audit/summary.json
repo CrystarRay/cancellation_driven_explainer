@@ -1,0 +1,689 @@
+{
+  "status": "PASS",
+  "claim_status": "Prior original-baseline superiority claim withdrawn.",
+  "scope": "Protocol diagnostic on frozen explanations; not paper-number reproduction.",
+  "retention_formula": "-abs(p_full - p_retained)",
+  "deletion_formula": "max(0,p_full - p_without_selected)",
+  "metric_source": "https://arxiv.org/html/2604.24078#S6.SS1",
+  "prior_comparison_sha256": "8fd5afb0314e3fa492ba2ad433b14a4f538739f38486532241313a897aaa727d",
+  "input_explanation_sha256": {
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/345_to_8461_2620689.0.npz": "6eca8f7bd9e806634045185fe971435a6ec1d65af2d62ad4d069af94694743ef",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/120_to_8669_2272267.0.npz": "5f128829d8dda3092fb5b1a565bc07d6e7fb6d16c97fed07fc11a5b754663087",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/1917_to_8976_2229176.0.npz": "6b31bb359b3c19e9bd8854889d162b074aef2e88ef7ded760a0065a48bcc3fb4",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/968_to_8617_2368061.0.npz": "4eb54442058e2a14af5bc4b3b79d9822b1e8899f19910e19377feae6738a689f",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/560_to_8492_2343309.0.npz": "bb2475252d80db5f89d7c0a81cbefeedfb763628706adf0e3a1d47faf0bf4803",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/1067_to_8505_2332782.0.npz": "93818d0d4d2bb7995d073d9bc171473721d0b2a45b7a08281483957b7fb80a9b",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/1245_to_9042_2289590.0.npz": "53ee3615e7c304351ed6c22b261bdc41be9ae2e64010d45b05c362ffca5ffc13",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/1102_to_8759_2266778.0.npz": "860ce0fb8edd1ca42b2387d759bc39f2a5934e0a6facb3def06b52bef5e576a1",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/1088_to_9221_2649251.0.npz": "fe254bf57494bd9e12451186acb517b8c150757685da7a1abd620349fe9dd093",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/ours_native_heldout_complete/explanations/311_to_8245_2552230.0.npz": "426ac755746ef889e3bd2e6ed55b56ee99b4e0411f13c09cd06b4b886276cc95",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/345_to_8461_2620689.0.npz": "edb3c9b2080badb86562e8eabd925058bc9f7c2bb97c70684b3ce937e3b06767",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/120_to_8669_2272267.0.npz": "a9daa5400b095afef616422017c7b1246d972b1f38d0a938e7a3073b8cb5f276",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/1917_to_8976_2229176.0.npz": "aecf1dccfb6f5e4fe601dd8eafb99e049db03d7923d7527efdd07d9493731837",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/968_to_8617_2368061.0.npz": "683b822bb114c3ee4980340a1505ac4264369a0276f07d79ab9c33e8d57d725c",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/560_to_8492_2343309.0.npz": "ae51d8e96c4895b471b855930cdbdf0b8270f734bbeb2ee5a1bdcd8fb01bed81",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/1067_to_8505_2332782.0.npz": "7ba619b92a2a148ad67bdfbff14cb9a81ba9604c7b12dcc0d415a82a1a1241d6",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/1245_to_9042_2289590.0.npz": "df98d8131ca6b6251778dfa9f4ce517011688e2492cd4b99e84707ec6449c8f2",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/1102_to_8759_2266778.0.npz": "a01cc617ef0703c9698f5ac1fdd9c023573779d88b9bc870236b65beed067706",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/1088_to_9221_2649251.0.npz": "3bce13e08866c4bccb4f5eb2ac978fb4351b61823b6966ed99e115ba84782e56",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/shapley_event_heldout_complete_seed0/explanations/311_to_8245_2552230.0.npz": "a852990c2b0084f1f5c177f7c7aa29eb9e833a3acf79ee97a8c4787aec71bcd1",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/345_to_8461_2620689.0.npz": "93211ea4746964b8c5820520575a129ee475d766061f3efb2eb7eb9ae22a7547",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/120_to_8669_2272267.0.npz": "baa030e3786cf3112df7a7cd278d628f81375da32561f806664adf922e87038b",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/1917_to_8976_2229176.0.npz": "01cc560481dae9575d0827707baa3c4eb7cb85fa354413004b43b72da74e1b78",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/968_to_8617_2368061.0.npz": "0ae3c4491fee62165066c9230a2d66b9c6b3fc0e208c5080a24956b09955b01c",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/560_to_8492_2343309.0.npz": "b2b55d8a30e635f23609cb21362d96b221d583112a44fb85ec1ac63299ee705a",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/1067_to_8505_2332782.0.npz": "36a716d121dc6008f7d7439160759fa71463f19f2d82936b2105a3af1bdd46e5",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/1245_to_9042_2289590.0.npz": "8266e73f1cf4dd0c1417a1ee49de95eb0963b3832a61bf54da1fd826fd8c795e",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/1102_to_8759_2266778.0.npz": "aeeb2a83bfba653427b6a6b891b8dbbc790400d44c211c327ca29e54ae28a7d3",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/1088_to_9221_2649251.0.npz": "353084f88d4d98437c4faeeffbb627afa9e0ef5f214e959a6a26227712d7b408",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/qiea_heldout_complete_seed0/explanations/311_to_8245_2552230.0.npz": "4af87bbf856b28acc0a96a92757e5fc7222c035e60d115a283bd9bfa7b7b8f13"
+  },
+  "checkpoint_sha256": "751e8f762d400273ee6a2bf129e39dbf9a372cbace7b7846654bf41efbd64776",
+  "targets_sha256": "6ca1204859c14a61828932da299c798b833cc1e1eee78a84a0132b6c3645ae75",
+  "threshold": 0.1720128329357613,
+  "native_budget_points_replayed": 3120,
+  "results": {
+    "ours/zero": {
+      "mean_retention_fidelity": -0.10039726868271828,
+      "mean_retention_auc": -0.09114361905372148,
+      "mean_deletion_clipped_drop": 0.5214254602789878,
+      "targets": [
+        {
+          "src": 345,
+          "dst": 8461,
+          "timestamp": 2620689.0,
+          "retention_fidelity": -0.0003444552421569824,
+          "retention_auc": -0.001831391503872565,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 11,
+          "candidate_count": 66
+        },
+        {
+          "src": 120,
+          "dst": 8669,
+          "timestamp": 2272267.0,
+          "retention_fidelity": -1.6689300537109375e-06,
+          "retention_auc": -0.0029518845141611465,
+          "deletion_clipped_drop": 0.9780706763267517,
+          "actual_selected_count": 20,
+          "candidate_count": 122
+        },
+        {
+          "src": 1917,
+          "dst": 8976,
+          "timestamp": 2229176.0,
+          "retention_fidelity": -0.0778624415397644,
+          "retention_auc": -0.13714058879954513,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 968,
+          "dst": 8617,
+          "timestamp": 2368061.0,
+          "retention_fidelity": -0.069982148706913,
+          "retention_auc": -0.08928729332752106,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 44,
+          "candidate_count": 256
+        },
+        {
+          "src": 560,
+          "dst": 8492,
+          "timestamp": 2343309.0,
+          "retention_fidelity": -0.0015691518783569336,
+          "retention_auc": -0.0016544757837651538,
+          "deletion_clipped_drop": 0.9849567413330078,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 1067,
+          "dst": 8505,
+          "timestamp": 2332782.0,
+          "retention_fidelity": -1.4543533325195312e-05,
+          "retention_auc": -0.0001728234752220715,
+          "deletion_clipped_drop": 0.9996995329856873,
+          "actual_selected_count": 46,
+          "candidate_count": 268
+        },
+        {
+          "src": 1245,
+          "dst": 9042,
+          "timestamp": 2289590.0,
+          "retention_fidelity": -1.7762184143066406e-05,
+          "retention_auc": -1.3873007656406009e-05,
+          "deletion_clipped_drop": 0.30248451232910156,
+          "actual_selected_count": 10,
+          "candidate_count": 60
+        },
+        {
+          "src": 1102,
+          "dst": 8759,
+          "timestamp": 2266778.0,
+          "retention_fidelity": -0.0006429553031921387,
+          "retention_auc": -0.0006257413704506356,
+          "deletion_clipped_drop": 0.8855142593383789,
+          "actual_selected_count": 11,
+          "candidate_count": 68
+        },
+        {
+          "src": 1088,
+          "dst": 9221,
+          "timestamp": 2649251.0,
+          "retention_fidelity": -0.8528287410736084,
+          "retention_auc": -0.6770086623702061,
+          "deletion_clipped_drop": 0.06460683047771454,
+          "actual_selected_count": 13,
+          "candidate_count": 81
+        },
+        {
+          "src": 311,
+          "dst": 8245,
+          "timestamp": 2552230.0,
+          "retention_fidelity": -0.0007088184356689453,
+          "retention_auc": -0.0007494563848146113,
+          "deletion_clipped_drop": 0.9989220499992371,
+          "actual_selected_count": 55,
+          "candidate_count": 324
+        }
+      ]
+    },
+    "ours/mean": {
+      "mean_retention_fidelity": -0.07144122645258903,
+      "mean_retention_auc": -0.06888831833845623,
+      "mean_deletion_clipped_drop": 0.4982103630900383,
+      "targets": [
+        {
+          "src": 345,
+          "dst": 8461,
+          "timestamp": 2620689.0,
+          "retention_fidelity": -0.0003592967987060547,
+          "retention_auc": -0.0005624545886661369,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 11,
+          "candidate_count": 66
+        },
+        {
+          "src": 120,
+          "dst": 8669,
+          "timestamp": 2272267.0,
+          "retention_fidelity": -0.00025147199630737305,
+          "retention_auc": -0.005455994401388156,
+          "deletion_clipped_drop": 0.9568387866020203,
+          "actual_selected_count": 20,
+          "candidate_count": 122
+        },
+        {
+          "src": 1917,
+          "dst": 8976,
+          "timestamp": 2229176.0,
+          "retention_fidelity": -0.010649621486663818,
+          "retention_auc": -0.03019185419551793,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 968,
+          "dst": 8617,
+          "timestamp": 2368061.0,
+          "retention_fidelity": -0.019476644694805145,
+          "retention_auc": -0.10790785355813197,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 44,
+          "candidate_count": 256
+        },
+        {
+          "src": 560,
+          "dst": 8492,
+          "timestamp": 2343309.0,
+          "retention_fidelity": -0.001648247241973877,
+          "retention_auc": -0.0016108758085657978,
+          "deletion_clipped_drop": 0.9819364547729492,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 1067,
+          "dst": 8505,
+          "timestamp": 2332782.0,
+          "retention_fidelity": -0.00012880563735961914,
+          "retention_auc": -0.00010614742181766814,
+          "deletion_clipped_drop": 0.9991727471351624,
+          "actual_selected_count": 46,
+          "candidate_count": 268
+        },
+        {
+          "src": 1245,
+          "dst": 9042,
+          "timestamp": 2289590.0,
+          "retention_fidelity": -8.106231689453125e-06,
+          "retention_auc": -2.487230126304633e-05,
+          "deletion_clipped_drop": 0.18179523944854736,
+          "actual_selected_count": 10,
+          "candidate_count": 60
+        },
+        {
+          "src": 1102,
+          "dst": 8759,
+          "timestamp": 2266778.0,
+          "retention_fidelity": -0.0007790327072143555,
+          "retention_auc": -0.0007148897013455604,
+          "deletion_clipped_drop": 0.8009080290794373,
+          "actual_selected_count": 11,
+          "candidate_count": 68
+        },
+        {
+          "src": 1088,
+          "dst": 9221,
+          "timestamp": 2649251.0,
+          "retention_fidelity": -0.6807461380958557,
+          "retention_auc": -0.5419691831883015,
+          "deletion_clipped_drop": 0.06248275935649872,
+          "actual_selected_count": 13,
+          "candidate_count": 81
+        },
+        {
+          "src": 311,
+          "dst": 8245,
+          "timestamp": 2552230.0,
+          "retention_fidelity": -0.0003648996353149414,
+          "retention_auc": -0.0003390582195644639,
+          "deletion_clipped_drop": 0.9989696145057678,
+          "actual_selected_count": 55,
+          "candidate_count": 324
+        }
+      ]
+    },
+    "shapley_event/zero": {
+      "mean_retention_fidelity": -0.0307112917304039,
+      "mean_retention_auc": -0.0252401454753223,
+      "mean_deletion_clipped_drop": 0.06996610425412655,
+      "targets": [
+        {
+          "src": 345,
+          "dst": 8461,
+          "timestamp": 2620689.0,
+          "retention_fidelity": -0.0004864335060119629,
+          "retention_auc": -0.059728696617924154,
+          "deletion_clipped_drop": 0.0028769373893737793,
+          "actual_selected_count": 11,
+          "candidate_count": 66
+        },
+        {
+          "src": 120,
+          "dst": 8669,
+          "timestamp": 2272267.0,
+          "retention_fidelity": -0.00043272972106933594,
+          "retention_auc": -0.010051261016973661,
+          "deletion_clipped_drop": 0.3278658986091614,
+          "actual_selected_count": 20,
+          "candidate_count": 122
+        },
+        {
+          "src": 1917,
+          "dst": 8976,
+          "timestamp": 2229176.0,
+          "retention_fidelity": -0.24923700094223022,
+          "retention_auc": -0.09995883631497735,
+          "deletion_clipped_drop": 0.043720245361328125,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 968,
+          "dst": 8617,
+          "timestamp": 2368061.0,
+          "retention_fidelity": -0.009378552436828613,
+          "retention_auc": -0.04103494607131968,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 44,
+          "candidate_count": 256
+        },
+        {
+          "src": 560,
+          "dst": 8492,
+          "timestamp": 2343309.0,
+          "retention_fidelity": -0.0006515979766845703,
+          "retention_auc": -0.0018986216618280746,
+          "deletion_clipped_drop": 0.03195345401763916,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 1067,
+          "dst": 8505,
+          "timestamp": 2332782.0,
+          "retention_fidelity": -1.6927719116210938e-05,
+          "retention_auc": -0.0007907313371069975,
+          "deletion_clipped_drop": 0.13216960430145264,
+          "actual_selected_count": 46,
+          "candidate_count": 268
+        },
+        {
+          "src": 1245,
+          "dst": 9042,
+          "timestamp": 2289590.0,
+          "retention_fidelity": -6.210803985595703e-05,
+          "retention_auc": -0.013273814773778878,
+          "deletion_clipped_drop": 0.010474860668182373,
+          "actual_selected_count": 10,
+          "candidate_count": 60
+        },
+        {
+          "src": 1102,
+          "dst": 8759,
+          "timestamp": 2266778.0,
+          "retention_fidelity": -0.00040209293365478516,
+          "retention_auc": -0.002631139832732769,
+          "deletion_clipped_drop": 0.021481692790985107,
+          "actual_selected_count": 11,
+          "candidate_count": 68
+        },
+        {
+          "src": 1088,
+          "dst": 9221,
+          "timestamp": 2649251.0,
+          "retention_fidelity": -0.04461829364299774,
+          "retention_auc": -0.022433370349598865,
+          "deletion_clipped_drop": 0.010758664458990097,
+          "actual_selected_count": 13,
+          "candidate_count": 81
+        },
+        {
+          "src": 311,
+          "dst": 8245,
+          "timestamp": 2552230.0,
+          "retention_fidelity": -0.0018271803855895996,
+          "retention_auc": -0.0006000367769825728,
+          "deletion_clipped_drop": 0.11835968494415283,
+          "actual_selected_count": 55,
+          "candidate_count": 324
+        }
+      ]
+    },
+    "shapley_event/mean": {
+      "mean_retention_fidelity": -0.018421410024166106,
+      "mean_retention_auc": -0.019754385441385632,
+      "mean_deletion_clipped_drop": 0.03420838713645935,
+      "targets": [
+        {
+          "src": 345,
+          "dst": 8461,
+          "timestamp": 2620689.0,
+          "retention_fidelity": -0.00043010711669921875,
+          "retention_auc": -0.016358157772656878,
+          "deletion_clipped_drop": 0.004067420959472656,
+          "actual_selected_count": 11,
+          "candidate_count": 66
+        },
+        {
+          "src": 120,
+          "dst": 8669,
+          "timestamp": 2272267.0,
+          "retention_fidelity": -0.0001245737075805664,
+          "retention_auc": -0.005423815188044621,
+          "deletion_clipped_drop": 0.1645747423171997,
+          "actual_selected_count": 20,
+          "candidate_count": 122
+        },
+        {
+          "src": 1917,
+          "dst": 8976,
+          "timestamp": 2229176.0,
+          "retention_fidelity": -0.009013533592224121,
+          "retention_auc": -0.009182888128463088,
+          "deletion_clipped_drop": 0.0162544846534729,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 968,
+          "dst": 8617,
+          "timestamp": 2368061.0,
+          "retention_fidelity": -0.15631714463233948,
+          "retention_auc": -0.12203598621942198,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 44,
+          "candidate_count": 256
+        },
+        {
+          "src": 560,
+          "dst": 8492,
+          "timestamp": 2343309.0,
+          "retention_fidelity": -0.0013647079467773438,
+          "retention_auc": -0.0007973414156456306,
+          "deletion_clipped_drop": 0.03343409299850464,
+          "actual_selected_count": 11,
+          "candidate_count": 69
+        },
+        {
+          "src": 1067,
+          "dst": 8505,
+          "timestamp": 2332782.0,
+          "retention_fidelity": -0.00014454126358032227,
+          "retention_auc": -0.00011055172115816943,
+          "deletion_clipped_drop": 0.056987106800079346,
+          "actual_selected_count": 46,
+          "candidate_count": 268
+        },
+        {
+          "src": 1245,
+          "dst": 9042,
+          "timestamp": 2289590.0,
+          "retention_fidelity": -1.6808509826660156e-05,
+          "retention_auc": -0.0051493218294385934,
+          "deletion_clipped_drop": 0.011289477348327637,
+          "actual_selected_count": 10,
+          "candidate_count": 60
+        },
+        {
+          "src": 1102,
+          "dst": 8759,
+          "timestamp": 2266778.0,
+          "retention_fidelity": -0.0009151697158813477,
+          "retention_auc": -0.00041092267888644075,
+          "deletion_clipped_drop": 0.012898802757263184,
+          "actual_selected_count": 11,
+          "candidate_count": 68
+        },
+        {
+          "src": 1088,
+          "dst": 9221,
+          "timestamp": 2649251.0,
+          "retention_fidelity": -0.015154078602790833,
+          "retention_auc": -0.037669259101178174,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 13,
+          "candidate_count": 81
+        },
+        {
+          "src": 311,
+          "dst": 8245,
+          "timestamp": 2552230.0,
+          "retention_fidelity": -0.0007334351539611816,
+          "retention_auc": -0.0004056103589627834,
+          "deletion_clipped_drop": 0.04257774353027344,
+          "actual_selected_count": 55,
+          "candidate_count": 324
+        }
+      ]
+    },
+    "qiea/zero": {
+      "mean_retention_fidelity": -0.09944152310490609,
+      "mean_retention_auc": -0.11065366282809479,
+      "mean_deletion_clipped_drop": 0.041687317192554474,
+      "targets": [
+        {
+          "src": 345,
+          "dst": 8461,
+          "timestamp": 2620689.0,
+          "retention_fidelity": -0.0001570582389831543,
+          "retention_auc": -0.00017350342065565908,
+          "deletion_clipped_drop": 0.0014018416404724121,
+          "actual_selected_count": 3,
+          "candidate_count": 66
+        },
+        {
+          "src": 120,
+          "dst": 8669,
+          "timestamp": 2272267.0,
+          "retention_fidelity": -8.988380432128906e-05,
+          "retention_auc": -0.0005086626315320499,
+          "deletion_clipped_drop": 0.0011797547340393066,
+          "actual_selected_count": 16,
+          "candidate_count": 122
+        },
+        {
+          "src": 1917,
+          "dst": 8976,
+          "timestamp": 2229176.0,
+          "retention_fidelity": -0.013565659523010254,
+          "retention_auc": -0.012732999688190829,
+          "deletion_clipped_drop": 0.006819725036621094,
+          "actual_selected_count": 7,
+          "candidate_count": 69
+        },
+        {
+          "src": 968,
+          "dst": 8617,
+          "timestamp": 2368061.0,
+          "retention_fidelity": -0.9139225482940674,
+          "retention_auc": -0.36147851327172786,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 13,
+          "candidate_count": 256
+        },
+        {
+          "src": 560,
+          "dst": 8492,
+          "timestamp": 2343309.0,
+          "retention_fidelity": -0.0017834305763244629,
+          "retention_auc": -0.0016754133333421167,
+          "deletion_clipped_drop": 0.10182875394821167,
+          "actual_selected_count": 1,
+          "candidate_count": 69
+        },
+        {
+          "src": 1067,
+          "dst": 8505,
+          "timestamp": 2332782.0,
+          "retention_fidelity": -0.00017839670181274414,
+          "retention_auc": -0.000170140217332743,
+          "deletion_clipped_drop": 0.041540324687957764,
+          "actual_selected_count": 27,
+          "candidate_count": 268
+        },
+        {
+          "src": 1245,
+          "dst": 9042,
+          "timestamp": 2289590.0,
+          "retention_fidelity": -0.00011813640594482422,
+          "retention_auc": -0.0001154013316303526,
+          "deletion_clipped_drop": 0.036229848861694336,
+          "actual_selected_count": 5,
+          "candidate_count": 60
+        },
+        {
+          "src": 1102,
+          "dst": 8759,
+          "timestamp": 2266778.0,
+          "retention_fidelity": -0.0007575750350952148,
+          "retention_auc": -0.0018773332726962247,
+          "deletion_clipped_drop": 0.02901357412338257,
+          "actual_selected_count": 3,
+          "candidate_count": 68
+        },
+        {
+          "src": 1088,
+          "dst": 9221,
+          "timestamp": 2649251.0,
+          "retention_fidelity": -0.06321496516466141,
+          "retention_auc": -0.7269224123716749,
+          "deletion_clipped_drop": 0.05430854856967926,
+          "actual_selected_count": 8,
+          "candidate_count": 81
+        },
+        {
+          "src": 311,
+          "dst": 8245,
+          "timestamp": 2552230.0,
+          "retention_fidelity": -0.0006275773048400879,
+          "retention_auc": -0.0008822487421653004,
+          "deletion_clipped_drop": 0.14455080032348633,
+          "actual_selected_count": 49,
+          "candidate_count": 324
+        }
+      ]
+    },
+    "qiea/mean": {
+      "mean_retention_fidelity": -0.13668231666088104,
+      "mean_retention_auc": -0.14683859576345315,
+      "mean_deletion_clipped_drop": 0.02860594093799591,
+      "targets": [
+        {
+          "src": 345,
+          "dst": 8461,
+          "timestamp": 2620689.0,
+          "retention_fidelity": -0.0005981326103210449,
+          "retention_auc": -0.0005897485870272528,
+          "deletion_clipped_drop": 0.0006773471832275391,
+          "actual_selected_count": 3,
+          "candidate_count": 66
+        },
+        {
+          "src": 120,
+          "dst": 8669,
+          "timestamp": 2272267.0,
+          "retention_fidelity": -0.0003685951232910156,
+          "retention_auc": -0.0003694375767474988,
+          "deletion_clipped_drop": 0.0007648468017578125,
+          "actual_selected_count": 16,
+          "candidate_count": 122
+        },
+        {
+          "src": 1917,
+          "dst": 8976,
+          "timestamp": 2229176.0,
+          "retention_fidelity": -0.009196043014526367,
+          "retention_auc": -0.00791307404267856,
+          "deletion_clipped_drop": 0.006595015525817871,
+          "actual_selected_count": 7,
+          "candidate_count": 69
+        },
+        {
+          "src": 968,
+          "dst": 8617,
+          "timestamp": 2368061.0,
+          "retention_fidelity": -0.8836508393287659,
+          "retention_auc": -0.7877056739351861,
+          "deletion_clipped_drop": 0.0,
+          "actual_selected_count": 13,
+          "candidate_count": 256
+        },
+        {
+          "src": 560,
+          "dst": 8492,
+          "timestamp": 2343309.0,
+          "retention_fidelity": -0.001728832721710205,
+          "retention_auc": -0.001735732109334382,
+          "deletion_clipped_drop": 0.09606778621673584,
+          "actual_selected_count": 1,
+          "candidate_count": 69
+        },
+        {
+          "src": 1067,
+          "dst": 8505,
+          "timestamp": 2332782.0,
+          "retention_fidelity": -0.0001875758171081543,
+          "retention_auc": -0.00018107842200989138,
+          "deletion_clipped_drop": 0.004995286464691162,
+          "actual_selected_count": 27,
+          "candidate_count": 268
+        },
+        {
+          "src": 1245,
+          "dst": 9042,
+          "timestamp": 2289590.0,
+          "retention_fidelity": -2.777576446533203e-05,
+          "retention_auc": -8.374164012789262e-05,
+          "deletion_clipped_drop": 0.03450465202331543,
+          "actual_selected_count": 5,
+          "candidate_count": 60
+        },
+        {
+          "src": 1102,
+          "dst": 8759,
+          "timestamp": 2266778.0,
+          "retention_fidelity": -0.0009933710098266602,
+          "retention_auc": -0.0008906439015874455,
+          "deletion_clipped_drop": 0.028136491775512695,
+          "actual_selected_count": 3,
+          "candidate_count": 68
+        },
+        {
+          "src": 1088,
+          "dst": 9221,
+          "timestamp": 2649251.0,
+          "retention_fidelity": -0.46950873732566833,
+          "retention_auc": -0.6681178020939377,
+          "deletion_clipped_drop": 0.0461786687374115,
+          "actual_selected_count": 8,
+          "candidate_count": 81
+        },
+        {
+          "src": 311,
+          "dst": 8245,
+          "timestamp": 2552230.0,
+          "retention_fidelity": -0.0005632638931274414,
+          "retention_auc": -0.0007990253258947487,
+          "deletion_clipped_drop": 0.06813931465148926,
+          "actual_selected_count": 49,
+          "candidate_count": 324
+        }
+      ]
+    }
+  }
+}

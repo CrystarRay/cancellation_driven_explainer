@@ -1,0 +1,16 @@
+{
+  "current_research": "exp/sampling-cliff-pilot@54b6353 + archived tgat_path_direction/26024",
+  "execution_kind": "non_training",
+  "task_family": "TGAT historical dependency recomposition mechanism falsification",
+  "datasets": ["wikipedia", "reddit"],
+  "evaluation_source": "PREREG_TGAT_GATE_CLOCK.md",
+  "source_support": "repo_local_extracted: TGAT recursion, frozen replay, original path-direction outputs",
+  "base_command": "python -m sampling_cliff.gate_clock",
+  "variant_axes": {"gate": [0, 1], "time": ["outside_control", "crossing_outside", "crossing_inside", "inside_control"], "deletion_history": ["full", "frozen"]},
+  "max_variants": 16,
+  "compute_budget": {"stage_A_B_jobs": 4, "threads_per_job": 1, "minutes_per_job": 60, "optional_stage_C_jobs": 2, "gpu": 0},
+  "candidate_choice": "one gate-clock recursive-interaction candidate and one fixed structural fanout property, conditional unseen-query test",
+  "primary_metric": "control-adjusted raw recursive gate-clock interaction median",
+  "metric_goal": "maximize",
+  "novelty_status": "candidate only; specificity and literature novelty not established"
+}

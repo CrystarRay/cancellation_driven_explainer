@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "finished_at": "2026-10-17T14:46:29.340314+00:00",
+  "counts": {
+    "queries": 119,
+    "pairs": 1785,
+    "fresh_pair_replays": 60,
+    "selection_checks": 476
+  },
+  "max_fresh_error": 0.0,
+  "analysis_sha256": "726f0a6e14a2bd0bf4396c04416e3c933583db454b273183953f663c8ddb919d",
+  "lock_sha256": "3ac38c8aac1b86f7f6ee54abb52cf768bffb0ded470dd13be35e756046525ba1",
+  "manifest_sha256": "ac595eb7d11ef47f2fc5ec81bf9f8b2c95225bebcfb1fa17ae9ef319e628d8e3",
+  "output_hashes": {
+    "wikipedia": {
+      "selections": "cdf34cb26b0df203892771d2ac6a26ce1a56225d04c02a2ca0bc2902f7e4d42c",
+      "outcomes": "937264c1bac1e06f2075dec13cd6469c3f209c87256532fa8eef860b5739b231"
+    },
+    "reddit": {
+      "selections": "729104be454ac54ce83d6aa7e217be314846a9c2f0d2cdf8f897e90df041b6b6",
+      "outcomes": "3f2c55021d60cb36055403f5656fb81178adc643589463785241b53a234f11f3"
+    }
+  }
+}

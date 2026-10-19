@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "regression_tests": 75,
+  "audits": "PASS",
+  "jobs": {
+    "wikipedia_development": 26364,
+    "wikipedia_replication": 26365,
+    "reddit_development": 26366,
+    "reddit_replication": 26367
+  },
+  "declared_source_assets_rechecked": 170,
+  "monitor_summary_groups_checked": 48,
+  "raw_cells_audited": 285504,
+  "independent_analytic_readout_modes_checked": 772,
+  "replicated_gates": {
+    "dynamic_attention": {
+      "existence": {
+        "native": true,
+        "freeze_ln": true,
+        "freeze_merger_relu": true,
+        "freeze_decoder_relu": true,
+        "freeze_ln_merger": true,
+        "freeze_ln_decoder": true,
+        "freeze_both_relus": true,
+        "freeze_all": true
+      },
+      "substantial_all_frozen_oriented_retention": true,
+      "substantially_required": {
+        "freeze_ln": false,
+        "freeze_merger_relu": false,
+        "freeze_decoder_relu": false
+      }
+    },
+    "fixed_attention": {
+      "existence": {
+        "native": true,
+        "freeze_ln": true,
+        "freeze_merger_relu": true,
+        "freeze_decoder_relu": true,
+        "freeze_ln_merger": true,
+        "freeze_ln_decoder": true,
+        "freeze_both_relus": true,
+        "freeze_all": true
+      },
+      "substantial_all_frozen_oriented_retention": true,
+      "substantially_required": {
+        "freeze_ln": false,
+        "freeze_merger_relu": false,
+        "freeze_decoder_relu": false
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY_REPORT.md": "f95cebc121ba687079ab501b1f8a1bfacbc29d7fe91033988ded7b8efd01173a",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY.png": "25203f63186bd77fbe960910a58aa2c3b8032cad20b9c663e585af8744644e6d",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_NONLINEARITY.pdf": "d566f62fa2eb352dc999df4f89f8b6074daf97085754fcf76736c380f6834f8e",
+    "explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_CANCELLATION_NONLINEARITY.md": "456061a6a8eca80067107d607cdee7698609000ba2e21b5fbe5f5c4f19c666bd",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_nonlinearity_lock.json": "3714acd1b420424e1175bcdcd56283f5a8a5856072c68a6e7e46a65e15b294d1",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_nonlinearity_analysis.json": "8c12c03c02c127833e74836a9022ab388a4e7567464040ef8f7e05e2bddd5625",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_nonlinearity_audit.json": "168658743266294421c86d1bc7bb78398ca4219466080d9982e1d206c62a3a40",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_nonlinearity_affine_audit.json": "15c4ba742ad29e70f818bfe944f083e0e8aeb72c2f1ccb481a646bf47e1bdb9c",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/analyze.py": "3f6d9fff0b4171fe11dfcfc69fe42e0405a27e303a737a9ae5caa51335cb149c",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/audit.py": "3d8bbf55ea762a039a40b74801c90e0faa384034e1724ce5dc2a0b88fe2b7c15",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/audit_affine.py": "00524dedb092a2ef6fbd6c6a69f31d2fd7e313a066823fbcb66b68d771b10066",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/final_checks.py": "9b4fc0d5a2fa6e48b220a20c86a14ce11f424deb3f4ac8aba7183819436a58f8",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/finish.py": "00f2bcb1d5a5ad1885115aaf286b0609de065be9ac1a80c9fca1003e5d6bad8b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/plot.py": "aeb5480b66d943b49bbb2db80bcc8c1379759e0949efb6e10cce90c94652a084",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/update_docs.py": "3ab42281483864f3818d585971836e87eb73d385ceaaa9484a6a134b291eaa47",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/write_report.py": "48039507d83a60d0b8113d1908585caf88f877500ae9638fba62f96bfa725e86",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/command.sh": "2b14c7d17392aab3b8a7089ce87d181c2afdb488b617233aa2b5311e2176aeeb",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/postprocess.sh": "7cc231d47d4b37e314272832a29eb1e7f237ed8d2d126a80f68fe40a05df6a23",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/tests.txt": "e7b3906bf5b3dbfdbd81fdcaeb9b4870769868a2abcf7a06f4d0801120af68e1",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/tests_prelock_failure.txt": "0028d6fb61ffbb34aebb233d48aa952908c2034c014a258ccb5f76d5457b1380",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/job_accounting.txt": "9ba52c3fe92dcb91cd648b52ca9f42fb034ea5a52059ffe1dce63324f4399ac4",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_nonlinearity/jobs.json": "ff3692d754794190da66c2509130d327248ddc81ce5727603d46d2c7984d8eef",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_cancellation_nonlinearity_sources.tar.gz": "01935e3032c003cabfb81fdcd01ce530eff90ff3ae350927e498f5c448c1b8b0",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_cancellation_nonlinearity_sources.tar.gz": "204e8f5c42a39a81f1149942b8a90107072a602cb5bb94175a10423cf3336ce6"
+  }
+}

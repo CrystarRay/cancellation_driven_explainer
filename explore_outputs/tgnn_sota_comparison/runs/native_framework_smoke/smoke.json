@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "kind": "synthetic_random_weight_infrastructure_only",
+  "host": {
+    "repository": "https://github.com/ds-jrg/TGNNSHAP",
+    "commit": "0d9bbb0236ac19cb3ba2541f6745f074d45ddf1d",
+    "evaluator_sha256": "9cc4b9dfa9c1f7d17088275b2b9f3bab2d324a906defa664440dfdf7ed28b302"
+  },
+  "native_explainer": "ShapleyExplainerEvents",
+  "events": 8,
+  "native_grid_points": 52,
+  "checks": [
+    "official SHAP initialize/explain/build",
+    "native serialization/evaluation",
+    "empty-removal identity",
+    "full-retention identity",
+    "replay agreement"
+  ],
+  "benchmark_result": false
+}

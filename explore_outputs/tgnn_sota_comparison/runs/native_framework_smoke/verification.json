@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-17",
+  "scope": "infrastructure only, no trained-model comparison",
+  "contract_tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "native_synthetic_smoke": {
+    "status": "PASS",
+    "kind": "synthetic_random_weight_infrastructure_only",
+    "host": {
+      "repository": "https://github.com/ds-jrg/TGNNSHAP",
+      "commit": "0d9bbb0236ac19cb3ba2541f6745f074d45ddf1d",
+      "evaluator_sha256": "9cc4b9dfa9c1f7d17088275b2b9f3bab2d324a906defa664440dfdf7ed28b302"
+    },
+    "native_explainer": "ShapleyExplainerEvents",
+    "events": 8,
+    "native_grid_points": 52,
+    "checks": [
+      "official SHAP initialize/explain/build",
+      "native serialization/evaluation",
+      "empty-removal identity",
+      "full-retention identity",
+      "replay agreement"
+    ],
+    "benchmark_result": false
+  },
+  "official_cli_checks": {
+    "TemGX": {
+      "method": "temgx",
+      "commit": "3d2f2450889ab4e1a5564f709fd3553e0facd854",
+      "command": [
+        "/home/chenruizhang/.conda/envs/TemGX/bin/python3.10",
+        "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/TemGX/link/scripts/temgx.py",
+        "--help"
+      ],
+      "track": "official native, separate from TGNNSHAP-host table",
+      "returncode": 0
+    },
+    "CoDy": {
+      "method": "cody",
+      "commit": "0a004c2ad171b7ded59751c2179b64bf7738693a",
+      "command": [
+        "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+        "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/CoDy/scripts/evaluate_cf_explainer.py",
+        "--help"
+      ],
+      "track": "official native, separate from TGNNSHAP-host table",
+      "returncode": 0
+    },
+    "TempME": {
+      "method": "tempme",
+      "commit": "d241a24b859196e9768bc8f8b1490e82da33c477",
+      "command": [
+        "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/.venv-native/bin/python",
+        "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TempME/temp_exp_main.py",
+        "--help"
+      ],
+      "track": "official native, separate from TGNNSHAP-host table",
+      "returncode": 0
+    }
+  },
+  "host_adapter_imports": {
+    "TempME": "PASS",
+    "T-GNNExplainer": "PASS",
+    "QIEA-TGX": "PASS"
+  },
+  "formal_benchmark_ready": false,
+  "remaining": [
+    "compatible pretrained DyGLib checkpoint and data configuration",
+    "Ours DyGLib port and larger coalition search",
+    "CoDy and TemGX common-host interfaces with equivalence checks",
+    "TempME and navigator asset preparation, full baseline smoke"
+  ],
+  "framework_file_sha256": {
+    "host.py": "ae881bf605a2292341e6018967b47ede2677518da047e74ac93df156a637cfb2",
+    "official.py": "64acd7d27b13bce85417dcf0e62821cf4bb8b8937ceaa125e44c054dc092b4df",
+    "run.py": "beeceb67576a2b108354befbfed243a7179c0f092acb4a5c5223c70975c2cbeb",
+    "shap_compat.py": "d65bd431f4c214f0e0356c627c74cbd5d7f53b64f89c3c9e6dc81d622157c6b1",
+    "smoke.py": "117826041206bc0771ba8f37713a8b70b4967eef550f5362cf46a4f808d39a20",
+    "table.py": "739f767a495eaf7e6536502fc37a327350bc4e0113dfe4c30e585f36585a3053",
+    "test_contract.py": "14bd2494c81321609741dad45e15c03074a7d224209a68b3ccea936a28ad7707"
+  }
+}

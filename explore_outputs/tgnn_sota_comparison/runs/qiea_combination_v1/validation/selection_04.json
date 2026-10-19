@@ -1,0 +1,117 @@
+{
+  "methods": {
+    "mechanism_greedy": {
+      "deleted": [
+        7374
+      ],
+      "predicted_logit": -0.041609521955251694,
+      "predicted_directional_effect": 0.3360198400914669
+    },
+    "mechanism_combination": {
+      "deleted": [
+        7374
+      ],
+      "predicted_logit": -0.041609521955251694,
+      "predicted_directional_effect": 0.3360198400914669
+    },
+    "additive_combination": {
+      "deleted": [
+        7374
+      ],
+      "predicted_logit": -0.041609518229961395,
+      "predicted_directional_effect": 0.3360198363661766
+    }
+  },
+  "mechanism_search": {
+    "old_greedy": [
+      5
+    ],
+    "greedy_path": [
+      [],
+      [
+        5
+      ]
+    ],
+    "unique_scored": 12,
+    "score_limit_reached": false,
+    "predicted_effect": 0.3360198400914669,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 11,
+        "swap_proposals": 11,
+        "beam": [
+          [
+            5
+          ],
+          [
+            4
+          ],
+          [
+            7
+          ],
+          [
+            9
+          ]
+        ],
+        "unique_scored": 12
+      }
+    ]
+  },
+  "additive_search": {
+    "old_greedy": [
+      5
+    ],
+    "greedy_path": [
+      [],
+      [
+        5
+      ]
+    ],
+    "unique_scored": 12,
+    "score_limit_reached": false,
+    "predicted_effect": 0.3360198363661766,
+    "trace": [
+      {
+        "size": 1,
+        "add_proposals": 11,
+        "swap_proposals": 11,
+        "beam": [
+          [
+            5
+          ],
+          [
+            4
+          ],
+          [
+            7
+          ],
+          [
+            9
+          ]
+        ],
+        "unique_scored": 12
+      }
+    ]
+  },
+  "singleton_logits": [
+    0.4286710023880005,
+    0.8528331518173218,
+    0.3555092513561249,
+    0.42360562086105347,
+    0.0478823259472847,
+    -0.041609518229961395,
+    0.3883128762245178,
+    0.16296327114105225,
+    0.4534487724304199,
+    0.23536762595176697,
+    0.3336726725101471
+  ],
+  "original_logit": 0.2944103181362152,
+  "identity_max_error": 6.258487701416016e-07,
+  "native_full_calls": 12,
+  "native_first_layer_batch_calls": 12,
+  "first_layer_context_count": 13,
+  "surrogate_top_layer_instances": 24,
+  "selection_seconds": 0.13433933909982443
+}

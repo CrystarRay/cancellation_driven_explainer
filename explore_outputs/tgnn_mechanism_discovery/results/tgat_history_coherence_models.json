@@ -1,0 +1,85 @@
+{
+  "created_at": "2026-10-15T23:30:36.432988+00:00",
+  "development_inputs_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_cancellation_condition_features.json": "8d9565ff898e7249bb439163550bc2022ac62454ce8b912e068024e3951ac898",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_cancellation_condition_outcomes.json": "e88fd8b3720e77388471c207f850f947bcda124ec1749aa8449a391de2448e11",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_history_coherence_development_features.json": "6244f4ce2bf5e764f9dd0df301473584a5eed3321b6b64937ce2d79da5a8f258",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_cancellation_condition_features.json": "de4189e8957d3a2bfd14c0eccdc0925c573783cc23fc553471280a086b44e5b0",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_cancellation_condition_outcomes.json": "a1b24676458d4deeb90a78d2063abbdb1f848bc194446b7a02101c2045c73d40",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_history_coherence_development_features.json": "a9182ea5227af9fb17564c6c6d442f372c703e84016c40e07b46601e47fe5dc0"
+  },
+  "models": {
+    "baseline": {
+      "coefficients": [
+        -0.05659409879677737,
+        -0.005971360801106692,
+        0.2375014385455054,
+        -0.09252206876198851,
+        0.4435816500333659
+      ],
+      "features": [
+        "log_path_count",
+        "log_pair_frequency",
+        "log_focal_change_budget",
+        "log_complement_change_budget",
+        "endpoint_count_balance"
+      ],
+      "intercept": -1.1369361870848742,
+      "mean": [
+        1.4378562822533043,
+        3.1159094643838303,
+        0.23709529214259692,
+        0.14540113716421382,
+        0.35636687497181024
+      ],
+      "scale": [
+        0.4206639508276698,
+        1.4470724997891395,
+        0.1564173430334034,
+        0.09089577943482238,
+        0.42520588434801637
+      ]
+    },
+    "with_coherence": {
+      "coefficients": [
+        -0.0931098245373802,
+        -0.019780896774540556,
+        0.27963199334845906,
+        -0.16125274718216162,
+        0.21472542371450437,
+        0.2905936036200807
+      ],
+      "features": [
+        "log_path_count",
+        "log_pair_frequency",
+        "log_focal_change_budget",
+        "log_complement_change_budget",
+        "endpoint_count_balance",
+        "history_change_coherence"
+      ],
+      "intercept": -1.1433765823108757,
+      "mean": [
+        1.4378562822533043,
+        3.1159094643838303,
+        0.23709529214259692,
+        0.14540113716421382,
+        0.35636687497181024,
+        0.22643542637136296
+      ],
+      "scale": [
+        0.4206639508276698,
+        1.4470724997891395,
+        0.1564173430334034,
+        0.09089577943482238,
+        0.42520588434801637,
+        0.31377178205828704
+      ]
+    }
+  },
+  "protocol_sha256": "001661b8ff5a61ff264300f42ac4be42cf0f091aa01bf633a94a621f7b36660a",
+  "script_sha256": "f98e850afb1732651b33687cf2ccdb8fed26492a6478f8ca39f873064bd2427b",
+  "thresholds": {
+    "reddit": 0.28761470774900927,
+    "wikipedia": 0.13815499885029842
+  }
+}

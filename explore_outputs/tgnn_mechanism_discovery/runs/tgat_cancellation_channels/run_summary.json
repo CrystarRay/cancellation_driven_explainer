@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "regression_tests": 71,
+  "audits": "PASS",
+  "jobs": {
+    "preparation": [
+      26358,
+      26359
+    ],
+    "outcomes": {
+      "wikipedia_development": 26360,
+      "wikipedia_replication": 26361,
+      "reddit_development": 26362,
+      "reddit_replication": 26363
+    }
+  },
+  "declared_files_rechecked": 177,
+  "old_artifacts_unchanged": 22,
+  "raw_cells_audited": 142752,
+  "replicated_existence_gates": {
+    "attention_only": true,
+    "fixed_attention": true,
+    "root_only": true,
+    "value_only": true
+  },
+  "replicated_substantial_fixed_attention_retention": true,
+  "artifacts_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_CHANNELS_REPORT.md": "01ca1fb1254073ea5792ed413f683d55267bc51b268be6d147513458dd4ee2fe",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_CHANNELS.png": "5671df622aa7f8771e3a1c97597ae60214b7a5d06c24a112f08e8a9cde6e1a8f",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_CANCELLATION_CHANNELS.pdf": "a105d9e8a0dc46999a296793af445f0ace44dca5e6c36fa47c7d9f598c6d33e2",
+    "explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_CANCELLATION_CHANNELS.md": "579485cec8f0ab873b81d1c1b8ca58dc9b6efc595de53160e6095fca1b404220",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_channels_lock.json": "7523568b58d0a02c368ac210c4cbff75effda10d3b51152ad60e101fa36f5800",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_channels_analysis.json": "805979dbdc2ebea7cbffbd0d9b968b3d9f0db9194f254b19317d4ebed199f7ca",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_channels_audit.json": "38d4d9eac075c9d569e3148e65f1ef827246d7bf6d645fb61b96733743decb28",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_cancellation_channels_additional_audit.json": "8415a4a1b742c0f9e497ba91834eae61a703eae19c0b2c4a4402c14b7b645201",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/audit.py": "98bcad89d16a78a70a16a430a77726a1ffe9f51d0f128099862fff02f5658244",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/audit_additional.py": "6ab8984ea8af6a4766ff5ba938ca9624199d113719c765cd7041d794e117d114",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/final_checks.py": "81a2a73ea5f4428450e96df918ea09914c7a9e56b03b5d315d32ac347469f084",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/finish.py": "4958f9b7ffaa7e617e04413a0bd1f29edfcd49a42b90920590bf55fc5995831e",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/launch.py": "89885016b850cf60469852ba64db8c5a68995e07882a2e4cf209e310331a220b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/plot.py": "c7da586b5ecba0eceb2f27ca6f3c9be63221d434067a966403338001745822d2",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/update_docs.py": "6e32b5ee8d8caac1bfe97030e50b078587b7e0f588dcfa597918bae9fecd7545",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/write_report.py": "2edb9021803341ddd7fc5a4eb63d7080290432affaa78e008e9fdb0d609c89be",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/command.sh": "70e7a2ddb4d335cd4bdc144fbf267d283fecaf5284249248e2fa8c902720df95",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/postprocess.sh": "eb81747a9ef080b1e175369065abf26735815229c631c4860845e2d041142522",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/tests.txt": "e64808aaeddb782d307d3df5a2cade52e64ed81e575c0f91c5303d8fdee9c295",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/job_accounting.txt": "27cec9adef1cf521506fdab19d1d28481c6eb963ec7a9dff56199dd64a3abb53",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_channels/jobs.json": "6e03f34258e912eed883ef445d9d80edf458f279311c0359b04b10e3152e6456",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_cancellation_channels_plans.json.sources.tar.gz": "b9c32a1283bc039646d71f4286c967eb6305ae3984233984c8c3e2314b5bf1bb",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_cancellation_channels_plans.json.sources.tar.gz": "d5d50f74a956a48c23baef94cd76a0d5f2b611510c0e5a7d11aec2994fd9076e"
+  }
+}

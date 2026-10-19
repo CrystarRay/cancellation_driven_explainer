@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "datasets": {
+    "wikipedia": {
+      "source_archive_files": 86,
+      "excluded_contexts": 518,
+      "excluded_targets": 549,
+      "splits": {
+        "development": {
+          "algebra_records_checked": 35952,
+          "outcomes_sha256": "9330e16baff7308db022af646ede57aac923b76c67c57887712489b8ee0419cc",
+          "smoke_exact_repeat": true
+        },
+        "replication": {
+          "algebra_records_checked": 36224,
+          "outcomes_sha256": "42d2a60ae1815f670d7ef8b220a08e1d1a6de94b2c4ba6df89494e359c32ce2c",
+          "smoke_exact_repeat": true
+        }
+      }
+    },
+    "reddit": {
+      "source_archive_files": 83,
+      "excluded_contexts": 400,
+      "excluded_targets": 400,
+      "splits": {
+        "development": {
+          "algebra_records_checked": 35984,
+          "outcomes_sha256": "7087cbcb77b9096bb63dbed3393dfb320baba6e80a092b5aaa02b40b98440431",
+          "smoke_exact_repeat": true
+        },
+        "replication": {
+          "algebra_records_checked": 34592,
+          "outcomes_sha256": "96def10d6d342a7e3d1204d28322aa108fd61b9b35dffddd1ee1b94a25229f27",
+          "smoke_exact_repeat": true
+        }
+      }
+    }
+  },
+  "script_sha256": "98bcad89d16a78a70a16a430a77726a1ffe9f51d0f128099862fff02f5658244",
+  "analysis_sha256": "805979dbdc2ebea7cbffbd0d9b968b3d9f0db9194f254b19317d4ebed199f7ca"
+}

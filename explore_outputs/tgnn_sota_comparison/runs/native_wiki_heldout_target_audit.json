@@ -1,0 +1,87 @@
+{
+  "targets_sha256": "6ca1204859c14a61828932da299c798b833cc1e1eee78a84a0132b6c3645ae75",
+  "actual_training_overlap": 0,
+  "actual_temporal_test_count": 10,
+  "targets": [
+    {
+      "src": 345,
+      "dst": 8461,
+      "timestamp": 2620689.0,
+      "event_id": 154806,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 120,
+      "dst": 8669,
+      "timestamp": 2272267.0,
+      "event_id": 137502,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 1917,
+      "dst": 8976,
+      "timestamp": 2229176.0,
+      "event_id": 134673,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 968,
+      "dst": 8617,
+      "timestamp": 2368061.0,
+      "event_id": 142866,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 560,
+      "dst": 8492,
+      "timestamp": 2343309.0,
+      "event_id": 141878,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 1067,
+      "dst": 8505,
+      "timestamp": 2332782.0,
+      "event_id": 141168,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 1245,
+      "dst": 9042,
+      "timestamp": 2289590.0,
+      "event_id": 138426,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 1102,
+      "dst": 8759,
+      "timestamp": 2266778.0,
+      "event_id": 137212,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 1088,
+      "dst": 9221,
+      "timestamp": 2649251.0,
+      "event_id": 156028,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 311,
+      "dst": 8245,
+      "timestamp": 2552230.0,
+      "event_id": 151724,
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "current_research": "completed balance and balance-intervention run summaries at dirty HEAD54b6353",
+  "task_family": "controlled sampler effect in a prospectively recruited manipulable subset",
+  "datasets": ["wikipedia", "reddit"],
+  "benchmark": "original frozen TGAT; previously unused context nodes and target events",
+  "evaluation_source": "PREREG_TGAT_BALANCE_SUPPORT.md",
+  "sota_reference": "original exact/geometry/balance evidence; no performance or novelty comparison",
+  "candidate": "fixed original sampler intervention; support-selected cohort; actual versus common readout direction secondary",
+  "recruitment": {"target": 60, "minimum_per_dataset": 30, "maximum_screened_contexts_per_dataset": 1500},
+  "compute_budget": {"preparation_jobs": 2, "optional_outcome_jobs": 2, "threads_per_job": 1, "minutes_per_job": 60, "actual_ram_gib_per_job": 6, "gpu": 0},
+  "novelty_status": "unverified candidate; prior failures unchanged"
+}

@@ -1,0 +1,107 @@
+{
+  "targets_sha256": "267227ad2c0f73a21ce2ead5c38368c87185c159e7b0d8c9ba3e66d6c5bc4a32",
+  "targets": [
+    {
+      "src": 3839,
+      "dst": 8501,
+      "timestamp": 892321.0,
+      "event_ids": [
+        49339
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 536,
+      "dst": 8711,
+      "timestamp": 265653.0,
+      "event_ids": [
+        12262
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 616,
+      "dst": 8973,
+      "timestamp": 1951184.0,
+      "event_ids": [
+        116011
+      ],
+      "in_actual_training": false,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 1140,
+      "dst": 8509,
+      "timestamp": 1768551.0,
+      "event_ids": [
+        104881
+      ],
+      "in_actual_training": false,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 610,
+      "dst": 8376,
+      "timestamp": 1638597.0,
+      "event_ids": [
+        97413
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 4476,
+      "dst": 8289,
+      "timestamp": 1096128.0,
+      "event_ids": [
+        62024
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 624,
+      "dst": 8383,
+      "timestamp": 819856.0,
+      "event_ids": [
+        44848
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 616,
+      "dst": 8973,
+      "timestamp": 692018.0,
+      "event_ids": [
+        37389
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    },
+    {
+      "src": 183,
+      "dst": 8367,
+      "timestamp": 2343532.0,
+      "event_ids": [
+        141889
+      ],
+      "in_actual_training": false,
+      "in_actual_temporal_test": true
+    },
+    {
+      "src": 441,
+      "dst": 8506,
+      "timestamp": 322595.0,
+      "event_ids": [
+        14938
+      ],
+      "in_actual_training": true,
+      "in_actual_temporal_test": false
+    }
+  ],
+  "actual_training_overlap": 7,
+  "actual_temporal_test_count": 1
+}

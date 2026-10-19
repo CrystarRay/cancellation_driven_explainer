@@ -1,0 +1,28 @@
+JobId=26002 JobName=tgat-history-predict
+   UserId=chenruizhang(1024) GroupId=chenruizhang(1024) MCS_label=N/A
+   Priority=4294879497 Nice=0 Account=prof_ambuj QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:02:03 TimeLimit=01:00:00 TimeMin=N/A
+   SubmitTime=2026-10-14T13:47:21 EligibleTime=2026-10-14T13:47:21
+   AccrueTime=2026-10-14T13:47:21
+   StartTime=2026-10-14T13:47:22 EndTime=2026-10-14T14:47:22 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-14T13:47:22 Scheduler=Main
+   Partition=styx AllocNode:Sid=styx:2597519
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=styx
+   BatchHost=styx
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   TRES=cpu=2,node=1,billing=2
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=1 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=YES Contiguous=0 Licenses=(null) Network=(null)
+   Command=/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_history_prediction/command.sh
+   WorkDir=/home/chenruizhang/projects/new_direction_for_tgnn
+   StdErr=/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_history_prediction/slurm-26002.err
+   StdIn=/dev/null
+   StdOut=/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_history_prediction/slurm-26002.out
+   Power=
+   
+

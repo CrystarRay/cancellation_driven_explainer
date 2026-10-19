@@ -1,0 +1,27 @@
+{
+  "datasets": {
+    "reddit": {
+      "development_contexts": 20,
+      "intervention_gate": false,
+      "natural_gate": true,
+      "new_contexts": 100,
+      "no_prior_context_or_target_overlap": true,
+      "prediction_lock_before_labels": true,
+      "smoke_exact_repeat": true,
+      "source_archive_files": 65
+    },
+    "wikipedia": {
+      "development_contexts": 20,
+      "intervention_gate": false,
+      "natural_gate": true,
+      "new_contexts": 100,
+      "no_prior_context_or_target_overlap": true,
+      "prediction_lock_before_labels": true,
+      "smoke_exact_repeat": true,
+      "source_archive_files": 65
+    }
+  },
+  "lock_sha256": "9f08a716962adb20676bebec342d6e5417e4ad2476cb2655fa519c95ff4e550f",
+  "script_sha256": "184ab639448939b5fcd78c1c13893e9ee30eb02e6c75e2f5001b0989e1f6969c",
+  "status": "PASS"
+}

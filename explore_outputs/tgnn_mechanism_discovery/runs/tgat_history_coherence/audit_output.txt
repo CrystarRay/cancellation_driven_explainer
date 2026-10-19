@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_history_coherence/audit.py", line 189, in <module>
+    if __name__=='__main__':main()
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_history_coherence/audit.py", line 162, in main
+    replay_rotation(frozen,case,actual['rotation'],prepared)
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_history_coherence/audit.py", line 67, in replay_rotation
+    close(moved.sum(0),errors['rotated_endpoint_sum'],atol=1e-10)
+  File "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_mechanism_discovery/runs/tgat_cancellation_balance/audit.py", line 30, in close
+    np.testing.assert_allclose(a, b, atol=atol, rtol=0)
+  File "/home/chenruizhang/.conda/envs/TemGX/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 1715, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/home/chenruizhang/.conda/envs/TemGX/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=1e-10
+
+Mismatched elements: 170 / 172 (98.8%)
+Max absolute difference among violations: 4.43785357e-07
+Max relative difference among violations: 4.39509938e-07
+ ACTUAL: array([-1.179699e-01, -1.435196e-01,  7.602321e-01, -2.517893e-01,
+        6.378114e-02,  2.643510e-01,  3.865303e-01, -7.857522e-02,
+       -1.954567e-01, -5.293276e-01, -5.134917e-02, -5.061339e-01,...
+ DESIRED: array([-1.179698e-01, -1.435195e-01,  7.602318e-01, -2.517892e-01,
+        6.378112e-02,  2.643509e-01,  3.865301e-01, -7.857518e-02,
+       -1.954566e-01, -5.293274e-01, -5.134915e-02, -5.061336e-01,...

@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "targets": 10,
+  "native_budget_evaluations": 520,
+  "max_replay_error": 3.634033198807174e-07,
+  "checkpoint_sha256": "dac0a954a4bc617f2c3eb3034c63918498106476726f1ab95f116d08160f62ba",
+  "checks": [
+    {
+      "target": {
+        "src": 345,
+        "dst": 8461,
+        "timestamp": 2620689.0
+      },
+      "candidate_count": 66,
+      "replay_max_error": 2.27539062258586e-07,
+      "selected_count_primary": 11,
+      "singleton_identity_max_error": 0.0
+    },
+    {
+      "target": {
+        "src": 120,
+        "dst": 8669,
+        "timestamp": 2272267.0
+      },
+      "candidate_count": 122,
+      "replay_max_error": 2.106018062164594e-07,
+      "selected_count_primary": 20,
+      "singleton_identity_max_error": 9.5367431640625e-07
+    },
+    {
+      "target": {
+        "src": 1917,
+        "dst": 8976,
+        "timestamp": 2229176.0
+      },
+      "candidate_count": 69,
+      "replay_max_error": 8.755493174916751e-08,
+      "selected_count_primary": 11,
+      "singleton_identity_max_error": 2.384185791015625e-07
+    },
+    {
+      "target": {
+        "src": 968,
+        "dst": 8617,
+        "timestamp": 2368061.0
+      },
+      "candidate_count": 256,
+      "replay_max_error": 1.0920715309836737e-07,
+      "selected_count_primary": 44,
+      "singleton_identity_max_error": 3.427267074584961e-07
+    },
+    {
+      "target": {
+        "src": 560,
+        "dst": 8492,
+        "timestamp": 2343309.0
+      },
+      "candidate_count": 69,
+      "replay_max_error": 2.3217773481576387e-07,
+      "selected_count_primary": 11,
+      "singleton_identity_max_error": 0.0
+    },
+    {
+      "target": {
+        "src": 1067,
+        "dst": 8505,
+        "timestamp": 2332782.0
+      },
+      "candidate_count": 268,
+      "replay_max_error": 2.2729492155093567e-07,
+      "selected_count_primary": 46,
+      "singleton_identity_max_error": 4.76837158203125e-07
+    },
+    {
+      "target": {
+        "src": 1245,
+        "dst": 9042,
+        "timestamp": 2289590.0
+      },
+      "candidate_count": 60,
+      "replay_max_error": 2.3464965792641124e-07,
+      "selected_count_primary": 10,
+      "singleton_identity_max_error": 4.76837158203125e-07
+    },
+    {
+      "target": {
+        "src": 1102,
+        "dst": 8759,
+        "timestamp": 2266778.0
+      },
+      "candidate_count": 68,
+      "replay_max_error": 2.323303220919115e-07,
+      "selected_count_primary": 11,
+      "singleton_identity_max_error": 4.76837158203125e-07
+    },
+    {
+      "target": {
+        "src": 1088,
+        "dst": 9221,
+        "timestamp": 2649251.0
+      },
+      "candidate_count": 81,
+      "replay_max_error": 3.634033198807174e-07,
+      "selected_count_primary": 13,
+      "singleton_identity_max_error": 1.7881393432617188e-07
+    },
+    {
+      "target": {
+        "src": 311,
+        "dst": 8245,
+        "timestamp": 2552230.0
+      },
+      "candidate_count": 324,
+      "replay_max_error": 2.3291015605053644e-07,
+      "selected_count_primary": 55,
+      "singleton_identity_max_error": 4.76837158203125e-07
+    }
+  ]
+}

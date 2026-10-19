@@ -1,0 +1,1 @@
+Initial preparation failed before target selection: legacy tgnnexplainer.xgraph import, then missing tgn.modules. Retained as failed setup; resolved by local namespace mapping and separately hashed copied dependencies. Successful preparation is in sibling qiea_native_deletion_pilot10_v2.

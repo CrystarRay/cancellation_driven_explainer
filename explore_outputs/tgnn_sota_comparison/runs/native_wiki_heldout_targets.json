@@ -1,0 +1,61 @@
+{
+  "dataset_config": "Wikipedia",
+  "data_sha256": [
+    "8618ca5ba54723ff35bdd957f7d83f4dbc20f47d73292ac86e160bafc60918fd",
+    "f601ac36dfaafdd78759d174611204a0660be70c93aa16f30edb56a7bc642b53",
+    "85f2054b5fe9d76188a5bf014232c81a64b3ffedb5a146ff30e1daa71215278b"
+  ],
+  "selection": "native select_test_edges restricted to actual trainer temporal test; random.seed(42)",
+  "targets": [
+    {
+      "src": 345,
+      "dst": 8461,
+      "timestamp": 2620689.0
+    },
+    {
+      "src": 120,
+      "dst": 8669,
+      "timestamp": 2272267.0
+    },
+    {
+      "src": 1917,
+      "dst": 8976,
+      "timestamp": 2229176.0
+    },
+    {
+      "src": 968,
+      "dst": 8617,
+      "timestamp": 2368061.0
+    },
+    {
+      "src": 560,
+      "dst": 8492,
+      "timestamp": 2343309.0
+    },
+    {
+      "src": 1067,
+      "dst": 8505,
+      "timestamp": 2332782.0
+    },
+    {
+      "src": 1245,
+      "dst": 9042,
+      "timestamp": 2289590.0
+    },
+    {
+      "src": 1102,
+      "dst": 8759,
+      "timestamp": 2266778.0
+    },
+    {
+      "src": 1088,
+      "dst": 9221,
+      "timestamp": 2649251.0
+    },
+    {
+      "src": 311,
+      "dst": 8245,
+      "timestamp": 2552230.0
+    }
+  ]
+}

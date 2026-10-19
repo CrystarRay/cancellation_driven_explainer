@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "host": {
+    "repository": "https://github.com/ds-jrg/TGNNSHAP",
+    "commit": "0d9bbb0236ac19cb3ba2541f6745f074d45ddf1d",
+    "evaluator_sha256": "9cc4b9dfa9c1f7d17088275b2b9f3bab2d324a906defa664440dfdf7ed28b302"
+  },
+  "dataset_config": "Wikipedia",
+  "dataset": "wikipedia",
+  "model": "TGAT",
+  "model_config": {
+    "model_name": "TGAT",
+    "device": "cpu",
+    "num_neighbors": 20,
+    "sample_neighbor_strategy": "recent",
+    "time_scaling_factor": "1e-6",
+    "num_walk_heads": 8,
+    "num_heads": 2,
+    "num_layers": 2,
+    "num_reg_layers": 2,
+    "hidden_reg_layers_dim": 172,
+    "node_dim": 172,
+    "walk_length": 2,
+    "time_gap": 100,
+    "time_feat_dim": 100,
+    "position_feat_dim": 16,
+    "patch_size": 1,
+    "channel_embedding_dim": 64,
+    "max_input_sequence_length": 32,
+    "dropout": 0.1,
+    "task": "classification",
+    "trained_model_path": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/runs/native_wiki_train/Saved_models/wikipedia/TGAT/TGAT_seed0.pkl",
+    "omit_normalization": false
+  },
+  "method": "qiea",
+  "seed": 0,
+  "checkpoint_sha256": "751e8f762d400273ee6a2bf129e39dbf9a372cbace7b7846654bf41efbd64776",
+  "checkpoint_stage": "complete",
+  "data_sha256": [
+    "8618ca5ba54723ff35bdd957f7d83f4dbc20f47d73292ac86e160bafc60918fd",
+    "f601ac36dfaafdd78759d174611204a0660be70c93aa16f30edb56a7bc642b53",
+    "85f2054b5fe9d76188a5bf014232c81a64b3ffedb5a146ff30e1daa71215278b"
+  ],
+  "metric": "fidelity_plus_logit",
+  "threshold_index": 20,
+  "threshold": 0.1720128329357613,
+  "default_event_evaluation": false,
+  "status": "complete",
+  "shap_api_bridge_sha256": "d65bd431f4c214f0e0356c627c74cbd5d7f53b64f89c3c9e6dc81d622157c6b1",
+  "plugin_sha256": null,
+  "targets_sha256": "6ca1204859c14a61828932da299c798b833cc1e1eee78a84a0132b6c3645ae75",
+  "target_count": 10,
+  "explainer_config": {
+    "tempme": {
+      "bs": 200,
+      "n_epoch": 100,
+      "out_dim": 40,
+      "hid_dim": 64,
+      "temp": 0.07,
+      "prior_p": 0.3,
+      "lr": 0.001,
+      "drop_out": 0.1,
+      "if_bern": true,
+      "weight_decay": 0,
+      "beta": 0.5,
+      "device": "cpu"
+    },
+    "tgnn": {
+      "num_rollouts": 500,
+      "min_atoms": 100
+    },
+    "shapley": {
+      "batch_size": 500,
+      "max_num_samples": 550
+    },
+    "qiea": {
+      "func": "ob_half",
+      "n_trials": 500,
+      "pop_size": 20,
+      "QIEA_agents": 1
+    }
+  },
+  "explainer_assets": {},
+  "succeeded": 10,
+  "failed": 0,
+  "ledger_sha256": "74370c774912b3b9ecf2b9a5b5218fa5c46867fe4f6047aa6bd85c7c81785f89"
+}

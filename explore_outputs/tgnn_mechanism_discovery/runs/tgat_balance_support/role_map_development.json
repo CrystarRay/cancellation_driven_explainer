@@ -1,0 +1,55 @@
+{
+  "interpretation": "Descriptive readout-only map on already examined development queries, fixed-attention+LMD and B-dependent anchors; not a predictor or new validation.",
+  "datasets": {
+    "wikipedia": {
+      "same_endpoint_same_role": {
+        "queries": 98,
+        "query_mean_negative_cosine_rate": 0.0,
+        "query_mean_cosine": 0.9246975719693323
+      },
+      "different_endpoint_same_role": {
+        "queries": 71,
+        "query_mean_negative_cosine_rate": 0.9871832529736436,
+        "query_mean_cosine": -0.5245119913837157
+      },
+      "same_endpoint_different_role": {
+        "queries": 99,
+        "query_mean_negative_cosine_rate": 0.07210378871841744,
+        "query_mean_cosine": 0.2042819108597761
+      },
+      "different_endpoint_different_role": {
+        "queries": 70,
+        "query_mean_negative_cosine_rate": 0.9817739550559842,
+        "query_mean_cosine": -0.2208713032995408
+      }
+    },
+    "reddit": {
+      "same_endpoint_same_role": {
+        "queries": 71,
+        "query_mean_negative_cosine_rate": 0.0,
+        "query_mean_cosine": 0.9778627597304073
+      },
+      "different_endpoint_same_role": {
+        "queries": 46,
+        "query_mean_negative_cosine_rate": 0.967940989104672,
+        "query_mean_cosine": -0.4372956463168206
+      },
+      "same_endpoint_different_role": {
+        "queries": 95,
+        "query_mean_negative_cosine_rate": 0.007017543859649122,
+        "query_mean_cosine": 0.3246032061483378
+      },
+      "different_endpoint_different_role": {
+        "queries": 37,
+        "query_mean_negative_cosine_rate": 0.9904610492845787,
+        "query_mean_cosine": -0.25386351519263056
+      }
+    }
+  },
+  "inputs_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_cancellation_geometry_development_outcomes.json": "5548e4d73f4408448d950c14e06dd5995bfc2dd1e51b75a635b05f3fa88120b4",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_cancellation_geometry_development_outcomes.vectors.npz": "6accdf2535e7fb3459e768f4e184ffaff4aa5eb960ef8a2a5fc8f2a9d173d525",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_cancellation_geometry_development_outcomes.json": "97eaab9d7b5b668d8a718e8e8d80e1d0f8563e0b6101d406d096db7459b3b9f2",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_cancellation_geometry_development_outcomes.vectors.npz": "75f01b4ccd2c5efc88e711a91f64969916a90cdff1d52fc31b9f33bb83cad792"
+  }
+}

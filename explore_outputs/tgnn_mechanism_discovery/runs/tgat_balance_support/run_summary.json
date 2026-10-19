@@ -1,0 +1,221 @@
+{
+  "status": "complete",
+  "audit": "PASS",
+  "jobs": {
+    "wikipedia_prepare": 26379,
+    "reddit_prepare": 26380,
+    "wikipedia_evaluate": 26383,
+    "reddit_evaluate": 26384
+  },
+  "tests": 92,
+  "analysis": {
+    "proceed_to_outcomes": true,
+    "datasets": {
+      "wikipedia": {
+        "screened_queries": 390,
+        "available_unused_contexts": 390,
+        "structurally_eligible_queries": 139,
+        "enrolled_queries": 31,
+        "empty_panels": 0,
+        "minimum_gate": true,
+        "native_joint_descriptor_checks": 76,
+        "profiled_events": 364,
+        "primary": {
+          "mean": 0.12903225806451613,
+          "bootstrap_95_interval": [
+            0.0,
+            0.2903225806451613
+          ],
+          "query_count": 31
+        },
+        "primary_counts": {
+          "-1": 1,
+          "0": 25,
+          "1": 5
+        },
+        "increase": {
+          "mean": 0.0625,
+          "bootstrap_95_interval": [
+            -0.125,
+            0.25
+          ],
+          "query_count": 16
+        },
+        "decrease": {
+          "mean": 0.2,
+          "bootstrap_95_interval": [
+            0.0,
+            0.4
+          ],
+          "query_count": 15
+        },
+        "qualification_rates": {
+          "old": 0.16129032258064516,
+          "treatment": 0.12903225806451613,
+          "control": 0.1935483870967742
+        },
+        "actual_affine_C_contrast": {
+          "mean": 0.22181007262451863,
+          "bootstrap_95_interval": [
+            0.11053954078668711,
+            0.3379989503865842
+          ],
+          "query_count": 31
+        },
+        "unified_affine_C_contrast": {
+          "mean": 0.0790519865162892,
+          "bootstrap_95_interval": [
+            0.005460227967311163,
+            0.16977141068036597
+          ],
+          "query_count": 31
+        },
+        "readout_dependence": {
+          "mean": 0.14275808610822946,
+          "bootstrap_95_interval": [
+            0.022105469396818834,
+            0.2596077631855481
+          ],
+          "query_count": 31
+        },
+        "outcomes_sha256": "2e3ebcd0d3e1f186db74e10e5639ffd1d7c32956d7f5ba23c685a9cec4578253",
+        "smoke_exact_repeat": true,
+        "primary_gate": false,
+        "secondary_gate": true
+      },
+      "reddit": {
+        "screened_queries": 1500,
+        "available_unused_contexts": 4753,
+        "structurally_eligible_queries": 168,
+        "enrolled_queries": 46,
+        "empty_panels": 0,
+        "minimum_gate": true,
+        "native_joint_descriptor_checks": 102,
+        "profiled_events": 333,
+        "primary": {
+          "mean": -0.06521739130434782,
+          "bootstrap_95_interval": [
+            -0.21739130434782608,
+            0.08695652173913043
+          ],
+          "query_count": 46
+        },
+        "primary_counts": {
+          "-1": 8,
+          "0": 33,
+          "1": 5
+        },
+        "increase": {
+          "mean": -0.07142857142857142,
+          "bootstrap_95_interval": [
+            -0.25,
+            0.14285714285714285
+          ],
+          "query_count": 28
+        },
+        "decrease": {
+          "mean": -0.05555555555555555,
+          "bootstrap_95_interval": [
+            -0.2777777777777778,
+            0.16666666666666666
+          ],
+          "query_count": 18
+        },
+        "qualification_rates": {
+          "old": 0.1956521739130435,
+          "treatment": 0.21739130434782608,
+          "control": 0.2391304347826087
+        },
+        "actual_affine_C_contrast": {
+          "mean": 0.2874086039697518,
+          "bootstrap_95_interval": [
+            0.18490348549629074,
+            0.39085107832604776
+          ],
+          "query_count": 46
+        },
+        "unified_affine_C_contrast": {
+          "mean": 0.05181597844941106,
+          "bootstrap_95_interval": [
+            0.006061998068832171,
+            0.104250249413924
+          ],
+          "query_count": 46
+        },
+        "readout_dependence": {
+          "mean": 0.23559262552034077,
+          "bootstrap_95_interval": [
+            0.1297321410529912,
+            0.3396778285341719
+          ],
+          "query_count": 46
+        },
+        "outcomes_sha256": "c6a58f13e9e0adb15f2326e1f5913669b29063c08064a1bc5164388d6298bb6a",
+        "smoke_exact_repeat": true,
+        "primary_gate": false,
+        "secondary_gate": true
+      }
+    },
+    "primary_result": "FAIL",
+    "secondary_result": "PASS"
+  },
+  "prior_completed_artifacts_preserved": true,
+  "artifacts_sha256": {
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/audit.py": "35826d4aba96f6064de1f291bf300bea99d3db62fae1914e3747b38a4418bcf7",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/audit_output.txt": "634706d1b9741ac9309f12196115868f6396a1dbc09c7b6307547c99704ba471",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/command.sh": "d84fb3484857905d6af0fe3dd5dd8b6699f5a1a24809d58091fa6bd6867ebe19",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/idea_card.md": "f163e1033516ed2f2d3463bb47d82db709d2a6a5d1ae0e591de444c1d560f2a6",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/job_accounting.txt": "2e5c26ad6701ad1a96ae2a5c45a3f245e0504f7c738405713b100e72e0408382",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/jobs.json": "4a626ac287347ed6fa23d289d339795108e73ea35499b64767970c2050fe8d21",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/lock_output.json": "b8f5ac870729a59b2204ca98ee4b887a93ffb970792da7c4ca3c1f292cc71e33",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_evaluate/environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_evaluate/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_evaluate/status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_evaluate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_evaluate.stdout": "6e3c2ff33bf80dcad7280b2736c049288a06108a5027115d3e4740bb3dcc7ae8",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_prepare/environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_prepare/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_prepare/status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_prepare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reddit_prepare.stdout": "9a55790a8de8012c44ed20a0bf1a61be87f73b9efde0d555f49ffe8335079f5f",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/reproduce_role_map.py": "a810dac566233023afb40e318f75b07eeaeba371eb1213837a5d824ab79d999b",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/role_map_development.json": "899a57c76b3387f267cebc4af06b41507300e3b29d64151a142176640402dfc8",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/role_map_reproduction.txt": "2c297d28f54324155902f4a2480b73bd3a0d4894ad525a668ba59778d9e99629",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/tests.txt": "a42831f07696a25133213607ef3a4422326fd2410fdd1601408e2d5088cf612e",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/tracked_changes_at_start.patch": "9a400d06400d2df4e26facae0a79668ceb862f5cbd25aebfad855b18d01cba85",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/variant_spec.json": "c56ddadd89eb5f0becd3b2eaf3c04109c30ab261d7b2e55fcff4870f2bf8904e",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_evaluate/environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_evaluate/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_evaluate/status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_evaluate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_evaluate.stdout": "39de50a1a429cc4230055c9f92966bd841cd6cf0b8f663d0fedccc6e9b04641a",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_prepare/environment.txt": "fda3fd3876a5a0f91ece2efed58d6623702893086ce4b4ab80cf2b5176af16de",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_prepare/exit_code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_prepare/status": "09bb817083aa09e05e0c37290f4a10ef77935773966b716d076bd47e1cfb6636",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_prepare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/wikipedia_prepare.stdout": "e8af4daa6178cc5a62b7bd33dd5e3bd3cb593eb9b95a0c29210ed288efdeae96",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/working_tree_at_start.txt": "fc8934d0bd2a8cdbff7d53da82129e96e907057919e54855e87a34652221aadd",
+    "explore_outputs/tgnn_mechanism_discovery/runs/tgat_balance_support/write_report.py": "6e926afb6368345e7e10db292cd4bfd0ace985e3c16dd249d70fa51c8b0385f5",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_outcomes.json": "c6a58f13e9e0adb15f2326e1f5913669b29063c08064a1bc5164388d6298bb6a",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_plans.json": "08d2b8bd20bebaff57a63171705da20236a2aa7a065f72d48bee2aeea25e05f1",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_plans.json.progress.json": "ce3f866d89ef3c41d267c0bdb01e0f0d514b47920b129d682fa4b5133d3be430",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_queue.json": "3157fefee89a67f81e8db2d8a16c3f67aa09e3624bc5242611658f724dc9bcab",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_selection.json": "86521935856e6812d61efa82f936ec8fd11c03e88a88cd7fef3d9ce5c6ddfbc3",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_smoke2.json": "c2cd6715128f5096cc81bf93aadccf217ac4a12919875200ad0904b07bac8613",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_balance_support_analysis.json": "66d00b5ac581df8037a76fd068efa127c5134b05a0f2d27f53103ade15da9198",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_balance_support_audit.json": "11ab891aed7b22df5cbb7bee0b4e937fa4598da2579bc8b02de3ed6bd0826b4b",
+    "explore_outputs/tgnn_mechanism_discovery/results/tgat_balance_support_lock.json": "e1bc7377041af23dfb2a3245e6d212589ea52c8e128b254291ba3ca19a6a505f",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_outcomes.json": "2e3ebcd0d3e1f186db74e10e5639ffd1d7c32956d7f5ba23c685a9cec4578253",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_plans.json": "e09ce941f1037fcc4561389477cbfcbfc108fa11bf19cd0bbfd0083dfb1c6a4d",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_plans.json.progress.json": "ba7c22f00e8e4c749d7aa574c949c3c7620bc5842dc5e3fbe4941d705525860e",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_queue.json": "1e6c0b71c3f10bf657e1ad1952f82488c95b0a71757fde731d46cb785683a209",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_selection.json": "2644e3cb03ea43831bd79582512e26ddc90e055aaec6ed4692cc36486037abf4",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_smoke2.json": "a99740f9d4942a6b3a2154dfb7b4693e8376c3c071accc5ddc6cd6a0837a6335",
+    "explore_outputs/tgnn_mechanism_discovery/results/reddit_balance_support_plans.json.sources.tar.gz": "ade9830a000cde4cb850b29723ebfbfd091fa32e208ea3ce15a50636b6ca3966",
+    "explore_outputs/tgnn_mechanism_discovery/results/wikipedia_balance_support_plans.json.sources.tar.gz": "fe9ad51adeeb62d1653dc4fc1ecea31afd7b6ceaa17dedd152b6d0799623b255",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_BALANCE_SUPPORT_REPORT.md": "ba89eabc95095277941a995884b774ffd6ccd071a6fafd7a729c0b31bb82a80e",
+    "explore_outputs/tgnn_mechanism_discovery/PREREG_TGAT_BALANCE_SUPPORT.md": "570ff9f21a186cbecaaa7d4b6073817369ac52a6105d756cf03551671c55d105",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_BALANCE_SUPPORT.png": "ed93f408e110220315e08a31b586dda12091633949f33613cb9f85194e3f2c1c",
+    "explore_outputs/tgnn_mechanism_discovery/TGAT_BALANCE_SUPPORT.pdf": "10ceb822431e673d5dc40b34e096e32d7de50d993e958bb0b70d58a2ea864acc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "script_sha256": "35826d4aba96f6064de1f291bf300bea99d3db62fae1914e3747b38a4418bcf7",
+  "lock_sha256": "e1bc7377041af23dfb2a3245e6d212589ea52c8e128b254291ba3ca19a6a505f",
+  "datasets": {
+    "wikipedia": {
+      "screened_ledger_records": 390,
+      "enrolled_queries": 31,
+      "native_joint_descriptor_checks": 76
+    },
+    "reddit": {
+      "screened_ledger_records": 1500,
+      "enrolled_queries": 46,
+      "native_joint_descriptor_checks": 102
+    }
+  }
+}

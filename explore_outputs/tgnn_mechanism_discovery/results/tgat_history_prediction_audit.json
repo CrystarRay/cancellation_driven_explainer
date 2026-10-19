@@ -1,0 +1,55 @@
+{
+  "audit_script_sha256": "e57e3aebcb38061025695b8034747f553871af30df2f70481c2b7e5095465889",
+  "datasets": {
+    "reddit": {
+      "archived_sources_checked": 56,
+      "context_and_target_overlap": 0,
+      "feature_rows_checked": 200,
+      "gate_passed": true,
+      "lock_before_smoke_before_full": true,
+      "maximum_native_identity_error": 0,
+      "new_context_count": 100,
+      "outcomes_checked": 100,
+      "panel_size_range": [
+        53,
+        213
+      ],
+      "primary_rho": {
+        "bootstrap_95_interval": [
+          0.22450764522618705,
+          0.5861715941795136
+        ],
+        "rho": 0.41604560456045614,
+        "valid_bootstrap_count": 10000
+      },
+      "prior_case_artifacts_checked_for_overlap": 15,
+      "smoke_exact_repeat": true
+    },
+    "wikipedia": {
+      "archived_sources_checked": 56,
+      "context_and_target_overlap": 0,
+      "feature_rows_checked": 200,
+      "gate_passed": true,
+      "lock_before_smoke_before_full": true,
+      "maximum_native_identity_error": 0,
+      "new_context_count": 100,
+      "outcomes_checked": 100,
+      "panel_size_range": [
+        22,
+        161
+      ],
+      "primary_rho": {
+        "bootstrap_95_interval": [
+          0.34967535927532933,
+          0.6654864070236172
+        ],
+        "rho": 0.5205520552055206,
+        "valid_bootstrap_count": 10000
+      },
+      "prior_case_artifacts_checked_for_overlap": 36,
+      "smoke_exact_repeat": true
+    }
+  },
+  "prediction_lock_sha256": "28b9bf0ba821596eab0206b3421b769d64e958d7fd44441f0a6d07f3c773458b",
+  "status": "PASS"
+}

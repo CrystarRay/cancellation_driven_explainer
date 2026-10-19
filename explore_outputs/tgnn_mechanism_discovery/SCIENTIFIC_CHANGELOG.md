@@ -515,3 +515,32 @@ predeclared replicated gate NOT MET. No tuning or new candidates followed.
 All global prediction locks, native identities, independent replay and arithmetic
 checks PASS. Scientific negative evidence is retained separately from engineering
 success. [Report](context_diagnostic_v1/REPORT.md). No new model training.
+
+## 2026-10-16: why query-path / decoder diagnostic
+
+- 用户明确选择补 why；新输出前冻结 `PREREG_WHY_QUERY_PATHS.md`，限定各数据集前
+  20 个既有 full-panel 案例，不训练、不扩展 TGN。
+- 新增离线顶层 replay，拆开 projected query routing、pre-LayerNorm query residual、
+  merger root-state skip，并核对既有完整 query patch。模型/vendor 未修改。
+- Merger skip 的 raw L1 restoration 两组区间均为正；routing-only 两组区间均跨零。
+  Residual/skip 相对 routing 的 paired advantage 未在 Reddit 达到冻结标准，故单一路径
+  跨 setting 优胜为 inconclusive。保留所有负向恢复。
+- Packet+query 在两组均 20/20 恢复；signed effect factorial 非加性。固定共同 affine
+  decoder 后仍有重组，逐例 L1 ratio 中位数 0.60091/0.52647；residual ratio 约 0.683，
+  不解释为可加百分比，也不忽略 decoder。
+- 5,075 event masks；最大数值 identity error 9.54e-7，预定容差 1e-5；39/39 回归检查、
+  算术复核和 smoke payload 精确重复通过。保留完整结果、源文件快照和 hashes。
+- 这是计算路径机制约束；没有声称自然必要性、唯一机制、发生条件已解决或 explainer
+  创新已建立。下一项为 affine packet×query factorial 与层级通路定位。
+
+### Same-day explicit follow-up: affine packet × query factorial
+
+- 第一轮输出后，另行冻结 `PREREG_WHY_AFFINE_FACTORIAL.md`；在相同 40 例执行一次
+  后续 pass，没有增加独立样本或改写第一轮 endpoints。
+- 固定 affine final decoder 下，interaction L1 中位数 Wikipedia 0.12038、Reddit
+  0.52648；两组均 20/20 超过预定 1e-4 floor。支持至少部分 packet/query 非加性
+  在顶层 root module 内形成，最终 decoder 不是全部来源。
+- 自然 replay/self-null 及第一轮对应 effects/factorial 复核最大误差均为零；独立
+  算术、bootstrap 与 gate 重算通过。保留独立结果、源码/protocol 快照和测试日志。
+- Decoder 对交互的调制仍明显；没有宣称 softmax/LayerNorm/merger 中某项主导，
+  没有用范数比例作贡献百分比。下一项为顶层内部定位与自然可达发生条件。

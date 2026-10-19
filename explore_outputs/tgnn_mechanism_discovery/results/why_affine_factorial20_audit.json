@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "datasets": {
+    "wikipedia": {
+      "case_count": 20,
+      "affine_above_floor_count": 20,
+      "upstream_nonadditivity_gate": true,
+      "maximum_identity_error": 0.0,
+      "maximum_frozen_reference_error": 0.0,
+      "result_sha256": "2e0252387804617243145dbe86bab678574a4fbbb84574f07952b5e777bec894"
+    },
+    "reddit": {
+      "case_count": 20,
+      "affine_above_floor_count": 20,
+      "upstream_nonadditivity_gate": true,
+      "maximum_identity_error": 0.0,
+      "maximum_frozen_reference_error": 0.0,
+      "result_sha256": "9fcb71dc457658781370f277eb08c61466fc1e03411b064c27de38f920c967bc"
+    }
+  }
+}

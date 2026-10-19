@@ -459,3 +459,32 @@ All four paired MSE improvement intervals include zero, so incremental diagnosti
 value over strength controls is not established. The slight positive Reddit ridge
 mean and residual-direction statistic cannot substitute for the failed gate.
 See [full evidence and limitations](context_diagnostic_v1/REPORT.md).
+
+## 2026-10-16: why diagnostic comparability
+
+复用 TGAT Wikipedia/Reddit 原 full-panel100 中前 20 例与相同 checkpoints。所有新路径
+比较在相同完整 non-boundary event panel 和 mask-after-K/no-backfill 条件下进行。
+不把较早 Top-20-panel 恢复数值与本轮完整 panel 当成同一口径。
+
+主读数为 raw logit-effect profile L1 distance reduction，次读数为 NL1 reduction；
+均是 crossing 的恢复量，不是含等幅 control 的 dependency excess。数据集之间 raw
+logit 尺度不同，不合并两组恢复数值或据其中位数比值作机制贡献百分比。
+
+离线 replay 逐 baseline/deletion 与完整模型保持自然 logit/local identity，query 与
+packet+query 对照既有 full-forward patch；各路径包含 self-transplant null。完整 query
+拆为 score routing、pre-LayerNorm residual、merger skip，改变测量精度，不改原模型。
+
+Affine decoder 是以 outside unmasked embedding 为唯一 anchor 的替代读取函数；全部
+history/deletion 共用该函数。它不是重新训练的模型、不是预测性能提升，也不是无参考
+依赖的因果贡献分解。Hybrid patch 不保证自然可达；匹配 deletion donor 不等于全局
+固定 mediator。既有案例上的新路径测试属于探索性定位，不是未见 target 的确认性验证。
+
+`WHY_QUERY_PATHS_REPORT.md` 为本轮结论依据。尤其保留 Reddit paired route comparison
+未过标准，不能根据 Wikipedia 单组结果宣布某一路径普遍主导。
+
+后续 affine packet×query factorial 在第一轮结果后单独冻结；完全复用这 40 例与
+5,075 masks。它是针对第一轮歧义的探索性 follow-up，不是 40 个新增确认样本。
+自然/实际 hybrid effects 与第一轮逐项精确一致；统一 affine map 应用于全部 factorial
+组合。新交互定位到被重算的顶层 root module，但不识别其中唯一非线性，也不证明
+这种交互具有 temporal specificity 或影响真实预测质量。两个 setting 的 raw logit
+尺度不同，不合并范数或据其比值作跨数据集因果比较。

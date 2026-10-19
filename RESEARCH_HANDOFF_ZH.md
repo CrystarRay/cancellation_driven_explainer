@@ -1810,3 +1810,53 @@ When完全无信号。训练方向稳定增强未成立；最新诊断对照已�
 没有推荐新的决定性实验；现有证据不足以为换终点、正则训练或更多榜单调参提供优先依据。
 建议先选独立重要问题，后决定是否复用工具。报告列出明确重启条件，不等于授权持续试验。
 这是研究优先级建议，不是投稿结果预测。旧协议/结果/失败记录全部保留，不重写历史结论。
+
+## 附录：独立工作树的 query 路径与 affine factorial 诊断（实验日期 2026-10-16）
+
+本节于 2026-10-19 合入归档，保留这批既有样本上的探索性诊断；不替代第49节的最新研究去留评估。
+在原 Wikipedia/Reddit full-panel100 的前 20 例中，各自测完整 non-boundary panel，
+no-backfill。既有 root-query patch 同时修改 attention-score query、pre-LayerNorm
+query residual、最终 merger 的 root-state skip；本轮拆分这三条路径并运行其所有组合。
+
+- Routing-only raw L1 restoration 中位数：Wikipedia −0.01505、Reddit 0.01363，两者
+  bootstrap 区间均跨零。
+- Merger skip：0.04654、0.17228，两者区间均为正；说明 query 恢复不只涉及打分。
+- Residual/skip 相对 routing 的 paired advantage 在 Wikipedia 更清晰，Reddit 区间
+  跨零；预定跨 setting 单一路径优胜标准未满足，不能声称 residual/skip 普遍主导。
+- Packet+完整 query raw restoration：1.42649、3.55931，均 20/20 为正。
+  Packet×query signed effect factorial 的 L1 非零，但不能据非负范数声称正 synergy。
+- 用自然 outside baseline 的同一个 affine decoder 读取全部历史/删除状态后，重组
+  L1 相对自然值的逐例比值中位数为 0.60091、0.52647；这不是因果解释百分比。
+  非线性 residual 比值约 0.683，不能忽略 decoder。
+
+两组共 5,075 个 event masks；最大 identity error 9.54e-7（预定容差 1e-5）。
+39/39 回归测试、独立算术复核、smoke 精确重复均通过。保存了代码/config/protocol
+快照及运行、数据和 checkpoint hashes；原基线 commit 为 `54b6353`。
+
+本轮将 why 收紧为：历史 packet 与 root 历史状态经多条通路共同改变 event response，
+最终 decoder 进一步调制。仍缺交互发生层、自然必要性和可预测发生条件。下一项判别为
+固定 affine decoder 下的 packet×query factorial，然后分离 packet key/value 与
+LayerNorm/merger，并在新 case 上预测强、弱、消失条件。本轮不建立 explainer 失败或
+预测伤害，也未完成新 explainer/模型。
+
+详见 [WHY_QUERY_PATHS_REPORT.md](explore_outputs/tgnn_mechanism_discovery/WHY_QUERY_PATHS_REPORT.md)
+和 [PREREG_WHY_QUERY_PATHS.md](explore_outputs/tgnn_mechanism_discovery/PREREG_WHY_QUERY_PATHS.md)。
+
+### 同日后续：affine decoder 下的 packet×query factorial
+
+第一轮结果后，另行冻结 `PREREG_WHY_AFFINE_FACTORIAL.md`，在同一批 40 例、相同
+5,075 个 masks 上重测，未覆盖第一轮输出。这是后续探索性检验，不是新增独立样本。
+
+固定同一个 outside-baseline affine decoder 后，packet×query signed deletion-effect
+interaction 的 L1 中位数：Wikipedia 0.12038 [0.06448,0.20869]，Reddit 0.52648
+[0.33604,0.75005]；两组均 20/20 超过预定 1e-4 数值 floor。
+
+若被重算的顶层 root module 对 packet/query 联合 affine，则各 baseline/deletion
+的 factorial 均为零，删除响应 factorial 也为零。当前结果因而支持部分交互已在
+顶层 module 内形成，不能全归因于最终 decoder。自然与 affine 交互差异仍明显，
+不据此忽略 decoder，也不将范数比值解释为因果贡献比例。
+
+自然 replay、self-null 和第一轮所有对应数值的最大复核误差为零；独立算术复核、
+bootstrap 重算通过。下一项判别收敛为顶层 softmax / LayerNorm / merger 的相对作用，
+再建立自然历史中的强、弱、消失条件。详见
+[WHY_AFFINE_FACTORIAL_REPORT.md](explore_outputs/tgnn_mechanism_discovery/WHY_AFFINE_FACTORIAL_REPORT.md)。

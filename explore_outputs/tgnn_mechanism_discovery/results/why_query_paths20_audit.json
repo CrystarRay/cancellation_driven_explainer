@@ -1,0 +1,20 @@
+{
+  "datasets": {
+    "reddit": {
+      "cases": 20,
+      "checks": "frozen assets/source/protocol, panel, raw effects, factorial, affine residual, summaries",
+      "masked_event_count": 3491,
+      "maximum_identity_error": 9.5367431640625e-07,
+      "result_sha256": "25a45941abf80981d23c246a26e2160d361c463267366c02133d3885571ac9ba"
+    },
+    "wikipedia": {
+      "cases": 20,
+      "checks": "frozen assets/source/protocol, panel, raw effects, factorial, affine residual, summaries",
+      "masked_event_count": 1584,
+      "maximum_identity_error": 9.5367431640625e-07,
+      "result_sha256": "4439a9e18ec10e5bad0e3388b5eb800ba815f43a27c2d0436e61399e5301c54b"
+    }
+  },
+  "smoke_exact_repeat": true,
+  "status": "passed"
+}

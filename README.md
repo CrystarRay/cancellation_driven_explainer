@@ -92,6 +92,18 @@ controls、no-backfill、排除边界事件对。TGN excess 中位数 0.01234，
 上强而稳定的重组泛化成所有 TGNN 的规律。见
 [TGN 采样重组报告](explore_outputs/tgnn_mechanism_discovery/TGN_BOUNDARY100_REPORT.md)。
 
+2026-10-16 新增 [why 路径诊断](explore_outputs/tgnn_mechanism_discovery/WHY_QUERY_PATHS_REPORT.md)：
+在 Wikipedia/Reddit 各 20 个既有冻结案例上，拆分 root-query 的 attention-score、
+pre-LayerNorm residual、merger skip 三条路径。Merger skip 在两组均有正向恢复证据；
+单一路径相对优胜尚未跨 setting 确认。固定 affine decoder 后仍有明显重组，同时
+decoder residual 不小。所有数值 gates、算术复核及 39/39 回归检查通过；属于探索性机制
+约束，不是唯一自然机制或独立 holdout 结论。
+
+同日完成[后续 affine factorial](explore_outputs/tgnn_mechanism_discovery/WHY_AFFINE_FACTORIAL_REPORT.md)：
+在相同 40 例中去除最终 decoder 非线性后，packet×query 的删除响应交互仍全部超过
+预定数值 floor，支持部分交互在顶层 root module 内形成。最终 decoder 也会明显调制
+交互；softmax/LayerNorm/merger 的相对作用与事前可预测条件仍待判别。
+
 此前聚焦 TGAT 的 Why。新增 Wikipedia/Reddit 各 100-case 路径拆分：candidate Value-only
 移植分别有 88/100、85/100 正向恢复，距离减少中位数 0.05048/0.03647；Key-only 与纯
 projected-Query-only 的总体区间均跨零。旧 `root_query` 实际同时改动 Query、attention

@@ -1,0 +1,28 @@
+node: root-harness-dev-baselines
+description: >
+  Frozen plans for 16 cells (native held-out rows + seeded dev pools) and every
+  baseline on development cases only (phi=0.2 all types; phi=0.1 CF/existing).
+tasks:
+  - name: build_plans
+    dev_n: 30
+    workers: 8
+  - name: baselines
+    plans: run
+    split: dev
+    phis: [0.2]
+    shard: 5
+    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, tgnnex, cody]
+    workers: 10
+  - name: baselines
+    plans: run
+    split: dev
+    kinds: [cf_existed]
+    phis: [0.1]
+    shard: 5
+    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, tgnnex, cody]
+    workers: 10
+  - name: replay
+    plans: run
+    workers: 8
+  - name: summary
+    baselines: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, tgnnex, cody]

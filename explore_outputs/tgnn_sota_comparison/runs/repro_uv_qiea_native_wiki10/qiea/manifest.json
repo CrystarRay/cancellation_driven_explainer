@@ -1,0 +1,214 @@
+{
+  "status": "COMPLETE",
+  "method": "qiea",
+  "plan_sha256": "ab5019f133bcd5df165d79af29e68ee78bbb446846d7c24453b32dbec5527ced",
+  "checkpoint_sha256": "51d30740236340bcd5d3a755e790022661cdcd5548357b724121bc06e4a9a4dc",
+  "source_commit": "8793d95bacd39881ca66ca45cdea90b1c272968f",
+  "runner_sha256": "897957919729033bae7216d6bd6f4ba8682f94e82356db8942da20c617c4bd3d",
+  "bootstrap_sha256": "3c27b5c1bdf8f1106e94a3feda2407c337f0b05af75a0a284b6f9d0047378f28",
+  "planned_targets": 10,
+  "operation": "deletion_only",
+  "results": [
+    {
+      "row_index": 0,
+      "event_id": 69038,
+      "candidate_count": 20,
+      "deleted": [
+        69022,
+        69026
+      ],
+      "deletion_count": 2,
+      "native_budget": 2,
+      "p_full": 0.9984488487243652,
+      "p_deleted": 0.9979605674743652,
+      "fidelity_pp": 0.048828125,
+      "flipped": false,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.6409999999996217
+    },
+    {
+      "row_index": 1,
+      "event_id": 155346,
+      "candidate_count": 54,
+      "deleted": [
+        155305,
+        155308,
+        155311,
+        155317,
+        155337
+      ],
+      "deletion_count": 5,
+      "native_budget": 5,
+      "p_full": 0.9149836897850037,
+      "p_deleted": 0.19525958597660065,
+      "fidelity_pp": 71.9724103808403,
+      "flipped": true,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.811999999999898
+    },
+    {
+      "row_index": 2,
+      "event_id": 146921,
+      "candidate_count": 33,
+      "deleted": [
+        138939,
+        144204,
+        144271
+      ],
+      "deletion_count": 3,
+      "native_budget": 3,
+      "p_full": 0.9829393625259399,
+      "p_deleted": 0.9438566565513611,
+      "fidelity_pp": 3.9082705974578857,
+      "flipped": false,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.7030000000013388
+    },
+    {
+      "row_index": 3,
+      "event_id": 105913,
+      "candidate_count": 20,
+      "deleted": [
+        100842,
+        104776
+      ],
+      "deletion_count": 2,
+      "native_budget": 2,
+      "p_full": 0.9814631938934326,
+      "p_deleted": 0.9691050052642822,
+      "fidelity_pp": 1.235818862915039,
+      "flipped": false,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.7659999999996217
+    },
+    {
+      "row_index": 4,
+      "event_id": 97299,
+      "candidate_count": 21,
+      "deleted": [
+        97291,
+        97292
+      ],
+      "deletion_count": 2,
+      "native_budget": 2,
+      "p_full": 0.9979122281074524,
+      "p_deleted": 0.9971868395805359,
+      "fidelity_pp": 0.07253885269165039,
+      "flipped": false,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.7810000000008586
+    },
+    {
+      "row_index": 5,
+      "event_id": 51506,
+      "candidate_count": 54,
+      "deleted": [
+        45421,
+        47662,
+        47741,
+        50877,
+        50992
+      ],
+      "deletion_count": 5,
+      "native_budget": 5,
+      "p_full": 0.7472929954528809,
+      "p_deleted": 0.06506089121103287,
+      "fidelity_pp": 68.2232104241848,
+      "flipped": true,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.7190000000009604
+    },
+    {
+      "row_index": 6,
+      "event_id": 129596,
+      "candidate_count": 51,
+      "deleted": [
+        128520,
+        128536,
+        128565,
+        128584,
+        128655
+      ],
+      "deletion_count": 5,
+      "native_budget": 5,
+      "p_full": 0.9601107835769653,
+      "p_deleted": 0.7591578364372253,
+      "fidelity_pp": 20.095294713974,
+      "flipped": false,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.7189999999991414
+    },
+    {
+      "row_index": 7,
+      "event_id": 64352,
+      "candidate_count": 62,
+      "deleted": [
+        44778,
+        45425,
+        63897,
+        63927,
+        64022,
+        64337
+      ],
+      "deletion_count": 6,
+      "native_budget": 6,
+      "p_full": 0.9984495639801025,
+      "p_deleted": 0.11753955483436584,
+      "fidelity_pp": 88.09100091457367,
+      "flipped": true,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.8280000000013388
+    },
+    {
+      "row_index": 8,
+      "event_id": 118580,
+      "candidate_count": 53,
+      "deleted": [
+        95343,
+        118536,
+        118546,
+        118557,
+        118561
+      ],
+      "deletion_count": 5,
+      "native_budget": 5,
+      "p_full": 0.9987767338752747,
+      "p_deleted": 0.6199907064437866,
+      "fidelity_pp": 37.878602743148804,
+      "flipped": false,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.7659999999996217
+    },
+    {
+      "row_index": 9,
+      "event_id": 156030,
+      "candidate_count": 41,
+      "deleted": [
+        130484,
+        131624,
+        142173,
+        156028
+      ],
+      "deletion_count": 4,
+      "native_budget": 4,
+      "p_full": 0.999131977558136,
+      "p_deleted": 0.000808766926638782,
+      "fidelity_pp": 99.83232106314972,
+      "flipped": true,
+      "replay_error": 0.0,
+      "recorded_candidate_model_calls": 501,
+      "seconds": 3.67200000000048
+    }
+  ],
+  "mean_fidelity_pp": 39.13582966779359,
+  "mean_deletions": 3.9
+}

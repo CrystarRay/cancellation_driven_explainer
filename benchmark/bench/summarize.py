@@ -8,15 +8,25 @@ import numpy as np
 from . import stats
 
 
-def load_replay(out):
+def load_replay(out, extra=()):
     rows = []
-    for p in sorted((Path(out) / "replay").glob("*.jsonl")):
-        rows += [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    for d in [Path(out)] + [Path(x) for x in extra]:
+        for p in sorted((d / "replay").glob("*.jsonl")):
+            rows += [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
     return rows
 
 
+def floor_variants(rows, extra=()):
+    """GreeDy/PGExplainer natively use round(phi*N); their protocol-compliant
+    (floor cap) variant is the best set they evaluated within floor(phi*N)."""
+    return [r for r in rows if r.get("variant", "").endswith("_floor")]
+
+
 def write(out, t):
-    rows = load_replay(out)
+    rows = load_replay(out, t.get("extra_replay", []))
+    keep = t.get("variants")
+    if keep:
+        rows = [r for r in rows if r["variant"] in keep]
     cells = defaultdict(lambda: defaultdict(dict))
     for r in rows:
         cells[(r["setting"], r["kind"], r["phi"], r["split"])][r["variant"]][r["case_id"]] = r

@@ -87,10 +87,33 @@ def _explain_job(spec):
             "seconds": round(time.time() - began, 1)}
 
 
+def _derived_variants(recs, cases):
+    """Protocol-compliant floor-cap variants for round-cap baselines (GreeDy,
+    PGExplainer): native explanation if within floor(phi*N), else the best set
+    the method itself evaluated within the floor cap. T-GNNExplainer also gets a
+    'best evaluated node within the floor cap' variant (stronger comparator)."""
+    out = []
+    for r in recs:
+        m = r.get("method")
+        best = r.get("best_evaluated_kept_within_floor_cap")
+        if m in ("greedy", "pg"):
+            cap = cases[r["case_id"]]["floor_caps"][str(float(r["phi"]))]
+            d = dict(r, variant=r["variant"] + "_floor", method=m + "_floor", native_fidelity=None)
+            if r["explanation_size"] > cap:
+                if best is None:
+                    continue
+                d["kept"] = best
+            out.append(d)
+        elif m == "tgnnex" and best is not None:
+            out.append(dict(r, variant=r["variant"] + "_best", method="tgnnex_best", kept=best, native_fidelity=None))
+    return out
+
+
 def _replay_job(spec):
     from bench import replay, plan
     recs = [json.loads(l) for p in spec["files"] for l in Path(p).read_text().splitlines() if l.strip()]
     cases = {c["case_id"]: c for c in plan.load_plan(spec["setting"], spec["kind"], Path(spec["plans"]))["cases"]}
+    recs += _derived_variants(recs, cases)
     rows = replay.replay_records(spec["setting"], spec["kind"], recs, cases)
     for r, rec in zip(rows, recs):
         r.update({"variant": rec["variant"], "setting": spec["setting"], "kind": spec["kind"], "split": rec["split"]})
@@ -161,10 +184,11 @@ def task_explain(t, out, family):
                     if "only_kinds" in (m if isinstance(m, dict) else {}) and k not in m["only_kinds"]:
                         continue
                     sh = t.get("shard", 10)
-                    for i in range(0, len(cases), sh):
+                    mcases = cases[: m["limit"]] if isinstance(m, dict) and "limit" in m else cases
+                    for i in range(0, len(mcases), sh):
                         specs.append({"family": family, "method": method, "variant": name, "kwargs": kwargs,
                                       "setting": s, "kind": k, "phi": float(phi), "shard": i // sh,
-                                      "cases": cases[i:i + sh], "scratch": str(out / "scratch"),
+                                      "cases": mcases[i:i + sh], "scratch": str(out / "scratch"),
                                       "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" / f"shard{i // sh:03d}.jsonl")})
     order = {"tgnnex": 0}
     specs.sort(key=lambda x: (x["setting"], order.get(x["method"], 1)))

@@ -2,6 +2,7 @@ node: root-harness-dev-baselines
 description: >
   Frozen plans for 16 cells (native held-out rows + seeded dev pools) and every
   baseline on development cases only (phi=0.2 all types; phi=0.1 CF/existing).
+  T-GNNExplainer (200-300 s per Reddit case) is limited to the first 10 dev cases per cell.
 tasks:
   - name: build_plans
     dev_n: 30
@@ -11,18 +12,18 @@ tasks:
     split: dev
     phis: [0.2]
     shard: 5
-    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, tgnnex, cody]
-    workers: 10
+    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, cody, {name: tgnnex, limit: 10}]
+    workers: 8
   - name: baselines
     plans: run
     split: dev
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
-    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, tgnnex, cody]
-    workers: 10
+    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, cody, {name: tgnnex, limit: 10}]
+    workers: 8
   - name: replay
     plans: run
     workers: 8
   - name: summary
-    baselines: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, tgnnex, cody]
+    baselines: [qiea_native, qiea, qiea_plus, ga, greedy_floor, random, pg_floor, tgnnex, tgnnex_best, cody, greedy, pg]

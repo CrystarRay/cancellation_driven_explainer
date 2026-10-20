@@ -1,29 +1,28 @@
-node: root-harness-dev-baselines
+node: cgs-sc-dev
 description: >
-  Frozen plans for 16 cells (native held-out rows + seeded dev pools) and every
-  baseline on development cases only (phi=0.2 all types; phi=0.1 CF/existing).
-  T-GNNExplainer (200-300 s per Reddit case) is limited to the first 10 dev cases per cell.
+  Round 1 option B: CGS phases S+C (packet-screened QIEA-style hop-aware prior with
+  packet-Banzhaf initialisation, then surrogate-ranked local search), and the matched
+  additive ablation (identical search, additive net single-event scorer). Dev only.
 tasks:
-  - name: build_plans
-    dev_n: 30
-    workers: 8
-  - name: baselines
-    plans: run
+  - name: ours
     split: dev
     phis: [0.2]
     shard: 5
-    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, cody, {name: tgnnex, limit: 10}]
-    workers: 8
-  - name: baselines
-    plans: run
+    methods:
+      - {name: cgs_sc, kwargs: {scorer: packets, phases: SC}}
+      - {name: cgs_sc_additive, kwargs: {scorer: additive, phases: SC}}
+    workers: 4
+  - name: ours
     split: dev
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
-    methods: [qiea_native, qiea, qiea_plus, ga, greedy, random, pg, cody, {name: tgnnex, limit: 10}]
-    workers: 8
+    methods:
+      - {name: cgs_sc, kwargs: {scorer: packets, phases: SC}}
+      - {name: cgs_sc_additive, kwargs: {scorer: additive, phases: SC}}
+    workers: 4
   - name: replay
-    plans: run
-    workers: 8
+    workers: 4
   - name: summary
-    baselines: [qiea_native, qiea, qiea_plus, ga, greedy_floor, random, pg_floor, tgnnex, tgnnex_best, cody, greedy, pg]
+    ours: [cgs_sc]
+    baselines: [cgs_sc_additive]

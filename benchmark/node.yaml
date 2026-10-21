@@ -1,34 +1,22 @@
-node: cgs-sc-canon-dev
+node: w3-base-dev
 description: >
-  Round 2 option H2d on top of CGS-SC: every proposed set is hop-canonicalised (flips of 2-hop
-  events whose every connecting 1-hop event is absent from the evaluated graph are cleared; exact
-  no-ops under recent-K + filter/compact) before the native cache, the cap check and the ridge
-  design. Matched ablation: identical canonicalisation with the additive scorer. Dev only,
-  16 cells phi=0.2 + CF/existing phi=0.1.
+  Wave-3 base (stack): canon (hop-canonical sets) + bidir (TGAT keep-mode bidirectional packets) +
+  keep-mode density residual. bidir and density are inert in CF, so CF results equal the canon parent's
+  and only the 8 factual cells are run. Matched ablation: identical search with the additive scorer. Dev only.
 tasks:
   - name: ours
     split: dev
+    kinds: [fac_existed, fac_nonexisted]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_sc_canon, kwargs: {scorer: packets, phases: SC, canon: 1}}
-      - {name: cgs_sc_canon_additive, kwargs: {scorer: additive, phases: SC, canon: 1}}
-    workers: 2
-    max_tasks_per_child: 4
-    min_free_ram_gb: 6
-  - name: ours
-    split: dev
-    kinds: [cf_existed]
-    phis: [0.1]
-    shard: 5
-    methods:
-      - {name: cgs_sc_canon, kwargs: {scorer: packets, phases: SC, canon: 1}}
-      - {name: cgs_sc_canon_additive, kwargs: {scorer: additive, phases: SC, canon: 1}}
+      - {name: cgs_w3, kwargs: {scorer: packets, phases: SC, canon: 1, bidir: 1, density_feats: 1}}
+      - {name: cgs_w3_additive, kwargs: {scorer: additive, phases: SC, canon: 1, bidir: 1, density_feats: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: replay
     workers: 2
   - name: summary
-    ours: [cgs_sc_canon]
-    baselines: [cgs_sc_canon_additive]
+    ours: [cgs_w3]
+    baselines: [cgs_w3_additive]

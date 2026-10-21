@@ -38,6 +38,7 @@ DEFAULTS = {
     "tgn_order": 2,         # packet superposition order (TGN)
     "bidir": 0,             # TGAT keep mode: expand contexts >half kept around "all kept"
     "canon": 0,             # hop-canonical sets: clear flips of 2-hop events with no present connector
+    "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
     "pair_blocks": 64,
@@ -118,6 +119,7 @@ class OursRunner:
             torch.cuda.set_per_process_memory_fraction(float(self.p["gpu_mem_fraction"]))
         self.backbone = backbone
         self.hop = None
+        self.dctx = None
         # native forwards run on the same device as the baselines' search (CUDA by default)
         self.cfg, self.events, self.model = host.get_model(dataset, backbone, self.p["native_device"])
         self.factual, self.existed = paths.TYPES[kind]
@@ -146,8 +148,19 @@ class OursRunner:
                 self._gcache[keys[j]] = val
         return out
 
+    def _feats(self, M):
+        """Ridge design: event indicators (+ keep-mode per-context excess e_c = max(n_c - 2, 0)
+        and e_c^2, n_c = kept own events of lower context c; order-2 packets are exact for n_c <= 2)."""
+        X = M.astype(np.float64)
+        if self.dctx is None:
+            return X
+        Mp = np.concatenate([M, np.zeros((len(M), 1), bool)], 1)
+        n = Mp[:, self.dctx].sum(-1).astype(np.float64)          # [B, C_dense]
+        e = np.maximum(n - 2.0, 0.0)
+        return np.concatenate([X, e, e * e], 1)
+
     def _corr(self, M):
-        return np.zeros(len(M)) if self.w is None else self.b + M.astype(np.float64) @ self.w
+        return np.zeros(len(M)) if self.w is None else self.b + self._feats(M) @ self.w
 
     def _ghat(self, M):
         return self._g(M) + self._corr(M)
@@ -157,7 +170,7 @@ class OursRunner:
         if len(xs) < 5:
             self.w, self.b = None, 0.0
             return
-        X = np.stack(xs).astype(np.float64)
+        X = self._feats(np.stack(xs))
         y = np.array([self.sign * self.native.cache[x.tobytes()] for x in xs])
         r = y - self._g(np.stack(xs))
         mu = r.mean()
@@ -437,6 +450,11 @@ class OursRunner:
                                       bidir=bool(self.p["bidir"]) and self.backbone == "tgat")
         self.native = Native(self.model, case, self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
+        self.dctx = None
+        if self.p["density_feats"] and self.mode == "keep":
+            own = self.eng.own_idx.cpu().numpy()
+            dense = (own >= 0).sum(1) >= 3                       # contexts that can exceed 2 kept
+            self.dctx = np.where(own[dense] >= 0, own[dense], N)  # -1 -> padding column N
         self._gcache = {}
         self.hop = self._hop_structure(case, N) if self.p["canon"] else None
         z = np.zeros((1, N), bool)

@@ -25,6 +25,10 @@ import torch
 K = 10
 
 
+def _model_device(model):
+    return next(model.parameters()).device
+
+
 def _neighbors(model, nodes, times):
     n, e, t = model.ngh_finder.get_temporal_neighbor(np.asarray(nodes), np.asarray(times), num_neighbors=K)
     return n, e, t
@@ -128,8 +132,9 @@ class TGATPackets(_Base):
                 "src": int(node), "pad_dt": pad_dt}
 
     def _tenc(self, dt):
-        """Native TimeEncode evaluated on CPU (bit-identical to native), moved to device."""
-        x = dt.detach().to("cpu", torch.float32)
+        """Native TimeEncode evaluated on the native model's own device (identical to the
+        native forward that scores sets), then moved to the surrogate device."""
+        x = dt.detach().to(_model_device(self.model), torch.float32)
         shp = x.shape
         out = self.model.time_encoder(x.reshape(-1, 1)).reshape(*shp, -1)
         return out.to(self.device)
@@ -373,7 +378,7 @@ class TGNPackets(_Base):
     def _tenc(self, dt):
         """Native TGN TimeEncode (Linear(1,d) + cos) on CPU: large time deltas make
         cos() sensitive to the exact addmm rounding, so never re-implement it."""
-        x = dt.detach().to("cpu", torch.float32)
+        x = dt.detach().to(_model_device(self.model), torch.float32)
         shp = x.shape
         out = self.model.embedding_module.time_encoder(x.reshape(-1, 1)).reshape(*shp, -1)
         return out.to(self.device)

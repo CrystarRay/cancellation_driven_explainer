@@ -47,6 +47,7 @@ DEFAULTS = {
     "ridge": 2.0,
     "chunk": 2048,
     "device": "cuda",
+    "native_device": "cuda",
     "phases": "ABC",
     # phase S: screened QIEA-style search on the native hop-aware observation prior
     "s_evals": 350,         # native evaluations spent in phase S
@@ -106,10 +107,11 @@ class OursRunner:
     def __init__(self, variant, dataset, backbone, kind, phi, **params):
         self.variant, self.kind, self.phi = variant, kind, float(phi)
         self.p = dict(DEFAULTS, **params)
-        if self.p["device"] == "cuda" and not torch.cuda.is_available():
-            self.p["device"] = "cpu"
+        if not torch.cuda.is_available():
+            self.p["device"] = self.p["native_device"] = "cpu"
         self.backbone = backbone
-        self.cfg, self.events, self.model = host.get_model(dataset, backbone)
+        # native forwards run on the same device as the baselines' search (CUDA by default)
+        self.cfg, self.events, self.model = host.get_model(dataset, backbone, self.p["native_device"])
         self.factual, self.existed = paths.TYPES[kind]
         self.mode = "keep" if self.factual else "delete"
         self.sign = 1.0 if self.factual == self.existed else -1.0

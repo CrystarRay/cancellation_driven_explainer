@@ -120,17 +120,22 @@ def _capture_tgnnex_selection():
 
 
 class BaselineRunner:
-    def __init__(self, method, dataset, backbone, kind, phi, scratch, n_trials=500, plus_overrides=None):
+    def __init__(self, method, dataset, backbone, kind, phi, scratch, n_trials=500, plus_overrides=None,
+                 device="cpu"):
         assert method in METHODS
         self.method, self.dataset, self.backbone, self.kind, self.phi = method, dataset, backbone, kind, phi
         self.factual, self.existed = paths.TYPES[kind]
+        # Search device only. Plans and the replay that produces every reported
+        # number stay on CPU, so all methods are scored by the same arithmetic.
+        self.device = device
         host.bootstrap()
         torch.set_num_threads(1)
-        self.cfg_model, self.events, self.model = host.get_model(dataset, backbone)
+        self.cfg_model, self.events, self.model = host.get_model(dataset, backbone, device)
         native_cfg = method == "qiea_native"
         explainer = "subgraphx_tg" if method == "tgnnex" else "pg_explainer_tg"
         cfg = host.compose_config(dataset, backbone, explainer, scratch=scratch,
-                                  config_root=(paths.NATIVE / "Xmethods/config") if native_cfg else None)
+                                  config_root=(paths.NATIVE / "Xmethods/config") if native_cfg else None,
+                                  device=device)
         cfg.sparse_ratio, cfg.factual, cfg.existed, cfg.n_trials = float(phi), self.factual, self.existed, int(n_trials)
         if method == "qiea_plus":
             cfg.qiea_tgx_plus.enabled = True
@@ -147,7 +152,7 @@ class BaselineRunner:
                       "pg": "PGEx_run.py", "tgnnex": "TGNNEx_run.py"}[method]
             with contextlib.redirect_stdout(io.StringIO()):
                 self.module = host.native_module(codes / runner, f"runner_{method}")
-        self.base_explainer = host.make_explainer(self.model, self.cfg_model, self.events)
+        self.base_explainer = host.make_explainer(self.model, self.cfg_model, self.events, device=device)
         if method == "pg":
             e = self.base_explainer
             e.explainer_ckpt_path = e._ckpt_path(cfg.explainers.explainer_ckpt_dir, backbone, dataset, "pg_explainer_tg")
@@ -157,7 +162,7 @@ class BaselineRunner:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.pg_model, _ = PGExplainerExt.expose_explainer_model(
                     self.model, model_name=backbone, explainer_name="pg_explainer_tg", dataset_name=dataset,
-                    ckpt_dir=cfg.explainers.explainer_ckpt_dir, device=torch.device("cpu"))
+                    ckpt_dir=cfg.explainers.explainer_ckpt_dir, device=torch.device(device))
 
     def _patch_hops(self, hops):
         table = np.array(hops)
@@ -216,6 +221,8 @@ class BaselineRunner:
                 kept = tuple(sorted(set(cands) - set(deleted)))
                 fid, size = None, len(deleted)
         seconds = time.perf_counter() - began
+        if torch.is_tensor(p0):
+            p0 = p0.detach().cpu().numpy()
         p0 = float(np.ravel(p0)[0]) if not isinstance(p0, float) else p0
         assert n == len(cands), (n, len(cands))
         assert abs(p0 - case["p_full"]) < 1e-6, (p0, case["p_full"])

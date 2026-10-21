@@ -60,7 +60,8 @@ def _explain_job(spec):
             del _RUNNERS[k]
         if spec["family"] == "baseline":
             _RUNNERS[key] = baselines.BaselineRunner(spec["method"], dataset, backbone, spec["kind"], spec["phi"],
-                                                     scratch=spec["scratch"], **spec.get("kwargs", {}))
+                                                     scratch=spec["scratch"], device=spec.get("device", "cpu"),
+                                                     **spec.get("kwargs", {}))
         else:
             from bench import ours
             _RUNNERS[key] = ours.OursRunner(spec["variant"], dataset, backbone, spec["kind"], spec["phi"],
@@ -189,10 +190,36 @@ def task_explain(t, out, family):
                         specs.append({"family": family, "method": method, "variant": name, "kwargs": kwargs,
                                       "setting": s, "kind": k, "phi": float(phi), "shard": i // sh,
                                       "cases": mcases[i:i + sh], "scratch": str(out / "scratch"),
+                                      "device": t.get("device", "cpu"),
                                       "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" / f"shard{i // sh:03d}.jsonl")})
     order = {"tgnnex": 0}
     specs.sort(key=lambda x: (x["setting"], order.get(x["method"], 1)))
     log(task=family, jobs=len(specs), cases=sum(len(x["cases"]) for x in specs))
+    # Resume: copy (never move/modify) completed shards with identical case ids from
+    # earlier runs of the same node; deterministic methods only (all baselines and ours).
+    import shutil
+    reused, todo = 0, []
+    for sp in specs:
+        rel = Path(sp["out"]).relative_to(out)
+        hit = None
+        for d in t.get("resume_from", []):
+            src = Path(d) / rel
+            if src.exists() and not src.with_suffix(".errors.json").exists():
+                try:   # a shard cut off by a cancel may end in a partial line
+                    ids = [json.loads(l)["case_id"] for l in src.read_text().splitlines() if l.strip()]
+                except (ValueError, KeyError):
+                    continue
+                if ids == [c["case_id"] for c in sp["cases"]]:
+                    hit = src
+                    break
+        if hit is None:
+            todo.append(sp)
+        else:
+            Path(sp["out"]).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(hit, sp["out"])
+            reused += 1
+    log(task=family, reused_shards=reused, remaining_jobs=len(todo), resume_from=t.get("resume_from", []))
+    specs = todo
     with _pool(t.get("workers", 12)) as pool:
         for r in pool.imap_unordered(_explain_job, specs):
             log(**r)

@@ -50,7 +50,7 @@ def bootstrap():
     _BOOTSTRAPPED = True
 
 
-def compose_config(dataset, backbone, explainer="pg_explainer_tg", scratch=None, config_root=None):
+def compose_config(dataset, backbone, explainer="pg_explainer_tg", scratch=None, config_root=None, device="cpu"):
     """Replicate the hydra composition + pipeline post-processing of the runners."""
     bootstrap()
     from TGNNmodels import ROOT_DIR
@@ -67,7 +67,7 @@ def compose_config(dataset, backbone, explainer="pg_explainer_tg", scratch=None,
     cfg.explainers.results_dir = str(scratch / "results")
     cfg.explainers.mcts_saved_dir = str(scratch / "mcts")
     cfg.explainers.explainer_ckpt_dir = str(ROOT_DIR / "xgraph/explainer_ckpts")
-    cfg.explainers.use_gpu = False
+    cfg.explainers.use_gpu = device != "cpu"   # native runners pick cuda:device_id when True
     cfg.device_id = 0
     (scratch / "results").mkdir(parents=True, exist_ok=True)
     (scratch / "mcts").mkdir(parents=True, exist_ok=True)
@@ -115,14 +115,14 @@ def load_model(dataset, backbone, device="cpu"):
 _CACHE = {}
 
 
-def get_model(dataset, backbone):
+def get_model(dataset, backbone, device="cpu"):
     """Process-level cache holding one loaded setting at a time (memory bound)."""
-    key = (dataset, backbone)
+    key = (dataset, backbone, device)
     if key not in _CACHE:
         _CACHE.clear()
         import gc
         gc.collect()
-        _CACHE[key] = load_model(dataset, backbone)
+        _CACHE[key] = load_model(dataset, backbone, device)
     return _CACHE[key]
 
 

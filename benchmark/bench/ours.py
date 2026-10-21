@@ -37,6 +37,7 @@ DEFAULTS = {
     "order": 2,             # packet superposition order (TGAT)
     "tgn_order": 2,         # packet superposition order (TGN)
     "bidir": 0,             # TGAT keep mode: expand contexts >half kept around "all kept"
+    "canon": 0,             # hop-canonical sets: clear flips of 2-hop events with no present connector
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
     "pair_blocks": 64,
@@ -116,6 +117,7 @@ class OursRunner:
             # allocations beyond VRAM into system RAM (sysmem fallback). Fail fast instead.
             torch.cuda.set_per_process_memory_fraction(float(self.p["gpu_mem_fraction"]))
         self.backbone = backbone
+        self.hop = None
         # native forwards run on the same device as the baselines' search (CUDA by default)
         self.cfg, self.events, self.model = host.get_model(dataset, backbone, self.p["native_device"])
         self.factual, self.existed = paths.TYPES[kind]
@@ -165,6 +167,21 @@ class OursRunner:
     def _nobj(self, x):
         return self.sign * self.native(x)
 
+    def _canon(self, M):
+        """Hop-canonical form: a 2-hop event whose every connecting 1-hop event is absent from
+        the evaluated graph is an exact no-op (recent-K, then filter/compact, no backfill), so its
+        flip is cleared (keep mode: not kept; delete mode: not deleted)."""
+        if not self.p["canon"] or self.hop is None or len(M) == 0:
+            return M
+        one, two, A = self.hop
+        if not len(two) or not len(one):
+            return M
+        present1 = M[:, one] if self.mode == "keep" else ~M[:, one]
+        ok = (present1.astype(np.int32) @ A.T.astype(np.int32)) > 0      # [B, |two|]
+        M = M.copy()
+        M[:, two] &= ok
+        return M
+
     # -------------------------------------------------------------- moves
     def _moves(self, x, cap, swaps=True):
         """Vectorised neighbourhood of state x (bool [N])."""
@@ -190,7 +207,7 @@ class OursRunner:
             parts.append(Bk)
         if not parts:
             return np.zeros((0, N), bool)
-        M = _unique(np.concatenate(parts))
+        M = _unique(self._canon(np.concatenate(parts)))
         sz = M.sum(1)
         return M[(sz >= 1) & (sz <= cap)]
 
@@ -198,7 +215,7 @@ class OursRunner:
         """x | block for every block that adds >=1 new event and fits the cap."""
         if self.blocks is None or not len(self.blocks):
             return np.zeros((0, len(x)), bool)
-        M = self.blocks | x[None]
+        M = self._canon(self.blocks | x[None])
         sz = M.sum(1)
         ok = (sz <= cap) & (sz > x.sum())
         return M[ok]
@@ -246,7 +263,8 @@ class OursRunner:
                     cand.append(Bk)
             if not cand:
                 break
-            C = _unique(np.concatenate(cand))
+            C = _unique(self._canon(np.concatenate(cand)))
+            C = C[C.sum(1) >= 1]
             keys = [c.tobytes() for c in C]
             new = np.array([k not in seen for k in keys])
             C = C[new]
@@ -322,7 +340,7 @@ class OursRunner:
             f2 = np.zeros((M, len(two)), bool)
             np.put_along_axis(f2, o2, d2, 1)
             X[:, two] = f2
-        return X
+        return self._canon(X)
 
     def _banzhaf_prior(self, cap, rng):
         """Prior-conditioned packet Banzhaf value of flipping each event:
@@ -420,6 +438,7 @@ class OursRunner:
         self.native = Native(self.model, case, self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
         self._gcache = {}
+        self.hop = self._hop_structure(case, N) if self.p["canon"] else None
         z = np.zeros((1, N), bool)
         self.obj0 = float(self.sign * self.eng.predict(torch.as_tensor(z)).double().cpu()[0])
         singles = self.sign * self.eng.predict(torch.eye(N, dtype=torch.bool)).double().cpu().numpy()

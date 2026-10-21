@@ -1,39 +1,34 @@
-node: cgs-sc-dev
+node: cgs-sc-canon-dev
 description: >
-  Round 1 option B: CGS phases S+C (packet-screened QIEA-style hop-aware prior with
-  packet-Banzhaf initialisation, then surrogate-ranked local search), and the matched
-  additive ablation (identical search, additive net single-event scorer). Dev only.
-  Rerun after a memory-pressure cancel: bounded caches, worker recycling, RAM guard,
-  2 workers; TGN second-order term chunked and per-process GPU memory capped (driver sysmem
-  fallback had spilled an oversized GPU tensor into 14 GB of host RAM); completed shards of runs
-  5430eeac and 178c82e1 are copied via resume_from.
+  Round 2 option H2d on top of CGS-SC: every proposed set is hop-canonicalised (flips of 2-hop
+  events whose every connecting 1-hop event is absent from the evaluated graph are cleared; exact
+  no-ops under recent-K + filter/compact) before the native cache, the cap check and the ridge
+  design. Matched ablation: identical canonicalisation with the additive scorer. Dev only,
+  16 cells phi=0.2 + CF/existing phi=0.1.
 tasks:
   - name: ours
     split: dev
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_sc, kwargs: {scorer: packets, phases: SC}}
-      - {name: cgs_sc_additive, kwargs: {scorer: additive, phases: SC}}
+      - {name: cgs_sc_canon, kwargs: {scorer: packets, phases: SC, canon: 1}}
+      - {name: cgs_sc_canon_additive, kwargs: {scorer: additive, phases: SC, canon: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
-    resume_from:
-      - C:/Users/vuong/.local/share/openresearch/local-runs/178c82e1-7605-42ba-b7a9-48b9640a03ac/repo/bench_out
-      - C:/Users/vuong/.local/share/openresearch/local-runs/5430eeac-2ef8-4a3e-aad8-9f4b85787c2a/repo/bench_out
   - name: ours
     split: dev
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_sc, kwargs: {scorer: packets, phases: SC}}
-      - {name: cgs_sc_additive, kwargs: {scorer: additive, phases: SC}}
+      - {name: cgs_sc_canon, kwargs: {scorer: packets, phases: SC, canon: 1}}
+      - {name: cgs_sc_canon_additive, kwargs: {scorer: additive, phases: SC, canon: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: replay
     workers: 2
   - name: summary
-    ours: [cgs_sc]
-    baselines: [cgs_sc_additive]
+    ours: [cgs_sc_canon]
+    baselines: [cgs_sc_canon_additive]

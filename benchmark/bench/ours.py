@@ -63,6 +63,7 @@ DEFAULTS = {
     "s_hgate": 0.1,         # H-gate bound
     "s_prior_samples": 256, # prior draws used for the Banzhaf initialisation
     "s_prior_lambda": 0.15, # strength of the packet-Banzhaf prior on flip probabilities
+    "s_size_mix": 0.0,      # fraction of screened draws with a per-draw size limit ~ U{1..cap}
 }
 
 
@@ -327,7 +328,7 @@ class OursRunner:
                     A[tpos[pos[int(e)]], j1] = True
         return one, two, A
 
-    def _observe(self, pflip, cap, M, rng):
+    def _observe(self, pflip, cap, M, rng, caps=None):
         """Vectorised replica of QIEA-TGX's hop-aware observation (random order,
         1-hop events first, a 2-hop event only if a 1-hop connector is kept, stop
         at the budget). pflip = probability that an observed event is flipped
@@ -336,11 +337,12 @@ class OursRunner:
         N = len(pflip)
         X = np.zeros((M, N), bool)
         cf = self.mode == "delete"
+        lim = np.full(M, cap) if caps is None else np.asarray(caps)       # per-draw size limit
         # 1-hop phase
         o1 = np.argsort(rng.random((M, len(one))), 1)
         d1 = rng.random((M, len(one))) < pflip[one][o1]
         c1 = np.cumsum(d1, 1)
-        d1 &= c1 <= cap
+        d1 &= c1 <= lim[:, None]
         f1 = np.zeros((M, len(one)), bool)
         np.put_along_axis(f1, o1, d1, 1)
         X[:, one] = f1
@@ -351,12 +353,22 @@ class OursRunner:
             ok = (present1.astype(np.int32) @ A.T.astype(np.int32)) > 0
             o2 = np.argsort(rng.random((M, len(two))), 1)
             d2 = (rng.random((M, len(two))) < pflip[two][o2]) & np.take_along_axis(ok, o2, 1)
-            d2 &= (np.cumsum(d2, 1) + used[:, None]) <= cap
-            d2 &= (used < cap)[:, None]
+            d2 &= (np.cumsum(d2, 1) + used[:, None]) <= lim[:, None]
+            d2 &= (used < lim)[:, None]
             f2 = np.zeros((M, len(two)), bool)
             np.put_along_axis(f2, o2, d2, 1)
             X[:, two] = f2
         return self._canon(X)
+
+    def _draw_caps(self, cap, rng):
+        """Per-draw size limits for the screened pool: a fraction s_size_mix of the draws gets a
+        uniform limit in 1..cap so that smaller sets reach the packet screen (None = all at cap)."""
+        k = int(round(self.p["s_size_mix"] * self.p["s_screen"]))
+        if k <= 0 or cap <= 1:
+            return None
+        caps = np.full(self.p["s_screen"], cap)
+        caps[:k] = rng.integers(1, cap + 1, k)
+        return caps
 
     def _banzhaf_prior(self, cap, rng):
         """Prior-conditioned packet Banzhaf value of flipping each event:
@@ -391,7 +403,7 @@ class OursRunner:
         while self.native.calls < target and stale < 20:
             kp = np.sin(Q) ** 2
             pf = (1 - kp) if self.mode == "delete" else kp
-            X = _unique(self._observe(pf, cap, self.p["s_screen"], rng))
+            X = _unique(self._observe(pf, cap, self.p["s_screen"], rng, self._draw_caps(cap, rng)))
             X = X[(X.sum(1) >= 1)]
             X = X[[not self.native.seen(x) for x in X]]
             if not len(X):

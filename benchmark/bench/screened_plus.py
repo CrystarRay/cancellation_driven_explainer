@@ -53,7 +53,7 @@ def run_phase_p(runner, case, N, cap, rng):
         kp = np.sin(Q[i]) ** 2
         pf = (1 - kp) if delete else kp
         for _ in range(20):
-            X = runner._observe(pf, cap, p["p_screen"], rng)
+            X = runner._observe(pf, cap, p["p_screen"], rng, runner._draw_caps(cap, rng) if p["p_screen"] == runner.p["s_screen"] else None)
             X = X[X.sum(1) >= 1]
             X = X[[not runner.native.seen(x) for x in X]]
             if len(X):

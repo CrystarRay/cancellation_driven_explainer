@@ -88,7 +88,7 @@ def _explain_job(spec):
                 torch.cuda.empty_cache()
     if errors:
         out.with_suffix(".errors.json").write_text(json.dumps(errors, indent=1))
-    return {"job": "explain", "method": spec["variant"], "setting": spec["setting"], "kind": spec["kind"],
+    return {"job": "explain", "out": spec["out"], "method": spec["variant"], "setting": spec["setting"], "kind": spec["kind"],
             "phi": spec["phi"], "shard": spec["shard"], "done": n, "errors": len(errors),
             "seconds": round(time.time() - began, 1)}
 
@@ -257,9 +257,28 @@ def task_explain(t, out, family):
             reused += 1
     log(task=family, reused_shards=reused, remaining_jobs=len(todo), resume_from=t.get("resume_from", []))
     specs = todo
-    with _pool(t.get("workers", 12), t.get("max_tasks_per_child")) as pool:
-        for r in pool.imap_unordered(_explain_job, specs):
-            log(**r, free_ram_gb=round(_free_ram_gb() or -1, 1))
+    # Supervised pool: if worker processes can no longer be (re)started (e.g. the OS blocks the
+    # interpreter) or a shard stalls, the pool is rebuilt for the unfinished shards instead of
+    # hanging; after 3 failed rebuilds the task fails loudly.
+    stall = float(t.get("stall_timeout_s", 2400))
+    pending = {sp["out"]: sp for sp in specs}
+    for attempt in range(4):
+        if not pending:
+            break
+        pool = _pool(t.get("workers", 12), t.get("max_tasks_per_child"))
+        try:
+            it = pool.imap_unordered(_explain_job, list(pending.values()))
+            for _ in range(len(pending)):
+                r = it.next(timeout=stall)
+                pending.pop(r.get("out"), None)
+                log(**{k: v for k, v in r.items() if k != "out"}, free_ram_gb=round(_free_ram_gb() or -1, 1))
+        except Exception as e:      # TimeoutError (stall) or a broken pool
+            log(task=family, pool_failure=repr(e)[:300], attempt=attempt, unfinished=len(pending))
+        finally:
+            pool.terminate()
+            pool.join()
+    if pending:
+        raise RuntimeError(f"{len(pending)} shards unfinished after pool rebuilds")
 
 
 def task_replay(t, out):

@@ -2,7 +2,7 @@
 name = "cancellation-tgnn-benchmark"
 version = "0.1.0"
 description = "Matched-protocol benchmark of the cancellation-driven TGNN explainer against QIEA-TGX, QIEA-TGX+ and native baselines"
-requires-python = ">=3.10,<3.11"
+requires-python = ">=3.11,<3.12"
 dependencies = [
   "torch>=2.7",
   "numpy==2.2.6",

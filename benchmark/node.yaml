@@ -4,7 +4,9 @@ description: >
   packet-Banzhaf initialisation, then surrogate-ranked local search), and the matched
   additive ablation (identical search, additive net single-event scorer). Dev only.
   Rerun after a memory-pressure cancel: bounded caches, worker recycling, RAM guard,
-  2 workers; completed shards of run 5430eeac are copied via resume_from.
+  2 workers; TGN second-order term chunked and per-process GPU memory capped (driver sysmem
+  fallback had spilled an oversized GPU tensor into 14 GB of host RAM); completed shards of runs
+  5430eeac and 178c82e1 are copied via resume_from.
 tasks:
   - name: ours
     split: dev
@@ -17,6 +19,7 @@ tasks:
     max_tasks_per_child: 4
     min_free_ram_gb: 6
     resume_from:
+      - C:/Users/vuong/.local/share/openresearch/local-runs/178c82e1-7605-42ba-b7a9-48b9640a03ac/repo/bench_out
       - C:/Users/vuong/.local/share/openresearch/local-runs/5430eeac-2ef8-4a3e-aad8-9f4b85787c2a/repo/bench_out
   - name: ours
     split: dev

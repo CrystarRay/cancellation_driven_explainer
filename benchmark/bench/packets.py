@@ -517,12 +517,14 @@ class TGNPackets(_Base):
         if self.delta2 is not None:
             # sparse second-order term: only (set,row) pairs flipping >=2 own events
             bi, ri = torch.nonzero(own_flip.sum(-1) >= 2, as_tuple=True)
-            if len(bi):
-                f = own_flip[bi, ri]                                  # [P,K]
-                cc = ctx[bi, ri]
+            for s0 in range(0, len(bi), 1024):              # chunked: bounded GPU memory
+                b_, r_ = bi[s0:s0 + 1024], ri[s0:s0 + 1024]
+                f = own_flip[b_, r_]                                   # [P,K]
+                cc = ctx[b_, r_]
                 for h in range(H):
-                    d2 = self.delta2[cc, m[bi, ri, h], :, :, h, :]    # [P,K,K,hd]
-                    heads[bi, ri, h] += torch.einsum("pj,pk,pjkd->pd", f, f, d2)
+                    d2 = self.delta2[cc, m[b_, r_, h], :, :, h, :]     # [P,K,K,hd], P<=1024
+                    heads[b_, r_, h] += torch.einsum("pj,pk,pjkd->pd", f, f, d2)
+                    del d2
         h1 = self._finish(L0, heads.reshape(B * R, H, hd), self.ctx_src[ctx].reshape(B * R, -1)).view(B, R, -1)
         # top layer: rows src, dst, neg; head h of row r uses mask of row (2r+h) mod 3
         n_top = torch.stack([p.sum(1) for p in present_rows], 1)       # [B,3]

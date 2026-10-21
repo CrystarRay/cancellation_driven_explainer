@@ -48,6 +48,7 @@ DEFAULTS = {
     "chunk": 2048,
     "device": "cuda",
     "native_device": "cuda",
+    "gpu_mem_fraction": 0.35,   # of 16 GB VRAM per worker process
     "phases": "ABC",
     # phase S: screened QIEA-style search on the native hop-aware observation prior
     "s_evals": 350,         # native evaluations spent in phase S
@@ -109,6 +110,10 @@ class OursRunner:
         self.p = dict(DEFAULTS, **params)
         if not torch.cuda.is_available():
             self.p["device"] = self.p["native_device"] = "cpu"
+        else:
+            # Hard per-process cap: on Windows the NVIDIA driver otherwise spills GPU
+            # allocations beyond VRAM into system RAM (sysmem fallback). Fail fast instead.
+            torch.cuda.set_per_process_memory_fraction(float(self.p["gpu_mem_fraction"]))
         self.backbone = backbone
         # native forwards run on the same device as the baselines' search (CUDA by default)
         self.cfg, self.events, self.model = host.get_model(dataset, backbone, self.p["native_device"])

@@ -225,7 +225,9 @@ class BaselineRunner:
             p0 = p0.detach().cpu().numpy()
         p0 = float(np.ravel(p0)[0]) if not isinstance(p0, float) else p0
         assert n == len(cands), (n, len(cands))
-        assert abs(p0 - case["p_full"]) < 1e-6, (p0, case["p_full"])
+        # 1e-5: CUDA float32 reduction order drifts ~1e-6 from the CPU plan value; every
+        # fidelity is recomputed identically on CPU at replay
+        assert abs(p0 - case["p_full"]) < 1e-5, (p0, case["p_full"])
         if self.method == "cody":
             explanation_kept = kept
         elif self.method == "tgnnex":
@@ -233,9 +235,11 @@ class BaselineRunner:
         else:
             p_final = target_probability(self.kind, p0, fid)
             want = (lambda k: len(k) == size) if f else (lambda k: len(cands) - len(k) == size)
-            matches = [k for k, p in rec.calls if want(k) and abs(p - p_final) < 1e-6]
+            # closest evaluated set of the returned size (GPU batch composition perturbs p ~1e-6)
+            matches = sorted((abs(p - p_final), i, k) for i, (k, p) in enumerate(rec.calls)
+                             if want(k) and abs(p - p_final) < 1e-5)
             assert matches, (self.method, case["case_id"], "returned explanation was never evaluated")
-            explanation_kept = matches[0]
+            explanation_kept = matches[0][2]
         kept = list(explanation_kept)
         expl = kept if f else sorted(set(cands) - set(kept))
         # Best set the method itself evaluated within the floor cap (post-hoc

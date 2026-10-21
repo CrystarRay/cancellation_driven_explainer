@@ -19,3 +19,34 @@ evaluated (large) sets is poor in some cases (rho -0.34..0.95): TGAT root self-c
 
 Surrogate accuracy (random cap-sized sets, 8 dev cases): TGAT CF order1 rho .968/.974 (wiki/reddit) -> order2 .995/.997;
 TGAT factual keep order1 .916 -> order2 .895 (no gain); TGN wiki CF order1 .965 -> order2 .981, factual .951 -> .974.
+
+## TempME / TGNNSHAP feasibility (2026-10-20)
+- TempME (sources/TempME): explainer training/evaluation `torch.load`s whole pickled base models produced by
+  its own `learn_base.py` (its TGAT/TGN implementations) and needs a trained motif explainer; it cannot load the
+  shared QIEA-TGX state-dict checkpoints. Not run (no native interface for the shared models).
+- TGNNSHAP (sources/TGNNSHAP, ShapleyExplainerEvents): KernelSHAP over events of DyGLib models with mean
+  imputation of missing events (not the protocol's preserve-list deletion). Running it on the QIEA models needs a
+  non-native adapter that changes its value function. Not run.
+
+## Root dev baselines (run 4b2d0656, replayed on CPU)
+Best protocol-compliant baseline per cell on dev is a QIEA variant almost everywhere (QIEA-TGX+, Plus-base QIEA
+or native QIEA); GreeDy-floor only in TGAT-Wiki CF. T-GNNExplainer (10 dev cases/cell) is far below everywhere.
+
+## Round 1 (orx runs; fresh-process CPU replay; dev only)
+Win test = mean > best protocol-compliant full-coverage baseline on common cases, paired query bootstrap
+95% CI (10k) excludes 0, and > matched additive ablation.
+
+| node / run | variant | result |
+|---|---|---|
+| CGS-ABC / 3a59ee5a | cgs_packets (beam pool + pruned greedy + local search) | killed by desktop crash after TGAT cells; TGAT-Reddit (unreplayed): CF/ex 0.9129 vs QIEA+ 0.9122, CF/non 0.8183 vs 0.8436 (loses), fac/ex 0.0322 vs 0.0372 (loses 28/30), fac/non 0.1204 vs 0.1200. Not resumed (dominated by SC on the same cells). |
+| CGS-SC / 610eb5f7 | cgs_sc (phase S screened QIEA prior + Banzhaf init + phase C local search) | passes 11/16 phi=0.2 cells + 4/4 CF/existing phi=0.1. Fails TGAT fac x4 (margins -0.0009..+0.0007, CIs touch 0 or negative) and TGN-Reddit fac/non (-0.0003). Ablation below ours in all 20 cells. ROUND-1 WINNER. |
+
+CGS-SC per-cell (phi=0.2; d = ours - best baseline, CI): TGAT-Reddit CF/ex +0.0009 [+0.0001,+0.0020]; CF/non +0.0268
+[+0.0108,+0.0467]; fac/ex -0.0009 [-0.0018,-0.0001]; fac/non +0.0002 [-0.0000,+0.0005]. TGAT-Wiki CF/ex +0.0039
+[+0.0011,+0.0083]; CF/non +0.0274 [+0.0164,+0.0405]; fac/ex +0.0005 [-0.0007,+0.0014]; fac/non +0.0007 [-0.0000,+0.0018].
+TGN-Reddit CF/ex +0.0170 [+0.0039,+0.0363]; CF/non +0.0326 [+0.0130,+0.0600]; fac/ex +0.0022 [+0.0014,+0.0033]; fac/non
+-0.0003 [-0.0025,+0.0012]. TGN-Wiki CF/ex +0.0571 [+0.0304,+0.0894]; CF/non +0.0595 [+0.0230,+0.1062] (n=29); fac/ex
++0.0035 [+0.0004,+0.0079]; fac/non +0.0102 [+0.0047,+0.0175] (n=29). phi=0.1 CF/ex: +0.0029, +0.0077, +0.0064, +0.0346
+(TGAT-R, TGAT-W, TGN-R, TGN-W), all CIs > 0. Seconds/case (ours vs QIEA+): 17.5/51.9, 10.5/7.2, 18.2/7.0, 8.0/4.6.
+Harness: 2 dev cases missing for baselines on GPU (p_full drift 1.04e-6 > 1e-6 assert; greedy returned-set match
+tolerance 1e-6) -> tolerances to fix before the final run.

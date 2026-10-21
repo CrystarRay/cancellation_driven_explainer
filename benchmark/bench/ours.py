@@ -36,6 +36,7 @@ DEFAULTS = {
     "scorer": "packets",
     "order": 2,             # packet superposition order (TGAT)
     "tgn_order": 2,         # packet superposition order (TGN)
+    "bidir": 0,             # TGAT keep mode: expand contexts >half kept around "all kept"
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
     "pair_blocks": 64,
@@ -414,7 +415,8 @@ class OursRunner:
         N = len(cands)
         cap = case["floor_caps"][str(self.phi)]
         order = self.p["order"] if self.backbone == "tgat" else self.p.get("tgn_order", 1)
-        self.eng = packets.engine_for(self.model, case, self.mode, self.p["device"], order=order)
+        self.eng = packets.engine_for(self.model, case, self.mode, self.p["device"], order=order,
+                                      bidir=bool(self.p["bidir"]) and self.backbone == "tgat")
         self.native = Native(self.model, case, self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
         self._gcache = {}
@@ -439,16 +441,29 @@ class OursRunner:
         pool_M, pool_s = self._beam(N, cap)
         t_beam = time.perf_counter() - began
         full_obj = None
-        phase_calls = {}
+        phase_calls, phase_t = {}, {"setup": t_beam}
+        tick = [time.perf_counter()]
+
+        def lap(name):
+            now = time.perf_counter()
+            phase_t[name] = now - tick[0]
+            tick[0] = now
         try:
             full_obj = self.sign * self.native.full()
             if "S" in self.p["phases"]:
                 self._phase_s(case, N, cap, np.random.default_rng(int(case["target"][3])))
             phase_calls["S"] = self.native.calls
+            lap("S")
+            if "P" in self.p["phases"]:
+                from .screened_plus import run_phase_p
+                run_phase_p(self, case, N, cap, np.random.default_rng(int(case["target"][3])))
+            phase_calls["P"] = self.native.calls
+            lap("P")
             if "A" in self.p["phases"]:
                 self._eval_top(pool_M, pool_s, self.p["initial_evals"])
                 self._refit()
             phase_calls["A"] = self.native.calls
+            lap("A")
             if "B" in self.p["phases"]:
                 x = np.zeros(N, bool)
                 x_obj = self.obj0                 # g exact at the empty set
@@ -466,6 +481,7 @@ class OursRunner:
                     x_obj, i = max(got)
                     x = M[i].copy()
             phase_calls["B"] = self.native.calls
+            lap("B")
             while "C" in self.p["phases"]:
                 ev = sorted(((self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order)
                              if 1 <= k.sum() <= cap), reverse=True)
@@ -484,6 +500,8 @@ class OursRunner:
                 self._refit()
         except Budget:
             pass
+        lap("C")
+        search_seconds = time.perf_counter() - began     # method time; diagnostics below excluded
         ev = [(self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order) if 1 <= k.sum() <= cap]
         best_obj, j = max(ev)
         x = self.native.order[j]
@@ -505,6 +523,7 @@ class OursRunner:
                 "full_forward_calls": n_calls,
                 "partial_calls": partial, "surrogate_calls": surr,
                 "seconds": time.perf_counter() - began, "beam_seconds": t_beam,
+                "search_seconds": search_seconds, "phase_seconds": phase_t,
                 "scorer": self.p["scorer"], "order": order, "cap": cap, "n_candidates": N,
                 "pool_size": int(len(pool_M)), "phase_calls": phase_calls,
                 "best_found_at_eval": int(j), "best_objective_logit": best_obj, "full_objective_logit": full_obj,

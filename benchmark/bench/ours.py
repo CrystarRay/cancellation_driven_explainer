@@ -64,6 +64,9 @@ DEFAULTS = {
     "s_prior_samples": 256, # prior draws used for the Banzhaf initialisation
     "s_prior_lambda": 0.15, # strength of the packet-Banzhaf prior on flip probabilities
     "s_size_mix": 0.0,      # fraction of screened draws with a per-draw size limit ~ U{1..cap}
+    "s_size_mix_1hop": 0.0, # of those, fraction that also get a 1-hop limit ~ U{1..size limit}
+    "c_diverse": 0.0,       # phase C: incumbents pairwise Jaccard < c_diverse (0 = plain top-k)
+    "c_sweep": 0,           # phase C: evaluate the best incumbent's whole 1-move neighbourhood if it fits the budget
 }
 
 
@@ -328,7 +331,7 @@ class OursRunner:
                     A[tpos[pos[int(e)]], j1] = True
         return one, two, A
 
-    def _observe(self, pflip, cap, M, rng, caps=None):
+    def _observe(self, pflip, cap, M, rng, caps=None, caps1=None):
         """Vectorised replica of QIEA-TGX's hop-aware observation (random order,
         1-hop events first, a 2-hop event only if a 1-hop connector is kept, stop
         at the budget). pflip = probability that an observed event is flipped
@@ -338,11 +341,12 @@ class OursRunner:
         X = np.zeros((M, N), bool)
         cf = self.mode == "delete"
         lim = np.full(M, cap) if caps is None else np.asarray(caps)       # per-draw size limit
+        lim1 = lim if caps1 is None else np.minimum(np.asarray(caps1), lim)  # per-draw 1-hop limit
         # 1-hop phase
         o1 = np.argsort(rng.random((M, len(one))), 1)
         d1 = rng.random((M, len(one))) < pflip[one][o1]
         c1 = np.cumsum(d1, 1)
-        d1 &= c1 <= lim[:, None]
+        d1 &= c1 <= lim1[:, None]
         f1 = np.zeros((M, len(one)), bool)
         np.put_along_axis(f1, o1, d1, 1)
         X[:, one] = f1
@@ -365,10 +369,15 @@ class OursRunner:
         uniform limit in 1..cap so that smaller sets reach the packet screen (None = all at cap)."""
         k = int(round(self.p["s_size_mix"] * self.p["s_screen"]))
         if k <= 0 or cap <= 1:
-            return None
+            return None, None
         caps = np.full(self.p["s_screen"], cap)
         caps[:k] = rng.integers(1, cap + 1, k)
-        return caps
+        k1 = int(round(self.p["s_size_mix_1hop"] * k))
+        if k1 <= 0:
+            return caps, None
+        caps1 = caps.copy()
+        caps1[:k1] = rng.integers(1, caps[:k1] + 1)                  # few 1-hop events + their 2-hop events
+        return caps, caps1
 
     def _banzhaf_prior(self, cap, rng):
         """Prior-conditioned packet Banzhaf value of flipping each event:
@@ -403,7 +412,7 @@ class OursRunner:
         while self.native.calls < target and stale < 20:
             kp = np.sin(Q) ** 2
             pf = (1 - kp) if self.mode == "delete" else kp
-            X = _unique(self._observe(pf, cap, self.p["s_screen"], rng, self._draw_caps(cap, rng)))
+            X = _unique(self._observe(pf, cap, self.p["s_screen"], rng, *self._draw_caps(cap, rng)))
             X = X[(X.sum(1) >= 1)]
             X = X[[not self.native.seen(x) for x in X]]
             if not len(X):
@@ -556,12 +565,31 @@ class OursRunner:
                     x = M[i].copy()
             phase_calls["B"] = self.native.calls
             lap("B")
+            swept = set()
             while "C" in self.p["phases"]:
                 ev = sorted(((self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order)
                              if 1 <= k.sum() <= cap), reverse=True)
+                if self.p["c_sweep"] and ev:
+                    top = self.native.order[ev[0][1]]
+                    if top.tobytes() not in swept:
+                        swept.add(top.tobytes())
+                        Mt = self._moves(top, cap)
+                        Mt = Mt[[not self.native.seen(m) for m in Mt]] if len(Mt) else Mt
+                        if 0 < len(Mt) <= self.p["budget"] - self.native.calls:
+                            self._eval_top(Mt, ev[0][0] + self._ghat(Mt) - self._ghat(top[None])[0], len(Mt))
+                            self._refit()
+                            continue
                 parts, scores = [], []
-                for val, j in ev[: self.p["incumbents"]]:
-                    inc = self.native.order[j]
+                chosen = []
+                for val, j in ev:
+                    if len(chosen) >= self.p["incumbents"]:
+                        break
+                    cand = self.native.order[j]
+                    if self.p["c_diverse"] and any(
+                            (cand & c).sum() / max((cand | c).sum(), 1) >= self.p["c_diverse"] for _, c in chosen):
+                        continue
+                    chosen.append((val, cand))
+                for val, inc in chosen:
                     M = self._moves(inc, cap)
                     if len(M):
                         parts.append(M)

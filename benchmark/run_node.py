@@ -70,8 +70,10 @@ def _explain_job(spec):
     out = Path(spec["out"])
     out.parent.mkdir(parents=True, exist_ok=True)
     began, n, errors = time.time(), 0, []
+    import gc
     with out.open("w") as f:
         for case in spec["cases"]:
+            _wait_for_ram(spec.get("min_free_ram_gb", 0))
             try:
                 rec = runner.run_case(case)
                 rec.update({"variant": spec["variant"], "phi": spec["phi"], "setting": spec["setting"],
@@ -81,6 +83,9 @@ def _explain_job(spec):
                 n += 1
             except Exception:
                 errors.append({"case_id": case["case_id"], "error": traceback.format_exc()[-2000:]})
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
     if errors:
         out.with_suffix(".errors.json").write_text(json.dumps(errors, indent=1))
     return {"job": "explain", "method": spec["variant"], "setting": spec["setting"], "kind": spec["kind"],
@@ -124,8 +129,39 @@ def _replay_job(spec):
 
 
 # ------------------------------------------------------------------ tasks
-def _pool(workers):
-    return mp.get_context("spawn").Pool(workers, maxtasksperchild=None)
+def _pool(workers, max_tasks=None):
+    # maxtasksperchild recycles worker processes so fragmented memory returns to the OS
+    return mp.get_context("spawn").Pool(workers, maxtasksperchild=max_tasks)
+
+
+def _free_ram_gb():
+    """Free physical RAM in GB (Windows GlobalMemoryStatusEx); None if unavailable."""
+    try:
+        import ctypes
+
+        class MS(ctypes.Structure):
+            _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                        ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                        ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                        ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                        ("sullAvailExtendedVirtual", ctypes.c_ulonglong)]
+        m = MS()
+        m.dwLength = ctypes.sizeof(MS)
+        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+        return m.ullAvailPhys / 2 ** 30
+    except Exception:
+        return None
+
+
+def _wait_for_ram(min_gb):
+    """Pause a job until at least min_gb of RAM is free (protects the desktop)."""
+    if not min_gb:
+        return
+    while True:
+        free = _free_ram_gb()
+        if free is None or free >= min_gb:
+            return
+        time.sleep(15)
 
 
 def task_build_plans(t, out):
@@ -191,6 +227,7 @@ def task_explain(t, out, family):
                                       "setting": s, "kind": k, "phi": float(phi), "shard": i // sh,
                                       "cases": mcases[i:i + sh], "scratch": str(out / "scratch"),
                                       "device": t.get("device", "cpu"),
+                                      "min_free_ram_gb": t.get("min_free_ram_gb", 0),
                                       "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" / f"shard{i // sh:03d}.jsonl")})
     order = {"tgnnex": 0}
     specs.sort(key=lambda x: (x["setting"], order.get(x["method"], 1)))
@@ -220,9 +257,9 @@ def task_explain(t, out, family):
             reused += 1
     log(task=family, reused_shards=reused, remaining_jobs=len(todo), resume_from=t.get("resume_from", []))
     specs = todo
-    with _pool(t.get("workers", 12)) as pool:
+    with _pool(t.get("workers", 12), t.get("max_tasks_per_child")) as pool:
         for r in pool.imap_unordered(_explain_job, specs):
-            log(**r)
+            log(**r, free_ram_gb=round(_free_ram_gb() or -1, 1))
 
 
 def task_replay(t, out):

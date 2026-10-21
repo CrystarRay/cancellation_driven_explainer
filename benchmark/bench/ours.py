@@ -132,6 +132,8 @@ class OursRunner:
             idx = miss[i:i + ch]
             v = self.sign * self.eng.predict(torch.as_tensor(M[idx])).double().cpu().numpy()
             out[idx] = v
+            if len(self._gcache) > 200000:      # bound memory; values are recomputable
+                self._gcache.clear()
             for j, val in zip(idx, v):
                 self._gcache[keys[j]] = val
         return out
@@ -489,10 +491,14 @@ class OursRunner:
         rk = lambda a: np.argsort(np.argsort(a))
         abs_sum, cancel, n_routes = self._routes(N)
         masked = (n_routes >= 2) & (cancel > 0.5 * abs_sum) & (abs_sum > 0.05)
+        n_calls = self.native.calls
+        partial, surr = int(self.eng.partial_calls), int(self.eng.surrogate_calls)
+        # release per-case state (caches, engine tensors) before the next case
+        self._gcache, self.native, self.eng, self.blocks, self.pairs = {}, None, None, None, None
         return {"method": self.variant, "case_id": case["case_id"], "explanation": expl,
                 "explanation_size": len(expl), "kept": kept, "native_fidelity": None,
-                "full_forward_calls": self.native.calls,
-                "partial_calls": int(self.eng.partial_calls), "surrogate_calls": int(self.eng.surrogate_calls),
+                "full_forward_calls": n_calls,
+                "partial_calls": partial, "surrogate_calls": surr,
                 "seconds": time.perf_counter() - began, "beam_seconds": t_beam,
                 "scorer": self.p["scorer"], "order": order, "cap": cap, "n_candidates": N,
                 "pool_size": int(len(pool_M)), "phase_calls": phase_calls,

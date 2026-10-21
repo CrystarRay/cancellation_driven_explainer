@@ -3,6 +3,8 @@ description: >
   Round 1 option B: CGS phases S+C (packet-screened QIEA-style hop-aware prior with
   packet-Banzhaf initialisation, then surrogate-ranked local search), and the matched
   additive ablation (identical search, additive net single-event scorer). Dev only.
+  Rerun after a memory-pressure cancel: bounded caches, worker recycling, RAM guard,
+  2 workers; completed shards of run 5430eeac are copied via resume_from.
 tasks:
   - name: ours
     split: dev
@@ -11,7 +13,11 @@ tasks:
     methods:
       - {name: cgs_sc, kwargs: {scorer: packets, phases: SC}}
       - {name: cgs_sc_additive, kwargs: {scorer: additive, phases: SC}}
-    workers: 4
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+    resume_from:
+      - C:/Users/vuong/.local/share/openresearch/local-runs/5430eeac-2ef8-4a3e-aad8-9f4b85787c2a/repo/bench_out
   - name: ours
     split: dev
     kinds: [cf_existed]
@@ -20,9 +26,11 @@ tasks:
     methods:
       - {name: cgs_sc, kwargs: {scorer: packets, phases: SC}}
       - {name: cgs_sc_additive, kwargs: {scorer: additive, phases: SC}}
-    workers: 4
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
   - name: replay
-    workers: 4
+    workers: 2
   - name: summary
     ours: [cgs_sc]
     baselines: [cgs_sc_additive]

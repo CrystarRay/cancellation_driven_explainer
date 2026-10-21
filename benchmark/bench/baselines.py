@@ -54,6 +54,8 @@ class Recorder:
         self.model, self.cand = model, set(candidates)
         self.native = model.get_prob
         self.calls, self.total = [], 0
+        self.times, self.ordinals = [], []      # per recorded call: wall-clock and full-forward ordinal
+        self.t0 = time.perf_counter()
 
     def __enter__(self):
         def recorded(*a, **kw):
@@ -67,6 +69,8 @@ class Recorder:
                     if kw.get("logit", False):   # T-GNNExplainer scores tree nodes with logits
                         v = float(1.0 / (1.0 + np.exp(-v)))
                     self.calls.append((tuple(sorted(kept)), v))
+                    self.times.append(time.perf_counter() - self.t0)
+                    self.ordinals.append(self.total)
             return value
         self.model.get_prob = recorded
         return self
@@ -121,8 +125,15 @@ def _capture_tgnnex_selection():
 
 class BaselineRunner:
     def __init__(self, method, dataset, backbone, kind, phi, scratch, n_trials=500, plus_overrides=None,
-                 device="cpu"):
+                 device="cpu", time_budget=None):
         assert method in METHODS
+        # time_budget: {"run_dir": DIR, "variant": NAME, "setting": S} -> per-case wall-clock budget =
+        # that variant's recorded search_seconds on the same case; QIEA-TGX+ is restarted with
+        # seeds seed+1, seed+2, ... until the budget is used (matched wall-clock comparator).
+        self.budgets = None
+        if time_budget is not None:
+            assert method == "qiea_plus"
+            self.budgets = self._load_budgets(time_budget, kind, phi)
         self.method, self.dataset, self.backbone, self.kind, self.phi = method, dataset, backbone, kind, phi
         self.factual, self.existed = paths.TYPES[kind]
         # Search device only. Plans and the replay that produces every reported
@@ -164,6 +175,20 @@ class BaselineRunner:
                     self.model, model_name=backbone, explainer_name="pg_explainer_tg", dataset_name=dataset,
                     ckpt_dir=cfg.explainers.explainer_ckpt_dir, device=torch.device(device))
 
+    @staticmethod
+    def _load_budgets(tb, kind, phi):
+        import json
+        from pathlib import Path
+        cell = Path(tb["run_dir"]) / "runs" / tb["variant"] / f"{tb['setting']}__{kind}__phi{float(phi)}"
+        out = {}
+        for f in sorted(cell.glob("shard*.jsonl")):
+            for l in f.read_text().splitlines():
+                if l.strip():
+                    r = json.loads(l)
+                    out[r["case_id"]] = float(r.get("search_seconds") or r["seconds"])
+        assert out, cell
+        return out
+
     def _patch_hops(self, hops):
         table = np.array(hops)
         if hasattr(self.module, "get_hops"):
@@ -186,10 +211,17 @@ class BaselineRunner:
         with Recorder(self.model, cands) as rec, torch.no_grad(), contextlib.redirect_stdout(log):
             if self.method in ("qiea_native", "qiea", "qiea_plus"):
                 agents = int(cfg.QIEA_agents)
-                result, n, p0, _, _ = self.module.EA(self.base_explainer, self.model, up_down, f, lists, events, 0, ex,
-                                                     cfg, 0, int(cfg.seed), [agents, int(cfg.n_trials / agents)],
-                                                     int(cfg.func_index))
-                fid, size = float(result[1]), int(result[2])
+                budget = None if self.budgets is None else self.budgets[case["case_id"]]
+                restarts = 0
+                while True:
+                    result, n, p0, _, _ = self.module.EA(self.base_explainer, self.model, up_down, f, lists, events, 0,
+                                                         ex, cfg, 0, int(cfg.seed) + restarts,
+                                                         [agents, int(cfg.n_trials / agents)], int(cfg.func_index))
+                    if restarts == 0:
+                        fid, size = float(result[1]), int(result[2])   # native return of the first run
+                    restarts += 1
+                    if budget is None or time.perf_counter() - began >= budget:
+                        break
             elif self.method == "ga":
                 result, n, p0, _, _ = self.module.GA(self.base_explainer, self.model, up_down, f, lists, events, 0, ex,
                                                      cfg, 0, int(cfg.seed))
@@ -254,8 +286,32 @@ class BaselineRunner:
                 if best is None or sign * p > sign * best[1]:
                     best = (k, p)
         best_kept = list(best[0]) if best else None
+
+        def best_where(ok):
+            b = None
+            for i, (k, p) in enumerate(rec.calls):
+                size_k = len(k) if f else len(cands) - len(k)
+                if ok(i) and 1 <= size_k <= cap and (b is None or sign * p > sign * b[1]):
+                    b = (k, p)
+            return list(b[0]) if b else None
+        # 500-full-forward truncation (the protocol budget, f(Gc) included in the ordinal count)
+        best_500 = best_where(lambda i: rec.ordinals[i] <= 500)
+        extra = {}
+        if self.method in ("qiea_native", "qiea", "qiea_plus"):
+            extra["restarts"] = restarts
+        if self.budgets is not None:
+            # matched wall-clock: best set evaluated before the budget elapsed (restarts included)
+            t_rec0 = began - rec.t0
+            extra.update({"budget_seconds": budget,
+                          "kept_within_budget": best_where(lambda i: rec.times[i] - t_rec0 <= budget),
+                          "forwards_within_budget": int(sum(1 for t in rec.times if t - t_rec0 <= budget))})
+            # the matched-wall-clock comparator's explanation is its best set within the budget
+            extra["first_run_kept"] = kept
+            kept = extra["kept_within_budget"]
+            expl = kept if f else sorted(set(cands) - set(kept))
         return {"method": self.method, "case_id": case["case_id"], "explanation": expl,
                 "explanation_size": len(expl), "kept": kept, "native_fidelity": fid,
                 "best_evaluated_kept_within_floor_cap": best_kept,
+                "best_evaluated_kept_within_floor_cap_first500": best_500, **extra,
                 "full_forward_calls": rec.total, "candidate_calls": len(rec.calls),
                 "seconds": seconds, "log_tail": log.getvalue()[-500:]}

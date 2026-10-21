@@ -112,6 +112,16 @@ def _derived_variants(recs, cases):
             out.append(d)
         elif m == "tgnnex" and best is not None:
             out.append(dict(r, variant=r["variant"] + "_best", method="tgnnex_best", kept=best, native_fidelity=None))
+        # protocol-budget truncation: methods that natively spend more than 500 full forwards are
+        # also scored by the best set they evaluated within the floor cap in their first 500
+        b500 = r.get("best_evaluated_kept_within_floor_cap_first500", "absent")
+        if b500 != "absent" and "budget_seconds" not in r and m not in ("cody",):
+            cap = cases[r["case_id"]]["floor_caps"][str(float(r["phi"]))]
+            # native explanation if within 500 forwards and the floor cap, else the truncated best
+            use_best = (r.get("full_forward_calls") or 0) > 500 or r["explanation_size"] > cap
+            if not use_best or b500 is not None:
+                out.append(dict(r, variant=r["variant"] + "_t500", method=m + "_t500",
+                                kept=b500 if use_best else r["kept"], native_fidelity=None))
     return out
 
 

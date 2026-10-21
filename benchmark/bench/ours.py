@@ -7,6 +7,9 @@ predictor g differs:
                       (first or second order) and pushed through the exact top
                       layer, so cancellation between an event's routes and
                       between events decides which sets are proposed.
+  scorer="additive_ctx": as "additive", but in keep mode a 2-hop event's effect is
+                      measured with a connecting 1-hop event kept (max over connectors),
+                      since kept alone it is inert (secondary ablation, factual cells).
   scorer="additive" : net single-event effects summed (exact singletons from the
                       same engine): the cancellation component removed.
 
@@ -131,7 +134,7 @@ class OursRunner:
         """Uncorrected predicted objective (sign*logit) for bool matrix M [B,N] (cached)."""
         if len(M) == 0:
             return np.zeros(0)
-        if self.p["scorer"] == "additive":
+        if self.p["scorer"] in ("additive", "additive_ctx"):
             self.eng.surrogate_calls += len(M)
             return self.obj0 + M.astype(np.float64) @ self.single_gain
         keys = [m.tobytes() for m in M]
@@ -410,6 +413,26 @@ class OursRunner:
                 self._refit()
         self._refit()
 
+    def _ctx_gains(self, case, N):
+        """Context-conditioned single-event effects (still additive, no interactions): a 2-hop
+        event's gain is g({c, e}) - g({c}) for its best connecting 1-hop event c."""
+        one, two, A = self._hop_structure(case, N)
+        gain = self.single_gain.copy()
+        pairs, owner, conn = [], [], []
+        for j, e in enumerate(two):
+            for c in one[A[j]]:
+                r = np.zeros(N, bool); r[[c, e]] = True
+                pairs.append(r); owner.append(j); conn.append(c)
+        if pairs:
+            P = np.stack(pairs)
+            gp = self.sign * np.concatenate([self.eng.predict(torch.as_tensor(P[i:i + 2048])).double().cpu().numpy()
+                                             for i in range(0, len(P), 2048)])
+            d = gp - (self.obj0 + self.single_gain[np.array(conn)])
+            best = np.full(len(two), -np.inf)
+            np.maximum.at(best, np.array(owner), d)
+            gain[two] = np.where(np.isfinite(best), best, gain[two])
+        return gain
+
     # --------------------------------------------------------------- run
     def _routes(self, N):
         """Signed per-route effects (objective units) and cancellation index
@@ -461,6 +484,8 @@ class OursRunner:
         self.obj0 = float(self.sign * self.eng.predict(torch.as_tensor(z)).double().cpu()[0])
         singles = self.sign * self.eng.predict(torch.eye(N, dtype=torch.bool)).double().cpu().numpy()
         self.single_gain = singles - self.obj0
+        if self.p["scorer"] == "additive_ctx" and self.mode == "keep":
+            self.single_gain = self._ctx_gains(case, N)
         # synergy blocks (predicted pair interactions under the chosen scorer)
         self.pairs = np.zeros((0, 2), np.int64)
         if N >= 2 and cap >= 2 and self.p["pair_blocks"] > 0:

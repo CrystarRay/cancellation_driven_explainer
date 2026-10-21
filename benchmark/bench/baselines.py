@@ -127,13 +127,14 @@ class BaselineRunner:
     def __init__(self, method, dataset, backbone, kind, phi, scratch, n_trials=500, plus_overrides=None,
                  device="cpu", time_budget=None):
         assert method in METHODS
-        # time_budget: {"run_dir": DIR, "variant": NAME, "setting": S} -> per-case wall-clock budget =
+        # time_budget: {"run_dir": DIR, "variant": NAME} -> per-case wall-clock budget =
         # that variant's recorded search_seconds on the same case; QIEA-TGX+ is restarted with
         # seeds seed+1, seed+2, ... until the budget is used (matched wall-clock comparator).
         self.budgets = None
         if time_budget is not None:
             assert method == "qiea_plus"
-            self.budgets = self._load_budgets(time_budget, kind, phi)
+            setting = next(k for k, v in paths.SETTINGS.items() if tuple(v) == (dataset, backbone))
+            self.budgets = self._load_budgets(dict(time_budget, setting=setting), kind, phi)
         self.method, self.dataset, self.backbone, self.kind, self.phi = method, dataset, backbone, kind, phi
         self.factual, self.existed = paths.TYPES[kind]
         # Search device only. Plans and the replay that produces every reported

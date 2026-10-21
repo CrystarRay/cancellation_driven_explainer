@@ -226,6 +226,9 @@ def task_explain(t, out, family):
             for phi in t.get("phis", [0.2]):
                 for m in t["methods"]:
                     name, method, kwargs = (m, m, {}) if isinstance(m, str) else (m["name"], m.get("method", m["name"]), m.get("kwargs", {}))
+                    if isinstance(kwargs.get("time_budget"), dict) and kwargs["time_budget"].get("run_dir") == "@out":
+                        # wall-clock budgets read from this run's own records of our method
+                        kwargs = dict(kwargs, time_budget=dict(kwargs["time_budget"], run_dir=str(out)))
                     if method in ("cody",) and k.startswith("fac"):
                         continue
                     if "only_kinds" in (m if isinstance(m, dict) else {}) and k not in m["only_kinds"]:

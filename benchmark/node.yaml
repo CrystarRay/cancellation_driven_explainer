@@ -1,8 +1,8 @@
-node: w3-base-dev
+node: w3-base-p-dev
 description: >
-  Wave-3 base (stack): canon (hop-canonical sets) + bidir (TGAT keep-mode bidirectional packets) +
-  keep-mode density residual. bidir and density are inert in CF, so CF results equal the canon parent's
-  and only the 8 factual cells are run. Matched ablation: identical search with the additive scorer. Dev only.
+  Wave-3 base alternative: canon + bidir + density with phase P (packet-screened QIEA-TGX+ dynamics,
+  then phase C) for the factual types; phase-P post-optimisation flips hop-canonicalised and de-duplicated.
+  Matched ablation: identical search with the additive scorer. 8 factual dev cells.
 tasks:
   - name: ours
     split: dev
@@ -10,13 +10,13 @@ tasks:
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w3, kwargs: {scorer: packets, phases: SC, canon: 1, bidir: 1, density_feats: 1}}
-      - {name: cgs_w3_additive, kwargs: {scorer: additive, phases: SC, canon: 1, bidir: 1, density_feats: 1}}
+      - {name: cgs_w3p, kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1}}
+      - {name: cgs_w3p_additive, kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: replay
     workers: 2
   - name: summary
-    ours: [cgs_w3]
-    baselines: [cgs_w3_additive]
+    ours: [cgs_w3p]
+    baselines: [cgs_w3p_additive]

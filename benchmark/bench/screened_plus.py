@@ -145,7 +145,8 @@ def run_phase_p(runner, case, N, cap, rng):
             break
         y = x.copy()
         y[j] = ~y[j]
-        if not (1 <= y.sum() <= cap):
+        y = runner._canon(y[None])[0]          # no-op flips cleared (identity when canon is off)
+        if not (1 <= y.sum() <= cap) or runner.native.seen(y):
             continue
         f = prob(runner._nobj(y))
         if f > fbest:

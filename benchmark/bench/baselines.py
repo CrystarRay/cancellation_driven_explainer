@@ -215,9 +215,20 @@ class BaselineRunner:
                 budget = None if self.budgets is None else self.budgets[case["case_id"]]
                 restarts = 0
                 while True:
-                    result, n, p0, _, _ = self.module.EA(self.base_explainer, self.model, up_down, f, lists, events, 0,
-                                                         ex, cfg, 0, int(cfg.seed) + restarts,
-                                                         [agents, int(cfg.n_trials / agents)], int(cfg.func_index))
+                    # The official EA reseeds numpy with a constant inside explainer._initialize
+                    # (np.random.seed(1)), so its seed argument never reaches the search RNG. For restarts
+                    # k >= 1 every numpy reseed is offset by k so the restart is a genuinely different run;
+                    # restart 0 is the unmodified native run. The search code itself is untouched.
+                    orig_seed = np.random.seed
+                    if restarts > 0:
+                        np.random.seed = (lambda s=None, _o=orig_seed, _k=restarts:
+                                          _o(None if s is None else (int(s) + 7919 * _k) % (2 ** 32)))
+                    try:
+                        result, n, p0, _, _ = self.module.EA(self.base_explainer, self.model, up_down, f, lists, events,
+                                                             0, ex, cfg, 0, int(cfg.seed) + restarts,
+                                                             [agents, int(cfg.n_trials / agents)], int(cfg.func_index))
+                    finally:
+                        np.random.seed = orig_seed
                     if restarts == 0:
                         fid, size = float(result[1]), int(result[2])   # native return of the first run
                     restarts += 1
@@ -306,9 +317,15 @@ class BaselineRunner:
             extra.update({"budget_seconds": budget,
                           "kept_within_budget": best_where(lambda i: rec.times[i] - t_rec0 <= budget),
                           "forwards_within_budget": int(sum(1 for t in rec.times if t - t_rec0 <= budget))})
-            # the matched-wall-clock comparator's explanation is its best set within the budget
+            # matched-wall-clock comparator: the better (by its own evaluated probability) of the native
+            # first-run explanation and the best set evaluated before the budget elapsed (conservative:
+            # never below native QIEA-TGX+, also when the budget ends before the first in-cap evaluation)
             extra["first_run_kept"] = kept
-            kept = extra["kept_within_budget"]
+            wb = extra["kept_within_budget"]
+            pk = {tuple(k): p for k, p in rec.calls}
+            if wb is not None and sign * pk[tuple(wb)] > sign * pk.get(tuple(kept), -sign * np.inf):
+                kept = wb
+            extra["wc_source"] = "within_budget" if kept is wb else "first_run"
             expl = kept if f else sorted(set(cands) - set(kept))
         return {"method": self.method, "case_id": case["case_id"], "explanation": expl,
                 "explanation_size": len(expl), "kept": kept, "native_fidelity": fid,

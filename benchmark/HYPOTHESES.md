@@ -70,3 +70,27 @@
 - In factual cells the additive ablation gives every 2-hop event zero singleton gain (its slot is absent when kept
   alone). A context-conditioned additive ablation (2-hop gain measured with its connector kept) is run as a
   secondary ablation in factual cells and reported.
+
+## Wave 3 (dev only; written before any wave-3 run)
+Base = stack of the wave-2 options that improved on CGS-SC without CF regression: bidir (TGAT keep packets),
+density residual (keep mode), canon (hop-canonical sets; pending its run), phase P only if it beats CGS-SC.
+Remaining failing dev cells (wave 2): TGAT-Reddit fac/existed (-0.0002 vs QIEA-TGX+), TGN-Reddit fac/non-existed
+(-0.0001 vs QIEA native). Diagnosis (wave-3 failure analyst): cell 1 losses are basin choice (QIEA+ sets are >= 6
+moves from ours; per-case max of bidir/density beats QIEA+), plus one missed single swap (case 011); cell 2 losses are
+two cases where smaller sets (few 1-hop events + their 2-hop events) win and were never proposed.
+
+### H3a - size-diverse screened draws (s_size_mix=0.25, s_size_mix_1hop=0.5)
+- Mechanism: 25% of the 256 draws screened per native evaluation get a size limit ~U{1..cap}; half of those also a
+  1-hop limit, so small, context-dense sets reach the packet screen (where packets are exact for <=2 flips/context).
+- Prediction: TGN-Reddit fac/non-existed improves (>= +0.0005) and becomes a dev win; no factual cell drops by more
+  than 0.0005. Refuted if TGN-Reddit fac/non-existed does not improve over the base.
+### H3b - diverse phase-C incumbents (c_diverse=0.6)
+- Mechanism: local search around the top-3 natively evaluated sets that are pairwise Jaccard < 0.6 explores several
+  basins instead of refining one. Prediction: TGAT-Reddit fac/existed improves over the base by >= +0.0002.
+  Refuted if the mean over the 8 factual cells does not exceed the base.
+### H3c - exhaustive 1-move sweep when it fits the budget (c_sweep=1)
+- Mechanism: when the best set's unevaluated 1-move neighbourhood fits the remaining forwards, evaluate it entirely
+  (packet-ordered), so small-N cases cannot miss a single improving swap (case 011). Prediction: small-N factual
+  cases improve; TGAT-Reddit fac/existed >= base. Refuted if the 8-cell factual mean is below the base.
+All three: matched additive ablation with identical search; run on the 8 factual cells (each option also changes CF
+search, so the winner is re-run on all 16 cells + phi=0.1 in the wave-4/lock node before any decision).

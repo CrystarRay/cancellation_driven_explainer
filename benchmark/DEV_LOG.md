@@ -64,6 +64,7 @@ tolerance 1e-6) -> tolerances to fix before the final run.
 | 3 | W3b-P / 2de083dc | diverse phase-C incumbents | +0.00005; no effect |
 | 3 | W3c-P / eec9cc33 | exhaustive 1-move sweep | identical in 237/240 cases; no effect |
 | 4 | W4a / ede0ff0d | two independent phase-P runs | -0.00008 (TGAT-R fac/ex -0.0004); refuted |
+| 4 | W4b / 6b101cd3 | longer phase P (450 forwards) | +0.00001; no effect. Waves 3 and 4 won no new dev cell -> lock |
 | - | Dev check / 92b8eeea (invalid), f79183ab | wall-clock-matched QIEA-TGX+ | 92b8eeea restarts replayed run 0 (official EA reseeds numpy with a constant); repaired f79183ab: vs genuine restarts our lock candidate holds 18/20 cell-configs; fails TGN-R CF/non (+0.018, CI -0.002..+0.044) and TGN-R fac/non (+0.0003) |
 | - | Speed (no run) | TGN head-matched gather (bit-identical, -14% per call) | folded into the locked method; dense 2nd-order variant slower, unused |
 

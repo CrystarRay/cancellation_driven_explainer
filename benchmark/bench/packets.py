@@ -510,11 +510,23 @@ class TGNPackets(_Base):
         m = n_valid[:, partner]                                         # [B,30,H]
         # gather cached head outputs for (context, window) per head, then superpose own flips
         base = self.base_heads[ctx[..., None].expand(-1, -1, H), m, torch.arange(H, device=dev)[None, None]]  # [B,30,H,hd]
-        dl = self.delta[ctx[..., None].expand(-1, -1, H), m]           # [B,30,H,K,H',hd]
-        dl = dl[:, :, torch.arange(H, device=dev), :, torch.arange(H, device=dev)] if False else \
-            torch.stack([dl[:, :, h, :, h] for h in range(H)], 2)       # [B,30,H,K,hd]
+        if getattr(self, "fast", False):
+            # head-matched gather only (the cross-head blocks were discarded anyway)
+            dl = torch.stack([self.delta[ctx, m[..., h], :, h] for h in range(H)], 2)   # [B,30,H,K,hd]
+        else:
+            dl = self.delta[ctx[..., None].expand(-1, -1, H), m]           # [B,30,H,K,H',hd]
+            dl = torch.stack([dl[:, :, h, :, h] for h in range(H)], 2)       # [B,30,H,K,hd]
         heads = base + torch.einsum("brk,brhkd->brhd", own_flip, dl)
-        if self.delta2 is not None:
+        if self.delta2 is not None and getattr(self, "fast_dense2", False):
+            # dense second-order term in row sub-chunks (rows with < 2 own flips contribute exactly 0),
+            # no nonzero()/host sync and no per-pair Python loop
+            for s0 in range(0, B, 256):
+                f = own_flip[s0:s0 + 256]                              # [b,30,K]
+                for h in range(H):
+                    d2 = self.delta2[ctx[s0:s0 + 256], m[s0:s0 + 256, :, h], :, :, h, :]   # [b,30,K,K,hd]
+                    heads[s0:s0 + 256, :, h] += torch.einsum("brj,brk,brjkd->brd", f, f, d2)
+                    del d2
+        elif self.delta2 is not None:
             # sparse second-order term: only (set,row) pairs flipping >=2 own events
             bi, ri = torch.nonzero(own_flip.sum(-1) >= 2, as_tuple=True)
             for s0 in range(0, len(bi), 1024):              # chunked: bounded GPU memory
@@ -546,7 +558,9 @@ class TGNPackets(_Base):
         return (torch.relu(x @ w1.T + b1) @ w2.T + b2).view(-1)
 
 
-def engine_for(model, case, mode, device="cuda", order=1, bidir=False):
+def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False):
     if hasattr(model, "embedding_module"):
-        return TGNPackets(model, case, mode, device, order=order)
+        eng = TGNPackets(model, case, mode, device, order=order)
+        eng.fast = fast
+        return eng
     return TGATPackets(model, case, mode, device, order=order, bidir=bidir)

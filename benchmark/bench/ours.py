@@ -41,6 +41,7 @@ DEFAULTS = {
     "tgn_order": 2,         # packet superposition order (TGN)
     "bidir": 0,             # TGAT keep mode: expand contexts >half kept around "all kept"
     "canon": 0,             # hop-canonical sets: clear flips of 2-hop events with no present connector
+    "fast_tgn": 0,          # TGN surrogate: head-matched gathers + dense second-order (same predictions up to fp order)
     "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
@@ -491,7 +492,8 @@ class OursRunner:
         cap = case["floor_caps"][str(self.phi)]
         order = self.p["order"] if self.backbone == "tgat" else self.p.get("tgn_order", 1)
         self.eng = packets.engine_for(self.model, case, self.mode, self.p["device"], order=order,
-                                      bidir=bool(self.p["bidir"]) and self.backbone == "tgat")
+                                      bidir=bool(self.p["bidir"]) and self.backbone == "tgat",
+                                      fast=bool(self.p["fast_tgn"]))
         self.native = Native(self.model, case, self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
         self.dctx = None

@@ -50,3 +50,25 @@ TGN-Reddit CF/ex +0.0170 [+0.0039,+0.0363]; CF/non +0.0326 [+0.0130,+0.0600]; fa
 (TGAT-R, TGAT-W, TGN-R, TGN-W), all CIs > 0. Seconds/case (ours vs QIEA+): 17.5/51.9, 10.5/7.2, 18.2/7.0, 8.0/4.6.
 Harness: 2 dev cases missing for baselines on GPU (p_full drift 1.04e-6 > 1e-6 assert; greedy returned-set match
 tolerance 1e-6) -> tolerances to fix before the final run.
+
+## Waves 2-4 (orx runs; fresh-process CPU replay; dev only). Every variant tried is listed.
+| wave | node / run | change | dev outcome |
+|---|---|---|---|
+| 2 | CGS-SC-bidir / 5e1153aa | TGAT keep-mode bidirectional packets | +0.00024 over SC on TGAT factual; 3 marginal new dev cells (TGAT fac) |
+| 2 | CGS-SC-density / d4732c79 (cancelled: Smart App Control), 6ebc5062 | keep-mode per-context density residual | +0.00026 over SC on 8 factual cells; no new cell |
+| 2 | CGS-SC-canon / 27099094 | hop-canonical sets (exact no-op stripping, verified 0.0 diff) | +0.00017 over SC on 20 cells, 25-35% faster; no new cell |
+| 2 | CGS-P / 1a54d1af | packet-screened QIEA-TGX+ dynamics (phase P) | worse on CF (-0.0045 TGAT CF/non), better on hard factual cells; NEW: TGN-R fac/non |
+| 3 | W3 base / fc8a5aa6 | canon+bidir+density (S), factual cells | +0.0002 over canon; TGN-R fac/non lost |
+| 3 | W3 base-P / 4737f388 | canon+bidir+density (P), factual cells | factual winner: 6/8 factual cells; TGAT-R fac/ex +0.0001 (CI incl. 0) |
+| 3 | W3b (S base) / fc178e4c | diverse incumbents | cancelled within a minute (superseded by P base) |
+| 3 | W3b-P / 2de083dc | diverse phase-C incumbents | +0.00005; no effect |
+| 3 | W3c-P / eec9cc33 | exhaustive 1-move sweep | identical in 237/240 cases; no effect |
+| 4 | W4a / ede0ff0d | two independent phase-P runs | -0.00008 (TGAT-R fac/ex -0.0004); refuted |
+| - | Dev check / 92b8eeea (invalid), f79183ab | wall-clock-matched QIEA-TGX+ | 92b8eeea restarts replayed run 0 (official EA reseeds numpy with a constant); repaired f79183ab: vs genuine restarts our lock candidate holds 18/20 cell-configs; fails TGN-R CF/non (+0.018, CI -0.002..+0.044) and TGN-R fac/non (+0.0003) |
+| - | Speed (no run) | TGN head-matched gather (bit-identical, -14% per call) | folded into the locked method; dense 2nd-order variant slower, unused |
+
+Locked method (CGS-final): CF types = canon config (phases S+C, canon); factual types = W3 base-P config (phases P+C,
+canon, bidir, density); fast_tgn gather. Dev status of the lock candidate (CF from canon run, factual from W3 base-P):
+14/16 phi=0.2 cells + 4/4 CF/existing phi=0.1 cells pass vs native baselines and the ablation. Failing on dev: TGAT-R
+fac/existed (+0.0001, CI includes 0) and TGAT-R fac/non-existed (beats all baselines, ablation CI includes 0;
+saturated). Versus the wall-clock-matched QIEA-TGX+ two more fail on dev (TGN-R CF/non, TGN-R fac/non).

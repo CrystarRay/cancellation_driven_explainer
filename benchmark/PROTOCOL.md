@@ -52,3 +52,46 @@ uses more wall-clock than QIEA-TGX+, QIEA-TGX+ is re-run with a matched wall-clo
 ## Win criterion (per setting x type, held-out only)
 1. mean fidelity above every baseline mean; 2. paired query bootstrap (10,000 resamples) 95% CI for
 ours - best baseline excludes 0; 3. full method beats its cancellation ablation. All cells reported.
+
+## Final-evaluation addendum (fixed before any held-out evaluation; 2026-10-21)
+Changes since the protocol above, all decided on development data only, all disclosed:
+- **Compute host.** Search for every method (ours and all baselines) runs on the RTX 5060 Ti (CUDA, 2 worker
+  processes, one job at a time). Plan building and every reported number (fresh-process replay) run on CPU.
+- **Environment.** CPython 3.11.14 since 2026-10-21. Windows Smart App Control blocked the 3.10.19 binary.
+  Package versions are identical, and replays of stored sets are bit-identical.
+- **Locked method (CGS-final).** The configuration depends on the explanation type, which is known at query time:
+  - CF types: phase S (packet-screened QIEA-style prior, packet-Banzhaf init, 350 forwards), then phase C (local
+    search), with hop-canonical sets.
+  - Factual types: phase P (packet-screened QIEA-TGX+ dynamics, 400 forwards), then phase C, with hop-canonical
+    sets, bidirectional TGAT keep-mode packets and the keep-mode density residual.
+  - Both: at most 500 full forwards per target, including f(Gc).
+- **Ablations.**
+  - Primary: the identical search with the additive scorer (net single-event effects).
+  - Secondary (factual types, reported only): the context-conditioned additive scorer (a 2-hop event's effect is
+    measured with a connecting 1-hop event kept).
+- **Baselines.** All are natively run (unchanged search code, same GPU and worker setup): QIEA-TGX (native),
+  QIEA-TGX (Plus-base), QIEA-TGX+, GA-TGX, Random, PGExplainer (floor variant), GreeDy (floor variant) and CoDy
+  (CF only), all on every held-out target.
+  - T-GNNExplainer (best-evaluated-node variant) runs on the first 10 held-out targets per cell only, because of its
+    cost (up to 20k forwards per target). This was also the dev rule.
+  - Native forward counts exceed 500 for QIEA-TGX(+), GA-TGX, GreeDy and T-GNNExplainer. The primary comparison uses
+    the native runs. A truncated variant `<method>_t500` (best set evaluated within its first 500 forwards,
+    floor cap) is reported alongside.
+- **Wall-clock-matched QIEA-TGX+ (`qiea_plus_wc`).**
+  - Time budget per target: our recorded search time on that target (post-hoc diagnostics excluded).
+  - Restarts: restart 0 is the native run. Restarts k >= 1 offset every numpy reseed by 7919*k, because the official
+    EA reseeds numpy with a constant inside `explainer._initialize`. The search code is untouched.
+  - Score: the better of the native explanation and the best set evaluated within the budget (conservative).
+- **Win criterion (per setting x type, held-out).** All four must hold:
+  1. Our mean is above every baseline's mean: all full-coverage baselines, the floor variants of
+     GreeDy/PGExplainer, and T-GNNExplainer on its subset.
+  2. The paired query-level bootstrap 95% CI (10,000 resamples, seed 0) for ours minus the best baseline excludes 0.
+  3. Ours beats the primary ablation, with a paired CI excluding 0.
+  4. Criteria 1 and 2 also hold against `qiea_plus_wc`.
+  The t500 variants and the secondary ablation are reported but are not part of the criterion.
+- **phi sweep (secondary, reported only).** Run on the first 20 held-out targets per cell, for ours, the primary
+  ablation, QIEA-TGX (native), QIEA-TGX (Plus-base) and QIEA-TGX+:
+  - phi in {0.3, 0.4, 0.5} for all 16 cells;
+  - phi = 0.1 for the 12 cells other than CF/existing (CF/existing phi = 0.1 is part of the main evaluation).
+- **Known nondeterminism.** GPU search is not bit-reproducible across processes. 28 of 744 dev QIEA-TGX+ re-runs
+  returned a different near-tied set. Replay (CPU) is deterministic.

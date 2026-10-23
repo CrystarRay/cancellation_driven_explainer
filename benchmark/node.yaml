@@ -1,30 +1,29 @@
-node: w5-speed-dev
+node: w5-speed2-tgn-pairs
 description: >
-  Wave 5 (counterfactual first): the locked method with semantics-preserving speed fixes (batched
-  packet-Banzhaf prior, cached phase-C pool features and incumbent moves, larger surrogate cache,
-  cached root embeddings). Full locked configuration with its additive ablation on all 16 dev cells and
-  CF/existing phi=0.1; re-baselines dev fidelity and search time for wave 5.
+  Wave 5 engineering: the TGN second-order packet term summed over flipped own-event pairs only (same sum up to
+  fp order; CPU check on 5 dev cases: max |difference| 0.0 with second-order contributions up to 2.19 logit).
+  The W5-speed configuration plus tgn_pairs=1, on the TGN dev cells (all 4 types at phi=0.2, CF/existing at
+  phi=0.1). Compared case by case with W5-speed (run 0657e4df): answers and search time.
 tasks:
   - name: ours
     split: dev
+    settings: [tgn_wiki, tgn_reddit]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5s, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1}}
-      - {name: cgs_w5s, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1}}
-      - {name: cgs_w5s_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1}}
-      - {name: cgs_w5s_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1}}
+      - {name: cgs_w5s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1}}
+      - {name: cgs_w5s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: dev
+    settings: [tgn_wiki, tgn_reddit]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_w5s, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1}}
-      - {name: cgs_w5s_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1}}
+      - {name: cgs_w5s2, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

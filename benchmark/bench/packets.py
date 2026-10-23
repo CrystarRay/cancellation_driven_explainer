@@ -533,6 +533,19 @@ class TGNPackets(_Base):
                     d2 = self.delta2[ctx[s0:s0 + 256], m[s0:s0 + 256, :, h], :, :, h, :]   # [b,30,K,K,hd]
                     heads[s0:s0 + 256, :, h] += torch.einsum("brj,brk,brjkd->brd", f, f, d2)
                     del d2
+        elif self.delta2 is not None and getattr(self, "fast_pairs", False):
+            # second-order term over the flipped own-event pairs only (delta2 is upper-triangular,
+            # so this is the same sum as the block einsum below, up to fp summation order)
+            bi, ri = torch.nonzero(own_flip.sum(-1) >= 2, as_tuple=True)
+            if len(bi):
+                f = own_flip[bi, ri] > 0.5                                         # [P,K]
+                pm = f[:, :, None] & f[:, None, :] & self._triu                     # [P,K,K]
+                p_, j_, k_ = torch.nonzero(pm, as_tuple=True)
+                cc = ctx[bi, ri][p_]
+                for h in range(H):
+                    d2 = self.delta2[cc, m[bi, ri, h][p_], j_, k_, h]               # [Q,hd]
+                    acc = torch.zeros(len(bi), hd, device=dev, dtype=heads.dtype).index_add_(0, p_, d2)
+                    heads[bi, ri, h] += acc
         elif self.delta2 is not None:
             # sparse second-order term: only (set,row) pairs flipping >=2 own events
             bi, ri = torch.nonzero(own_flip.sum(-1) >= 2, as_tuple=True)
@@ -565,9 +578,11 @@ class TGNPackets(_Base):
         return (torch.relu(x @ w1.T + b1) @ w2.T + b2).view(-1)
 
 
-def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False):
+def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False):
     if hasattr(model, "embedding_module"):
         eng = TGNPackets(model, case, mode, device, order=order)
         eng.fast = fast
+        eng.fast_pairs = fast_pairs
+        eng._triu = torch.triu(torch.ones(K, K, dtype=torch.bool, device=eng.device), 1)
         return eng
     return TGATPackets(model, case, mode, device, order=order, bidir=bidir)

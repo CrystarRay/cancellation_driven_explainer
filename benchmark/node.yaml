@@ -1,43 +1,42 @@
-node: w5h-tgn-bidir
+node: w5c-tgat-mobius
 description: >
-  Wave 5, W5h: bidirectional TGN packet expansion. A second order-2 expansion of the TGN lower-layer head outputs
-  around the complement state (all own events deleted / all kept); rows that flip more than half a context's own
-  events use it. Pre-check on sets evaluated by the locked search (dev): TGN-Reddit factual/non-existing 000 surrogate
-  MAE 1.95 -> 0.019 logit, rank correlation 0.23 -> 0.98; TGN-Reddit CF/existing 002 MAE 0.71 -> 0.10, 0.22 -> 0.56.
-  CF: W5e configuration + tgn_bidir; factual: W5-speed factual configuration + tgn_pairs + tgn_bidir. The additive
-  ablation uses exact singletons only and does not touch the expansion (identical code path), so it is not re-run here.
-  TGN cells, all four types. Dev split, plus the spent held-out v1 split (disclosed; comparators: run 2db4ce3f).
+  Wave 5, W5c: Mobius completion of the TGAT order-2 packet expansions (exact for equal attention weights), keep mode
+  (around none kept and, with bidir, around all kept) and delete mode (around all kept). No extra model calls.
+  Pre-check on sets evaluated by the locked search: TGAT-Reddit factual/existing rank correlation 0.60-0.77 -> 0.82-0.94;
+  TGAT-Reddit CF/existing 000: MAE 3.37 -> 0.57, 0.74 -> 0.99. Rejected for TGN (pre-check: worse; coupled mask windows).
+  CF: W5e configuration + mobius; factual: W5-speed factual configuration + mobius. The additive ablation uses
+  exact singletons only and is unaffected. TGAT cells, all four types. Dev split, plus the spent held-out v1 split.
 tasks:
   - name: ours
     split: dev
-    settings: [tgn_wiki, tgn_reddit]
+    settings: [tgat_wiki, tgat_reddit]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5h, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 1}}
-      - {name: cgs_w5h, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 1}}
+      - {name: cgs_w5c, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, mobius: 1}}
+      - {name: cgs_w5c, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: dev
-    settings: [tgn_wiki, tgn_reddit]
+    settings: [tgat_wiki, tgat_reddit]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_w5h, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 1}}
+      - {name: cgs_w5c, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: heldout
-    settings: [tgn_wiki, tgn_reddit]
+    settings: [tgat_wiki, tgat_reddit]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5h, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 1}}
-      - {name: cgs_w5h, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 1}}
+      - {name: cgs_w5c, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, mobius: 1}}
+      - {name: cgs_w5c, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

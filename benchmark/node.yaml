@@ -1,29 +1,40 @@
-node: w5-speed2-tgn-pairs
+node: w5e-block-screen-cf
 description: >
-  Wave 5 engineering: the TGN second-order packet term summed over flipped own-event pairs only (same sum up to
-  fp order; CPU check on 5 dev cases: max |difference| 0.0 with second-order contributions up to 2.19 logit).
-  The W5-speed configuration plus tgn_pairs=1, on the TGN dev cells (all 4 types at phi=0.2, CF/existing at
-  phi=0.1). Compared case by case with W5-speed (run 0657e4df): answers and search time.
+  Wave 5, W5e (counterfactual, speed): block-screened phase S. k=4 screens of 256 hop-aware observations are drawn
+  from the current qubits at once and packet-scored in one surrogate call; 4 sequential steps then each take the
+  argmax of (packet g + current ridge correction) over its own block's unseen draws, evaluate natively and rotate.
+  W5-speed2 code (tgn_pairs=1). cgs_w5e: packets; cgs_w5e_additive: additive scorer, same k (matched ablation).
+  CF only. Dev split, plus the spent held-out v1 split (disclosed; comparators: run 2db4ce3f).
 tasks:
   - name: ours
     split: dev
-    settings: [tgn_wiki, tgn_reddit]
+    kinds: [cf_existed, cf_nonexisted]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1}}
-      - {name: cgs_w5s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1}}
+      - {name: cgs_w5e, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
+      - {name: cgs_w5e_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: dev
-    settings: [tgn_wiki, tgn_reddit]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_w5s2, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1}}
+      - {name: cgs_w5e, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
+      - {name: cgs_w5e_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: ours
+    split: heldout
+    kinds: [cf_existed, cf_nonexisted]
+    phis: [0.2]
+    shard: 5
+    methods:
+      - {name: cgs_w5e, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

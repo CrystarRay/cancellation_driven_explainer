@@ -67,6 +67,7 @@ DEFAULTS = {
     "s_prior_lambda": 0.15, # strength of the packet-Banzhaf prior on flip probabilities
     "s_size_mix": 0.0,      # fraction of screened draws with a per-draw size limit ~ U{1..cap}
     "s_size_mix_1hop": 0.0, # of those, fraction that also get a 1-hop limit ~ U{1..size limit}
+    "s_block": 1,           # phase S: screens drawn (from the current qubits) and surrogate-scored per call
     "c_diverse": 0.0,       # phase C: incumbents pairwise Jaccard < c_diverse (0 = plain top-k)
     "c_sweep": 0,           # phase C: evaluate the best incumbent's whole 1-move neighbourhood if it fits the budget
 }
@@ -412,17 +413,34 @@ class OursRunner:
         best_x, best_v = None, -np.inf
         target = self.native.calls + self.p["s_evals"]
         stale = 0
+        blk, pending = max(1, int(self.p["s_block"])), []
         while self.native.calls < target and stale < 20:
-            kp = np.sin(Q) ** 2
-            pf = (1 - kp) if self.mode == "delete" else kp
-            X = _unique(self._observe(pf, cap, self.p["s_screen"], rng, *self._draw_caps(cap, rng)))
-            X = X[(X.sum(1) >= 1)]
-            X = X[[not self.native.seen(x) for x in X]]
+            if blk == 1:
+                kp = np.sin(Q) ** 2
+                pf = (1 - kp) if self.mode == "delete" else kp
+                X = _unique(self._observe(pf, cap, self.p["s_screen"], rng, *self._draw_caps(cap, rng)))
+                X = X[(X.sum(1) >= 1)]
+                X = X[[not self.native.seen(x) for x in X]]
+                gX = None
+            else:
+                if not pending:
+                    # blk screens from the current qubits, packet-scored in one surrogate call
+                    kp = np.sin(Q) ** 2
+                    pf = (1 - kp) if self.mode == "delete" else kp
+                    Gs = [_unique(self._observe(pf, cap, self.p["s_screen"], rng, *self._draw_caps(cap, rng)))
+                          for _ in range(blk)]
+                    Gs = [G[G.sum(1) >= 1] for G in Gs]
+                    gv = self._g(np.concatenate(Gs))
+                    off = np.cumsum([0] + [len(G) for G in Gs])
+                    pending = [(Gs[i], gv[off[i]:off[i + 1]]) for i in range(blk)]
+                X, gX = pending.pop(0)
+                new = np.array([not self.native.seen(x) for x in X], bool)
+                X, gX = X[new], gX[new]
             if not len(X):
                 stale += 1
                 continue
             stale = 0
-            sc = self._ghat(X)
+            sc = self._ghat(X) if gX is None else gX + self._corr(X)
             x = X[int(np.argmax(sc))]
             v = self._nobj(x)
             if best_x is not None and v < best_v:

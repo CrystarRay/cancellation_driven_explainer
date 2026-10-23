@@ -132,3 +132,17 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - Pre-check first: keep-mode rank correlation on random cap-sized sets, binned by kept events per context.
 - Prediction: TGAT factual cells improve (>= +0.0003) with no CF change (CF unaffected).
 - Ablation: additive scorer with the same dilution.
+
+### W5-speed2 - TGN second-order packets over flipped pairs only (engineering; added after the W5 scouts)
+- Same sum as the block einsum up to fp order (CPU check: max |difference| 0.0). Prediction: identical answers except
+  fp-rounding ties; TGN search time -15% or more vs W5-speed. Refuted if TGN time drops < 10% or a TGN cell moves > 0.002.
+
+### W5e - block-screened phase S (counterfactual, speed; wildcard scout proposal 2, written before its run)
+- Mechanism: k=4 screens of 256 observations drawn from the current qubits and packet-scored in one surrogate call;
+  each of the next 4 native evaluations takes the argmax of (packet g + current ridge correction) over its own block.
+  The packet screen per evaluation is unchanged; the rotation lags by <= 3 steps (0.03 pi).
+- Why: TGN-Reddit CF/existing is lost only vs the wall-clock-matched QIEA-TGX+ (v1: +0.58 pp, CI [-0.08, 1.27]); phase S
+  costs 29 ms per native forward vs ~10.5 ms for QIEA-TGX+, and the surrogate is launch-bound.
+- Prediction: CF fidelity per cell within -0.002 of the parent (dev: W5-speed; spent v1: cgs_final); TGN-Reddit CF
+  search time -15% or more; the margin vs the (conservative, cgs_final-budgeted) wc comparator on v1 does not drop.
+- Ablation: additive scorer, same k. Refuted if TGN-Reddit CF time drops < 10% or any CF cell drops by > 0.002.

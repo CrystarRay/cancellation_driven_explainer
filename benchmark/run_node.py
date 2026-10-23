@@ -280,7 +280,9 @@ def task_explain(t, out, family):
                                       "cases": mcases[i:i + sh], "scratch": str(out / "scratch"),
                                       "device": t.get("device", "cpu"),
                                       "min_free_ram_gb": t.get("min_free_ram_gb", 0),
-                                      "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" / f"shard{i // sh:03d}.jsonl")})
+                                      "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" /
+                                                 (f"shard{i // sh:03d}.jsonl" if t["split"] == "dev"
+                                                  else f"shard{i // sh:03d}_{t['split']}.jsonl"))})
     order = {"tgnnex": 0}
     specs.sort(key=lambda x: (x["setting"], order.get(x["method"], 1)))
     log(task=family, jobs=len(specs), cases=sum(len(x["cases"]) for x in specs))

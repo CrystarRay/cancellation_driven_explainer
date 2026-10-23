@@ -1,40 +1,43 @@
-node: w5e-block-screen-cf
+node: w5h-tgn-bidir
 description: >
-  Wave 5, W5e (counterfactual, speed): block-screened phase S. k=4 screens of 256 hop-aware observations are drawn
-  from the current qubits at once and packet-scored in one surrogate call; 4 sequential steps then each take the
-  argmax of (packet g + current ridge correction) over its own block's unseen draws, evaluate natively and rotate.
-  W5-speed2 code (tgn_pairs=1). cgs_w5e: packets; cgs_w5e_additive: additive scorer, same k (matched ablation).
-  CF only. Dev split, plus the spent held-out v1 split (disclosed; comparators: run 2db4ce3f).
+  Wave 5, W5h: bidirectional TGN packet expansion. A second order-2 expansion of the TGN lower-layer head outputs
+  around the complement state (all own events deleted / all kept); rows that flip more than half a context's own
+  events use it. Pre-check on sets evaluated by the locked search (dev): TGN-Reddit factual/non-existing 000 surrogate
+  MAE 1.95 -> 0.019 logit, rank correlation 0.23 -> 0.98; TGN-Reddit CF/existing 002 MAE 0.71 -> 0.10, 0.22 -> 0.56.
+  CF: W5e configuration + tgn_bidir; factual: W5-speed factual configuration + tgn_pairs + tgn_bidir. The additive
+  ablation uses exact singletons only and does not touch the expansion (identical code path), so it is not re-run here.
+  TGN cells, all four types. Dev split, plus the spent held-out v1 split (disclosed; comparators: run 2db4ce3f).
 tasks:
   - name: ours
     split: dev
-    kinds: [cf_existed, cf_nonexisted]
+    settings: [tgn_wiki, tgn_reddit]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5e, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
-      - {name: cgs_w5e_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
+      - {name: cgs_w5h, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 1}}
+      - {name: cgs_w5h, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: dev
+    settings: [tgn_wiki, tgn_reddit]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_w5e, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
-      - {name: cgs_w5e_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
+      - {name: cgs_w5h, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: heldout
-    kinds: [cf_existed, cf_nonexisted]
+    settings: [tgn_wiki, tgn_reddit]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5e, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4}}
+      - {name: cgs_w5h, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 1}}
+      - {name: cgs_w5h, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

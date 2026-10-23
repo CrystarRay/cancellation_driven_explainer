@@ -320,9 +320,10 @@ class TGNPackets(_Base):
     second order with order=2).
     """
 
-    def __init__(self, model, case, mode="delete", device="cuda", order=1):
+    def __init__(self, model, case, mode="delete", device="cuda", order=1, bidir=False):
         super().__init__(model, case, mode, device)
         self.order = order
+        self.bidir = bidir
         m = model
         emb = m.embedding_module
         assert m.num_layers == 2 and type(emb).__name__ == "GraphAttentionEmbedding"
@@ -407,12 +408,24 @@ class TGNPackets(_Base):
         return torch.where(j < m[:, None], 0.0, -1e10)[:, None, :].expand(-1, H, -1)
 
     def _precompute_lower(self):
+        dev = self.device
+        self.base_heads, self.delta, self.delta2 = self._lower_expansion(self.mode == "delete")
+        self.ctx_src = self.x[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
+        self.valid_own = (self.own_idx >= 0).float()
+        self._triu_t = torch.triu(torch.ones(K, K, dtype=torch.bool, device=dev), 1)
+        # bidirectional: a second expansion around the complement state (all own events deleted in
+        # delete mode, all kept in keep mode) for rows that flip more than half a context's own events
+        self.alt = self._lower_expansion(self.mode != "delete") if self.bidir else None
+
+    def _lower_expansion(self, base_all_kept):
+        """(base_heads [C,K+1,H,hd], delta [C,K+1,K,H,hd], delta2 or None) of per-context head outputs,
+        for every mask window, expanded around a base own-event state (all kept / none kept)."""
         L = self.layers[0]
         H, hd, dev = L["H"], L["hd"], self.device
         variants = []
         for c, own in enumerate(self.ctx_own):
             n = len(own["events"])
-            base = np.ones(n, bool) if self.mode == "delete" else np.zeros(n, bool)
+            base = np.ones(n, bool) if base_all_kept else np.zeros(n, bool)
             variants.append((c, base.copy()))
             for j in range(n):
                 v = base.copy()
@@ -443,23 +456,23 @@ class TGNPackets(_Base):
         wins = torch.arange(K + 1, device=dev).repeat(V)
         heads = self._heads(L, qm, km, self._window(wins, H)).view(V, K + 1, H, hd)
         self.partial_calls += V * (K + 1)
-        self.base_heads = torch.zeros(self.C, K + 1, H, hd, device=dev)
-        self.delta = torch.zeros(self.C, K + 1, K, H, hd, device=dev)
-        self.delta2 = torch.zeros(self.C, K + 1, K, K, H, hd, device=dev) if self.order >= 2 else None
+        base_heads = torch.zeros(self.C, K + 1, H, hd, device=dev)
+        delta = torch.zeros(self.C, K + 1, K, H, hd, device=dev)
+        delta2 = torch.zeros(self.C, K + 1, K, K, H, hd, device=dev) if self.order >= 2 else None
         i = 0
         for c, own in enumerate(self.ctx_own):
             st, n = i, len(own["events"])
-            self.base_heads[c] = heads[i]
+            base_heads[c] = heads[i]
             for j in range(n):
-                self.delta[c, :, j] = heads[i + 1 + j] - heads[i]
+                delta[c, :, j] = heads[i + 1 + j] - heads[i]
             i += 1 + n
             if self.order >= 2:
                 for j in range(n):
                     for k2 in range(j + 1, n):
                         # second-order within-context interaction, for every mask window
-                        self.delta2[c, :, j, k2] = heads[i] - heads[st + 1 + j] - heads[st + 1 + k2] + heads[st]
+                        delta2[c, :, j, k2] = heads[i] - heads[st + 1 + j] - heads[st + 1 + k2] + heads[st]
                         i += 1
-        self.ctx_src = self.x[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
+        return base_heads, delta, delta2
 
     def _precompute_top(self, rn, re, rt):
         dev = self.device
@@ -557,6 +570,23 @@ class TGNPackets(_Base):
                     d2 = self.delta2[cc, m[b_, r_, h], :, :, h, :]     # [P,K,K,hd], P<=1024
                     heads[b_, r_, h] += torch.einsum("pj,pk,pjkd->pd", f, f, d2)
                     del d2
+        if self.alt is not None:
+            ua = own_flip.sum(-1) > 0.5 * self.n_own[ctx].float()                 # [B,30]
+            bi, ri = torch.nonzero(ua, as_tuple=True)
+            if len(bi):
+                ab, ad, ad2 = self.alt
+                cc = ctx[bi, ri]
+                fa = self.valid_own[cc] - own_flip[bi, ri]        # [P,K] flips relative to the complement state
+                mm = m[bi, ri]                                     # [P,H]
+                fb = fa > 0.5
+                p_, j_, k_ = torch.nonzero(fb[:, :, None] & fb[:, None, :] & self._triu_t, as_tuple=True)
+                hs = []
+                for h in range(H):
+                    hh = ab[cc, mm[:, h], h] + torch.einsum("pk,pkd->pd", fa, ad[cc, mm[:, h], :, h])
+                    if ad2 is not None and len(p_):
+                        hh = hh.index_add(0, p_, ad2[cc[p_], mm[p_, h], j_, k_, h])
+                    hs.append(hh)
+                heads[bi, ri] = torch.stack(hs, 1)
         h1 = self._finish(L0, heads.reshape(B * R, H, hd), self.ctx_src[ctx].reshape(B * R, -1)).view(B, R, -1)
         # top layer: rows src, dst, neg; head h of row r uses mask of row (2r+h) mod 3
         n_top = torch.stack([p.sum(1) for p in present_rows], 1)       # [B,3]
@@ -578,9 +608,9 @@ class TGNPackets(_Base):
         return (torch.relu(x @ w1.T + b1) @ w2.T + b2).view(-1)
 
 
-def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False):
+def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False, tgn_bidir=False):
     if hasattr(model, "embedding_module"):
-        eng = TGNPackets(model, case, mode, device, order=order)
+        eng = TGNPackets(model, case, mode, device, order=order, bidir=tgn_bidir)
         eng.fast = fast
         eng.fast_pairs = fast_pairs
         eng._triu = torch.triu(torch.ones(K, K, dtype=torch.bool, device=eng.device), 1)

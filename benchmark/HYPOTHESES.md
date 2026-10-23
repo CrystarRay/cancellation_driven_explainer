@@ -146,3 +146,22 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - Prediction: CF fidelity per cell within -0.002 of the parent (dev: W5-speed; spent v1: cgs_final); TGN-Reddit CF
   search time -15% or more; the margin vs the (conservative, cgs_final-budgeted) wc comparator on v1 does not drop.
 - Ablation: additive scorer, same k. Refuted if TGN-Reddit CF time drops < 10% or any CF cell drops by > 0.002.
+
+### W5h - bidirectional TGN packet expansion (counterfactual + factual; from the gap diagnosis, written before its run)
+- Evidence (dev, plus the spent-v1 gate):
+  - The TGN surrogate is exact on empty sets, singletons and within-context pairs (|err| ~1e-6).
+  - The search, however, evaluates sets that flip ALL own events of a context, where the order-2 expansion around
+    "none flipped" fails: CF dev 002 predicted logit -14.2 vs native +4.3; factual/non-existing dev 000 predicted -19.6
+    vs native -4.4.
+  - Spent v1: on 24/31 TGN-Reddit CF/existing losers the surrogate prefers our set over the comparator's better set.
+- Mechanism: a second expansion around the complement state (as TGAT keep-mode bidir), used for rows flipping
+  > half a context's own events. Pre-check on the locked search's evaluated sets:
+  - factual/non-existing dev 000: MAE 1.95 -> 0.019, rank correlation 0.23 -> 0.98;
+  - CF/existing dev 002: MAE 0.71 -> 0.10, rank correlation 0.22 -> 0.56.
+- Prediction:
+  - TGN-Reddit CF/existing and factual/non-existing improve on dev + v1 (>= +0.002 each, vs W5e for CF and vs
+    W5-speed / cgs_final for factual);
+  - the margin vs the wall-clock comparator on v1 TGN-Reddit factual/non-existing becomes positive;
+  - no TGN CF cell drops by > 0.002.
+- Refuted if neither TGN-Reddit cell improves. Ablation: the additive scorer is unaffected by the expansion (singletons
+  are exact either way); the final re-runs the matched ablation.

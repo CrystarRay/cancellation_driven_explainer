@@ -94,3 +94,41 @@ two cases where smaller sets (few 1-hop events + their 2-hop events) win and wer
   cases improve; TGAT-Reddit fac/existed >= base. Refuted if the 8-cell factual mean is below the base.
 All three: matched additive ablation with identical search; run on the 8 factual cells (each option also changes CF
 search, so the winner is re-run on all 16 cells + phi=0.1 in the wave-4/lock node before any decision).
+
+## Wave 5 (after held-out v1 was spent; dev only; written before any wave-5 run). Priority: counterfactual first.
+Held-out v1 (run 2db4ce3f, verifier PASS): 12/16 phi=0.2 cells + 4/4 CF/existing phi=0.1. CF misses: TGN-Reddit
+CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analyst, dev only):
+- On TGN-Reddit the packet machinery costs 8-11 s/target, while the same search with the additive scorer costs 6-7 s.
+- The matched QIEA-TGX+ gets 1.9-2.6 runs.
+- Failing dev cells hinge on single cases where our phase S plateaus in one basin; QIEA-TGX+'s restart finds another.
+- A fresh, disclosed held-out set v2 (plans_h2) is drawn and locked before any wave-5 run.
+
+### W5-speed - same search, less overhead (engineering; no hypothesis about cancellation)
+- Batched Banzhaf prior, cached phase-C pool features and incumbent moves, larger surrogate cache, cached root
+  embeddings. Prediction: dev fidelity unchanged (|d| <= 0.001 per cell; equal answers except fp-rounding ties);
+  TGN-Reddit search time -15% or more. Refuted if time drops < 10% or any cell's fidelity moves by > 0.002.
+
+### W5a - masked-event re-seeding on plateau (counterfactual)
+- Mechanism: when phase S has made no native gain for 100 evaluations, re-seed the qubits from a prior that raises
+  the flip probability of MASKED events (large total route-packet magnitude sum_r |p_{e,r}| but small net effect)
+  that are not in the incumbent, and lowers it for the incumbent's events. Cancellation hides these events from
+  net-effect search, so they are where an unexplored basin is most likely. All native evaluations stay available
+  to phase C.
+- Prediction: CF cells on dev improve on average (>= +0.002 over W5-speed); TGN-Reddit CF cells improve vs the
+  matched QIEA-TGX+; no CF cell drops by > 0.002.
+- Ablation: identical trigger and re-seed, with the masking score replaced by |net single-event effect|.
+- Refuted if the CF mean does not exceed W5-speed, or the ablation re-seed does as well.
+
+### W5b - cancellation-aware candidate pool (counterfactual)
+- Mechanism: restrict the search to the top-K events by route-packet magnitude max_r |p_{e,r}| (K = max(2 cap, 40)),
+  so masked events stay in while events with negligible packets on every route are dropped. Focuses the screened
+  QIEA prior and local search and shrinks the surrogate work.
+- Prediction: CF fidelity >= W5-speed and TGN-Reddit search time -15%. Ablation: top-K by |net effect|.
+- Refuted if fidelity drops > 0.002 on any CF cell, or the |net| pool performs as well.
+
+### W5c - Möbius-completed renormalisation in keep mode (factual, second priority)
+- Mechanism: correct the order-2 keep-mode head outputs by ((n_c-1)(n_c-2)/(2 n_c)) * sum_{j in S_c} delta_j
+  per context. This is exact only for equal attention weights, and approximate otherwise (no extra model calls).
+- Pre-check first: keep-mode rank correlation on random cap-sized sets, binned by kept events per context.
+- Prediction: TGAT factual cells improve (>= +0.0003) with no CF change (CF unaffected).
+- Ablation: additive scorer with the same dilution.

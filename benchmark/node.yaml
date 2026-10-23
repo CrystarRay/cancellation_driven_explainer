@@ -1,10 +1,32 @@
-node: heldout2-plans
+node: w5-speed-dev
 description: >
-  Fresh, disclosed second held-out set (the first held-out set was spent by the final run 2db4ce3f):
-  100 targets per type and setting from the seeded replica of the native generator (new seeds
-  20261023 + 131*i), excluding every native target of the dataset and every target already in any plan.
-  CPU only; writes plans_h2/*.json and plans_h2_lock.json. No method is evaluated here.
+  Wave 5 (counterfactual first): the locked method with semantics-preserving speed fixes (batched
+  packet-Banzhaf prior, cached phase-C pool features and incumbent moves, larger surrogate cache,
+  cached root embeddings). Full locked configuration with its additive ablation on all 16 dev cells and
+  CF/existing phi=0.1; re-baselines dev fidelity and search time for wave 5.
 tasks:
-  - name: build_heldout2
-    n: 100
+  - name: ours
+    split: dev
+    phis: [0.2]
+    shard: 5
+    methods:
+      - {name: cgs_w5s, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1}}
+      - {name: cgs_w5s, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1}}
+      - {name: cgs_w5s_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1}}
+      - {name: cgs_w5s_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: ours
+    split: dev
+    kinds: [cf_existed]
+    phis: [0.1]
+    shard: 5
+    methods:
+      - {name: cgs_w5s, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1}}
+      - {name: cgs_w5s_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: replay
     workers: 2

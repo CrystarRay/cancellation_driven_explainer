@@ -150,7 +150,7 @@ class OursRunner:
             idx = miss[i:i + ch]
             v = self.sign * self.eng.predict(torch.as_tensor(M[idx])).double().cpu().numpy()
             out[idx] = v
-            if len(self._gcache) > 200000:      # bound memory; values are recomputable
+            if len(self._gcache) > 600000:      # bound memory; values are recomputable
                 self._gcache.clear()
             for j, val in zip(idx, v):
                 self._gcache[keys[j]] = val
@@ -387,14 +387,15 @@ class OursRunner:
         N = len(self.single_gain)
         S = self._observe(np.full(N, 0.5), max(cap - 1, 0), self.p["s_prior_samples"], rng)
         gS = self._g(S)
-        b, cnt = np.zeros(N), np.zeros(N)
-        for i in range(N):
-            rows = np.flatnonzero(~S[:, i])
-            if not len(rows):
-                continue
-            T = S[rows].copy()
-            T[:, i] = True
-            b[i] = np.mean(self._g(T) - gS[rows])
+        b = np.zeros(N)
+        rows_i, cols_i = np.nonzero(~S)                  # (sample, event) pairs with the event unflipped
+        if len(rows_i):
+            T = S[rows_i].copy()
+            T[np.arange(len(rows_i)), cols_i] = True
+            gain = self._g(T) - gS[rows_i]               # one batched surrogate pass (chunked in _g)
+            np.add.at(b, cols_i, gain)
+            cnt = np.bincount(cols_i, minlength=N)
+            b = np.where(cnt > 0, b / np.maximum(cnt, 1), 0.0)
         return b
 
     def _phase_s(self, case, N, cap, rng):
@@ -568,6 +569,7 @@ class OursRunner:
             phase_calls["B"] = self.native.calls
             lap("B")
             swept = set()
+            move_cache, pool_F = {}, None
             while "C" in self.p["phases"]:
                 ev = sorted(((self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order)
                              if 1 <= k.sum() <= cap), reverse=True)
@@ -592,12 +594,18 @@ class OursRunner:
                         continue
                     chosen.append((val, cand))
                 for val, inc in chosen:
-                    M = self._moves(inc, cap)
+                    key = inc.tobytes()
+                    if key not in move_cache:                # moves depend only on the incumbent
+                        move_cache[key] = self._moves(inc, cap)
+                    M = move_cache[key]
                     if len(M):
                         parts.append(M)
                         scores.append(val + self._ghat(M) - self._ghat(inc[None])[0])
                 if len(pool_M):
-                    parts.append(pool_M); scores.append(pool_s + self._corr(pool_M))
+                    if pool_F is None:                       # pool is fixed per case: features once
+                        pool_F = self._feats(pool_M)
+                    corr = np.zeros(len(pool_M)) if self.w is None else self.b + pool_F @ self.w
+                    parts.append(pool_M); scores.append(pool_s + corr)
                 M, sc = np.concatenate(parts), np.concatenate(scores)
                 if self._eval_top(M, sc, self.p["local_m"]) == 0:
                     break

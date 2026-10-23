@@ -483,6 +483,13 @@ class TGNPackets(_Base):
         flips = flips.to(self.device)
         return self.predict_local(self._flip_local(flips, self.own_idx), self.kept_of(flips))
 
+    def _xroot(self, r):
+        # per-target constant; cached on device so the scorer needs no host->device copy
+        # (required for CUDA-graph capture; values are identical)
+        if not hasattr(self, "_xroot_cache"):
+            self._xroot_cache = [self.x[self.roots[i]] for i in range(3)]
+        return self._xroot_cache[r]
+
     @torch.no_grad()
     def predict_local(self, loc, kept):
         """Route-level entry (see TGATPackets.predict_local)."""
@@ -544,12 +551,12 @@ class TGNPackets(_Base):
         for r in range(3):
             seq = h1[:, r * K:(r + 1) * K]
             k_in = torch.cat([seq, self.edge_feat[e_rows[r]], self.top_enc[r][dt_rows[r]]], 2)
-            q_in = torch.cat([self.x[self.roots[r]].expand(B, -1), self.zero_enc.expand(B, -1)], 1)
+            q_in = torch.cat([self._xroot(r).expand(B, -1), self.zero_enc.expand(B, -1)], 1)
             mt = torch.stack([n_top[:, (2 * r + h) % 3] for h in range(L1["H"])], 1)     # [B,H]
             j = torch.arange(K, device=dev)[None, None]
             add = torch.where(j < mt[..., None], 0.0, -1e10)
             hd_out = self._heads(L1, q_in, k_in, add)
-            outs.append(self._finish(L1, hd_out, self.x[self.roots[r]].expand(B, -1)))
+            outs.append(self._finish(L1, hd_out, self._xroot(r).expand(B, -1)))
             if r == 1:
                 break        # neg row only feeds masks; its embedding is not scored
         aff = self.model.affinity_score

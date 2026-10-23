@@ -1,6 +1,6 @@
 """Dev comparison against the wall-clock-matched QIEA-TGX+ (conservative: per case the better of native QIEA-TGX+ and
 its best set within our per-case search time), using replayed fidelities only.
-Usage: wc_compare.py --baseline-run DIR --wc-run DIR --ours RUN#VARIANT[#kinds] [...]"""
+Usage: wc_compare.py --baseline-run DIR --wc-run DIR --ours RUN#VARIANT[#kinds] [...] [--split dev]"""
 import argparse, collections, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
@@ -8,6 +8,7 @@ from bench import stats  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--baseline-run", required=True); ap.add_argument("--wc-run", required=True)
 ap.add_argument("--ours", nargs="+", required=True)
+ap.add_argument("--split", default="dev")
 a = ap.parse_args()
 def load(d):
     out = collections.defaultdict(dict)
@@ -15,7 +16,7 @@ def load(d):
         for l in p.read_text().splitlines():
             if l.strip():
                 r = json.loads(l)
-                if r["split"] == "dev":
+                if r["split"] == a.split:
                     out[(r["setting"], r["kind"], r["phi"], r["variant"])][r["case_id"]] = r["fidelity"]
     return out
 base, wc = load(a.baseline_run), load(a.wc_run)

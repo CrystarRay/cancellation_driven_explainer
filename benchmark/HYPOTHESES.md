@@ -165,3 +165,20 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
   - no TGN CF cell drops by > 0.002.
 - Refuted if neither TGN-Reddit cell improves. Ablation: the additive scorer is unaffected by the expansion (singletons
   are exact either way); the final re-runs the matched ablation.
+
+### Wave-5 results so far (dev + spent v1; written before the W5h2 run)
+- W5-speed: confirmed (759/760 identical; TGN-Reddit search time -16% to -18%).
+- W5e: time confirmed (TGN CF dev -12% to -19%; v1 vs cgs_final -18% to -40%); fidelity rule violated on dev
+  TGAT-Wiki CF/non-existing (-0.0048, CI [-0.012, -0.0001]; v1 +0.0001). Decision: block screening is kept for TGN
+  only (where speed matters for the wall-clock comparator; all TGN CF cells within +-0.002) and dropped for TGAT.
+- W5h: TGN-Reddit cells up on v1 (CF/existing +0.0059 [+0.0014,+0.0111] vs cgs_final; vs the wall-clock comparator
+  +0.0116 [+0.0057,+0.0182]; factual/non-existing vs wc +0.0023 [+0.0008,+0.0043]); TGN-Wiki CF/existing down
+  (-0.0211 vs W5e, CI [-0.052,-0.0005]) from two phantom-gain cases (refuted for TGN-Wiki CF).
+
+### W5h2 - exact-zone complement expansion in delete mode (written before its run)
+- Diagnosis: W5h's TGN-Wiki failures have contexts with 5-6 of 10 own events deleted. Expanding from the empty
+  neighbourhood with 4 events restored predicts phantom gains (027: -2.43 vs native 3.57). Delete-mode complement =
+  empty neighbourhood (singular attention state); keep-mode complement = full neighbourhood (regular).
+- Rule: delete mode uses the complement expansion only within 2 flips of it (exact); keep mode unchanged (W5h).
+- Prediction: on v1 + dev, TGN-Wiki CF/existing returns to within -0.002 of W5e, and TGN-Reddit CF/existing keeps
+  >= +0.003 over W5e. Refuted if either fails.

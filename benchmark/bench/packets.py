@@ -571,7 +571,14 @@ class TGNPackets(_Base):
                     heads[b_, r_, h] += torch.einsum("pj,pk,pjkd->pd", f, f, d2)
                     del d2
         if self.alt is not None:
-            ua = own_flip.sum(-1) > 0.5 * self.n_own[ctx].float()                 # [B,30]
+            nf, no = own_flip.sum(-1), self.n_own[ctx].float()                      # [B,30]
+            if getattr(self, "bidir_zone", "half") == "exact" and self.mode == "delete":
+                # delete mode: the complement is the empty neighbourhood, a singular state of the attention, so
+                # its expansion is used only where it is exact (<= 2 flips from it); keep mode: the complement is
+                # the full neighbourhood (regular), used for contexts more than half kept
+                ua = (no - nf <= 2) & (nf > 2)
+            else:
+                ua = nf > 0.5 * no
             bi, ri = torch.nonzero(ua, as_tuple=True)
             if len(bi):
                 ab, ad, ad2 = self.alt
@@ -610,7 +617,8 @@ class TGNPackets(_Base):
 
 def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False, tgn_bidir=False):
     if hasattr(model, "embedding_module"):
-        eng = TGNPackets(model, case, mode, device, order=order, bidir=tgn_bidir)
+        eng = TGNPackets(model, case, mode, device, order=order, bidir=bool(tgn_bidir))
+        eng.bidir_zone = "exact" if tgn_bidir == 2 else "half"
         eng.fast = fast
         eng.fast_pairs = fast_pairs
         eng._triu = torch.triu(torch.ones(K, K, dtype=torch.bool, device=eng.device), 1)

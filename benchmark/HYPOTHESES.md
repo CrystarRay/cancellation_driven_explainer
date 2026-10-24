@@ -132,6 +132,15 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - Pre-check first: keep-mode rank correlation on random cap-sized sets, binned by kept events per context.
 - Prediction: TGAT factual cells improve (>= +0.0003) with no CF change (CF unaffected).
 - Ablation: additive scorer with the same dilution.
+- Pre-check result (2026-10-23, dev cases and spent-v1 case 019, sets evaluated by the locked search; written before
+  the W5c run):
+  - TGAT-Reddit factual/existing: MAE 0.52-0.72 -> 0.23-0.36, rank correlation 0.55-0.77 -> 0.82-0.94.
+  - Extended to delete mode (around "all kept", d deletions of m own events: + [(m-1)/(m-d) - (m+d-3)/(m-2)] sum delta,
+    derived the same way). TGAT CF pre-check: TGAT-Reddit CF/existing 000 MAE 3.37 -> 0.57, rank 0.74 -> 0.99;
+    CF/non-existing 000 0.95 -> 0.998; TGAT-Wiki CF/existing 002 0.89 -> 0.92.
+  - Rejected for TGN (rank correlation drops, e.g. 0.67 -> -0.38; heads use coupled mask windows).
+  - Revised prediction: TGAT factual AND CF cells improve on dev + v1 (TGAT-Reddit factual/existing >= +0.0005;
+    no TGAT CF cell drops by > 0.002).
 
 ### W5-speed2 - TGN second-order packets over flipped pairs only (engineering; added after the W5 scouts)
 - Same sum as the block einsum up to fp order (CPU check: max |difference| 0.0). Prediction: identical answers except

@@ -44,7 +44,8 @@ DEFAULTS = {
     "fast_tgn": 0,          # TGN surrogate: head-matched gathers + dense second-order (same predictions up to fp order)
     "tgn_pairs": 0,         # TGN surrogate: second-order term over flipped own-event pairs only (same sum up to fp order)
     "tgn_bidir": 0,         # TGN surrogate: second expansion around the complement state (1: contexts > half flipped;
-                            # 2: only within 2 flips of the complement, where it is exact)
+                            # 2: delete mode only within 2 flips of the complement, where it is exact)
+    "mobius": 0,            # TGAT surrogate: Mobius completion of the order-2 expansions (exact for equal attention weights)
     "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
@@ -516,7 +517,7 @@ class OursRunner:
         self.eng = packets.engine_for(self.model, case, self.mode, self.p["device"], order=order,
                                       bidir=bool(self.p["bidir"]) and self.backbone == "tgat",
                                       fast=bool(self.p["fast_tgn"]), fast_pairs=bool(self.p["tgn_pairs"]),
-                                      tgn_bidir=int(self.p["tgn_bidir"]))
+                                      tgn_bidir=int(self.p["tgn_bidir"]), mobius=bool(self.p["mobius"]))
         self.native = Native(self.model, case, self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
         self.dctx = None

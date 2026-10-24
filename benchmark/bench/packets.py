@@ -271,17 +271,37 @@ class TGATPackets(_Base):
         B = loc.shape[0]
         self.surrogate_calls += B
         L0, L1 = self.layers
-        heads = self.base_heads[None] + torch.einsum("bck,ckhd->bchd", loc, self.delta)
+        first = torch.einsum("bck,ckhd->bchd", loc, self.delta)
+        heads = self.base_heads[None] + first
         if self.delta2 is not None:
             heads = heads + torch.einsum("bcj,bck,cjkhd->bchd", loc, loc, self.delta2)
+        mob = getattr(self, "mobius", False)
+        if mob:
+            # Mobius completion of the order-2 truncation, exact for equal attention weights
+            n = loc.sum(-1)
+            if self.mode == "keep":
+                # around "none kept": mean over n kept = order-2 terms + (n-1)(n-2)/(2n) * sum of first-order deltas
+                kap = ((n - 1) * (n - 2) / (2 * n.clamp(min=1))).clamp(min=0)
+            else:
+                # around "all kept" with d = n deleted of m own events: + [(m-1)/(m-d) - (m+d-3)/(m-2)] * sum
+                m_ = (self.own_idx >= 0).sum(1).float()[None].expand_as(n)
+                kap = (m_ - 1) / (m_ - n).clamp(min=1) - (m_ + n - 3) / (m_ - 2).clamp(min=1)
+                kap = torch.where((n > 2) & (m_ > 2) & (n < m_), kap, torch.zeros_like(kap))
+            heads = heads + kap[..., None, None] * first
         if self.alt is not None:
             # keep mode: expand contexts with more than half their own events kept
             # around "all kept" (flips = the deleted own events) instead of "none kept"
             bf, df, d2f = self.alt
             dl = self.valid_local[None] - loc
-            hf = bf[None] + torch.einsum("bck,ckhd->bchd", dl, df)
+            first_f = torch.einsum("bck,ckhd->bchd", dl, df)
+            hf = bf[None] + first_f
             if d2f is not None:
                 hf = hf + torch.einsum("bcj,bck,cjkhd->bchd", dl, dl, d2f)
+            if mob:
+                # same completion around "all kept" with d deleted of n own events (zero for d <= 2)
+                nn, d = self.n_own_c[None].expand_as(dl[..., 0]), dl.sum(-1)
+                kap = (nn - 1) / (nn - d).clamp(min=1) - (nn + d - 3) / (nn - 2).clamp(min=1)
+                hf = hf + torch.where((d > 2) & (nn > 2), kap, torch.zeros_like(kap))[..., None, None] * first_f
             use_f = (loc.sum(-1) > 0.5 * self.n_own_c[None])[..., None, None]
             heads = torch.where(use_f, hf, heads)
         Bc = B * self.C
@@ -615,7 +635,8 @@ class TGNPackets(_Base):
         return (torch.relu(x @ w1.T + b1) @ w2.T + b2).view(-1)
 
 
-def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False, tgn_bidir=False):
+def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False, tgn_bidir=False,
+               mobius=False):
     if hasattr(model, "embedding_module"):
         eng = TGNPackets(model, case, mode, device, order=order, bidir=bool(tgn_bidir))
         eng.bidir_zone = "exact" if tgn_bidir == 2 else "half"
@@ -623,4 +644,6 @@ def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=Fals
         eng.fast_pairs = fast_pairs
         eng._triu = torch.triu(torch.ones(K, K, dtype=torch.bool, device=eng.device), 1)
         return eng
-    return TGATPackets(model, case, mode, device, order=order, bidir=bidir)
+    eng = TGATPackets(model, case, mode, device, order=order, bidir=bidir)
+    eng.mobius = mobius        # TGAT only (pre-check: it hurts TGN, whose heads use coupled mask windows)
+    return eng

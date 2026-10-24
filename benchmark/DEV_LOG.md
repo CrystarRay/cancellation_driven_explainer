@@ -73,3 +73,28 @@ canon, bidir, density); fast_tgn gather. Dev status of the lock candidate (CF fr
 14/16 phi=0.2 cells + 4/4 CF/existing phi=0.1 cells pass vs native baselines and the ablation. Failing on dev: TGAT-R
 fac/existed (+0.0001, CI includes 0) and TGAT-R fac/non-existed (beats all baselines, ablation CI includes 0;
 saturated). Versus the wall-clock-matched QIEA-TGX+ two more fail on dev (TGN-R CF/non, TGN-R fac/non).
+
+## Wave 5 (after held-out v1 was spent; dev + spent v1; CF first)
+
+Scouts:
+- literature (pre-W5);
+- wildcard: speed / quality at equal wall-clock;
+- failure analyst: spent v1 + dev; the gate found that the scorer ranked sets wrongly in 24/31 TGN-Reddit
+  CF/existing losers.
+Gap diagnosis: the TGN surrogate is exact where designed, but evaluated sets flip all of a context's own events
+(phantom gains of up to ~18 logit).
+
+| Node | Change | Result (dev; spent v1) |
+|---|---|---|
+| W5-speed | batched Banzhaf, caches | 759/760 identical; TGN-Reddit -16% to -18% time (confirmed) |
+| W5e | block-screened phase S (k=4) | TGN CF -12% to -19% time; TGAT-Wiki CF/non dev -0.0048 (rule violated); v1 neutral |
+| W5h | TGN complement expansion (> half rule) | TGN-Reddit up (v1 CF/existing vs wc +0.0116; factual/non vs wc +0.0023); TGN-Wiki CF/existing -0.021 (phantoms) |
+| W5h2 | exact-zone rule in delete mode | confirmed: TGN-Wiki restored, TGN-Reddit CF/existing +0.0061 vs W5e on v1 |
+| W5c | TGAT Mobius completion (keep + delete) | confirmed: all TGAT cells >= parent; v1 TGAT-Reddit factual/existing +0.0011 |
+| W5a, W5b, W5f, W5g | re-seed / top-K pool / delete density / slot moves | not run (evidence against, or superseded by the scorer fixes) |
+| W5-speed2 | flipped-pair TGN second order | CPU exact; GPU check after the lock |
+| Rejected in pre-checks | TGAT delete-mode complement expansion; TGN Mobius completion | surrogate worse on recorded sets |
+
+Stacked method CGS-W5 (W5-lock) on spent v1, per component:
+- every phi=0.2 cell beats the best baseline and the conservative wall-clock comparator with CI > 0;
+- the matched ablations on v1 are not run (dev only), so this is not a claim.

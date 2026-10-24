@@ -95,3 +95,24 @@ Changes since the protocol above, all decided on development data only, all disc
   - phi = 0.1 for the 12 cells other than CF/existing (CF/existing phi = 0.1 is part of the main evaluation).
 - **Known nondeterminism.** GPU search is not bit-reproducible across processes. 28 of 744 dev QIEA-TGX+ re-runs
   returned a different near-tied set. Replay (CPU) is deterministic.
+
+## Addendum (2026-10-23): wave 5 and the second held-out set
+
+- **Held-out v1 is spent.** It was evaluated once by the locked CGS-final (run 2db4ce3f, verifier PASS: 12/16 phi=0.2
+  cells + 4/4 CF/existing phi=0.1) and reported. Afterwards the user asked to keep improving the method.
+- **Held-out v2.**
+  - Drawn: 100 targets per type and setting from the seeded replica of the native generator (seeds 20261023+131*i).
+    It excludes every native target and every target already in any plan.
+  - Built: run d2eb845a. All targets predicted correctly; identity error 0.
+  - Locked: plans_h2/ + plans_h2_lock.json, commit b28556e, before any wave-5 run. It is evaluated exactly once, by
+    the final of the method locked at the end of wave 5.
+- **Development data in wave 5.** The dev split plus the spent held-out v1 split (disclosed). Baselines and the
+  wall-clock comparator on v1 come from run 2db4ce3f. Their wall-clock budgets used CGS-final's longer search times,
+  so the v1 wall-clock comparisons in wave 5 are conservative (generous to QIEA-TGX+).
+- **Harness changes (no baseline search code touched):**
+  - Shard files of non-dev splits carry the split name. A node running the same variant/cell/phi on dev and v1
+    overwrote dev shards; this happened once, in W5h, where the dev phi=0.2 records were lost.
+  - The wall-clock comparator logs restart start times and its in-cap improvement trace.
+  - final_report.py takes the variant names as arguments.
+- **The final on held-out v2** uses the same protocol, baselines, caps, budget, statistics and win criterion as the v1
+  final.

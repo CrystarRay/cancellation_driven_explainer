@@ -191,3 +191,11 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - Rule: delete mode uses the complement expansion only within 2 flips of it (exact); keep mode unchanged (W5h).
 - Prediction: on v1 + dev, TGN-Wiki CF/existing returns to within -0.002 of W5e, and TGN-Reddit CF/existing keeps
   >= +0.003 over W5e. Refuted if either fails.
+
+### Wave-5 lock (W5-lock run ce00a3a5; written before the held-out v2 final)
+- Lock rule met (no CF cell worse than W5-speed by > 0.002 on dev; the cancellation version beats the additive ablation,
+  mean +0.041, CI > 0 in 19/20 dev cells). Locked: CGS-W5 = W5c (TGAT Mobius) + W5h2 (TGN exact-zone complement
+  expansion, CF) + W5h (TGN complement expansion, factual) + W5e (block screening) + W5-speed.
+- Pre-registered final criterion (unchanged): per cell, ours > every baseline mean; paired query bootstrap 95% CI of
+  (ours - best baseline) excludes 0; ours > its additive ablation with CI excluding 0; and the win holds against the
+  wall-clock-matched QIEA-TGX+ (budget = CGS-W5's own per-case search time). Evaluated once on split heldout2.

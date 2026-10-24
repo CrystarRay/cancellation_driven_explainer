@@ -1,6 +1,6 @@
 """Held-out win-criterion table for the locked method (replayed fidelities only; no model calls).
 
-Usage: final_report.py RUN_DIR [--split heldout] [--out-json FILE] [--out-md FILE]
+Usage: final_report.py RUN_DIR [--split heldout] [--ours cgs_final] [--wc qiea_plus_wc] [--out-json FILE] [--out-md FILE]
 Criterion (PROTOCOL.md, final addendum): per (setting, kind, phi) cell
  1. ours mean > every baseline mean (full-coverage natives, GreeDy/PGExplainer floor variants, T-GNNExplainer best on
     its subset, wall-clock-matched QIEA-TGX+);
@@ -13,11 +13,13 @@ import numpy as np  # noqa: E402
 from bench import stats  # noqa: E402
 
 FULL = ["qiea_native", "qiea", "qiea_plus", "ga", "greedy_floor", "random", "pg_floor", "cody"]
-OURS, ABL, ABL2, WC = "cgs_final", "cgs_final_additive", "cgs_final_additive_ctx", "qiea_plus_wc"
 ap = argparse.ArgumentParser()
 ap.add_argument("run"); ap.add_argument("--split", default="heldout")
+ap.add_argument("--ours", default="cgs_final"); ap.add_argument("--wc", default="qiea_plus_wc")
 ap.add_argument("--out-json"); ap.add_argument("--out-md")
 a = ap.parse_args()
+OURS, WC = a.ours, a.wc
+ABL, ABL2 = OURS + "_additive", OURS + "_additive_ctx"
 data = collections.defaultdict(lambda: collections.defaultdict(dict))
 fwd = collections.defaultdict(lambda: collections.defaultdict(dict))
 for p in sorted((pathlib.Path(a.run) / "replay").glob("*.jsonl")):
@@ -61,7 +63,9 @@ for key in sorted(data):
         if ab in by:
             aid = sorted(set(common) & set(by[ab])); row[nm] = cmp(o, by[ab], aid)
             row[nm]["abl_mean"] = float(np.mean([by[ab][i] for i in aid]))
-    t5 = {b: float(np.mean([by[b][i] for i in common if i in by[b]])) for b in by if b.endswith("_t500")}
+    # truncated variants with full coverage of the common cases only (T-GNNExplainer's subset excluded)
+    t5 = {b: float(np.mean([by[b][i] for i in common])) for b in by
+          if b.endswith("_t500") and set(common) <= set(by[b])}
     row["t500_means"] = t5
     if t5:
         bt = max(t5, key=t5.get); tid = sorted(set(common) & set(by[bt])); row["vs_best_t500"] = {"best": bt, **cmp(o, by[bt], tid)}

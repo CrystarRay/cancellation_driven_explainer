@@ -213,8 +213,9 @@ class BaselineRunner:
             if self.method in ("qiea_native", "qiea", "qiea_plus"):
                 agents = int(cfg.QIEA_agents)
                 budget = None if self.budgets is None else self.budgets[case["case_id"]]
-                restarts = 0
+                restarts, restart_starts = 0, []
                 while True:
+                    restart_starts.append(round(time.perf_counter() - began, 4))
                     # The official EA reseeds numpy with a constant inside explainer._initialize
                     # (np.random.seed(1)), so its seed argument never reaches the search RNG. For restarts
                     # k >= 1 every numpy reseed is offset by k so the restart is a genuinely different run;
@@ -326,6 +327,16 @@ class BaselineRunner:
             if wb is not None and sign * pk[tuple(wb)] > sign * pk.get(tuple(kept), -sign * np.inf):
                 kept = wb
             extra["wc_source"] = "within_budget" if kept is wb else "first_run"
+            # harness log (search untouched): restart start times and every improvement of the best in-cap
+            # objective (seconds since search start, sign * probability), for exact shorter-budget reconstruction
+            extra["restart_starts"] = restart_starts
+            trace, bv = [], -np.inf
+            for i, (k, p) in enumerate(rec.calls):
+                size_k = len(k) if f else len(cands) - len(k)
+                if 1 <= size_k <= cap and sign * p > bv:
+                    bv = sign * p
+                    trace.append([round(rec.times[i] - t_rec0, 4), round(float(bv), 7)])
+            extra["improvement_trace"] = trace
             expl = kept if f else sorted(set(cands) - set(kept))
         return {"method": self.method, "case_id": case["case_id"], "explanation": expl,
                 "explanation_size": len(expl), "kept": kept, "native_fidelity": fid,

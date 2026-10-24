@@ -11,6 +11,7 @@ description: >
 tasks:
   - name: ours
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     phis: [0.2]
     shard: 5
     methods:
@@ -24,6 +25,7 @@ tasks:
     min_free_ram_gb: 6
   - name: ours
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
@@ -35,6 +37,7 @@ tasks:
     min_free_ram_gb: 6
   - name: baselines
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     phis: [0.2]
     shard: 5
     device: cuda
@@ -46,6 +49,7 @@ tasks:
     min_free_ram_gb: 6
   - name: baselines
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
@@ -64,6 +68,7 @@ tasks:
   # ---- secondary: phi sweep on the first 20 held-out targets per cell ----
   - name: ours
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     limit: 20
     phis: [0.3, 0.4, 0.5]
     shard: 5
@@ -77,6 +82,7 @@ tasks:
     min_free_ram_gb: 6
   - name: ours
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     limit: 20
     kinds: [cf_nonexisted, fac_existed, fac_nonexisted]
     phis: [0.1]
@@ -91,6 +97,7 @@ tasks:
     min_free_ram_gb: 6
   - name: baselines
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     limit: 20
     phis: [0.3, 0.4, 0.5]
     shard: 5
@@ -101,6 +108,7 @@ tasks:
     min_free_ram_gb: 6
   - name: baselines
     split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     limit: 20
     kinds: [cf_nonexisted, fac_existed, fac_nonexisted]
     phis: [0.1]

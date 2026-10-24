@@ -1,43 +1,34 @@
-node: w5h2-tgn-bidir-exact-zone
+node: w5-lock-dev
 description: >
-  Wave 5, W5h2: TGN complement expansion with a mode-specific switching rule. Delete mode: the complement is the
-  empty neighbourhood (a singular attention state), so its expansion is used only within 2 flips of it (exact zone);
-  keep mode: unchanged from W5h (complement = full neighbourhood, used for contexts more than half kept).
-  Pre-check (recorded sets): removes the W5h phantoms on spent-v1 TGN-Wiki CF/existing 027/085 (bidir -2.43 vs native
-  3.57 -> 3.45; -1.68 vs 1.64 -> 2.57) while keeping most of the TGN-Reddit gain (CF/existing dev 002 rank correlation
-  plain 0.22 / W5h 0.56 / W5h2 0.46). Only delete mode changes, so only TGN CF cells run (TGN factual = W5h).
-  CF config: W5e (s_block=4, tgn_pairs=1) + tgn_bidir=2. Dev split, plus the spent held-out v1 split.
+  Wave 5 lock check: the stacked wave-5 method (CGS-W5) on all 16 dev cells and CF/existing phi=0.1, with the primary
+  (additive) and secondary (factual: context-conditioned additive) ablations. One configuration per explanation type;
+  every flag acts on one backbone only (tgn_pairs, tgn_bidir: TGN engine; mobius, bidir: TGAT engine).
+  CF: phase S (block-screened, k=4) + local search, hop-canonical sets, TGN exact-zone complement expansion (W5h2),
+  TGAT Mobius completion (W5c). Factual: packet-screened QIEA-TGX+ dynamics + local search, hop-canonical sets,
+  TGAT bidirectional keep packets + Mobius completion, keep-mode density residual, TGN complement expansion (W5h).
+  Per-cell configurations equal those already run in W5c (TGAT), W5h2 (TGN CF) and W5h (TGN factual).
 tasks:
   - name: ours
     split: dev
-    settings: [tgn_wiki, tgn_reddit]
-    kinds: [cf_existed, cf_nonexisted]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w5h2, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2}}
+      - {name: cgs_w5final, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive_ctx, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive_ctx, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: dev
-    settings: [tgn_wiki, tgn_reddit]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_w5h2, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2}}
-    workers: 2
-    max_tasks_per_child: 4
-    min_free_ram_gb: 6
-  - name: ours
-    split: heldout
-    settings: [tgn_wiki, tgn_reddit]
-    kinds: [cf_existed, cf_nonexisted]
-    phis: [0.2]
-    shard: 5
-    methods:
-      - {name: cgs_w5h2, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2}}
+      - {name: cgs_w5final, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

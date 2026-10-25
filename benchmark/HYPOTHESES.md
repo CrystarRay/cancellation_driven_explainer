@@ -302,3 +302,16 @@ Further rules:
   - S2 >= S1 on TGAT-Reddit CF cells.
 - Refuted if it fails the lock rule.
 - Ablation: the same search with the additive scorer (its Banzhaf prior reduces to single gains).
+
+### Amendment (2026-10-25, before any standalone result was seen): the QIEA-based method is no longer pursued
+- User decision: the QIEA-based line (CGS-W5 / CGS-W6) is dropped. W6a's run (66a7683b) was cancelled before completion,
+  and CGS-W6 is neither locked nor evaluated on v3.
+- The v3 final, if any, evaluates the locked STANDALONE method only (with its own ablations, t500 variants,
+  wall-clock-matched QIEA-TGX+ and phi sweep).
+- Standalone lock rule: conditions 1 (CI > 0 vs the best baseline in all 12 CF comparisons on spent v2), 2 (beats its
+  additive ablation on average on dev) and 4 (independence & novelty verifier PASS) are unchanged.
+- Condition 3 (no CF cell worse than CGS-W6 by more than 0.002) no longer blocks the lock. The CGS-W5 records on
+  spent v2 (run 1efd2a62) are reported as a reference only.
+- Time box unchanged (about one day of compute). If no standalone candidate meets the rule, it is recorded as rejected
+  and no v3 final is run.
+- The empty factual candidate (allow_empty) is QIEA-free and stays part of the standalone configurations.

@@ -1,0 +1,72 @@
+# Independence & novelty verifier brief (given verbatim to every independence verifier subagent)
+
+You did not write this code. Check the stated claim: that the named standalone explainer configuration does not rely
+on QIEA-TGX, QIEA-TGX+ or any other existing explainer. Return exactly one verdict, PASS, FAIL or CONCERNS, followed
+by evidence: file:line references, the trace log, and citations.
+
+Do not modify repository files. Write scratch output under a new temp directory.
+
+Machine rules: run at most ONE Python process at a time, on CPU only, and run nothing while a GPU job is running.
+Use `uv run --locked --project benchmark python ...` from the repo root.
+
+## Inputs (given in the request)
+- The commit, the variant name and its kwargs (e.g. `phases: ABC` plus the scorer flags).
+- The run directory of a development run of that configuration.
+
+## Benchmark infrastructure shared by all methods (not part of the explainer)
+List these in your report as shared:
+- benchmark/bench/host.py: model loading; `get_prob` is the model's own forward.
+- benchmark/bench/plan.py and benchmark/bench/targets.py: targets and the candidate set Ec with its hop table.
+- benchmark/bench/replay.py and run_node.py's replay: fidelity and native replay.
+- benchmark/bench/stats.py.
+- The pretrained TGAT/TGN checkpoints.
+
+The packet scorer (benchmark/bench/packets.py) is part of OUR explainer. It reads the explained model's weights and
+neighbour finder, never another explainer's.
+
+## Forbidden components
+The standalone path must not import, call or copy any of these:
+- QIEA-TGX(+) search code: the native/Plus sources under the assets cache (`functions/QIEA*_func.py`, `EA`), and the
+  harness wrappers in benchmark/bench/baselines.py.
+- benchmark/bench/screened_plus.py (phase P), and in benchmark/bench/ours.py: `_observe`, `_draw_caps`,
+  `_banzhaf_prior`, `_phase_s` (phase S). These replicate QIEA-TGX's hop-aware observation, rotation and prior.
+- Any other explainer's search, outputs or checkpoints: GreeDy, CoDy (cody_adapter), PGExplainer and its navigator
+  checkpoints, T-GNNExplainer, TempME, GA, Random.
+
+## Checks
+1. **Static independence.**
+   - Build the import graph and the static call graph of the standalone path: `OursRunner.run_case` with the given
+     kwargs, and everything it can reach for those kwargs.
+   - None of the forbidden components may be reachable.
+   - Note any forbidden function that is defined in the same module but unreachable for this configuration. Report
+     it, but it is not a FAIL by itself.
+2. **Runtime independence.**
+   - Run the configuration on a few dev cases (CPU, at least one TGAT and one TGN case, CF and factual) under
+     `sys.setprofile` (or an equivalent tracer).
+   - Record every (module, function) executed.
+   - Confirm that no forbidden module or function ran, and save the trace log.
+3. **No copied algorithms.**
+   - Compare the standalone search code (beam, greedy, local search, blocks, canon, and any new phase) with the
+     QIEA-TGX(+) sources and the baseline sources.
+   - Flag reused logic or constants: qubit amplitudes, rotation angles (0.01 pi, theta_H), ARGO step sizes, observation
+     order, agent exchange, early-stop thresholds (n1/n2), post-optimisation.
+   - Any reuse must be justified as a generic rule, or it fails. Example of a generic rule: "a 2-hop event only
+     matters while one of its 1-hop connectors is kept", which follows from the model's computation.
+4. **No borrowed information.**
+   - The method may use only the explained model, the shared candidate set, the targets and its own packet scorer.
+   - Check: no baseline outputs, rankings, priors or learned explainer weights; no reads of other runs' records.
+5. **Shared parts documented.** List the shared infrastructure above and confirm the explainer uses nothing else.
+6. **Novelty against the literature** (use the `orx-lit-review` skill).
+   - Compare the design with at least: SubgraphX (arXiv 2102.05152), GStarX (2201.12380), CoDy/GreeDy (2403.16846),
+     T-GNNExplainer (ICLR 2023), TempME (2310.19324), TGNNSHAP (2604.24078), MemExplainer (2607.07716), and the
+     granular-ball synergy paper (2607.21381). Add any closer work you find.
+   - State what overlaps and what is new, with citations.
+   - You cannot prove uniqueness. Report the closest prior work and the differences.
+   - FAIL if a published method is essentially the same design.
+
+## Verdict
+- **PASS:** checks 1–5 hold and no published method is essentially the same.
+- **CONCERNS:** minor issues, e.g. unreachable forbidden code in the same module, or a generic rule whose
+  justification is debatable.
+- **FAIL:** any forbidden component is reachable or executed, any copied algorithm is not justified, any borrowed
+  information is used, or an essentially identical published design exists.

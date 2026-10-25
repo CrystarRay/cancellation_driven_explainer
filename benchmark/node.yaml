@@ -1,29 +1,40 @@
-node: w6a-empty-explanation-factual
+node: s1-standalone-abc
 description: >
-  Wave 6, W6a (factual only): the empty explanation as a candidate. For factual types the empty set is natively
-  evaluated once (1 of the 500 forwards, right after f(Gc)) and size 0 is allowed in the final selection (the protocol
-  allows 0 <= cap; QIEA variants return it). Otherwise the locked CGS-W5 factual configuration. cgs_w6a: packets;
-  cgs_w6a_additive: additive scorer with the same candidate (matched ablation, dev). Factual cells on dev and on the
-  spent held-out v2 split (disclosed; comparators: run 1efd2a62). Held-out v3 is locked before this run.
+  Wave 6S, S1: standalone (QIEA-free) CGS-ABC with the wave-5 packet scorer. phases ABC (packet beam pool, scorer-pruned
+  native greedy, local search with block moves); no phase S / P. CF and factual configurations differ only in the
+  factual-only flags (TGAT bidir + density residual; empty factual candidate). cgs_s1: packets; cgs_s1_additive:
+  additive scorer, same search (matched ablation). Development evaluation: spent held-out v2 (all cells + CF/existing
+  phi=0.1) for ours; dev split for the ablation.
 tasks:
   - name: ours
-    split: dev
-    kinds: [fac_existed, fac_nonexisted]
+    split: heldout2
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w6a, kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
-      - {name: cgs_w6a_additive, kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s1, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s1, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
     split: heldout2
-    kinds: [fac_existed, fac_nonexisted]
+    kinds: [cf_existed]
+    phis: [0.1]
+    shard: 5
+    methods:
+      - {name: cgs_s1, kwargs: {scorer: packets, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: ours
+    split: dev
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_w6a, kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s1, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s1, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s1_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s1_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: ABC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

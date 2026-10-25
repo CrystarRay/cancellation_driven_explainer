@@ -222,3 +222,65 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
   - CF untouched (flag off).
 - Refuted if: any factual cell drops by more than 0.0005, or the TGAT-Reddit deficit does not close.
 - Ablation: the additive scorer gets the same candidate.
+
+## Wave 6S - standalone (QIEA-free) cancellation explainer (pre-registered 2026-10-25, before any standalone run)
+
+### Goal and definitions
+- The user's new goal: a standalone explainer whose search uses no QIEA-TGX(+) component. Excluded: qubits, rotation,
+  hop-aware observation (`_observe`), the QIEA-prior Banzhaf (`_banzhaf_prior`/`_phase_s`), phase P / screened_plus.py,
+  and any other explainer's search, outputs or checkpoints.
+- Allowed: the packet scorer with the wave-5 refinements and the online ridge, hop-canonical sets, generic graph rules,
+  the empty factual candidate, and searches of our own design.
+- CGS-W6 (QIEA-based reference) = CGS-W5 + W6a (empty factual candidate). W6b (block-screened phase P) is not part of it
+  and was not run.
+
+### Development evaluation (fixed for all standalone candidates)
+- Ours: spent held-out v2 (split heldout2; 100 targets per cell), all 16 cells at phi=0.2 plus CF/existing phi=0.1.
+  - Comparators: baselines and the wall-clock-matched QIEA-TGX+ from run 1efd2a62, with the TGN-Wiki CF/existing
+    comparator from re-run 2d7ec644.
+  - CGS-W6 = CGS-W5 records from 1efd2a62 for CF, and W6a records for factual.
+- Matched additive ablation: dev split (30-50 targets per cell).
+- Caveat: the v2 wall-clock comparator budgets are CGS-W5's search times. If a standalone candidate is slower, the
+  comparison is not conservative, and per-case times are reported.
+
+### Lock rule for the standalone method (pre-registered)
+Lock a standalone candidate only if ALL hold:
+1. In every CF cell (8 at phi=0.2 + 4 CF/existing at phi=0.1) on spent v2, it beats the best baseline with paired
+   CI > 0.
+2. On dev, it beats its additive ablation on average (mean of per-cell differences > 0).
+3. In no CF cell on spent v2 is it worse than CGS-W6 by more than 0.002.
+4. The independence & novelty verifier returns PASS on its commit.
+
+Further rules:
+- Factual cells are reported, but they do not block the lock (counterfactual first).
+- Time box: about one day of compute (2 dev rounds). If no candidate meets the rule, the standalone method is recorded
+  as rejected with its dev results, and v3 runs CGS-W6 alone.
+- If several candidates meet it, lock the one with the highest mean CF margin over the best baseline on spent v2. This
+  is decided before v3.
+
+### Lock rule for CGS-W6 (pre-registered before the W6a results)
+- Lock CGS-W6 if no factual cell is worse than CGS-W5 by more than 0.0005 on dev and on spent v2, and W6a beats its
+  additive ablation on average over the dev factual cells.
+- CF is identical by construction (allow_empty is off for CF).
+
+### Final
+- ONE v3 final on split heldout3. It evaluates CGS-W6 and the locked standalone method (if any) on the same targets,
+  with shared baselines.
+- Each method gets its own additive ablations, t500 variants, wall-clock-matched QIEA-TGX+ (one per method, with that
+  method's own per-target times) and phi sweep.
+- Both methods are reported regardless of outcome.
+
+### S1 - standalone CGS-ABC with the wave-5 scorer (written before its run)
+- Mechanism:
+  - A: packet beam pool (scorer-ranked sets built from single additions and synergy/group blocks); the top 20 pool sets
+    are evaluated natively.
+  - B: scorer-pruned native greedy.
+  - C: local search with add/remove/swap/block moves around the 3 best native incumbents, plus the pool.
+  - The packet scorer and ridge correction decide every native evaluation.
+- Prediction:
+  - With the wave-5 scorer, S1 beats the best baseline with CI > 0 in all 12 CF comparisons on spent v2.
+  - It is within 0.002 of CGS-W6 in every CF cell.
+  - Weakest expected cells: TGAT-Reddit CF/non-existing and factual/existing, which S1 lost in round 1 with the old
+    scorer.
+- Refuted if any CF cell fails the lock rule.
+- Ablation: the same search with the additive scorer.

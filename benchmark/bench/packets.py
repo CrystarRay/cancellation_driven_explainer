@@ -271,17 +271,37 @@ class TGATPackets(_Base):
         B = loc.shape[0]
         self.surrogate_calls += B
         L0, L1 = self.layers
-        heads = self.base_heads[None] + torch.einsum("bck,ckhd->bchd", loc, self.delta)
+        first = torch.einsum("bck,ckhd->bchd", loc, self.delta)
+        heads = self.base_heads[None] + first
         if self.delta2 is not None:
             heads = heads + torch.einsum("bcj,bck,cjkhd->bchd", loc, loc, self.delta2)
+        mob = getattr(self, "mobius", False)
+        if mob:
+            # Mobius completion of the order-2 truncation, exact for equal attention weights
+            n = loc.sum(-1)
+            if self.mode == "keep":
+                # around "none kept": mean over n kept = order-2 terms + (n-1)(n-2)/(2n) * sum of first-order deltas
+                kap = ((n - 1) * (n - 2) / (2 * n.clamp(min=1))).clamp(min=0)
+            else:
+                # around "all kept" with d = n deleted of m own events: + [(m-1)/(m-d) - (m+d-3)/(m-2)] * sum
+                m_ = (self.own_idx >= 0).sum(1).float()[None].expand_as(n)
+                kap = (m_ - 1) / (m_ - n).clamp(min=1) - (m_ + n - 3) / (m_ - 2).clamp(min=1)
+                kap = torch.where((n > 2) & (m_ > 2) & (n < m_), kap, torch.zeros_like(kap))
+            heads = heads + kap[..., None, None] * first
         if self.alt is not None:
             # keep mode: expand contexts with more than half their own events kept
             # around "all kept" (flips = the deleted own events) instead of "none kept"
             bf, df, d2f = self.alt
             dl = self.valid_local[None] - loc
-            hf = bf[None] + torch.einsum("bck,ckhd->bchd", dl, df)
+            first_f = torch.einsum("bck,ckhd->bchd", dl, df)
+            hf = bf[None] + first_f
             if d2f is not None:
                 hf = hf + torch.einsum("bcj,bck,cjkhd->bchd", dl, dl, d2f)
+            if mob:
+                # same completion around "all kept" with d deleted of n own events (zero for d <= 2)
+                nn, d = self.n_own_c[None].expand_as(dl[..., 0]), dl.sum(-1)
+                kap = (nn - 1) / (nn - d).clamp(min=1) - (nn + d - 3) / (nn - 2).clamp(min=1)
+                hf = hf + torch.where((d > 2) & (nn > 2), kap, torch.zeros_like(kap))[..., None, None] * first_f
             use_f = (loc.sum(-1) > 0.5 * self.n_own_c[None])[..., None, None]
             heads = torch.where(use_f, hf, heads)
         Bc = B * self.C
@@ -320,9 +340,10 @@ class TGNPackets(_Base):
     second order with order=2).
     """
 
-    def __init__(self, model, case, mode="delete", device="cuda", order=1):
+    def __init__(self, model, case, mode="delete", device="cuda", order=1, bidir=False):
         super().__init__(model, case, mode, device)
         self.order = order
+        self.bidir = bidir
         m = model
         emb = m.embedding_module
         assert m.num_layers == 2 and type(emb).__name__ == "GraphAttentionEmbedding"
@@ -407,12 +428,24 @@ class TGNPackets(_Base):
         return torch.where(j < m[:, None], 0.0, -1e10)[:, None, :].expand(-1, H, -1)
 
     def _precompute_lower(self):
+        dev = self.device
+        self.base_heads, self.delta, self.delta2 = self._lower_expansion(self.mode == "delete")
+        self.ctx_src = self.x[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
+        self.valid_own = (self.own_idx >= 0).float()
+        self._triu_t = torch.triu(torch.ones(K, K, dtype=torch.bool, device=dev), 1)
+        # bidirectional: a second expansion around the complement state (all own events deleted in
+        # delete mode, all kept in keep mode) for rows that flip more than half a context's own events
+        self.alt = self._lower_expansion(self.mode != "delete") if self.bidir else None
+
+    def _lower_expansion(self, base_all_kept):
+        """(base_heads [C,K+1,H,hd], delta [C,K+1,K,H,hd], delta2 or None) of per-context head outputs,
+        for every mask window, expanded around a base own-event state (all kept / none kept)."""
         L = self.layers[0]
         H, hd, dev = L["H"], L["hd"], self.device
         variants = []
         for c, own in enumerate(self.ctx_own):
             n = len(own["events"])
-            base = np.ones(n, bool) if self.mode == "delete" else np.zeros(n, bool)
+            base = np.ones(n, bool) if base_all_kept else np.zeros(n, bool)
             variants.append((c, base.copy()))
             for j in range(n):
                 v = base.copy()
@@ -443,23 +476,23 @@ class TGNPackets(_Base):
         wins = torch.arange(K + 1, device=dev).repeat(V)
         heads = self._heads(L, qm, km, self._window(wins, H)).view(V, K + 1, H, hd)
         self.partial_calls += V * (K + 1)
-        self.base_heads = torch.zeros(self.C, K + 1, H, hd, device=dev)
-        self.delta = torch.zeros(self.C, K + 1, K, H, hd, device=dev)
-        self.delta2 = torch.zeros(self.C, K + 1, K, K, H, hd, device=dev) if self.order >= 2 else None
+        base_heads = torch.zeros(self.C, K + 1, H, hd, device=dev)
+        delta = torch.zeros(self.C, K + 1, K, H, hd, device=dev)
+        delta2 = torch.zeros(self.C, K + 1, K, K, H, hd, device=dev) if self.order >= 2 else None
         i = 0
         for c, own in enumerate(self.ctx_own):
             st, n = i, len(own["events"])
-            self.base_heads[c] = heads[i]
+            base_heads[c] = heads[i]
             for j in range(n):
-                self.delta[c, :, j] = heads[i + 1 + j] - heads[i]
+                delta[c, :, j] = heads[i + 1 + j] - heads[i]
             i += 1 + n
             if self.order >= 2:
                 for j in range(n):
                     for k2 in range(j + 1, n):
                         # second-order within-context interaction, for every mask window
-                        self.delta2[c, :, j, k2] = heads[i] - heads[st + 1 + j] - heads[st + 1 + k2] + heads[st]
+                        delta2[c, :, j, k2] = heads[i] - heads[st + 1 + j] - heads[st + 1 + k2] + heads[st]
                         i += 1
-        self.ctx_src = self.x[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
+        return base_heads, delta, delta2
 
     def _precompute_top(self, rn, re, rt):
         dev = self.device
@@ -482,6 +515,13 @@ class TGNPackets(_Base):
     def predict(self, flips):
         flips = flips.to(self.device)
         return self.predict_local(self._flip_local(flips, self.own_idx), self.kept_of(flips))
+
+    def _xroot(self, r):
+        # per-target constant; cached on device so the scorer needs no host->device copy
+        # (required for CUDA-graph capture; values are identical)
+        if not hasattr(self, "_xroot_cache"):
+            self._xroot_cache = [self.x[self.roots[i]] for i in range(3)]
+        return self._xroot_cache[r]
 
     @torch.no_grad()
     def predict_local(self, loc, kept):
@@ -510,11 +550,36 @@ class TGNPackets(_Base):
         m = n_valid[:, partner]                                         # [B,30,H]
         # gather cached head outputs for (context, window) per head, then superpose own flips
         base = self.base_heads[ctx[..., None].expand(-1, -1, H), m, torch.arange(H, device=dev)[None, None]]  # [B,30,H,hd]
-        dl = self.delta[ctx[..., None].expand(-1, -1, H), m]           # [B,30,H,K,H',hd]
-        dl = dl[:, :, torch.arange(H, device=dev), :, torch.arange(H, device=dev)] if False else \
-            torch.stack([dl[:, :, h, :, h] for h in range(H)], 2)       # [B,30,H,K,hd]
+        if getattr(self, "fast", False):
+            # head-matched gather only (the cross-head blocks were discarded anyway)
+            dl = torch.stack([self.delta[ctx, m[..., h], :, h] for h in range(H)], 2)   # [B,30,H,K,hd]
+        else:
+            dl = self.delta[ctx[..., None].expand(-1, -1, H), m]           # [B,30,H,K,H',hd]
+            dl = torch.stack([dl[:, :, h, :, h] for h in range(H)], 2)       # [B,30,H,K,hd]
         heads = base + torch.einsum("brk,brhkd->brhd", own_flip, dl)
-        if self.delta2 is not None:
+        if self.delta2 is not None and getattr(self, "fast_dense2", False):
+            # dense second-order term in row sub-chunks (rows with < 2 own flips contribute exactly 0),
+            # no nonzero()/host sync and no per-pair Python loop
+            for s0 in range(0, B, 256):
+                f = own_flip[s0:s0 + 256]                              # [b,30,K]
+                for h in range(H):
+                    d2 = self.delta2[ctx[s0:s0 + 256], m[s0:s0 + 256, :, h], :, :, h, :]   # [b,30,K,K,hd]
+                    heads[s0:s0 + 256, :, h] += torch.einsum("brj,brk,brjkd->brd", f, f, d2)
+                    del d2
+        elif self.delta2 is not None and getattr(self, "fast_pairs", False):
+            # second-order term over the flipped own-event pairs only (delta2 is upper-triangular,
+            # so this is the same sum as the block einsum below, up to fp summation order)
+            bi, ri = torch.nonzero(own_flip.sum(-1) >= 2, as_tuple=True)
+            if len(bi):
+                f = own_flip[bi, ri] > 0.5                                         # [P,K]
+                pm = f[:, :, None] & f[:, None, :] & self._triu                     # [P,K,K]
+                p_, j_, k_ = torch.nonzero(pm, as_tuple=True)
+                cc = ctx[bi, ri][p_]
+                for h in range(H):
+                    d2 = self.delta2[cc, m[bi, ri, h][p_], j_, k_, h]               # [Q,hd]
+                    acc = torch.zeros(len(bi), hd, device=dev, dtype=heads.dtype).index_add_(0, p_, d2)
+                    heads[bi, ri, h] += acc
+        elif self.delta2 is not None:
             # sparse second-order term: only (set,row) pairs flipping >=2 own events
             bi, ri = torch.nonzero(own_flip.sum(-1) >= 2, as_tuple=True)
             for s0 in range(0, len(bi), 1024):              # chunked: bounded GPU memory
@@ -525,6 +590,30 @@ class TGNPackets(_Base):
                     d2 = self.delta2[cc, m[b_, r_, h], :, :, h, :]     # [P,K,K,hd], P<=1024
                     heads[b_, r_, h] += torch.einsum("pj,pk,pjkd->pd", f, f, d2)
                     del d2
+        if self.alt is not None:
+            nf, no = own_flip.sum(-1), self.n_own[ctx].float()                      # [B,30]
+            if getattr(self, "bidir_zone", "half") == "exact" and self.mode == "delete":
+                # delete mode: the complement is the empty neighbourhood, a singular state of the attention, so
+                # its expansion is used only where it is exact (<= 2 flips from it); keep mode: the complement is
+                # the full neighbourhood (regular), used for contexts more than half kept
+                ua = (no - nf <= 2) & (nf > 2)
+            else:
+                ua = nf > 0.5 * no
+            bi, ri = torch.nonzero(ua, as_tuple=True)
+            if len(bi):
+                ab, ad, ad2 = self.alt
+                cc = ctx[bi, ri]
+                fa = self.valid_own[cc] - own_flip[bi, ri]        # [P,K] flips relative to the complement state
+                mm = m[bi, ri]                                     # [P,H]
+                fb = fa > 0.5
+                p_, j_, k_ = torch.nonzero(fb[:, :, None] & fb[:, None, :] & self._triu_t, as_tuple=True)
+                hs = []
+                for h in range(H):
+                    hh = ab[cc, mm[:, h], h] + torch.einsum("pk,pkd->pd", fa, ad[cc, mm[:, h], :, h])
+                    if ad2 is not None and len(p_):
+                        hh = hh.index_add(0, p_, ad2[cc[p_], mm[p_, h], j_, k_, h])
+                    hs.append(hh)
+                heads[bi, ri] = torch.stack(hs, 1)
         h1 = self._finish(L0, heads.reshape(B * R, H, hd), self.ctx_src[ctx].reshape(B * R, -1)).view(B, R, -1)
         # top layer: rows src, dst, neg; head h of row r uses mask of row (2r+h) mod 3
         n_top = torch.stack([p.sum(1) for p in present_rows], 1)       # [B,3]
@@ -532,12 +621,12 @@ class TGNPackets(_Base):
         for r in range(3):
             seq = h1[:, r * K:(r + 1) * K]
             k_in = torch.cat([seq, self.edge_feat[e_rows[r]], self.top_enc[r][dt_rows[r]]], 2)
-            q_in = torch.cat([self.x[self.roots[r]].expand(B, -1), self.zero_enc.expand(B, -1)], 1)
+            q_in = torch.cat([self._xroot(r).expand(B, -1), self.zero_enc.expand(B, -1)], 1)
             mt = torch.stack([n_top[:, (2 * r + h) % 3] for h in range(L1["H"])], 1)     # [B,H]
             j = torch.arange(K, device=dev)[None, None]
             add = torch.where(j < mt[..., None], 0.0, -1e10)
             hd_out = self._heads(L1, q_in, k_in, add)
-            outs.append(self._finish(L1, hd_out, self.x[self.roots[r]].expand(B, -1)))
+            outs.append(self._finish(L1, hd_out, self._xroot(r).expand(B, -1)))
             if r == 1:
                 break        # neg row only feeds masks; its embedding is not scored
         aff = self.model.affinity_score
@@ -546,7 +635,15 @@ class TGNPackets(_Base):
         return (torch.relu(x @ w1.T + b1) @ w2.T + b2).view(-1)
 
 
-def engine_for(model, case, mode, device="cuda", order=1, bidir=False):
+def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False, tgn_bidir=False,
+               mobius=False):
     if hasattr(model, "embedding_module"):
-        return TGNPackets(model, case, mode, device, order=order)
-    return TGATPackets(model, case, mode, device, order=order, bidir=bidir)
+        eng = TGNPackets(model, case, mode, device, order=order, bidir=bool(tgn_bidir))
+        eng.bidir_zone = "exact" if tgn_bidir == 2 else "half"
+        eng.fast = fast
+        eng.fast_pairs = fast_pairs
+        eng._triu = torch.triu(torch.ones(K, K, dtype=torch.bool, device=eng.device), 1)
+        return eng
+    eng = TGATPackets(model, case, mode, device, order=order, bidir=bidir)
+    eng.mobius = mobius        # TGAT only (pre-check: it hurts TGN, whose heads use coupled mask windows)
+    return eng

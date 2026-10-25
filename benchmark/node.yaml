@@ -1,34 +1,125 @@
-node: cgs-sc-canon-dev
+node: final-heldout2-w5
 description: >
-  Round 2 option H2d on top of CGS-SC: every proposed set is hop-canonicalised (flips of 2-hop
-  events whose every connecting 1-hop event is absent from the evaluated graph are cleared; exact
-  no-ops under recent-K + filter/compact) before the native cache, the cap check and the ridge
-  design. Matched ablation: identical canonicalisation with the additive scorer. Dev only,
-  16 cells phi=0.2 + CF/existing phi=0.1.
+  FINAL (wave 5) on the fresh, disclosed held-out set v2 (split heldout2, plans_h2, locked in commit b28556e before any
+  wave-5 run), run once. Locked method CGS-W5 (from W5-lock): CF types: block-screened phase S + local search,
+  hop-canonical sets, TGN exact-zone complement expansion, TGAT Mobius completion; factual types: packet-screened
+  QIEA-TGX+ dynamics + local search, hop-canonical sets, TGAT bidirectional keep packets + Mobius completion, keep-mode
+  density residual, TGN complement expansion. Primary ablation: identical search with the additive scorer; secondary
+  (factual): context-conditioned additive scorer. Baselines natively run (GPU search), 500-forward-truncated variants,
+  wall-clock-matched QIEA-TGX+ (budget = CGS-W5's own per-case search time; restart trace logged), phi sweep on the
+  first 20 targets per cell. CPU replay. Same protocol as the v1 final (run 2db4ce3f).
 tasks:
   - name: ours
-    split: dev
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_sc_canon, kwargs: {scorer: packets, phases: SC, canon: 1}}
-      - {name: cgs_sc_canon_additive, kwargs: {scorer: additive, phases: SC, canon: 1}}
+      - {name: cgs_w5final, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive_ctx, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive_ctx, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: ours
-    split: dev
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
     kinds: [cf_existed]
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_sc_canon, kwargs: {scorer: packets, phases: SC, canon: 1}}
-      - {name: cgs_sc_canon_additive, kwargs: {scorer: additive, phases: SC, canon: 1}}
+      - {name: cgs_w5final, kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: baselines
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
+    phis: [0.2]
+    shard: 5
+    device: cuda
+    stall_timeout_s: 21600
+    methods: [qiea_native, qiea, qiea_plus, ga, random, pg, cody, greedy, {name: tgnnex, limit: 10},
+              {name: qiea_plus_wc, method: qiea_plus, kwargs: {time_budget: {run_dir: "@out", variant: cgs_w5final}}}]
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: baselines
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
+    kinds: [cf_existed]
+    phis: [0.1]
+    shard: 5
+    device: cuda
+    stall_timeout_s: 21600
+    methods: [qiea_native, qiea, qiea_plus, ga, random, pg, cody, greedy, {name: tgnnex, limit: 10},
+              {name: qiea_plus_wc, method: qiea_plus, kwargs: {time_budget: {run_dir: "@out", variant: cgs_w5final}}}]
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
   - name: replay
     workers: 2
   - name: summary
-    ours: [cgs_sc_canon]
-    baselines: [cgs_sc_canon_additive]
+    ours: [cgs_w5final]
+    baselines: [cgs_w5final_additive, cgs_w5final_additive_ctx]
+  # ---- secondary: phi sweep on the first 20 held-out targets per cell ----
+  - name: ours
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
+    limit: 20
+    phis: [0.3, 0.4, 0.5]
+    shard: 5
+    methods:
+      - {name: cgs_w5final, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: ours
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
+    limit: 20
+    kinds: [cf_nonexisted, fac_existed, fac_nonexisted]
+    phis: [0.1]
+    shard: 5
+    methods:
+      - {name: cgs_w5final, only_kinds: [cf_nonexisted], kwargs: {scorer: packets, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [cf_nonexisted], kwargs: {scorer: additive, phases: SC, canon: 1, fast_tgn: 1, tgn_pairs: 1, s_block: 4, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_w5final_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: PC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: baselines
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
+    limit: 20
+    phis: [0.3, 0.4, 0.5]
+    shard: 5
+    device: cuda
+    methods: [qiea_native, qiea, qiea_plus]
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: baselines
+    split: heldout2
+    resume_from: ["C:/Users/vuong/.local/share/openresearch/local-runs/76a78518-c0ba-49f4-b55e-0ed9b3fbae45/repo/bench_out"]
+    limit: 20
+    kinds: [cf_nonexisted, fac_existed, fac_nonexisted]
+    phis: [0.1]
+    shard: 5
+    device: cuda
+    methods: [qiea_native, qiea, qiea_plus]
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: replay
+    workers: 2
+  - name: summary
+    ours: [cgs_w5final]
+    baselines: [cgs_w5final_additive, cgs_w5final_additive_ctx]

@@ -50,3 +50,51 @@ TGN-Reddit CF/ex +0.0170 [+0.0039,+0.0363]; CF/non +0.0326 [+0.0130,+0.0600]; fa
 (TGAT-R, TGAT-W, TGN-R, TGN-W), all CIs > 0. Seconds/case (ours vs QIEA+): 17.5/51.9, 10.5/7.2, 18.2/7.0, 8.0/4.6.
 Harness: 2 dev cases missing for baselines on GPU (p_full drift 1.04e-6 > 1e-6 assert; greedy returned-set match
 tolerance 1e-6) -> tolerances to fix before the final run.
+
+## Waves 2-4 (orx runs; fresh-process CPU replay; dev only). Every variant tried is listed.
+| wave | node / run | change | dev outcome |
+|---|---|---|---|
+| 2 | CGS-SC-bidir / 5e1153aa | TGAT keep-mode bidirectional packets | +0.00024 over SC on TGAT factual; 3 marginal new dev cells (TGAT fac) |
+| 2 | CGS-SC-density / d4732c79 (cancelled: Smart App Control), 6ebc5062 | keep-mode per-context density residual | +0.00026 over SC on 8 factual cells; no new cell |
+| 2 | CGS-SC-canon / 27099094 | hop-canonical sets (exact no-op stripping, verified 0.0 diff) | +0.00017 over SC on 20 cells, 25-35% faster; no new cell |
+| 2 | CGS-P / 1a54d1af | packet-screened QIEA-TGX+ dynamics (phase P) | worse on CF (-0.0045 TGAT CF/non), better on hard factual cells; NEW: TGN-R fac/non |
+| 3 | W3 base / fc8a5aa6 | canon+bidir+density (S), factual cells | +0.0002 over canon; TGN-R fac/non lost |
+| 3 | W3 base-P / 4737f388 | canon+bidir+density (P), factual cells | factual winner: 6/8 factual cells; TGAT-R fac/ex +0.0001 (CI incl. 0) |
+| 3 | W3b (S base) / fc178e4c | diverse incumbents | cancelled within a minute (superseded by P base) |
+| 3 | W3b-P / 2de083dc | diverse phase-C incumbents | +0.00005; no effect |
+| 3 | W3c-P / eec9cc33 | exhaustive 1-move sweep | identical in 237/240 cases; no effect |
+| 4 | W4a / ede0ff0d | two independent phase-P runs | -0.00008 (TGAT-R fac/ex -0.0004); refuted |
+| 4 | W4b / 6b101cd3 | longer phase P (450 forwards) | +0.00001; no effect. Waves 3 and 4 won no new dev cell -> lock |
+| - | Dev check / 92b8eeea (invalid), f79183ab | wall-clock-matched QIEA-TGX+ | 92b8eeea restarts replayed run 0 (official EA reseeds numpy with a constant); repaired f79183ab: vs genuine restarts our lock candidate holds 18/20 cell-configs; fails TGN-R CF/non (+0.018, CI -0.002..+0.044) and TGN-R fac/non (+0.0003) |
+| - | Speed (no run) | TGN head-matched gather (bit-identical, -14% per call) | folded into the locked method; dense 2nd-order variant slower, unused |
+
+Locked method (CGS-final): CF types = canon config (phases S+C, canon); factual types = W3 base-P config (phases P+C,
+canon, bidir, density); fast_tgn gather. Dev status of the lock candidate (CF from canon run, factual from W3 base-P):
+14/16 phi=0.2 cells + 4/4 CF/existing phi=0.1 cells pass vs native baselines and the ablation. Failing on dev: TGAT-R
+fac/existed (+0.0001, CI includes 0) and TGAT-R fac/non-existed (beats all baselines, ablation CI includes 0;
+saturated). Versus the wall-clock-matched QIEA-TGX+ two more fail on dev (TGN-R CF/non, TGN-R fac/non).
+
+## Wave 5 (after held-out v1 was spent; dev + spent v1; CF first)
+
+Scouts:
+- literature (pre-W5);
+- wildcard: speed / quality at equal wall-clock;
+- failure analyst: spent v1 + dev; the gate found that the scorer ranked sets wrongly in 24/31 TGN-Reddit
+  CF/existing losers.
+Gap diagnosis: the TGN surrogate is exact where designed, but evaluated sets flip all of a context's own events
+(phantom gains of up to ~18 logit).
+
+| Node | Change | Result (dev; spent v1) |
+|---|---|---|
+| W5-speed | batched Banzhaf, caches | 759/760 identical; TGN-Reddit -16% to -18% time (confirmed) |
+| W5e | block-screened phase S (k=4) | TGN CF -12% to -19% time; TGAT-Wiki CF/non dev -0.0048 (rule violated); v1 neutral |
+| W5h | TGN complement expansion (> half rule) | TGN-Reddit up (v1 CF/existing vs wc +0.0116; factual/non vs wc +0.0023); TGN-Wiki CF/existing -0.021 (phantoms) |
+| W5h2 | exact-zone rule in delete mode | confirmed: TGN-Wiki restored, TGN-Reddit CF/existing +0.0061 vs W5e on v1 |
+| W5c | TGAT Mobius completion (keep + delete) | confirmed: all TGAT cells >= parent; v1 TGAT-Reddit factual/existing +0.0011 |
+| W5a, W5b, W5f, W5g | re-seed / top-K pool / delete density / slot moves | not run (evidence against, or superseded by the scorer fixes) |
+| W5-speed2 | flipped-pair TGN second order | CPU exact; GPU check after the lock |
+| Rejected in pre-checks | TGAT delete-mode complement expansion; TGN Mobius completion | surrogate worse on recorded sets |
+
+Stacked method CGS-W5 (W5-lock) on spent v1, per component:
+- every phi=0.2 cell beats the best baseline and the conservative wall-clock comparator with CI > 0;
+- the matched ablations on v1 are not run (dev only), so this is not a claim.

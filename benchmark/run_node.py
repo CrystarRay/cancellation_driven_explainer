@@ -112,6 +112,16 @@ def _derived_variants(recs, cases):
             out.append(d)
         elif m == "tgnnex" and best is not None:
             out.append(dict(r, variant=r["variant"] + "_best", method="tgnnex_best", kept=best, native_fidelity=None))
+        # protocol-budget truncation: methods that natively spend more than 500 full forwards are
+        # also scored by the best set they evaluated within the floor cap in their first 500
+        b500 = r.get("best_evaluated_kept_within_floor_cap_first500", "absent")
+        if b500 != "absent" and "budget_seconds" not in r and m not in ("cody",):
+            cap = cases[r["case_id"]]["floor_caps"][str(float(r["phi"]))]
+            # native explanation if within 500 forwards and the floor cap, else the truncated best
+            use_best = (r.get("full_forward_calls") or 0) > 500 or r["explanation_size"] > cap
+            if not use_best or b500 is not None:
+                out.append(dict(r, variant=r["variant"] + "_t500", method=m + "_t500",
+                                kept=b500 if use_best else r["kept"], native_fidelity=None))
     return out
 
 
@@ -119,6 +129,9 @@ def _replay_job(spec):
     from bench import replay, plan
     recs = [json.loads(l) for p in spec["files"] for l in Path(p).read_text().splitlines() if l.strip()]
     cases = {c["case_id"]: c for c in plan.load_plan(spec["setting"], spec["kind"], Path(spec["plans"]))["cases"]}
+    h2 = HERE / "plans_h2" / f"{spec['setting']}__{spec['kind']}.json"
+    if h2.exists():
+        cases.update({c["case_id"]: c for c in json.loads(h2.read_text())["cases"]})
     recs += _derived_variants(recs, cases)
     rows = replay.replay_records(spec["setting"], spec["kind"], recs, cases)
     for r, rec in zip(rows, recs):
@@ -190,14 +203,50 @@ def task_build_plans(t, out):
         log(cell=k, **{a: b for a, b in v.items() if a != "heldout_ids"})
 
 
+def _heldout2_job(spec):
+    from bench import plan
+    cell = plan.build_heldout2(spec["setting"], spec["kind"], spec["n"], spec["seed"])
+    Path(spec["out"], f"{spec['setting']}__{spec['kind']}.json").write_text(json.dumps(cell))
+    return {"job": "heldout2", "setting": spec["setting"], "kind": spec["kind"], "cases": len(cell["cases"])}
+
+
+def task_build_heldout2(t, out):
+    from bench import paths, plan
+    d = out / "plans_h2"
+    d.mkdir(parents=True)
+    cells = [(s, k) for s in t.get("settings", paths.SETTINGS) for k in t.get("kinds", paths.TYPES)]
+    jobs = [{"setting": s, "kind": k, "n": t.get("n", 100), "seed": plan.HELDOUT2_SEED + 131 * i, "out": str(d)}
+            for i, (s, k) in enumerate(cells)]
+    with _pool(t.get("workers", 2)) as pool:
+        for r in pool.imap_unordered(_heldout2_job, jobs):
+            log(**r)
+    lock = {"rule": plan.build_heldout2.__doc__, "cells": {}}
+    for p in sorted(d.glob("*.json")):
+        cell = json.loads(p.read_text())
+        cases = cell["cases"]
+        lock["cells"][p.stem] = {"sha256": plan.digest(cell), "n_heldout2": len(cases),
+                                 "heldout2_ids": [c["case_id"] for c in cases],
+                                 "all_correct": all(c["correct_prediction"] for c in cases),
+                                 "max_identity_error": max(c["candidate_identity_error"] for c in cases),
+                                 "max_candidates": max(c["n_candidates"] for c in cases)}
+    (out / "plans_h2_lock.json").write_text(json.dumps(lock, indent=1))
+    for k, v in lock["cells"].items():
+        log(cell=k, **{a: b for a, b in v.items() if a != "heldout2_ids"})
+
+
 def _plans_dir(t, out):
     return (out / "plans") if t.get("plans") == "run" else (HERE / "plans")
 
 
 def _cases(t, out, setting, kind):
     from bench import plan
-    cell = plan.load_plan(setting, kind, _plans_dir(t, out))
     split = t["split"]
+    if split == "heldout2":
+        cell = plan.load_plan(setting, kind, HERE / "plans_h2")
+        lock2 = json.loads((HERE / "plans_h2_lock.json").read_text())
+        assert plan.digest(cell) == lock2["cells"][f"{setting}__{kind}"]["sha256"], "heldout2 plan differs from lock"
+    else:
+        cell = plan.load_plan(setting, kind, _plans_dir(t, out))
     cases = [c for c in cell["cases"] if c["split"] == split]
     if split == "heldout":
         lock = json.loads((HERE / "plans_lock.json").read_text())
@@ -216,6 +265,9 @@ def task_explain(t, out, family):
             for phi in t.get("phis", [0.2]):
                 for m in t["methods"]:
                     name, method, kwargs = (m, m, {}) if isinstance(m, str) else (m["name"], m.get("method", m["name"]), m.get("kwargs", {}))
+                    if isinstance(kwargs.get("time_budget"), dict) and kwargs["time_budget"].get("run_dir") == "@out":
+                        # wall-clock budgets read from this run's own records of our method
+                        kwargs = dict(kwargs, time_budget=dict(kwargs["time_budget"], run_dir=str(out)))
                     if method in ("cody",) and k.startswith("fac"):
                         continue
                     if "only_kinds" in (m if isinstance(m, dict) else {}) and k not in m["only_kinds"]:
@@ -228,7 +280,9 @@ def task_explain(t, out, family):
                                       "cases": mcases[i:i + sh], "scratch": str(out / "scratch"),
                                       "device": t.get("device", "cpu"),
                                       "min_free_ram_gb": t.get("min_free_ram_gb", 0),
-                                      "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" / f"shard{i // sh:03d}.jsonl")})
+                                      "out": str(out / "runs" / name / f"{s}__{k}__phi{phi}" /
+                                                 (f"shard{i // sh:03d}.jsonl" if t["split"] == "dev"
+                                                  else f"shard{i // sh:03d}_{t['split']}.jsonl"))})
     order = {"tgnnex": 0}
     specs.sort(key=lambda x: (x["setting"], order.get(x["method"], 1)))
     log(task=family, jobs=len(specs), cases=sum(len(x["cases"]) for x in specs))
@@ -315,6 +369,8 @@ def main():
         t0 = time.time()
         if t["name"] == "build_plans":
             task_build_plans(t, out)
+        elif t["name"] == "build_heldout2":
+            task_build_heldout2(t, out)
         elif t["name"] in ("baselines", "ours"):
             task_explain(t, out, "baseline" if t["name"] == "baselines" else "ours")
         elif t["name"] == "replay":

@@ -7,6 +7,9 @@ predictor g differs:
                       (first or second order) and pushed through the exact top
                       layer, so cancellation between an event's routes and
                       between events decides which sets are proposed.
+  scorer="additive_ctx": as "additive", but in keep mode a 2-hop event's effect is
+                      measured with a connecting 1-hop event kept (max over connectors),
+                      since kept alone it is inert (secondary ablation, factual cells).
   scorer="additive" : net single-event effects summed (exact singletons from the
                       same engine): the cancellation component removed.
 
@@ -38,6 +41,12 @@ DEFAULTS = {
     "tgn_order": 2,         # packet superposition order (TGN)
     "bidir": 0,             # TGAT keep mode: expand contexts >half kept around "all kept"
     "canon": 0,             # hop-canonical sets: clear flips of 2-hop events with no present connector
+    "fast_tgn": 0,          # TGN surrogate: head-matched gathers + dense second-order (same predictions up to fp order)
+    "tgn_pairs": 0,         # TGN surrogate: second-order term over flipped own-event pairs only (same sum up to fp order)
+    "tgn_bidir": 0,         # TGN surrogate: second expansion around the complement state (1: contexts > half flipped;
+                            # 2: delete mode only within 2 flips of the complement, where it is exact)
+    "mobius": 0,            # TGAT surrogate: Mobius completion of the order-2 expansions (exact for equal attention weights)
+    "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
     "pair_blocks": 64,
@@ -59,6 +68,11 @@ DEFAULTS = {
     "s_hgate": 0.1,         # H-gate bound
     "s_prior_samples": 256, # prior draws used for the Banzhaf initialisation
     "s_prior_lambda": 0.15, # strength of the packet-Banzhaf prior on flip probabilities
+    "s_size_mix": 0.0,      # fraction of screened draws with a per-draw size limit ~ U{1..cap}
+    "s_size_mix_1hop": 0.0, # of those, fraction that also get a 1-hop limit ~ U{1..size limit}
+    "s_block": 1,           # phase S: screens drawn (from the current qubits) and surrogate-scored per call
+    "c_diverse": 0.0,       # phase C: incumbents pairwise Jaccard < c_diverse (0 = plain top-k)
+    "c_sweep": 0,           # phase C: evaluate the best incumbent's whole 1-move neighbourhood if it fits the budget
 }
 
 
@@ -118,6 +132,7 @@ class OursRunner:
             torch.cuda.set_per_process_memory_fraction(float(self.p["gpu_mem_fraction"]))
         self.backbone = backbone
         self.hop = None
+        self.dctx = None
         # native forwards run on the same device as the baselines' search (CUDA by default)
         self.cfg, self.events, self.model = host.get_model(dataset, backbone, self.p["native_device"])
         self.factual, self.existed = paths.TYPES[kind]
@@ -129,7 +144,7 @@ class OursRunner:
         """Uncorrected predicted objective (sign*logit) for bool matrix M [B,N] (cached)."""
         if len(M) == 0:
             return np.zeros(0)
-        if self.p["scorer"] == "additive":
+        if self.p["scorer"] in ("additive", "additive_ctx"):
             self.eng.surrogate_calls += len(M)
             return self.obj0 + M.astype(np.float64) @ self.single_gain
         keys = [m.tobytes() for m in M]
@@ -140,14 +155,25 @@ class OursRunner:
             idx = miss[i:i + ch]
             v = self.sign * self.eng.predict(torch.as_tensor(M[idx])).double().cpu().numpy()
             out[idx] = v
-            if len(self._gcache) > 200000:      # bound memory; values are recomputable
+            if len(self._gcache) > 600000:      # bound memory; values are recomputable
                 self._gcache.clear()
             for j, val in zip(idx, v):
                 self._gcache[keys[j]] = val
         return out
 
+    def _feats(self, M):
+        """Ridge design: event indicators (+ keep-mode per-context excess e_c = max(n_c - 2, 0)
+        and e_c^2, n_c = kept own events of lower context c; order-2 packets are exact for n_c <= 2)."""
+        X = M.astype(np.float64)
+        if self.dctx is None:
+            return X
+        Mp = np.concatenate([M, np.zeros((len(M), 1), bool)], 1)
+        n = Mp[:, self.dctx].sum(-1).astype(np.float64)          # [B, C_dense]
+        e = np.maximum(n - 2.0, 0.0)
+        return np.concatenate([X, e, e * e], 1)
+
     def _corr(self, M):
-        return np.zeros(len(M)) if self.w is None else self.b + M.astype(np.float64) @ self.w
+        return np.zeros(len(M)) if self.w is None else self.b + self._feats(M) @ self.w
 
     def _ghat(self, M):
         return self._g(M) + self._corr(M)
@@ -157,7 +183,7 @@ class OursRunner:
         if len(xs) < 5:
             self.w, self.b = None, 0.0
             return
-        X = np.stack(xs).astype(np.float64)
+        X = self._feats(np.stack(xs))
         y = np.array([self.sign * self.native.cache[x.tobytes()] for x in xs])
         r = y - self._g(np.stack(xs))
         mu = r.mean()
@@ -311,7 +337,7 @@ class OursRunner:
                     A[tpos[pos[int(e)]], j1] = True
         return one, two, A
 
-    def _observe(self, pflip, cap, M, rng):
+    def _observe(self, pflip, cap, M, rng, caps=None, caps1=None):
         """Vectorised replica of QIEA-TGX's hop-aware observation (random order,
         1-hop events first, a 2-hop event only if a 1-hop connector is kept, stop
         at the budget). pflip = probability that an observed event is flipped
@@ -320,11 +346,13 @@ class OursRunner:
         N = len(pflip)
         X = np.zeros((M, N), bool)
         cf = self.mode == "delete"
+        lim = np.full(M, cap) if caps is None else np.asarray(caps)       # per-draw size limit
+        lim1 = lim if caps1 is None else np.minimum(np.asarray(caps1), lim)  # per-draw 1-hop limit
         # 1-hop phase
         o1 = np.argsort(rng.random((M, len(one))), 1)
         d1 = rng.random((M, len(one))) < pflip[one][o1]
         c1 = np.cumsum(d1, 1)
-        d1 &= c1 <= cap
+        d1 &= c1 <= lim1[:, None]
         f1 = np.zeros((M, len(one)), bool)
         np.put_along_axis(f1, o1, d1, 1)
         X[:, one] = f1
@@ -335,12 +363,27 @@ class OursRunner:
             ok = (present1.astype(np.int32) @ A.T.astype(np.int32)) > 0
             o2 = np.argsort(rng.random((M, len(two))), 1)
             d2 = (rng.random((M, len(two))) < pflip[two][o2]) & np.take_along_axis(ok, o2, 1)
-            d2 &= (np.cumsum(d2, 1) + used[:, None]) <= cap
-            d2 &= (used < cap)[:, None]
+            d2 &= (np.cumsum(d2, 1) + used[:, None]) <= lim[:, None]
+            d2 &= (used < lim)[:, None]
             f2 = np.zeros((M, len(two)), bool)
             np.put_along_axis(f2, o2, d2, 1)
             X[:, two] = f2
         return self._canon(X)
+
+    def _draw_caps(self, cap, rng):
+        """Per-draw size limits for the screened pool: a fraction s_size_mix of the draws gets a
+        uniform limit in 1..cap so that smaller sets reach the packet screen (None = all at cap)."""
+        k = int(round(self.p["s_size_mix"] * self.p["s_screen"]))
+        if k <= 0 or cap <= 1:
+            return None, None
+        caps = np.full(self.p["s_screen"], cap)
+        caps[:k] = rng.integers(1, cap + 1, k)
+        k1 = int(round(self.p["s_size_mix_1hop"] * k))
+        if k1 <= 0:
+            return caps, None
+        caps1 = caps.copy()
+        caps1[:k1] = rng.integers(1, caps[:k1] + 1)                  # few 1-hop events + their 2-hop events
+        return caps, caps1
 
     def _banzhaf_prior(self, cap, rng):
         """Prior-conditioned packet Banzhaf value of flipping each event:
@@ -349,14 +392,15 @@ class OursRunner:
         N = len(self.single_gain)
         S = self._observe(np.full(N, 0.5), max(cap - 1, 0), self.p["s_prior_samples"], rng)
         gS = self._g(S)
-        b, cnt = np.zeros(N), np.zeros(N)
-        for i in range(N):
-            rows = np.flatnonzero(~S[:, i])
-            if not len(rows):
-                continue
-            T = S[rows].copy()
-            T[:, i] = True
-            b[i] = np.mean(self._g(T) - gS[rows])
+        b = np.zeros(N)
+        rows_i, cols_i = np.nonzero(~S)                  # (sample, event) pairs with the event unflipped
+        if len(rows_i):
+            T = S[rows_i].copy()
+            T[np.arange(len(rows_i)), cols_i] = True
+            gain = self._g(T) - gS[rows_i]               # one batched surrogate pass (chunked in _g)
+            np.add.at(b, cols_i, gain)
+            cnt = np.bincount(cols_i, minlength=N)
+            b = np.where(cnt > 0, b / np.maximum(cnt, 1), 0.0)
         return b
 
     def _phase_s(self, case, N, cap, rng):
@@ -372,17 +416,34 @@ class OursRunner:
         best_x, best_v = None, -np.inf
         target = self.native.calls + self.p["s_evals"]
         stale = 0
+        blk, pending = max(1, int(self.p["s_block"])), []
         while self.native.calls < target and stale < 20:
-            kp = np.sin(Q) ** 2
-            pf = (1 - kp) if self.mode == "delete" else kp
-            X = _unique(self._observe(pf, cap, self.p["s_screen"], rng))
-            X = X[(X.sum(1) >= 1)]
-            X = X[[not self.native.seen(x) for x in X]]
+            if blk == 1:
+                kp = np.sin(Q) ** 2
+                pf = (1 - kp) if self.mode == "delete" else kp
+                X = _unique(self._observe(pf, cap, self.p["s_screen"], rng, *self._draw_caps(cap, rng)))
+                X = X[(X.sum(1) >= 1)]
+                X = X[[not self.native.seen(x) for x in X]]
+                gX = None
+            else:
+                if not pending:
+                    # blk screens from the current qubits, packet-scored in one surrogate call
+                    kp = np.sin(Q) ** 2
+                    pf = (1 - kp) if self.mode == "delete" else kp
+                    Gs = [_unique(self._observe(pf, cap, self.p["s_screen"], rng, *self._draw_caps(cap, rng)))
+                          for _ in range(blk)]
+                    Gs = [G[G.sum(1) >= 1] for G in Gs]
+                    gv = self._g(np.concatenate(Gs))
+                    off = np.cumsum([0] + [len(G) for G in Gs])
+                    pending = [(Gs[i], gv[off[i]:off[i + 1]]) for i in range(blk)]
+                X, gX = pending.pop(0)
+                new = np.array([not self.native.seen(x) for x in X], bool)
+                X, gX = X[new], gX[new]
             if not len(X):
                 stale += 1
                 continue
             stale = 0
-            sc = self._ghat(X)
+            sc = self._ghat(X) if gX is None else gX + self._corr(X)
             x = X[int(np.argmax(sc))]
             v = self._nobj(x)
             if best_x is not None and v < best_v:
@@ -396,6 +457,26 @@ class OursRunner:
             if (self.native.calls % 25) == 0:
                 self._refit()
         self._refit()
+
+    def _ctx_gains(self, case, N):
+        """Context-conditioned single-event effects (still additive, no interactions): a 2-hop
+        event's gain is g({c, e}) - g({c}) for its best connecting 1-hop event c."""
+        one, two, A = self._hop_structure(case, N)
+        gain = self.single_gain.copy()
+        pairs, owner, conn = [], [], []
+        for j, e in enumerate(two):
+            for c in one[A[j]]:
+                r = np.zeros(N, bool); r[[c, e]] = True
+                pairs.append(r); owner.append(j); conn.append(c)
+        if pairs:
+            P = np.stack(pairs)
+            gp = self.sign * np.concatenate([self.eng.predict(torch.as_tensor(P[i:i + 2048])).double().cpu().numpy()
+                                             for i in range(0, len(P), 2048)])
+            d = gp - (self.obj0 + self.single_gain[np.array(conn)])
+            best = np.full(len(two), -np.inf)
+            np.maximum.at(best, np.array(owner), d)
+            gain[two] = np.where(np.isfinite(best), best, gain[two])
+        return gain
 
     # --------------------------------------------------------------- run
     def _routes(self, N):
@@ -434,15 +515,24 @@ class OursRunner:
         cap = case["floor_caps"][str(self.phi)]
         order = self.p["order"] if self.backbone == "tgat" else self.p.get("tgn_order", 1)
         self.eng = packets.engine_for(self.model, case, self.mode, self.p["device"], order=order,
-                                      bidir=bool(self.p["bidir"]) and self.backbone == "tgat")
+                                      bidir=bool(self.p["bidir"]) and self.backbone == "tgat",
+                                      fast=bool(self.p["fast_tgn"]), fast_pairs=bool(self.p["tgn_pairs"]),
+                                      tgn_bidir=int(self.p["tgn_bidir"]), mobius=bool(self.p["mobius"]))
         self.native = Native(self.model, case, self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
+        self.dctx = None
+        if self.p["density_feats"] and self.mode == "keep":
+            own = self.eng.own_idx.cpu().numpy()
+            dense = (own >= 0).sum(1) >= 3                       # contexts that can exceed 2 kept
+            self.dctx = np.where(own[dense] >= 0, own[dense], N)  # -1 -> padding column N
         self._gcache = {}
         self.hop = self._hop_structure(case, N) if self.p["canon"] else None
         z = np.zeros((1, N), bool)
         self.obj0 = float(self.sign * self.eng.predict(torch.as_tensor(z)).double().cpu()[0])
         singles = self.sign * self.eng.predict(torch.eye(N, dtype=torch.bool)).double().cpu().numpy()
         self.single_gain = singles - self.obj0
+        if self.p["scorer"] == "additive_ctx" and self.mode == "keep":
+            self.single_gain = self._ctx_gains(case, N)
         # synergy blocks (predicted pair interactions under the chosen scorer)
         self.pairs = np.zeros((0, 2), np.int64)
         if N >= 2 and cap >= 2 and self.p["pair_blocks"] > 0:
@@ -501,18 +591,44 @@ class OursRunner:
                     x = M[i].copy()
             phase_calls["B"] = self.native.calls
             lap("B")
+            swept = set()
+            move_cache, pool_F = {}, None
             while "C" in self.p["phases"]:
                 ev = sorted(((self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order)
                              if 1 <= k.sum() <= cap), reverse=True)
+                if self.p["c_sweep"] and ev:
+                    top = self.native.order[ev[0][1]]
+                    if top.tobytes() not in swept:
+                        swept.add(top.tobytes())
+                        Mt = self._moves(top, cap)
+                        Mt = Mt[[not self.native.seen(m) for m in Mt]] if len(Mt) else Mt
+                        if 0 < len(Mt) <= self.p["budget"] - self.native.calls:
+                            self._eval_top(Mt, ev[0][0] + self._ghat(Mt) - self._ghat(top[None])[0], len(Mt))
+                            self._refit()
+                            continue
                 parts, scores = [], []
-                for val, j in ev[: self.p["incumbents"]]:
-                    inc = self.native.order[j]
-                    M = self._moves(inc, cap)
+                chosen = []
+                for val, j in ev:
+                    if len(chosen) >= self.p["incumbents"]:
+                        break
+                    cand = self.native.order[j]
+                    if self.p["c_diverse"] and any(
+                            (cand & c).sum() / max((cand | c).sum(), 1) >= self.p["c_diverse"] for _, c in chosen):
+                        continue
+                    chosen.append((val, cand))
+                for val, inc in chosen:
+                    key = inc.tobytes()
+                    if key not in move_cache:                # moves depend only on the incumbent
+                        move_cache[key] = self._moves(inc, cap)
+                    M = move_cache[key]
                     if len(M):
                         parts.append(M)
                         scores.append(val + self._ghat(M) - self._ghat(inc[None])[0])
                 if len(pool_M):
-                    parts.append(pool_M); scores.append(pool_s + self._corr(pool_M))
+                    if pool_F is None:                       # pool is fixed per case: features once
+                        pool_F = self._feats(pool_M)
+                    corr = np.zeros(len(pool_M)) if self.w is None else self.b + pool_F @ self.w
+                    parts.append(pool_M); scores.append(pool_s + corr)
                 M, sc = np.concatenate(parts), np.concatenate(scores)
                 if self._eval_top(M, sc, self.p["local_m"]) == 0:
                     break

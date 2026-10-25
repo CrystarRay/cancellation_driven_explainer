@@ -78,6 +78,38 @@ def build_cell(setting, kind, dev_n, seed):
             "dev_seed": seed, "dev_pool_size": dev_n, "cases": cases}
 
 
+HELDOUT2_SEED = 20261023
+
+
+def build_heldout2(setting, kind, n, seed, plans_root=None):
+    """Fresh, disclosed second held-out set (drawn after the first held-out set was spent):
+    n targets from the seeded replica of the native generator (as the dev pools), excluding every
+    native target of the dataset and every target already in any plan of the dataset."""
+    dataset, backbone = paths.SETTINGS[setting]
+    factual, existed = paths.TYPES[kind]
+    cfg, events, model = host.load_model(dataset, backbone)
+    base = host.make_explainer(model, cfg, events)
+    exclude = set()
+    for b in ("tgat", "tgn"):
+        for k in paths.TYPES:
+            for t in targets.native_list(dataset, b, k)[0]:
+                exclude.add((int(t[0]), int(t[1]), float(t[2]), int(t[3])))
+    for s2, (ds2, _) in paths.SETTINGS.items():
+        if ds2 != dataset:
+            continue
+        for k in paths.TYPES:
+            for c in load_plan(s2, k, plans_root)["cases"]:
+                t = c["target"]
+                exclude.add((int(t[0]), int(t[1]), float(t[2]), int(t[3])))
+    pool = targets.generate_pool(model, cfg, events, base, existed, n, seed, exclude)
+    cases = [case_record(model, cfg, events, base, setting, kind, target,
+                         f"{setting}/{kind}/heldout2/{i:03d}", "heldout2", "heldout2", i)
+             for i, target in enumerate(pool)]
+    return {"setting": setting, "dataset": dataset, "backbone": backbone, "kind": kind,
+            "factual": factual, "existed": existed, "checkpoint_sha256": host.sha256(cfg.models.ckpt_path),
+            "heldout2_seed": seed, "heldout2_size": n, "n_excluded": len(exclude), "cases": cases}
+
+
 def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
 

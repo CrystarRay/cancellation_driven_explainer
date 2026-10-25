@@ -70,3 +70,132 @@
 - In factual cells the additive ablation gives every 2-hop event zero singleton gain (its slot is absent when kept
   alone). A context-conditioned additive ablation (2-hop gain measured with its connector kept) is run as a
   secondary ablation in factual cells and reported.
+
+## Wave 3 (dev only; written before any wave-3 run)
+Base = stack of the wave-2 options that improved on CGS-SC without CF regression: bidir (TGAT keep packets),
+density residual (keep mode), canon (hop-canonical sets; pending its run), phase P only if it beats CGS-SC.
+Remaining failing dev cells (wave 2): TGAT-Reddit fac/existed (-0.0002 vs QIEA-TGX+), TGN-Reddit fac/non-existed
+(-0.0001 vs QIEA native). Diagnosis (wave-3 failure analyst): cell 1 losses are basin choice (QIEA+ sets are >= 6
+moves from ours; per-case max of bidir/density beats QIEA+), plus one missed single swap (case 011); cell 2 losses are
+two cases where smaller sets (few 1-hop events + their 2-hop events) win and were never proposed.
+
+### H3a - size-diverse screened draws (s_size_mix=0.25, s_size_mix_1hop=0.5)
+- Mechanism: 25% of the 256 draws screened per native evaluation get a size limit ~U{1..cap}; half of those also a
+  1-hop limit, so small, context-dense sets reach the packet screen (where packets are exact for <=2 flips/context).
+- Prediction: TGN-Reddit fac/non-existed improves (>= +0.0005) and becomes a dev win; no factual cell drops by more
+  than 0.0005. Refuted if TGN-Reddit fac/non-existed does not improve over the base.
+### H3b - diverse phase-C incumbents (c_diverse=0.6)
+- Mechanism: local search around the top-3 natively evaluated sets that are pairwise Jaccard < 0.6 explores several
+  basins instead of refining one. Prediction: TGAT-Reddit fac/existed improves over the base by >= +0.0002.
+  Refuted if the mean over the 8 factual cells does not exceed the base.
+### H3c - exhaustive 1-move sweep when it fits the budget (c_sweep=1)
+- Mechanism: when the best set's unevaluated 1-move neighbourhood fits the remaining forwards, evaluate it entirely
+  (packet-ordered), so small-N cases cannot miss a single improving swap (case 011). Prediction: small-N factual
+  cases improve; TGAT-Reddit fac/existed >= base. Refuted if the 8-cell factual mean is below the base.
+All three: matched additive ablation with identical search; run on the 8 factual cells (each option also changes CF
+search, so the winner is re-run on all 16 cells + phi=0.1 in the wave-4/lock node before any decision).
+
+## Wave 5 (after held-out v1 was spent; dev only; written before any wave-5 run). Priority: counterfactual first.
+Held-out v1 (run 2db4ce3f, verifier PASS): 12/16 phi=0.2 cells + 4/4 CF/existing phi=0.1. CF misses: TGN-Reddit
+CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analyst, dev only):
+- On TGN-Reddit the packet machinery costs 8-11 s/target, while the same search with the additive scorer costs 6-7 s.
+- The matched QIEA-TGX+ gets 1.9-2.6 runs.
+- Failing dev cells hinge on single cases where our phase S plateaus in one basin; QIEA-TGX+'s restart finds another.
+- A fresh, disclosed held-out set v2 (plans_h2) is drawn and locked before any wave-5 run.
+
+### W5-speed - same search, less overhead (engineering; no hypothesis about cancellation)
+- Batched Banzhaf prior, cached phase-C pool features and incumbent moves, larger surrogate cache, cached root
+  embeddings. Prediction: dev fidelity unchanged (|d| <= 0.001 per cell; equal answers except fp-rounding ties);
+  TGN-Reddit search time -15% or more. Refuted if time drops < 10% or any cell's fidelity moves by > 0.002.
+
+### W5a - masked-event re-seeding on plateau (counterfactual)
+- Mechanism: when phase S has made no native gain for 100 evaluations, re-seed the qubits from a prior that raises
+  the flip probability of MASKED events (large total route-packet magnitude sum_r |p_{e,r}| but small net effect)
+  that are not in the incumbent, and lowers it for the incumbent's events. Cancellation hides these events from
+  net-effect search, so they are where an unexplored basin is most likely. All native evaluations stay available
+  to phase C.
+- Prediction: CF cells on dev improve on average (>= +0.002 over W5-speed); TGN-Reddit CF cells improve vs the
+  matched QIEA-TGX+; no CF cell drops by > 0.002.
+- Ablation: identical trigger and re-seed, with the masking score replaced by |net single-event effect|.
+- Refuted if the CF mean does not exceed W5-speed, or the ablation re-seed does as well.
+
+### W5b - cancellation-aware candidate pool (counterfactual)
+- Mechanism: restrict the search to the top-K events by route-packet magnitude max_r |p_{e,r}| (K = max(2 cap, 40)),
+  so masked events stay in while events with negligible packets on every route are dropped. Focuses the screened
+  QIEA prior and local search and shrinks the surrogate work.
+- Prediction: CF fidelity >= W5-speed and TGN-Reddit search time -15%. Ablation: top-K by |net effect|.
+- Refuted if fidelity drops > 0.002 on any CF cell, or the |net| pool performs as well.
+
+### W5c - Möbius-completed renormalisation in keep mode (factual, second priority)
+- Mechanism: correct the order-2 keep-mode head outputs by ((n_c-1)(n_c-2)/(2 n_c)) * sum_{j in S_c} delta_j
+  per context. This is exact only for equal attention weights, and approximate otherwise (no extra model calls).
+- Pre-check first: keep-mode rank correlation on random cap-sized sets, binned by kept events per context.
+- Prediction: TGAT factual cells improve (>= +0.0003) with no CF change (CF unaffected).
+- Ablation: additive scorer with the same dilution.
+- Pre-check result (2026-10-23, dev cases and spent-v1 case 019, sets evaluated by the locked search; written before
+  the W5c run):
+  - TGAT-Reddit factual/existing: MAE 0.52-0.72 -> 0.23-0.36, rank correlation 0.55-0.77 -> 0.82-0.94.
+  - Extended to delete mode (around "all kept", d deletions of m own events: + [(m-1)/(m-d) - (m+d-3)/(m-2)] sum delta,
+    derived the same way). TGAT CF pre-check: TGAT-Reddit CF/existing 000 MAE 3.37 -> 0.57, rank 0.74 -> 0.99;
+    CF/non-existing 000 0.95 -> 0.998; TGAT-Wiki CF/existing 002 0.89 -> 0.92.
+  - Rejected for TGN (rank correlation drops, e.g. 0.67 -> -0.38; heads use coupled mask windows).
+  - Revised prediction: TGAT factual AND CF cells improve on dev + v1 (TGAT-Reddit factual/existing >= +0.0005;
+    no TGAT CF cell drops by > 0.002).
+
+### W5-speed2 - TGN second-order packets over flipped pairs only (engineering; added after the W5 scouts)
+- Same sum as the block einsum up to fp order (CPU check: max |difference| 0.0). Prediction: identical answers except
+  fp-rounding ties; TGN search time -15% or more vs W5-speed. Refuted if TGN time drops < 10% or a TGN cell moves > 0.002.
+
+### W5e - block-screened phase S (counterfactual, speed; wildcard scout proposal 2, written before its run)
+- Mechanism: k=4 screens of 256 observations drawn from the current qubits and packet-scored in one surrogate call;
+  each of the next 4 native evaluations takes the argmax of (packet g + current ridge correction) over its own block.
+  The packet screen per evaluation is unchanged; the rotation lags by <= 3 steps (0.03 pi).
+- Why: TGN-Reddit CF/existing is lost only vs the wall-clock-matched QIEA-TGX+ (v1: +0.58 pp, CI [-0.08, 1.27]); phase S
+  costs 29 ms per native forward vs ~10.5 ms for QIEA-TGX+, and the surrogate is launch-bound.
+- Prediction: CF fidelity per cell within -0.002 of the parent (dev: W5-speed; spent v1: cgs_final); TGN-Reddit CF
+  search time -15% or more; the margin vs the (conservative, cgs_final-budgeted) wc comparator on v1 does not drop.
+- Ablation: additive scorer, same k. Refuted if TGN-Reddit CF time drops < 10% or any CF cell drops by > 0.002.
+
+### W5h - bidirectional TGN packet expansion (counterfactual + factual; from the gap diagnosis, written before its run)
+- Evidence (dev, plus the spent-v1 gate):
+  - The TGN surrogate is exact on empty sets, singletons and within-context pairs (|err| ~1e-6).
+  - The search, however, evaluates sets that flip ALL own events of a context, where the order-2 expansion around
+    "none flipped" fails: CF dev 002 predicted logit -14.2 vs native +4.3; factual/non-existing dev 000 predicted -19.6
+    vs native -4.4.
+  - Spent v1: on 24/31 TGN-Reddit CF/existing losers the surrogate prefers our set over the comparator's better set.
+- Mechanism: a second expansion around the complement state (as TGAT keep-mode bidir), used for rows flipping
+  > half a context's own events. Pre-check on the locked search's evaluated sets:
+  - factual/non-existing dev 000: MAE 1.95 -> 0.019, rank correlation 0.23 -> 0.98;
+  - CF/existing dev 002: MAE 0.71 -> 0.10, rank correlation 0.22 -> 0.56.
+- Prediction:
+  - TGN-Reddit CF/existing and factual/non-existing improve on dev + v1 (>= +0.002 each, vs W5e for CF and vs
+    W5-speed / cgs_final for factual);
+  - the margin vs the wall-clock comparator on v1 TGN-Reddit factual/non-existing becomes positive;
+  - no TGN CF cell drops by > 0.002.
+- Refuted if neither TGN-Reddit cell improves. Ablation: the additive scorer is unaffected by the expansion (singletons
+  are exact either way); the final re-runs the matched ablation.
+
+### Wave-5 results so far (dev + spent v1; written before the W5h2 run)
+- W5-speed: confirmed (759/760 identical; TGN-Reddit search time -16% to -18%).
+- W5e: time confirmed (TGN CF dev -12% to -19%; v1 vs cgs_final -18% to -40%); fidelity rule violated on dev
+  TGAT-Wiki CF/non-existing (-0.0048, CI [-0.012, -0.0001]; v1 +0.0001). Decision: block screening is kept for TGN
+  only (where speed matters for the wall-clock comparator; all TGN CF cells within +-0.002) and dropped for TGAT.
+- W5h: TGN-Reddit cells up on v1 (CF/existing +0.0059 [+0.0014,+0.0111] vs cgs_final; vs the wall-clock comparator
+  +0.0116 [+0.0057,+0.0182]; factual/non-existing vs wc +0.0023 [+0.0008,+0.0043]); TGN-Wiki CF/existing down
+  (-0.0211 vs W5e, CI [-0.052,-0.0005]) from two phantom-gain cases (refuted for TGN-Wiki CF).
+
+### W5h2 - exact-zone complement expansion in delete mode (written before its run)
+- Diagnosis: W5h's TGN-Wiki failures have contexts with 5-6 of 10 own events deleted. Expanding from the empty
+  neighbourhood with 4 events restored predicts phantom gains (027: -2.43 vs native 3.57). Delete-mode complement =
+  empty neighbourhood (singular attention state); keep-mode complement = full neighbourhood (regular).
+- Rule: delete mode uses the complement expansion only within 2 flips of it (exact); keep mode unchanged (W5h).
+- Prediction: on v1 + dev, TGN-Wiki CF/existing returns to within -0.002 of W5e, and TGN-Reddit CF/existing keeps
+  >= +0.003 over W5e. Refuted if either fails.
+
+### Wave-5 lock (W5-lock run ce00a3a5; written before the held-out v2 final)
+- Lock rule met (no CF cell worse than W5-speed by > 0.002 on dev; the cancellation version beats the additive ablation,
+  mean +0.041, CI > 0 in 19/20 dev cells). Locked: CGS-W5 = W5c (TGAT Mobius) + W5h2 (TGN exact-zone complement
+  expansion, CF) + W5h (TGN complement expansion, factual) + W5e (block screening) + W5-speed.
+- Pre-registered final criterion (unchanged): per cell, ours > every baseline mean; paired query bootstrap 95% CI of
+  (ours - best baseline) excludes 0; ours > its additive ablation with CI excluding 0; and the win holds against the
+  wall-clock-matched QIEA-TGX+ (budget = CGS-W5's own per-case search time). Evaluated once on split heldout2.

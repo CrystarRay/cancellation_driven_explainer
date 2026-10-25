@@ -46,6 +46,7 @@ DEFAULTS = {
     "tgn_bidir": 0,         # TGN surrogate: second expansion around the complement state (1: contexts > half flipped;
                             # 2: delete mode only within 2 flips of the complement, where it is exact)
     "mobius": 0,            # TGAT surrogate: Mobius completion of the order-2 expansions (exact for equal attention weights)
+    "allow_empty": 0,       # factual: natively evaluate the empty explanation (1 forward) and allow size 0 (protocol: 0 <= cap)
     "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
@@ -559,6 +560,9 @@ class OursRunner:
             tick[0] = now
         try:
             full_obj = self.sign * self.native.full()
+            empty_ok = bool(self.p["allow_empty"]) and self.mode == "keep"
+            if empty_ok:
+                self._nobj(np.zeros(N, bool))          # the empty explanation, one counted native forward
             if "S" in self.p["phases"]:
                 self._phase_s(case, N, cap, np.random.default_rng(int(case["target"][3])))
             phase_calls["S"] = self.native.calls
@@ -637,7 +641,8 @@ class OursRunner:
             pass
         lap("C")
         search_seconds = time.perf_counter() - began     # method time; diagnostics below excluded
-        ev = [(self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order) if 1 <= k.sum() <= cap]
+        lo = 0 if (self.p["allow_empty"] and self.mode == "keep") else 1
+        ev = [(self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order) if lo <= k.sum() <= cap]
         best_obj, j = max(ev)
         x = self.native.order[j]
         kept = self.native.kept(x)
@@ -665,4 +670,4 @@ class OursRunner:
                 "surrogate_mae_on_evaluated": float(np.mean(np.abs(sur - nat))),
                 "surrogate_spearman_on_evaluated": float(np.corrcoef(rk(sur), rk(nat))[0, 1]) if len(nat) > 2 else None,
                 "n_multi_route_events": int((n_routes >= 2).sum()), "n_masked_events": int(masked.sum()),
-                "n_masked_in_explanation": int(masked[x].sum()), "params": self.p}
+                "n_masked_in_explanation": int(masked[x].sum()), "empty_selected": bool(not x.any()), "params": self.p}

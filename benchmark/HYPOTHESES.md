@@ -204,3 +204,21 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - The W5e entry says block screening was kept for TGN only and dropped for TGAT. That decision was revised after W5c:
   W5c ran TGAT CF with s_block=4 + Mobius, and was >= W5-speed on every TGAT CF dev cell. The locked CGS-W5
   (W5-lock 76aba7b) therefore uses s_block=4 on TGAT CF as well (recorded in the W5c node notes before the lock).
+
+## Wave 6 (after held-out v2 was spent; dev + spent v1 + spent v2; held-out v3 locked before any wave-6 run)
+
+### W6a - empty explanation as a factual candidate (written before its run)
+- Evidence (spent v2): both missed cells are Reddit factual/non-existing.
+  - TGAT-Reddit: heldout2/046 (N=5, cap 1) carries the whole deficit (-0.0435). Our search used 2 forwards and
+    returned a worse singleton, while baselines returned the empty set.
+  - TGN-Reddit: empty sets from QIEA variants beat ours on 3 targets (sum 0.0105).
+  - Our method never returns size 0.
+- Change: natively evaluate the empty set once for factual types (1 of the 500 forwards) and allow size 0 in the
+  final selection. The packet scorer and search are unchanged.
+- Prediction:
+  - TGAT-Reddit factual/non-existing on v2 turns positive vs the best baseline;
+  - TGN-Reddit factual/non-existing improves vs qiea_plus_wc;
+  - no factual cell drops by more than 0.0005 (dev and v2);
+  - CF untouched (flag off).
+- Refuted if: any factual cell drops by more than 0.0005, or the TGAT-Reddit deficit does not close.
+- Ablation: the additive scorer gets the same candidate.

@@ -98,3 +98,16 @@ Gap diagnosis: the TGN surrogate is exact where designed, but evaluated sets fli
 Stacked method CGS-W5 (W5-lock) on spent v1, per component:
 - every phi=0.2 cell beats the best baseline and the conservative wall-clock comparator with CI > 0;
 - the matched ablations on v1 are not run (dev only), so this is not a claim.
+
+## Wave-5 final (held-out v2) and wave-6 start
+
+- **Final on v2** (run 1efd2a62): 14/16 + 4/4; all CF cells won.
+  - Not won: TGAT-Reddit factual/non-existing (-0.0003 vs QIEA-TGX native) and TGN-Reddit factual/non-existing
+    (CI vs the wall-clock comparator -0.00004).
+- **Comparator re-run for TGN-Wiki CF/existing** (run 2d7ec644, co-load repair): still a win (+0.0221). Verifier PASS on
+  the amended claim.
+- **Cause of both misses:** our search never returns the empty factual explanation, which the protocol allows; QIEA
+  variants return it 72 times.
+  - TGAT-Reddit heldout2/046 (N=5, cap 1) carries the whole deficit.
+  - In TGN-Reddit, an empty set beats ours on 3 targets.
+- **Next:** held-out v3 is built and locked, then wave 6 (empty-explanation candidate for factual types).

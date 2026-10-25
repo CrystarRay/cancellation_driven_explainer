@@ -110,6 +110,39 @@ def build_heldout2(setting, kind, n, seed, plans_root=None):
             "heldout2_seed": seed, "heldout2_size": n, "n_excluded": len(exclude), "cases": cases}
 
 
+HELDOUT3_SEED = 20261025
+
+
+def build_heldout3(setting, kind, n, seed):
+    """Fresh, disclosed third held-out set (drawn after held-out v2 was spent by the wave-5 final):
+    n targets from the seeded replica of the native generator, excluding every native target of the
+    dataset and every target already in any plan of the dataset (plans/: dev + v1; plans_h2/: v2)."""
+    dataset, backbone = paths.SETTINGS[setting]
+    factual, existed = paths.TYPES[kind]
+    cfg, events, model = host.load_model(dataset, backbone)
+    base = host.make_explainer(model, cfg, events)
+    exclude = set()
+    for b in ("tgat", "tgn"):
+        for k in paths.TYPES:
+            for t in targets.native_list(dataset, b, k)[0]:
+                exclude.add((int(t[0]), int(t[1]), float(t[2]), int(t[3])))
+    for root in (paths.PLANS, paths.BENCH / "plans_h2"):
+        for s2, (ds2, _) in paths.SETTINGS.items():
+            if ds2 != dataset:
+                continue
+            for k in paths.TYPES:
+                for c in load_plan(s2, k, root)["cases"]:
+                    t = c["target"]
+                    exclude.add((int(t[0]), int(t[1]), float(t[2]), int(t[3])))
+    pool = targets.generate_pool(model, cfg, events, base, existed, n, seed, exclude)
+    cases = [case_record(model, cfg, events, base, setting, kind, target,
+                         f"{setting}/{kind}/heldout3/{i:03d}", "heldout3", "heldout3", i)
+             for i, target in enumerate(pool)]
+    return {"setting": setting, "dataset": dataset, "backbone": backbone, "kind": kind,
+            "factual": factual, "existed": existed, "checkpoint_sha256": host.sha256(cfg.models.ckpt_path),
+            "heldout3_seed": seed, "heldout3_size": n, "n_excluded": len(exclude), "cases": cases}
+
+
 def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
 

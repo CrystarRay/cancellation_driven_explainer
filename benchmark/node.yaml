@@ -1,22 +1,10 @@
-node: final-heldout2-wc-rerun-tgn-wiki-cf-existed
+node: heldout3-plans
 description: >
-  Repair of FINAL v2 (run 1efd2a62) after verifier CONCERNS: in TGN-Wiki CF/existing phi=0.2 the wall-clock-matched
-  QIEA-TGX+ ran 3.35x slower than native QIEA-TGX+ (co-load), so it barely restarted. Re-run of that comparator
-  ALONE (workers=1, nothing else running), with per-case budgets = cgs_w5final's recorded search_seconds from run
-  1efd2a62. Same official QIEA-TGX+ code, restart reseed offset and conservative selection. CPU replay.
+  Builds the fresh, disclosed held-out set v3 (split heldout3) after held-out v2 was spent by the wave-5 final.
+  100 targets per type and setting from the seeded replica of the native generator (seeds 20261025 + 131 i),
+  excluding every native target, every target in plans/ (dev + v1) and in plans_h2/ (v2). Writes plans_h3/ and
+  plans_h3_lock.json. No method is evaluated.
 tasks:
-  - name: baselines
-    split: heldout2
-    settings: [tgn_wiki]
-    kinds: [cf_existed]
-    phis: [0.2]
-    shard: 5
-    device: cuda
-    stall_timeout_s: 21600
-    methods:
-      - {name: qiea_plus_wc, method: qiea_plus, kwargs: {time_budget: {run_dir: "C:/Users/vuong/.local/share/openresearch/local-runs/1efd2a62-d8d9-44dd-b59d-6bf7ad9583db/repo/bench_out", variant: cgs_w5final}}}
-    workers: 1
-    max_tasks_per_child: 4
-    min_free_ram_gb: 6
-  - name: replay
+  - name: build_heldout3
+    n: 100
     workers: 2

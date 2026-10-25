@@ -116,3 +116,19 @@ Changes since the protocol above, all decided on development data only, all disc
   - final_report.py takes the variant names as arguments.
 - **The final on held-out v2** uses the same protocol, baselines, caps, budget, statistics and win criterion as the v1
   final.
+
+## Addendum (2026-10-25): wave-5 final outcome, comparator re-run, and the third held-out set
+
+- **Wave-5 final.** The final on held-out v2 (run 1efd2a62, resumed from 76a78518 after a power-off) gave 14/16 phi=0.2
+  cells + 4/4 CF/existing phi=0.1 for CGS-W5.
+- **Comparator re-run (one cell).** In TGN-Wiki CF/existing the wall-clock-matched QIEA-TGX+ ran 3.35x slower than native
+  QIEA-TGX+ (co-load), so it barely restarted. It was re-run alone (run 2d7ec644) with the same per-case budgets, and the
+  reported table uses the re-run.
+  - Original margin: +0.0477 [+0.0294, +0.0691].
+  - Re-run margin: +0.0221 [+0.0121, +0.0344]. Still a win.
+  - Verifier: CONCERNS on the original, PASS on the amended claim.
+- **Held-out v2 is now spent.** Its failure cases were analysed for wave 6.
+- **Held-out v3** (split heldout3, plans_h3/ + plans_h3_lock.json) is drawn like v2, with seeds 20261025 + 131 i.
+  - It excludes all native targets, plans/ and plans_h2/.
+  - It is locked before any wave-6 run and evaluated once by the wave-6 final.
+- **Development data in wave 6:** dev + spent v1 + spent v2.

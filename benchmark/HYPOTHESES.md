@@ -199,3 +199,8 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - Pre-registered final criterion (unchanged): per cell, ours > every baseline mean; paired query bootstrap 95% CI of
   (ours - best baseline) excludes 0; ours > its additive ablation with CI excluding 0; and the win holds against the
   wall-clock-matched QIEA-TGX+ (budget = CGS-W5's own per-case search time). Evaluated once on split heldout2.
+
+### Note (2026-10-25, correction of the W5e entry above; no change to any locked configuration)
+- The W5e entry says block screening was kept for TGN only and dropped for TGAT. That decision was revised after W5c:
+  W5c ran TGAT CF with s_block=4 + Mobius, and was >= W5-speed on every TGAT CF dev cell. The locked CGS-W5
+  (W5-lock 76aba7b) therefore uses s_block=4 on TGAT CF as well (recorded in the W5c node notes before the lock).

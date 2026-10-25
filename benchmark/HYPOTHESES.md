@@ -284,3 +284,21 @@ Further rules:
     scorer.
 - Refuted if any CF cell fails the lock rule.
 - Ablation: the same search with the additive scorer.
+
+### S2 - packet-screened cross-entropy search (standalone; written before its run)
+- Mechanism (phase E):
+  - A Gumbel-top-k distribution over events, with logits initialised from a packet Banzhaf value over OUR uniform
+    contexts.
+  - Each of 350 native evaluations is the packet(+ridge)-best of 256 fresh draws (half at the cap, half uniform sizes).
+  - Every 25 evaluations, a cross-entropy update toward the event frequencies of the top 10% native sets (smoothing 0.5).
+  - Then phase C local search.
+  - Cancellation enters through the packet Banzhaf prior (context-dependent gains) and the packet screen of every
+    native evaluation.
+- Why it should help over S1: S1's beam/greedy is deterministic and can miss basins ("better set never proposed"),
+  whereas phase E samples diverse sets and concentrates on native elites.
+- Prediction:
+  - Lock rule met: all 12 CF comparisons on spent v2 have CI > 0 vs the best baseline, and S2 is within 0.002 of
+    CGS-W6 in every CF cell.
+  - S2 >= S1 on TGAT-Reddit CF cells.
+- Refuted if it fails the lock rule.
+- Ablation: the same search with the additive scorer (its Banzhaf prior reduces to single gains).

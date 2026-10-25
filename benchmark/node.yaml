@@ -1,18 +1,18 @@
-node: s1-standalone-abc
+node: s2-standalone-cem
 description: >
-  Wave 6S, S1: standalone (QIEA-free) CGS-ABC with the wave-5 packet scorer. phases ABC (packet beam pool, scorer-pruned
-  native greedy, local search with block moves); no phase S / P. CF and factual configurations differ only in the
-  factual-only flags (TGAT bidir + density residual; empty factual candidate). cgs_s1: packets; cgs_s1_additive:
-  additive scorer, same search (matched ablation). Development evaluation: spent held-out v2 (all cells + CF/existing
-  phi=0.1) for ours; dev split for the ablation.
+  Wave 6S, S2: standalone (QIEA-free) packet-screened cross-entropy search (phase E) followed by our local search
+  (phase C). Logits initialised from a packet Banzhaf value over our own uniform contexts; each native evaluation is the
+  packet(+ridge)-best of 256 Gumbel-top-k draws; cross-entropy updates toward the elite native sets every 25 evaluations.
+  Same scorer flags as S1. cgs_s2: packets; cgs_s2_additive: additive scorer, same search (matched ablation).
+  Development evaluation: spent held-out v2 (all cells + CF/existing phi=0.1) for ours; dev split for the ablation.
 tasks:
   - name: ours
     split: heldout2
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_s1, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
-      - {name: cgs_s1, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
@@ -22,7 +22,7 @@ tasks:
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_s1, kwargs: {scorer: packets, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s2, kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
@@ -31,10 +31,10 @@ tasks:
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_s1, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
-      - {name: cgs_s1, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: ABC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
-      - {name: cgs_s1_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: ABC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
-      - {name: cgs_s1_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: ABC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s2_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s2_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

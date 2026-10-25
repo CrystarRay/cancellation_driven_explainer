@@ -47,6 +47,14 @@ DEFAULTS = {
                             # 2: delete mode only within 2 flips of the complement, where it is exact)
     "mobius": 0,            # TGAT surrogate: Mobius completion of the order-2 expansions (exact for equal attention weights)
     "allow_empty": 0,       # factual: natively evaluate the empty explanation (1 forward) and allow size 0 (protocol: 0 <= cap)
+    # phase E (standalone): packet-screened cross-entropy search over event subsets
+    "e_evals": 350,         # native evaluations spent in phase E
+    "e_screen": 256,        # sets drawn and packet-screened per native evaluation
+    "e_update": 25,         # cross-entropy update every e_update native evaluations
+    "e_elite": 0.1,         # elite fraction of the natively evaluated sets
+    "e_smooth": 0.5,        # logit smoothing toward the elite frequencies
+    "e_prior_samples": 256, # uniform contexts for the packet Banzhaf initialisation
+    "e_temp": 1.0,          # initial logits = e_temp * standardised packet Banzhaf value
     "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
@@ -459,6 +467,68 @@ class OursRunner:
                 self._refit()
         self._refit()
 
+    # ------------------------------------------------------ phase E (standalone)
+    def _sample_sets(self, logits, cap, M, rng, sizes):
+        """M subsets by Gumbel-top-k without replacement: row i keeps the sizes[i] events with the largest
+        logits + Gumbel noise; then hop-canonical clean-up (no-op 2-hop flips cleared)."""
+        N = len(logits)
+        g = logits[None] + rng.gumbel(size=(M, N))
+        rank = np.argsort(np.argsort(-g, axis=1), axis=1)
+        return self._canon(rank < np.asarray(sizes)[:, None])
+
+    def _sizes(self, cap, M, rng):
+        """Half of the draws at the cap, half uniform in 1..cap."""
+        s = rng.integers(1, cap + 1, M)
+        s[: M // 2] = cap
+        return s
+
+    def _banzhaf_uniform(self, cap, rng):
+        """Packet Banzhaf value of flipping each event over OUR uniform contexts (random subsets of uniform size
+        0..cap-1, hop-canonical): b_i = E_S[g(S + i) - g(S)]. Equals the single gain under the additive scorer."""
+        N = len(self.single_gain)
+        S = self._sample_sets(np.zeros(N), cap, self.p["e_prior_samples"], rng,
+                              rng.integers(0, max(cap, 1), self.p["e_prior_samples"]))
+        gS = self._g(S)
+        b = np.zeros(N)
+        rows_i, cols_i = np.nonzero(~S)
+        if len(rows_i):
+            T = S[rows_i].copy()
+            T[np.arange(len(rows_i)), cols_i] = True
+            T = self._canon(T)
+            gain = self._g(T) - gS[rows_i]
+            np.add.at(b, cols_i, gain)
+            cnt = np.bincount(cols_i, minlength=N)
+            b = np.where(cnt > 0, b / np.maximum(cnt, 1), 0.0)
+        return b
+
+    def _phase_e(self, case, N, cap, rng):
+        """Packet-screened cross-entropy search: logits from the packet Banzhaf value; each native evaluation is the
+        packet(+ridge)-best of e_screen fresh draws; every e_update evaluations the logits move toward the event
+        frequencies of the elite natively evaluated sets."""
+        b = self._banzhaf_uniform(cap, rng)
+        theta = self.p["e_temp"] * (b - b.mean()) / (b.std() + 1e-9)
+        target = self.native.calls + self.p["e_evals"]
+        stale, done = 0, 0
+        while self.native.calls < target and stale < 20:
+            X = _unique(self._sample_sets(theta, cap, self.p["e_screen"], rng, self._sizes(cap, self.p["e_screen"], rng)))
+            X = X[X.sum(1) >= 1]
+            X = X[[not self.native.seen(x) for x in X]]
+            if not len(X):
+                stale += 1
+                continue
+            stale = 0
+            self._nobj(X[int(np.argmax(self._ghat(X)))])
+            done += 1
+            if done % self.p["e_update"] == 0:
+                self._refit()
+                ev = [(self.sign * self.native.cache[k.tobytes()], k) for k in self.native.order if 1 <= k.sum() <= cap]
+                ev.sort(key=lambda z: -z[0])
+                ne = max(5, int(round(self.p["e_elite"] * len(ev))))
+                freq = np.mean(np.stack([k for _, k in ev[:ne]]).astype(float), axis=0)
+                tgt = np.log((freq + 0.02) / (1.0 - freq + 0.02))
+                theta = (1 - self.p["e_smooth"]) * theta + self.p["e_smooth"] * tgt
+        self._refit()
+
     def _ctx_gains(self, case, N):
         """Context-conditioned single-event effects (still additive, no interactions): a 2-hop
         event's gain is g({c, e}) - g({c}) for its best connecting 1-hop event c."""
@@ -567,6 +637,11 @@ class OursRunner:
                 self._phase_s(case, N, cap, np.random.default_rng(int(case["target"][3])))
             phase_calls["S"] = self.native.calls
             lap("S")
+            if "E" in self.p["phases"]:
+                self.hop = self._hop_structure(case, N)
+                self._phase_e(case, N, cap, np.random.default_rng(int(case["target"][3])))
+            phase_calls["E"] = self.native.calls
+            lap("E")
             if "P" in self.p["phases"]:
                 from .screened_plus import run_phase_p
                 run_phase_p(self, case, N, cap, np.random.default_rng(int(case["target"][3])))

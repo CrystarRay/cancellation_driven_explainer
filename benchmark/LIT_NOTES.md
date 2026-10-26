@@ -109,3 +109,53 @@ taken from the native source code and the QIEA papers' descriptions.
   cancellation, for (T)GNN explanation.
 - Still to check in the novelty review: DEGREE, Writers/Cancellers (2606.07560), ejection chains (operations
   research).
+
+## Wave 6S round 2 reading (2026-10-25; literature scout via alphaXiv/OpenAlex; TemGX secondhand)
+
+**Search under a small budget**
+- MCBO benchmark (2306.09803): 48 combinatorial-BO variants at 200 evaluations.
+  - Exhaustive local search is best at very low budgets; GA does better with more steps.
+  - Dynamic Hamming trust regions beat global approaches.
+- CASMOPOLITAN (2102.07188): a Hamming trust region that grows on success and shrinks on failure.
+  - At the minimum radius it restarts at the UCB maximiser of a GP fitted on earlier local optima, not at a random point.
+  - Batches of up to 8 cost nothing significant under a fixed budget.
+- Bounce (2307.00618): nested bins with a per-bin budget proportional to the bin's dimension; a bin splits after a
+  stall. BODi's gains depend on an artificial optimum structure.
+- BruSLeAttack (2404.05311): l0-capped swaps whose size decays over time, with a Dirichlet influence posterior
+  initialised from a prior map. 84.3% vs 65.8% attack success against stochastic swaps, at 4k queries.
+- FMQA (2507.18003): exploits a quadratic surrogate one evaluation at a time (S1's family).
+- ILP-BO (2609.33131): solves the surrogate exactly, with a Hamming margin around points already observed.
+- Hybrid-model BO (2603.11199): a mechanistic mean plus a GP on the missing terms converges much faster.
+- divTuRBO1 (2511.00750): enforces a minimum distance to earlier elites.
+
+**Novelty checks**
+- DEGREE (2305.12895): a mechanistic target/background split of the forward pass for any node group, then greedy
+  agglomeration.
+  - Overlap: a non-additive mechanistic set score.
+  - Differences: no signed per-route/head pair terms, no cap or CF objective, no native verification, no residual,
+    and the GNN is static.
+- Writers and Cancellers (2606.07560): signed per-head, per-source terms validated by interventions. It has no set
+  predictor and no search.
+- GNN-LRP (2006.03589) and Relevant Walk Search (2605.23673): signed walk relevances, but the search maximises
+  absolute relevance, so cancellation is treated as an obstacle.
+- FlowX (2206.12987) and FSX (2601.14730): flow-based scores turned into rankings or blocks; unsigned and static.
+- Ejection chains (Glover; Sontrop et al., doi 10.26481/umamet.2005013): a standard compound move from operations
+  research. Using the packets as its reference structure would be ours.
+
+**Newer explainers**
+- Trace-guided intervention search (2609.11170): mechanistic candidate edits and top-K compositions under a cap,
+  checked by exact replay. It uses fewer evaluations than black-box greedy (75-80% fewer). Its predictors are
+  neuro-symbolic (LiFTER, TLogic) and its gap is unsigned.
+- TemGX (ICLR-26, secondhand): structural influence plus time decay, then verification.
+- CTM-Explainer (doi 10.1007/s41019-025-00321-x): RL over counterfactual temporal motifs.
+- RACE (2609.37650): search over relation-type subsets.
+- ATEX-CF (2602.06240) and G2I (2608.23835): static CF explainers.
+
+**Closest prior work to the standalone design (so far)**
+- 2609.11170: mechanistic proposals plus capped compositions plus exact replay; no signed routes and no residual.
+- DEGREE.
+- FSX.
+- BOCS and hybrid-model BO: the optimisation analogues.
+
+No prior work found turns a signed per-route cancellation decomposition of a TGNN into a set predictor that drives a
+capped, natively verified search with a residual.

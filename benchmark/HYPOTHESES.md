@@ -333,3 +333,19 @@ Further rules:
 - Ablation: the same search with the additive scorer and masking index 0.
 - Cost: CPU profile on TGAT-Reddit CF/non dev 000 was setup 6 s, E 20 s, C 8-11 s (GPU several times faster). Search
   time is reported, because on v2 the wall-clock comparator was budgeted by CGS-W5's times.
+
+### Amendment 2 (2026-10-25 17:05, before any standalone result was seen): lock condition 3 restored as blocking
+- The user's restated goal keeps "no counterfactual cell is more than 0.002 worse than CGS-W5/W6" as a BLOCKING lock
+  condition. This replaces the previous amendment's "reference only". The CGS-W5/W6 CF records (identical on CF) on
+  spent v2 are run 1efd2a62, with re-run 2d7ec644 for the TGN-Wiki CF/existing comparator.
+- The other conditions are unchanged:
+  - 1: CI > 0 vs the best baseline in all 12 CF comparisons on spent v2;
+  - 2: beats the additive ablation on average on dev;
+  - 4: independence & novelty verifier PASS.
+- Also required before any lock: the move into the dedicated module, with a recorded equivalence check (on a child
+  node of the candidate).
+- Final: ONE v3 final for the locked standalone method only, from the module, under its own variant name.
+- If no candidate meets the rules within the time box, the line is recorded as rejected, and the user is asked how to
+  proceed before v3 is spent.
+- The runs of S1 (7875ab32) and S2 (9ecd7f97) were cancelled externally through the dashboard; both nodes are
+  relaunched (S1 resumes from its complete shards).

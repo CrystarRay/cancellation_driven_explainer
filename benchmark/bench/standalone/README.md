@@ -11,10 +11,14 @@ It works under a hard budget of full model forwards.
   - Each event's effect is decomposed into per-context, per-head attention-output deltas of the explained model.
   - Interactions within a context come from first- and second-order terms.
   - Two refinements are included: a TGN complement expansion, and a TGAT Möbius completion.
+  - With `exact=1`, every own-event subset of every lower context (at most 2^10; TGN per mask window) is tabulated:
+    the all-order packet decomposition, exact for any set (checked against native forwards to < 1e-5 logits).
   - The packets predict the model's output for *any* candidate subset without running the model. They show where
     events cancel or reinforce each other along different routes.
   - An online ridge correction, fitted on the native forwards spent so far, corrects the surrogate during the search.
 - **Search (our own design), in phases:**
+  - **H:** the 1-hop layer screen. When the 1-hop-only sets of the largest sizes are few, all are scored with the
+    packets and the best few, Jaccard-diverse, are evaluated natively.
   - **A:** a packet-scored beam pool built from single additions and synergy/group blocks.
   - **B:** scorer-pruned native greedy.
   - **E:** a packet-screened cross-entropy search over event subsets. The draws are Gumbel-top-k, initialised from a
@@ -44,7 +48,7 @@ from bench.standalone import CancellationExplainer
 # case: {"candidates": [event ids of Ec], "hops": [[one_hop_event, two_hop_event, ...], ...],
 #        "target": (u, v, t, event_index), "floor_caps": {"0.2": cap}, "case_id": "..."}
 explainer = CancellationExplainer(model, backbone="tgn", kind="cf_existed", phi=0.2,
-                                  phases="EC", canon=1, fast_tgn=1, tgn_pairs=1, tgn_bidir=2, mobius=1, c_capswap=1)
+                                  phases="HEC", exact=1, canon=1, c_capswap=1)
 
 def forward(kept_event_ids):
     """The model's logit for the target link when only kept_event_ids (a subset of Ec) are present."""
@@ -57,7 +61,7 @@ record["full_forward_calls"]   # <= budget (default 500), including f(Gc)
 
 Explanation types (`kind`): `cf_existed`, `cf_nonexisted`, `fac_existed`, `fac_nonexisted`.
 
-Factual types additionally use `bidir=1, density_feats=1, allow_empty=1`. Defaults are in `explainer.py` (`DEFAULTS`).
+Factual types additionally use `density_feats=1, allow_empty=1` (and `bidir=1` for the order-2 TGAT scorer). Defaults are in `explainer.py` (`DEFAULTS`).
 
 Inside the benchmark, `bench/standalone_adapter.py` loads the model through the shared host and supplies `forward`.
 Select it in a node with `method: standalone`.

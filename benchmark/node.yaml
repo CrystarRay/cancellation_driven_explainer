@@ -1,18 +1,20 @@
 node: s2-standalone-cem
 description: >
-  Wave 6S, S2: standalone (QIEA-free) packet-screened cross-entropy search (phase E) followed by our local search
-  (phase C). Logits initialised from a packet Banzhaf value over our own uniform contexts; each native evaluation is the
-  packet(+ridge)-best of 256 Gumbel-top-k draws; cross-entropy updates toward the elite native sets every 25 evaluations.
-  Same scorer flags as S1. cgs_s2: packets; cgs_s2_additive: additive scorer, same search (matched ablation).
-  Development evaluation: spent held-out v2 (all cells + CF/existing phi=0.1) for ours; dev split for the ablation.
+  Wave 6S, S2: standalone (QIEA-free) packet cross-entropy search (phase E) + local search with at-cap moves (phase C),
+  following the wildcard scout's proposals 1 + 3. Phase E: logits = z(packet Banzhaf over our uniform contexts) + 0.5 z(packet
+  cancellation index); per round 2048 exact-size Gumbel-top-k draws (25% seeded with packet-synergy/group blocks),
+  packet(+ridge) screen, 8 native evaluations under a Jaccard < 0.7 diversity filter; elite update of logits and size
+  distribution (smoothing 0.3); 400 forwards; exhaustive screening when the space has <= 150k sets. Phase C adds at-cap
+  block-swaps (drop the members with the smallest packet marginal) and 2-step ejection moves. cgs_s2: packets;
+  cgs_s2_additive: additive scorer, same search (masking index 0). Evaluation: spent held-out v2 + dev ablation.
 tasks:
   - name: ours
     split: heldout2
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
-      - {name: cgs_s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, c_capswap: 1}}
+      - {name: cgs_s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1, c_capswap: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
@@ -22,7 +24,7 @@ tasks:
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_s2, kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
+      - {name: cgs_s2, kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, c_capswap: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
@@ -31,10 +33,10 @@ tasks:
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
-      - {name: cgs_s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
-      - {name: cgs_s2_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1}}
-      - {name: cgs_s2_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1}}
+      - {name: cgs_s2, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, c_capswap: 1}}
+      - {name: cgs_s2, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1, c_capswap: 1}}
+      - {name: cgs_s2_additive, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: EC, canon: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, c_capswap: 1}}
+      - {name: cgs_s2_additive, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: EC, canon: 1, bidir: 1, density_feats: 1, fast_tgn: 1, tgn_pairs: 1, tgn_bidir: 2, mobius: 1, allow_empty: 1, c_capswap: 1}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

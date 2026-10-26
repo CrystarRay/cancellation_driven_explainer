@@ -315,3 +315,21 @@ Further rules:
 - Time box unchanged (about one day of compute). If no standalone candidate meets the rule, it is recorded as rejected
   and no v3 final is run.
 - The empty factual candidate (allow_empty) is QIEA-free and stays part of the standalone configurations.
+
+### S2 design update (2026-10-25, before its run; supersedes the S2 mechanism above)
+- Following the wildcard scout (proposals 1 + 3). Its evidence from the spent-v2 records:
+  - Losses are different basins (Jaccard 0.24-0.48 with QIEA+wc).
+  - Masked events are about 3x enriched in winning CF answers.
+  - The add-only block moves are dead at the cap, where 45-99% of CF answers sit.
+- Phase E:
+  - Initial logits = z(packet Banzhaf over our uniform contexts) + 0.5 z(packet cancellation index).
+  - Per round: 2048 Gumbel-top-k draws, 25% seeded with packet-synergy/group blocks; packet(+ridge) screen; 8 native
+    evaluations under a Jaccard < 0.7 diversity filter.
+  - Elite update of the logits and the size distribution (native top 10% + top-32 screened draws at weight 0.25,
+    smoothing 0.3); 400 forwards.
+  - Exhaustive screening when there are <= 150k candidate sets.
+- Phase C adds at-cap block-swap (drop the lowest packet-marginal members) and 2-step ejection moves.
+- Prediction, lock rule and refutation as before.
+- Ablation: the same search with the additive scorer and masking index 0.
+- Cost: CPU profile on TGAT-Reddit CF/non dev 000 was setup 6 s, E 20 s, C 8-11 s (GPU several times faster). Search
+  time is reported, because on v2 the wall-clock comparator was budgeted by CGS-W5's times.

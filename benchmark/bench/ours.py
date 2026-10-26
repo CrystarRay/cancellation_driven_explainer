@@ -48,13 +48,18 @@ DEFAULTS = {
     "mobius": 0,            # TGAT surrogate: Mobius completion of the order-2 expansions (exact for equal attention weights)
     "allow_empty": 0,       # factual: natively evaluate the empty explanation (1 forward) and allow size 0 (protocol: 0 <= cap)
     # phase E (standalone): packet-screened cross-entropy search over event subsets
-    "e_evals": 350,         # native evaluations spent in phase E
-    "e_screen": 256,        # sets drawn and packet-screened per native evaluation
-    "e_update": 25,         # cross-entropy update every e_update native evaluations
-    "e_elite": 0.1,         # elite fraction of the natively evaluated sets
-    "e_smooth": 0.5,        # logit smoothing toward the elite frequencies
-    "e_prior_samples": 256, # uniform contexts for the packet Banzhaf initialisation
-    "e_temp": 1.0,          # initial logits = e_temp * standardised packet Banzhaf value
+    "e_evals": 400,         # native evaluations spent in phase E
+    "e_draws": 2048,        # sets drawn and packet-screened per round
+    "e_batch": 8,           # native evaluations per round (packet-best draws under a diversity filter)
+    "e_jaccard": 0.7,       # a draw is skipped if its Jaccard overlap with a chosen/evaluated set is >= this
+    "e_seed_frac": 0.25,    # fraction of draws seeded with a packet-synergy or group block
+    "e_elite": 0.1,         # elite fraction of the natively evaluated sets (at least e_batch)
+    "e_screen_elite": 32,   # top screened draws added to the elite set at weight 0.25
+    "e_smooth": 0.3,        # theta <- (1 - e_smooth) theta + e_smooth logit(elite frequency)
+    "e_prior_samples": 128, # uniform contexts for the packet Banzhaf initialisation
+    "e_mask": 0.5,          # weight of the standardised cancellation (masking) index in the initial logits
+    "e_cap_mass": 0.6,      # CF: initial probability of drawing sets at the cap (rest uniform over 1..cap-1)
+    "e_enum_max": 150000,   # exhaustive enumeration of all sets of size 1..cap when there are at most this many
     "density_feats": 0,     # keep mode: per-context kept-count excess features in the ridge residual
     "budget": 500,          # full native forwards per target, including f(Gc)
     "beam_width": 32,
@@ -82,6 +87,9 @@ DEFAULTS = {
     "s_block": 1,           # phase S: screens drawn (from the current qubits) and surrogate-scored per call
     "c_diverse": 0.0,       # phase C: incumbents pairwise Jaccard < c_diverse (0 = plain top-k)
     "c_sweep": 0,           # phase C: evaluate the best incumbent's whole 1-move neighbourhood if it fits the budget
+    "c_capswap": 0,         # phase C: at-cap block-swap and 2-step ejection moves ranked by the scorer
+    "c_eject_top": 10,      # 2-step ejection: follow-ups of the top-k 1-swaps ...
+    "c_eject_adds": 20,     # ... over all removals x the top-k additions
 }
 
 
@@ -245,6 +253,58 @@ class OursRunner:
         M = _unique(self._canon(np.concatenate(parts)))
         sz = M.sum(1)
         return M[(sz >= 1) & (sz <= cap)]
+
+    def _capswap_moves(self, x, cap):
+        """Moves for incumbents at (or one below) the cap, where add-only block moves cannot apply:
+        block-swap = insert a synergy/group block and drop the members with the smallest scorer marginal
+        g(x) - g(x - e); 2-step ejection = follow-up swaps (all removals x the top additions) of the top 1-swaps."""
+        N = len(x)
+        S, O = np.flatnonzero(x), np.flatnonzero(~x)
+        if len(S) < max(cap - 1, 1) or not len(O):
+            return np.zeros((0, N), bool)
+        R = np.repeat(x[None], len(S), 0)
+        R[np.arange(len(S)), S] = False
+        marg = self._ghat(x[None])[0] - self._ghat(self._canon(R))         # value of each member
+        out = []
+        for b in (self.blocks if self.blocks is not None else []):
+            k = int((b & ~x).sum())
+            if k == 0:
+                continue
+            cand = [s for s in S[np.argsort(marg)] if not b[s]][:k]
+            if len(cand) < k:
+                continue
+            y = x.copy()
+            y[cand] = False
+            y |= b
+            out.append(y)
+        # 1-swaps ranked by the scorer, then their best follow-up swaps
+        a, o = np.repeat(S, len(O)), np.tile(O, len(S))
+        W = np.repeat(x[None], len(a), 0)
+        W[np.arange(len(a)), a] = False
+        W[np.arange(len(a)), o] = True
+        W = self._canon(W)
+        sw = self._ghat(W)
+        adds_rank = {}
+        for oi, s in zip(o, sw):
+            adds_rank[oi] = max(adds_rank.get(oi, -np.inf), s)
+        adds = np.array(sorted(adds_rank, key=lambda e: -adds_rank[e])[: self.p["c_eject_adds"]])
+        for i in np.argsort(-sw)[: self.p["c_eject_top"]]:
+            y = W[i]
+            S2 = np.flatnonzero(y)
+            A2 = adds[~y[adds]]
+            if not len(S2) or not len(A2):
+                continue
+            r, ad = np.repeat(S2, len(A2)), np.tile(A2, len(S2))
+            Y = np.repeat(y[None], len(r), 0)
+            Y[np.arange(len(r)), r] = False
+            Y[np.arange(len(r)), ad] = True
+            out.append(Y)
+        if not out:
+            return np.zeros((0, N), bool)
+        M = np.concatenate([o_[None] if o_.ndim == 1 else o_ for o_ in out])
+        M = _unique(self._canon(M))
+        sz = M.sum(1)
+        return M[(sz >= 1) & (sz <= cap) & np.any(M != x[None], axis=1)]
 
     def _block_moves(self, x, cap):
         """x | block for every block that adds >=1 new event and fits the cap."""
@@ -502,31 +562,102 @@ class OursRunner:
         return b
 
     def _phase_e(self, case, N, cap, rng):
-        """Packet-screened cross-entropy search: logits from the packet Banzhaf value; each native evaluation is the
-        packet(+ridge)-best of e_screen fresh draws; every e_update evaluations the logits move toward the event
-        frequencies of the elite natively evaluated sets."""
-        b = self._banzhaf_uniform(cap, rng)
-        theta = self.p["e_temp"] * (b - b.mean()) / (b.std() + 1e-9)
-        target = self.native.calls + self.p["e_evals"]
-        stale, done = 0, 0
-        while self.native.calls < target and stale < 20:
-            X = _unique(self._sample_sets(theta, cap, self.p["e_screen"], rng, self._sizes(cap, self.p["e_screen"], rng)))
+        """Packet-screened cross-entropy search over event subsets (standalone). Logits start from the packet
+        Banzhaf value over our uniform contexts plus the cancellation (masking) index; each round draws e_draws
+        exact-size sets (Gumbel-top-k; some seeded with packet-synergy blocks), natively evaluates the e_batch
+        packet(+ridge)-best of them under a Jaccard diversity filter, and moves the logits and the size distribution
+        toward the elite natively evaluated (and top screened) sets."""
+        from math import comb
+        from itertools import combinations
+        p = self.p
+        target = self.native.calls + p["e_evals"]
+        sizes_all = np.arange(1, cap + 1)
+        E = lambda: np.stack(self.native.order) if self.native.order else np.zeros((0, N), bool)
+
+        def pick(X, sc, m):
+            """Up to m rows of X by descending sc, skipping rows too close (Jaccard) to chosen or evaluated sets."""
+            ev = E()
+            chosen = []
+            for i in np.argsort(-sc):
+                x = X[i]
+                if self.native.seen(x):
+                    continue
+                ref = np.concatenate([ev] + [X[chosen]]) if chosen else ev
+                if len(ref):
+                    inter = (ref & x).sum(1)
+                    union = (ref | x).sum(1)
+                    if np.any(inter >= p["e_jaccard"] * np.maximum(union, 1)):
+                        continue
+                chosen.append(i)
+                if len(chosen) >= m:
+                    break
+            return chosen
+
+        # small search spaces: enumerate every set of size 1..cap and screen them all with the packet surrogate
+        if sum(comb(N, k) for k in range(1, cap + 1)) <= p["e_enum_max"]:
+            rows = [np.isin(np.arange(N), c) for k in range(1, cap + 1) for c in combinations(range(N), k)]
+            X = _unique(self._canon(np.stack(rows)))
             X = X[X.sum(1) >= 1]
-            X = X[[not self.native.seen(x) for x in X]]
+            while self.native.calls < target and len(X):
+                ch = pick(X, self._ghat(X), p["e_batch"])
+                if not ch:
+                    break
+                for i in ch:
+                    self._nobj(X[i])
+                self._refit()
+            return
+        b = self._banzhaf_uniform(cap, rng)
+        z = lambda v: (v - v.mean()) / (v.std() + 1e-9)
+        theta = z(b)
+        if self.p["scorer"] == "packets" and p["e_mask"] > 0:
+            _, cancel, _ = self._routes(N)
+            theta = theta + p["e_mask"] * z(cancel)
+        q = np.full(cap, 1.0 / cap)
+        if self.mode == "delete" and cap > 1:
+            q = np.full(cap, (1 - p["e_cap_mass"]) / (cap - 1))
+            q[-1] = p["e_cap_mass"]
+        blocks = self.blocks if self.blocks is not None else np.zeros((0, N), bool)
+        stale = 0
+        while self.native.calls < target and stale < 5:
+            M = p["e_draws"]
+            sizes = rng.choice(sizes_all, size=M, p=q / q.sum())
+            X = self._sample_sets(theta, cap, M, rng, sizes)
+            ns = int(round(p["e_seed_frac"] * M)) if len(blocks) else 0
+            if ns:
+                bi = rng.integers(0, len(blocks), ns)
+                seeded = blocks[bi] | X[:ns]
+                # trim seeded rows back to their size: drop the lowest-logit non-block events
+                over = seeded.sum(1) - sizes[:ns]
+                for r in np.flatnonzero(over > 0):
+                    free = np.flatnonzero(seeded[r] & ~blocks[bi[r]])
+                    drop = free[np.argsort(theta[free])[: over[r]]]
+                    seeded[r, drop] = False
+                X[:ns] = self._canon(seeded)
+            X = _unique(X)
+            X = X[(X.sum(1) >= 1) & (X.sum(1) <= cap)]
             if not len(X):
                 stale += 1
                 continue
+            sc = self._ghat(X)
+            ch = pick(X, sc, min(p["e_batch"], target - self.native.calls))
+            if not ch:
+                stale += 1
+                continue
             stale = 0
-            self._nobj(X[int(np.argmax(self._ghat(X)))])
-            done += 1
-            if done % self.p["e_update"] == 0:
-                self._refit()
-                ev = [(self.sign * self.native.cache[k.tobytes()], k) for k in self.native.order if 1 <= k.sum() <= cap]
-                ev.sort(key=lambda z: -z[0])
-                ne = max(5, int(round(self.p["e_elite"] * len(ev))))
-                freq = np.mean(np.stack([k for _, k in ev[:ne]]).astype(float), axis=0)
-                tgt = np.log((freq + 0.02) / (1.0 - freq + 0.02))
-                theta = (1 - self.p["e_smooth"]) * theta + self.p["e_smooth"] * tgt
+            for i in ch:
+                self._nobj(X[i])
+            self._refit()
+            ev = sorted(((self.sign * self.native.cache[k.tobytes()], k) for k in self.native.order if 1 <= k.sum() <= cap),
+                        key=lambda zz: -zz[0])
+            ne = max(p["e_batch"], int(round(p["e_elite"] * len(ev))))
+            el = np.stack([k for _, k in ev[:ne]]).astype(float)
+            top = X[np.argsort(-sc)[: p["e_screen_elite"]]].astype(float)
+            w = np.concatenate([np.ones(len(el)), np.full(len(top), 0.25)])
+            pi = (w[:, None] * np.concatenate([el, top])).sum(0) / w.sum()
+            pi = np.clip(pi, 0.02, 0.98)
+            theta = (1 - p["e_smooth"]) * theta + p["e_smooth"] * np.log(pi / (1 - pi))
+            hist = np.bincount(np.clip(el.sum(1).astype(int), 1, cap) - 1, minlength=cap).astype(float)
+            q = (1 - p["e_smooth"]) * q + p["e_smooth"] * (hist + 0.5) / (hist + 0.5).sum()
         self._refit()
 
     def _ctx_gains(self, case, N):
@@ -698,7 +829,11 @@ class OursRunner:
                 for val, inc in chosen:
                     key = inc.tobytes()
                     if key not in move_cache:                # moves depend only on the incumbent
-                        move_cache[key] = self._moves(inc, cap)
+                        mv = self._moves(inc, cap)
+                        if self.p["c_capswap"]:
+                            cs = self._capswap_moves(inc, cap)
+                            mv = _unique(np.concatenate([mv, cs])) if len(cs) else mv
+                        move_cache[key] = mv
                     M = move_cache[key]
                     if len(M):
                         parts.append(M)

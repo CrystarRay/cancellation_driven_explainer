@@ -111,3 +111,18 @@ Stacked method CGS-W5 (W5-lock) on spent v1, per component:
   - TGAT-Reddit heldout2/046 (N=5, cap 1) carries the whole deficit.
   - In TGN-Reddit, an empty set beats ours on 3 targets.
 - **Next:** held-out v3 is built and locked, then wave 6 (empty-explanation candidate for factual types).
+
+## 2026-10-25 - Wave 6S round 2 (development data: dev split + spent v2)
+- **S1 (run a4ffa2fa)** is not locked: 10/12 CF CI > 0 vs the best baseline; 8/12 CF cells more than 0.002 below
+  CGS-W5; ablation 16/16; factual 8/8 (tools/standalone_eval.py).
+- **Exact per-context packet tables** (tools/check_exact.py, CPU, dev split, 40 random sets per case: half at the cap,
+  half of random size):
+  - TGAT-Wiki CF/non (3 cases): max |err| 3.5e-6 logits (order 2: 0.065).
+  - TGN-Wiki CF/ex (3 cases): max |err| 3.8e-6 (order 2: 0.089).
+  - TGN-Wiki fac/non (2 cases): max |err| 5.7e-6 (order 2: 0.60).
+  - Table build on CPU: 0.5-0.9 s (TGAT) and 1.7-6.3 s (TGN).
+- **Dev tuning** (tools/dev_tune.py, CPU, first 12 dev cases per cell): see HYPOTHESES.md, S3.
+  - S2+exact+H beats S2 and CGS-W5 on TGAT-Wiki and TGN-Wiki CF/non.
+  - Ruin-and-recreate moves: no effect.
+- **CPU dev tests next to the GPU run slow it down:** S2's RAM guard (6 GB) paused its workers. No further tests run
+  next to a GPU run.

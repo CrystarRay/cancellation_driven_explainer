@@ -349,3 +349,57 @@ Further rules:
   proceed before v3 is spent.
 - The runs of S1 (7875ab32) and S2 (9ecd7f97) were cancelled externally through the dashboard; both nodes are
   relaunched (S1 resumes from its complete shards).
+
+### S1 result (run a4ffa2fa; recorded 2026-10-25 before S3 was designed): not locked
+- Condition 1: 10/12 CF comparisons with CI > 0 vs the best baseline. Fails: tgat_reddit cf_non (+0.0142
+  [-0.0045, +0.0348]) and tgn_reddit cf_ex phi=0.1 (-0.0017).
+- Condition 2: passes (16/16 dev cells, mean +0.054).
+- Condition 3: fails in 8/12 CF cells (worst: tgat_reddit cf_non -0.039 vs CGS-W5).
+- Factual: CI > 0 vs the best baseline in 8/8.
+
+### Round-2 scouts (2026-10-25; development data only)
+- Failure analyst (S1 vs CGS-W5 on spent v2, records only):
+  - 65% of the CF deficit is "better set never proposed" (different basins at the cap, S1 stagnant);
+  - 14% is the TGN 1-hop layer (CGS-W5's winning sets are 1-hop heavy, out of small 1-hop subspaces);
+  - 12% is budget, 9% set size;
+  - scorer mis-ranking of proposed sets is about 0%.
+- Wildcard: the order-2 packets are inexact at the cap on TGAT (MAE 0.17-0.66 logits). Every lower context has at
+  most K = 10 own events and no backfill, so all own-event subsets can be tabulated exactly.
+- Literature: Hamming trust regions with restarts (CASMOPOLITAN 2102.07188), MCBO (2306.09803), BruSLeAttack
+  (2404.05311); novelty checks in LIT_NOTES.md.
+
+### S3 - exact per-context packet tables + 1-hop layer screen (standalone module; written before its run)
+- Mechanism (on S2's search: phase E 400 forwards, then phase C with at-cap moves):
+  1. **Exact packets.** Per lower context, tabulate the head outputs of every own-event subset (<= 2^10; for TGN per
+     mask window). This is the all-order packet decomposition; its Mobius transform gives the signed packets of every
+     order. The surrogate is then exact for any set.
+     - Dev check (tools/check_exact.py, dev split): max |err| vs native is 3.5e-6 logits (TGAT-Wiki) and 5.7e-6
+       (TGN-Wiki), against up to 0.065 / 0.60 for the order-2 packets.
+     - Every screen, move and phase-H choice is then ranked by the exact route composition.
+  2. **Phase H (1-hop layer screen).** If the 1-hop-only sets of the largest sizes <= min(cap, n1) number at most 30k,
+     score them all and natively evaluate the 8 best (Jaccard < 0.7).
+     - Justification from the model's computation: a 1-hop event is a root's top-layer slot, and flipping it moves
+       the slot and its whole lower context. The top-layer softmax over slots and, for TGN, the head/mask-window
+       coupling act across this layer.
+     - This is an exhaustive enumeration screened by the packets. It has no sampling order and no 2-hop
+       conditioning, so it is not QIEA's hop-aware observation.
+- Also tried on dev, not included:
+  - ruin-and-recreate candidates in phase C (c_lns 256, with or without 100 forwards moved from E to C): identical
+    objectives on 12/12 TGN-Wiki CF/non dev cases.
+- Dev evidence (dev split, CPU, first 12 dev cases per cell; objective converted to fidelity):
+  - TGAT-Wiki CF/non: S2+exact+H +0.0014 vs S2 (4/8/0); CGS-W5 +0.0008 vs S2.
+  - TGN-Wiki CF/non: +0.019 vs S2 (6/6/0); CGS-W5 +0.002 vs S2. CGS-W5 still wins 3/12 cases (small margins).
+  - TGN-Wiki CF/ex: +0.006 vs S2 (5/7/0), +0.016 vs S1 (no matching CGS-W5 dev records for this pool).
+  - Exact alone (without H) was worse than S2 on 1 of 4 TGAT-Wiki cases; the change in search trajectory is not
+    monotone.
+- Prediction:
+  - Lock conditions 1-3 are met on spent v2: CI > 0 vs the best baseline in 12/12 CF comparisons, and no CF cell more
+    than 0.002 below CGS-W5.
+  - It beats its additive ablation on average on dev.
+  - Weakest expected cells: tgat_reddit cf_non and tgn_reddit cf_ex phi=0.1, neither tested on dev because Reddit did
+    not fit in RAM next to S2's run.
+- Refuted if any CF cell fails the lock rule.
+- Ablation: cgs_s3_additive, the same search (H/E/C) with the additive scorer.
+- Module: S3 runs from bench/standalone (method: standalone). Task 1 is the module-move equivalence check.
+- Cost: S2 took about 15-16 s per case on GPU on TGAT-Reddit (CGS-W5: 11 s), so the v2 wall-clock comparison (budgeted
+  by CGS-W5's times) is not conservative for S2/S3. Per-case times are reported.

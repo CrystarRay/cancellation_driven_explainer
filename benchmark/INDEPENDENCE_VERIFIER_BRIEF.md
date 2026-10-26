@@ -39,6 +39,15 @@ The standalone path must not import, call or copy any of these:
   unique_rows, hop_structure, canon). bench/ours.py also uses bench/common.py.
 - Benchmark glue: bench/standalone_adapter.py loads the model through the shared host and supplies the native forward.
   run_node.py selects it with `method: standalone`.
+- Components of the S3 configuration (`phases: HEC, exact: 1, canon: 1, c_capswap: 1`; factual adds `density_feats: 1,
+  allow_empty: 1`):
+  - exact per-context packet tables (`packets.engine_for(exact=True)`: the explained model's lower-layer attention for
+    every own-event subset of every lower context; TGN per mask window), part of our scorer;
+  - phase H, the 1-hop layer screen (`_phase_h`): an exhaustive enumeration of 1-hop-only sets, screened by the
+    packets. Judge explicitly whether it is a generic rule from the model's computation or a copy of QIEA-TGX's
+    hop-aware observation order (`_observe`);
+  - phase E (packet cross-entropy search) and phase C (local search with at-cap block-swaps and ejections);
+  - ruin-and-recreate moves (`c_lns`) exist but are off (0) in S3.
 
 ## Mechanical checks (run them yourself and include their output)
 - `uv run --locked --project benchmark python benchmark/tools/independence_checks.py --out <DIR> [--cases ...]`. It
@@ -51,6 +60,10 @@ The standalone path must not import, call or copy any of these:
 - Review the forbidden patterns in the script. Do not trust them blindly: add patterns if anything is missing.
 - **Equivalence check:** the module version must give the same explanations as the S-node runs that support the lock.
   The comparison is recorded in DEV_LOG.md and in the equivalence node's run. Re-check a sample yourself.
+  - S3's run, task 1: variants eq_ours_s1 / eq_mod_s1 / eq_ours_s2 / eq_mod_s2 on the first 2 dev cases of every
+    cell. `tools/equivalence_check.py --run <S3 bench_out> --s1 <S1 bench_out> --s2 <S2 bench_out>` compares them
+    with each other and with the S1 (a4ffa2fa) and S2 (d1756536) records.
+  - S3's own dev and spent-v2 results come from the module directly (method: standalone).
 
 ## Checks
 1. **Static independence.**

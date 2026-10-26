@@ -403,3 +403,30 @@ Further rules:
 - Module: S3 runs from bench/standalone (method: standalone). Task 1 is the module-move equivalence check.
 - Cost: S2 took about 15-16 s per case on GPU on TGAT-Reddit (CGS-W5: 11 s), so the v2 wall-clock comparison (budgeted
   by CGS-W5's times) is not conservative for S2/S3. Per-case times are reported.
+
+### S2 result (run d1756536, stopped early as partial on 2026-10-26 00:16): rejected
+- Cancelled during task 1 after 190/320 jobs. CF fidelity was taken from the explain records with
+  tools/record_fidelity.py (max |record - replay| = 2.3e-6 on 1760 CGS-W5 cases).
+- Rule 3 fails:
+  - tgat_reddit cf_non: -0.0044 [-0.0081, -0.0013] vs CGS-W5;
+  - tgn_reddit cf_ex: -0.0030 [-0.0083, +0.0001].
+- Rule 1 fails: tgn_reddit cf_ex is +0.0028 [-0.0035, +0.0084] vs qiea_plus.
+- Full table: in the S2 node notes.
+- Speed: about 15-16 s/case search time on both Reddit settings (CGS-W5: 11 s).
+  - The ~120 s/case wall time on TGN-Reddit CF/existing came from memory pressure: the RAM guard paused workers at
+    5-6 GB free, and pages were swapped.
+
+### Amendment 3 (2026-10-26, user request, written before any S3 result): stricter speed check in the lock rule
+A standalone candidate is locked only if conditions 1-4 hold AND:
+5. **Speed.**
+   - Report the candidate's mean per-case search time (explain records' `search_seconds`) against CGS-W5's, per cell,
+     on spent v2.
+   - Run a development wall-clock comparator `qiea_plus_wc_own` in the candidate's own run: QIEA-TGX+ restarted
+     within the CANDIDATE's own per-case search time (not CGS-W5's), on spent v2. It covers all 12 CF comparisons
+     (8 cells at phi=0.2 + 4 CF/existing at phi=0.1).
+   - The candidate must beat it with paired CI > 0 in every CF comparison where it is slower than CGS-W5, and in all
+     six Reddit CF comparisons regardless of speed. Every cell is reported.
+- Speed changes that can change answers each get their own CF check (no CF cell worse by more than 0.002).
+- Answer-identical speedups are verified on dev cases (same objective, set, best index and surrogate-call count) and
+  recorded in DEV_LOG.md.
+- Evaluation: tools/standalone_eval.py, conditions 1-3 and 5. Condition 4 is the independence & novelty verifier.

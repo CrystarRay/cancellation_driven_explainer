@@ -9,6 +9,9 @@ Spent v2 (split heldout2), per (setting, kind, phi) cell:
  - the CGS-W5 reference (QIEA-based, run 1efd2a62).
 Lock conditions (HYPOTHESES.md, Wave 6S + Amendment 2): (1) CI > 0 vs best in all 12 CF comparisons; (2) dev mean of
 per-cell differences vs NAME_additive > 0; (3) no CF cell worse than the reference by more than 0.002.
+Amendment 3 (speed): per-cell mean search_seconds of NAME vs the reference (explain records); (5) CI > 0 vs the
+own-time wall-clock-matched QIEA-TGX+ (--wc-own, budgeted by NAME's own per-case search_seconds, in the candidate
+run) in every CF comparison where NAME is slower than the reference, and in every Reddit CF comparison.
 """
 import argparse, collections, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -22,6 +25,7 @@ ap.add_argument("--cand-run", required=True); ap.add_argument("--ours", required
 ap.add_argument("--v2-run", default=str(RUNS / "1efd2a62-d8d9-44dd-b59d-6bf7ad9583db" / "repo" / "bench_out"))
 ap.add_argument("--wc-rerun", default=str(RUNS / "2d7ec644-6701-4091-8fd5-7f5520d9538b" / "repo" / "bench_out"))
 ap.add_argument("--ref", default="cgs_w5final"); ap.add_argument("--out-json")
+ap.add_argument("--wc-own", default="qiea_plus_wc_own")
 a = ap.parse_args()
 
 
@@ -44,7 +48,19 @@ def cmp(o, b, ids):
     return {"d": s["mean_diff"], "ci": [float(x) for x in s["ci95"]], "wtl": [s["win"], s["tie"], s["loss"]]}
 
 
+def search_sec(run, var):
+    out = collections.defaultdict(dict)
+    for p in (pathlib.Path(run) / "runs" / var).glob("*/shard*_heldout2.jsonl"):
+        setting, kind, phi = p.parent.name.split("__")
+        for l in p.read_text().splitlines():
+            if l.strip():
+                r = json.loads(l)
+                out[(setting, kind, float(phi[3:]))][r["case_id"]] = float(r.get("search_seconds") or r["seconds"])
+    return out
+
+
 base, bmeta = load(a.v2_run, "heldout2")
+ss_ours, ss_ref = search_sec(a.cand_run, a.ours), search_sec(a.v2_run, a.ref)
 rerun, _ = load(a.wc_rerun, "heldout2")
 for k, by in rerun.items():
     if "qiea_plus_wc" in by:
@@ -74,6 +90,14 @@ for k in sorted(cand):
         row["ref_mean"] = float(np.mean([by[a.ref][i] for i in r_ids])); row["vs_ref"] = cmp(o, by[a.ref], r_ids)
         row["ref_sec"] = float(np.mean([bmeta[k][a.ref][i][1] for i in r_ids]))
     row["ours_sec"] = float(np.mean([cmeta[k][a.ours][i][1] for i in ids]))
+    if ss_ours.get(k) and ss_ref.get(k):
+        sid = sorted(set(ss_ours[k]) & set(ss_ref[k]))
+        row["ours_search_sec"] = float(np.mean([ss_ours[k][i] for i in sid]))
+        row["ref_search_sec"] = float(np.mean([ss_ref[k][i] for i in sid]))
+    if a.wc_own in cand[k]:
+        w = sorted(set(ids) & set(cand[k][a.wc_own]))
+        row["wc_own_mean"] = float(np.mean([cand[k][a.wc_own][i] for i in w])); row["vs_wc_own"] = cmp(o, cand[k][a.wc_own], w)
+        row["n_wc_own"] = len(w)
     row["ours_max_fwd"] = int(max(cmeta[k][a.ours][i][0] for i in ids))
     rows.append(row)
 
@@ -110,13 +134,28 @@ c1 = [r for r in cf]
 cond1 = len(c1) == 12 and all(r["vs_best"]["ci"][0] > 0 for r in c1)
 cond2 = bool(diffs) and float(np.mean(diffs)) > 0
 cond3 = all(r["vs_ref"]["d"] >= -0.002 for r in c1)
+print("\n== Amendment 3: search time vs the reference, and the own-time QIEA-TGX+ comparator (CF)")
+bind = []
+for r in rows:
+    slower = r.get("ours_search_sec", 0) > r.get("ref_search_sec", float("inf"))
+    binding = r["kind"].startswith("cf") and (slower or r["setting"] in ("tgat_reddit", "tgn_reddit"))
+    vw = r.get("vs_wc_own")
+    if binding:
+        bind.append(r)
+    print(f"{r['setting']:11s} {r['kind']:14s} {r['phi']:.1f} search s ours {r.get('ours_search_sec', float('nan')):5.2f} "
+          f"ref {r.get('ref_search_sec', float('nan')):5.2f} {'SLOWER' if slower else 'faster'}"
+          + (f" | vs own-time QIEA+ wc (n={r['n_wc_own']}) {vw['d']:+.4f} [{vw['ci'][0]:+.4f},{vw['ci'][1]:+.4f}] "
+             f"W/T/L {'/'.join(map(str, vw['wtl']))}" if vw else " | own-time wc: missing")
+          + (" [binding]" if binding else ""))
+cond5 = all(r.get("vs_wc_own") and r["vs_wc_own"]["ci"][0] > 0 for r in bind)
 print(f"\nCF comparisons: {len(c1)}; CI>0 vs best: {sum(r['vs_best']['ci'][0] > 0 for r in c1)}/{len(c1)}; "
       f"vs QIEA+wc CI>0: {sum(r.get('vs_wc', {'ci': [0]})['ci'][0] > 0 for r in c1)}/{len(c1)}")
 print(f"factual phi=0.2 CI>0 vs best: {sum(r['vs_best']['ci'][0] > 0 for r in fac)}/{len(fac)}")
 print(f"cond1 (12 CF CI>0 vs best): {cond1}")
 print(f"cond2 (dev mean per-cell d vs additive = {np.mean(diffs) if diffs else float('nan'):+.5f} over {len(diffs)} cells): {cond2}")
 print(f"cond3 (no CF cell worse than {a.ref} by > 0.002; worst {min(r['vs_ref']['d'] for r in c1):+.4f}): {cond3}")
+print(f"cond5 (Amendment 3: CI > 0 vs own-time QIEA-TGX+ in {len(bind)} binding CF comparisons): {cond5}")
 if a.out_json:
     pathlib.Path(a.out_json).write_text(json.dumps({"rows": rows, "dev_ablation": abl_rows,
-                                                    "cond": {"1": cond1, "2": cond2, "3": cond3}}, indent=1),
+                                                    "cond": {"1": cond1, "2": cond2, "3": cond3, "5": cond5}}, indent=1),
                                         encoding="utf-8")

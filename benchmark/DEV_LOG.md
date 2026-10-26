@@ -126,3 +126,25 @@ Stacked method CGS-W5 (W5-lock) on spent v1, per component:
   - Ruin-and-recreate moves: no effect.
 - **CPU dev tests next to the GPU run slow it down:** S2's RAM guard (6 GB) paused its workers. No further tests run
   next to a GPU run.
+
+## 2026-10-26 - Speed profile and S3 design update (development data only)
+- **S2 slowness on TGN-Reddit CF/existing (run d1756536)** came from memory pressure, not search:
+  - free RAM was 5.0-6.4 GB, at the 6 GB guard, so workers waited between cases. Job wall times were 150-1668 s per
+    5 cases.
+  - per-case method times were 29-57 s under paging, against 14.5-15.2 s once 15 GB were free.
+- **GPU profile, single process, S2 config, TGN-Reddit CF/ex dev:** 8.7-14.3 s/case.
+  - natives: 2.8 s;
+  - phase-E Jaccard filter: 2.0 s;
+  - surrogate: 1.5 s, including 1.0 s in torch.nonzero GPU syncs;
+  - canon: 0.5 s; sampling: 0.6 s.
+- **S3 config (exact + H):** 8.2-12.9 s/case.
+  - exact tables cut surrogate time to 0.4 s;
+  - phase H costs about 0.33 s;
+  - the exact tables are built once per case and reused by every draw;
+  - the surrogate is batched on GPU (chunk 2048).
+- **Answer-identical speedups** (vectorised Jaccard filter, inverse-permutation ranks, float32 canon):
+  - identical objective, explanation, best index and surrogate calls on 9 dev cases (TGN-Reddit CF/ex, TGAT-Reddit
+    CF/non, TGN-Wiki fac/non);
+  - wall time: TGN-Reddit 7.7-12.0 -> 5.1-7.3 s, TGAT-Reddit 9.6-15.2 -> 6.9-8.9 s.
+  - What remains is mostly the 500 native forwards (about 9 ms each on TGAT-Reddit) and GPU syncs.
+- **Dev tuning of S3 (GPU, first 16 dev cases per cell):** see HYPOTHESES.md, "S3 design update". Phase L added.

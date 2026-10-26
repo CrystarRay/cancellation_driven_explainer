@@ -430,3 +430,45 @@ A standalone candidate is locked only if conditions 1-4 hold AND:
 - Answer-identical speedups are verified on dev cases (same objective, set, best index and surrogate-call count) and
   recorded in DEV_LOG.md.
 - Evaluation: tools/standalone_eval.py, conditions 1-3 and 5. Condition 4 is the independence & novelty verifier.
+
+### S3 design update (2026-10-26, before its run; supersedes the S3 mechanism above)
+- Why: GPU dev checks on Reddit, dev split only, first 16 dev cases per cell. Fidelity differences come from the
+  objectives (tools/dev_tune.py).
+  - TGAT-Reddit CF/non: S3 as first designed (exact + H) is +0.0103 vs S2, but -0.0043 vs CGS-W5.
+  - Slower or broader cross-entropy updates (e_smooth 0.1, e_clip 0.1) and 4096 draws per round were within +-0.0013.
+- Added **phase L**, packet local search to convergence:
+  - after phase E, start from the 6 best natively evaluated sets that are Jaccard < 0.5 apart;
+  - repeatedly take the packet-best add / remove / swap / synergy-block / at-cap block-swap / ejection move while it
+    improves the predicted objective, with no native forward per step;
+  - evaluate each local optimum natively; phase C then continues.
+  - Cancellation enters through the exact all-order packet composition, which ranks every move, and through the
+    synergy blocks. With exact tables the predicted objective is the model's own.
+- Dev evidence for phase L (6 starts, Jaccard 0.5), against S3 without L:
+
+  | cell | S3+L vs S3 (W/T/L) | CGS-W5 vs S3 | s/case S3+L | s/case CGS-W5 |
+  |---|---|---|---|---|
+  | TGAT-Reddit CF/non | +0.0090 (9/7/0) | +0.0043 | 9.2 | 11.9 |
+  | TGAT-Reddit CF/ex | +0.00001 (5/11/0) | -0.00004 | 9.1 | 11.9 |
+  | TGN-Reddit CF/non | +0.0158 (4/12/0) | -0.0039 | 9.1 | 12.1 |
+  | TGN-Reddit CF/ex | +0.0049 (6/9/1) | (no matching dev records) | 7.7 | |
+
+  - S3+L times are single-process GPU. CGS-W5's are from its own run with 2 workers.
+  - 3 starts (Jaccard 0.7) gave +0.0071 on TGAT-Reddit CF/non; 10 starts gave +0.0098 but cost 10.9 s.
+- **Answer-identical speedups** (checked on 9 dev cases: same objective, set, best index and surrogate-call count):
+  - phase-E Jaccard filter vectorised in blocks;
+  - one argsort plus an inverse permutation in Gumbel-top-k;
+  - float32 BLAS in canon.
+  - They cut S3 wall time by 35-45% on Reddit; see DEV_LOG.
+- Configuration (cgs_s3): `phases HELC, exact 1, canon 1, c_capswap 1, l_capswap 1, l_starts 6, l_jaccard 0.5`;
+  factual adds `density_feats 1, allow_empty 1`. Ablation cgs_s3_additive: the same with the additive scorer.
+- Prediction:
+  - Lock conditions 1-3 hold: CI > 0 vs the best baseline in 12/12 CF comparisons; no CF cell more than 0.002 below
+    CGS-W5.
+  - Condition 5 (Amendment 3) holds: CI > 0 vs the own-time QIEA-TGX+ in every binding CF comparison.
+  - The additive ablation is beaten on average on dev.
+  - Riskiest: the CF/existing cells, where margins over QIEA-TGX+ were only +0.0008 to +0.003 on v2 (S1/S2).
+- Refuted if any CF condition fails.
+- Also tried on dev and not used:
+  - ruin-and-recreate moves (no effect);
+  - e_smooth 0.1, e_clip 0.1, e_draws 4096 (noise-level);
+  - 3 and 10 phase-L starts (see above).

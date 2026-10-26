@@ -10,6 +10,7 @@ Search (our own design; no QIEA-TGX(+) or other explainer component):
 - H: 1-hop layer screen (all 1-hop-only sets of the largest sizes when they are few), best few evaluated natively;
 - E: packet-screened cross-entropy search over event subsets (Gumbel-top-k draws, packet Banzhaf + cancellation prior,
      elite updates, Jaccard-diverse native batches);
+- L: packet local search to convergence (no native forward per step) from the best Jaccard-diverse native sets;
 - C: local search (add / remove / swap / synergy-block moves, at-cap block-swaps and 2-step ejections, and
      packet-guided ruin-and-recreate candidates).
 Also: hop-canonical sets (a 2-hop event is a no-op while none of its 1-hop connectors is present), the empty factual
@@ -51,6 +52,7 @@ DEFAULTS = {
     'e_elite': 0.1,
     'e_screen_elite': 32,
     'e_smooth': 0.3,
+    'e_clip': 0.02,
     'e_prior_samples': 128,
     'e_mask': 0.5,
     'e_cap_mass': 0.6,
@@ -76,6 +78,10 @@ DEFAULTS = {
     'c_eject_top': 10,
     'c_eject_adds': 20,
     'c_lns': 0,
+    'l_starts': 3,
+    'l_steps': 30,
+    'l_jaccard': 0.7,
+    'l_capswap': 0,
     'c_lns_temp': 1.0,
 }
 
@@ -357,7 +363,9 @@ class CancellationExplainer:
         logits + Gumbel noise; then hop-canonical clean-up (no-op 2-hop flips cleared)."""
         N = len(logits)
         g = logits[None] + rng.gumbel(size=(M, N))
-        rank = np.argsort(np.argsort(-g, axis=1), axis=1)
+        idx = np.argsort(-g, axis=1)
+        rank = np.empty_like(idx)                     # inverse permutation = the rank of every event in its row
+        np.put_along_axis(rank, idx, np.broadcast_to(np.arange(N), idx.shape), axis=1)
         return self._canon(rank < np.asarray(sizes)[:, None])
 
     def _sizes(self, cap, M, rng):
@@ -399,22 +407,33 @@ class CancellationExplainer:
         E = lambda: np.stack(self.native.order) if self.native.order else np.zeros((0, N), bool)
 
         def pick(X, sc, m):
-            """Up to m rows of X by descending sc, skipping rows too close (Jaccard) to chosen or evaluated sets."""
+            """Up to m rows of X by descending sc, skipping rows too close (Jaccard) to chosen or evaluated sets.
+            The test against the evaluated sets is vectorised over blocks of 256 rows (exact integer counts from a
+            float32 matmul); the selection is identical to testing row by row."""
             ev = E()
+            evf, ev_n = ev.astype(np.float32), ev.sum(1)
             chosen = []
-            for i in np.argsort(-sc):
-                x = X[i]
-                if self.native.seen(x):
-                    continue
-                ref = np.concatenate([ev] + [X[chosen]]) if chosen else ev
-                if len(ref):
-                    inter = (ref & x).sum(1)
-                    union = (ref | x).sum(1)
-                    if np.any(inter >= p["e_jaccard"] * np.maximum(union, 1)):
+            order = np.argsort(-sc)
+            for s0 in range(0, len(order), 256):
+                blk = order[s0:s0 + 256]
+                if len(ev):
+                    inter = np.rint(X[blk].astype(np.float32) @ evf.T).astype(np.int64)
+                    union = X[blk].sum(1)[:, None] + ev_n[None] - inter
+                    close = np.any(inter >= p["e_jaccard"] * np.maximum(union, 1), axis=1)
+                else:
+                    close = np.zeros(len(blk), bool)
+                for i, c in zip(blk, close):
+                    x = X[i]
+                    if c or self.native.seen(x):
                         continue
-                chosen.append(i)
-                if len(chosen) >= m:
-                    break
+                    if chosen:
+                        R = X[chosen]
+                        inter, union = (R & x).sum(1), (R | x).sum(1)
+                        if np.any(inter >= p["e_jaccard"] * np.maximum(union, 1)):
+                            continue
+                    chosen.append(i)
+                    if len(chosen) >= m:
+                        return chosen
             return chosen
 
         # small search spaces: enumerate every set of size 1..cap and screen them all with the packet surrogate
@@ -478,10 +497,43 @@ class CancellationExplainer:
             top = X[np.argsort(-sc)[: p["e_screen_elite"]]].astype(float)
             w = np.concatenate([np.ones(len(el)), np.full(len(top), 0.25)])
             pi = (w[:, None] * np.concatenate([el, top])).sum(0) / w.sum()
-            pi = np.clip(pi, 0.02, 0.98)
+            pi = np.clip(pi, p["e_clip"], 1 - p["e_clip"])
             theta = (1 - p["e_smooth"]) * theta + p["e_smooth"] * np.log(pi / (1 - pi))
             hist = np.bincount(np.clip(el.sum(1).astype(int), 1, cap) - 1, minlength=cap).astype(float)
             q = (1 - p["e_smooth"]) * q + p["e_smooth"] * (hist + 0.5) / (hist + 0.5).sum()
+        self._refit()
+
+    def _phase_l(self, cap):
+        """Packet local search to convergence (no native forwards per step): from the l_starts best Jaccard-diverse
+        natively evaluated sets, repeatedly take the packet(+ridge)-best add / remove / swap / synergy-block move
+        (optionally the at-cap block-swaps and ejections) while it improves the predicted objective; each local
+        optimum is then evaluated natively. With exact per-context tables the predicted objective is the model's."""
+        ev = sorted(((self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order)
+                     if 1 <= k.sum() <= cap), reverse=True)
+        starts = []
+        for _, j in ev:
+            x = self.native.order[j]
+            if any((x & y).sum() >= self.p["l_jaccard"] * max((x | y).sum(), 1) for y in starts):
+                continue
+            starts.append(x)
+            if len(starts) >= self.p["l_starts"]:
+                break
+        for x in starts:
+            g = self._ghat(x[None])[0]
+            for _ in range(self.p["l_steps"]):
+                M = self._moves(x, cap)
+                if self.p["l_capswap"]:
+                    cs = self._capswap_moves(x, cap)
+                    M = _unique(np.concatenate([M, cs])) if len(cs) else M
+                if not len(M):
+                    break
+                sc = self._ghat(M)
+                i = int(np.argmax(sc))
+                if sc[i] <= g + 1e-9:
+                    break
+                x, g = M[i], sc[i]
+            if not self.native.seen(x) and self.native.calls < self.p["budget"]:
+                self._nobj(x)
         self._refit()
 
     def _phase_h(self, case, N, cap):
@@ -641,6 +693,10 @@ class CancellationExplainer:
                 self._phase_e(case, N, cap, np.random.default_rng(int(case["target"][3])))
             phase_calls["E"] = self.native.calls
             lap("E")
+            if "L" in self.p["phases"]:
+                self._phase_l(cap)
+            phase_calls["L"] = self.native.calls
+            lap("L")
             if "A" in self.p["phases"]:
                 self._eval_top(pool_M, pool_s, self.p["initial_evals"])
                 self._refit()

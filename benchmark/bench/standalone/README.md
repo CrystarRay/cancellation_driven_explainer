@@ -23,6 +23,8 @@ It works under a hard budget of full model forwards.
   - **B:** scorer-pruned native greedy.
   - **E:** a packet-screened cross-entropy search over event subsets. The draws are Gumbel-top-k, initialised from a
     packet Banzhaf value and a cancellation index, and updated from the native elites in Jaccard-diverse batches.
+  - **L:** packet local search to convergence (no native forward per step) from the best Jaccard-diverse natively
+    evaluated sets; each local optimum is evaluated natively.
   - **C:** local search with add, remove, swap and synergy-block moves, plus at-cap block-swaps and 2-step ejections.
   - Each native forward goes to the set the packet scorer ranks best among those not yet evaluated.
 - **Generic rules:** hop-canonical sets (a 2-hop event is an exact no-op while none of its 1-hop connectors is present)
@@ -48,7 +50,7 @@ from bench.standalone import CancellationExplainer
 # case: {"candidates": [event ids of Ec], "hops": [[one_hop_event, two_hop_event, ...], ...],
 #        "target": (u, v, t, event_index), "floor_caps": {"0.2": cap}, "case_id": "..."}
 explainer = CancellationExplainer(model, backbone="tgn", kind="cf_existed", phi=0.2,
-                                  phases="HEC", exact=1, canon=1, c_capswap=1)
+                                  phases="HELC", exact=1, canon=1, c_capswap=1, l_capswap=1, l_starts=6, l_jaccard=0.5)
 
 def forward(kept_event_ids):
     """The model's logit for the target link when only kept_event_ids (a subset of Ec) are present."""

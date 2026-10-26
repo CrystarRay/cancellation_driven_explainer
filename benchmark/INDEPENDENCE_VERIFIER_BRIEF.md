@@ -39,14 +39,15 @@ The standalone path must not import, call or copy any of these:
   unique_rows, hop_structure, canon). bench/ours.py also uses bench/common.py.
 - Benchmark glue: bench/standalone_adapter.py loads the model through the shared host and supplies the native forward.
   run_node.py selects it with `method: standalone`.
-- Components of the S3 configuration (`phases: HEC, exact: 1, canon: 1, c_capswap: 1`; factual adds `density_feats: 1,
-  allow_empty: 1`):
+- Components of the S3 configuration (`phases: HELC, exact: 1, canon: 1, c_capswap: 1, l_capswap: 1, l_starts: 6,
+  l_jaccard: 0.5`; factual adds `density_feats: 1, allow_empty: 1`):
   - exact per-context packet tables (`packets.engine_for(exact=True)`: the explained model's lower-layer attention for
     every own-event subset of every lower context; TGN per mask window), part of our scorer;
   - phase H, the 1-hop layer screen (`_phase_h`): an exhaustive enumeration of 1-hop-only sets, screened by the
     packets. Judge explicitly whether it is a generic rule from the model's computation or a copy of QIEA-TGX's
     hop-aware observation order (`_observe`);
-  - phase E (packet cross-entropy search) and phase C (local search with at-cap block-swaps and ejections);
+  - phase E (packet cross-entropy search), phase L (packet local search to convergence from diverse native sets)
+    and phase C (local search with at-cap block-swaps and ejections);
   - ruin-and-recreate moves (`c_lns`) exist but are off (0) in S3.
 
 ## Mechanical checks (run them yourself and include their output)

@@ -106,9 +106,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cases", nargs="+", default=["tgat_wiki:cf_existed:0", "tgat_wiki:fac_existed:0",
                                                     "tgn_wiki:cf_nonexisted:0", "tgn_wiki:fac_nonexisted:0"])
-    ap.add_argument("--kwargs-cf", default='{"scorer":"packets","phases":"HEC","exact":1,"canon":1,"c_capswap":1}')
-    ap.add_argument("--kwargs-fac", default='{"scorer":"packets","phases":"HEC","exact":1,"canon":1,"density_feats":1,'
-                                            '"allow_empty":1,"c_capswap":1}')
+    ap.add_argument("--kwargs-cf", default='{"scorer":"packets","phases":"HELC","exact":1,"canon":1,"c_capswap":1,'
+                                           '"l_capswap":1,"l_starts":6,"l_jaccard":0.5}')
+    ap.add_argument("--kwargs-fac", default='{"scorer":"packets","phases":"HELC","exact":1,"canon":1,"density_feats":1,'
+                                            '"allow_empty":1,"c_capswap":1,"l_capswap":1,"l_starts":6,"l_jaccard":0.5}')
     ap.add_argument("--device", default="cpu")
     a = ap.parse_args()
     out = pathlib.Path(a.out)

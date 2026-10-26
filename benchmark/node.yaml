@@ -1,14 +1,14 @@
-node: s3-standalone-exact-h
+node: s3-standalone-exact-hl
 description: >
-  Wave 6S round 2, S3: the standalone module bench/standalone (method: standalone) with S2's search (phase E packet
-  cross-entropy search, phase C with at-cap block-swaps/ejections) plus (1) exact per-context packet tables (every
-  own-event subset of every lower context, TGN per mask window: the all-order packet decomposition, exact for any set)
-  and (2) phase H, the 1-hop layer screen (all 1-hop-only sets of the largest sizes <= min(cap, n1) when <= 30k; the
-  8 best, Jaccard < 0.7, evaluated natively). cgs_s3: packets; cgs_s3_additive: additive scorer, same search.
-  Task 1 is the module-move equivalence check: ours.py (OursRunner) and the module (CancellationExplainer) with the
-  S1 and S2 configurations on the first 2 dev cases of every cell (delete and keep mode), compared offline with each
-  other and with the S1 (a4ffa2fa) and S2 (d1756536) dev records. Evaluation: spent held-out v2 (16 cells + CF/existing
-  phi=0.1) + dev ablation, Wave 6S lock rules.
+  Wave 6S round 2, S3 (design updated before its run; HYPOTHESES.md "S3 design update" + Amendment 3): the standalone
+  module bench/standalone (method: standalone) with phases H (1-hop layer screen), E (packet cross-entropy search), L
+  (packet local search to convergence from 6 Jaccard-diverse native sets) and C (local search with at-cap moves), on
+  exact per-context packet tables (all-order packet decomposition, exact for any set), with answer-identical speedups.
+  cgs_s3: packets; cgs_s3_additive: additive scorer, same search. Task 1: module-move equivalence check (ours.py vs the
+  module, S1 and S2 configurations, first 2 dev cases of every cell; compared offline with the S1/S2 run records).
+  Spent held-out v2 (CF first: 8 cells at phi=0.2 + CF/existing phi=0.1; then factual), the own-time wall-clock-matched
+  QIEA-TGX+ (qiea_plus_wc_own, budget = cgs_s3's own per-case search time) on all 12 CF comparisons (Amendment 3), the
+  dev ablation, and CPU replay.
 tasks:
   - name: ours
     split: dev
@@ -29,11 +29,11 @@ tasks:
     min_free_ram_gb: 6
   - name: ours
     split: heldout2
+    kinds: [cf_existed, cf_nonexisted]
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_s3, method: standalone, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: HEC, exact: 1, canon: 1, c_capswap: 1}}
-      - {name: cgs_s3, method: standalone, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: HEC, exact: 1, canon: 1, density_feats: 1, allow_empty: 1, c_capswap: 1}}
+      - {name: cgs_s3, method: standalone, kwargs: {scorer: packets, phases: HELC, exact: 1, canon: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
@@ -43,7 +43,39 @@ tasks:
     phis: [0.1]
     shard: 5
     methods:
-      - {name: cgs_s3, method: standalone, kwargs: {scorer: packets, phases: HEC, exact: 1, canon: 1, c_capswap: 1}}
+      - {name: cgs_s3, method: standalone, kwargs: {scorer: packets, phases: HELC, exact: 1, canon: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: baselines
+    split: heldout2
+    kinds: [cf_existed, cf_nonexisted]
+    phis: [0.2]
+    shard: 5
+    device: cuda
+    stall_timeout_s: 21600
+    methods: [{name: qiea_plus_wc_own, method: qiea_plus, kwargs: {time_budget: {run_dir: "@out", variant: cgs_s3}}}]
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: baselines
+    split: heldout2
+    kinds: [cf_existed]
+    phis: [0.1]
+    shard: 5
+    device: cuda
+    stall_timeout_s: 21600
+    methods: [{name: qiea_plus_wc_own, method: qiea_plus, kwargs: {time_budget: {run_dir: "@out", variant: cgs_s3}}}]
+    workers: 2
+    max_tasks_per_child: 4
+    min_free_ram_gb: 6
+  - name: ours
+    split: heldout2
+    kinds: [fac_existed, fac_nonexisted]
+    phis: [0.2]
+    shard: 5
+    methods:
+      - {name: cgs_s3, method: standalone, kwargs: {scorer: packets, phases: HELC, exact: 1, canon: 1, density_feats: 1, allow_empty: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6
@@ -52,10 +84,10 @@ tasks:
     phis: [0.2]
     shard: 5
     methods:
-      - {name: cgs_s3, method: standalone, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: HEC, exact: 1, canon: 1, c_capswap: 1}}
-      - {name: cgs_s3, method: standalone, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: HEC, exact: 1, canon: 1, density_feats: 1, allow_empty: 1, c_capswap: 1}}
-      - {name: cgs_s3_additive, method: standalone, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: HEC, exact: 1, canon: 1, c_capswap: 1}}
-      - {name: cgs_s3_additive, method: standalone, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: HEC, exact: 1, canon: 1, density_feats: 1, allow_empty: 1, c_capswap: 1}}
+      - {name: cgs_s3, method: standalone, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: packets, phases: HELC, exact: 1, canon: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
+      - {name: cgs_s3, method: standalone, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: packets, phases: HELC, exact: 1, canon: 1, density_feats: 1, allow_empty: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
+      - {name: cgs_s3_additive, method: standalone, only_kinds: [cf_existed, cf_nonexisted], kwargs: {scorer: additive, phases: HELC, exact: 1, canon: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
+      - {name: cgs_s3_additive, method: standalone, only_kinds: [fac_existed, fac_nonexisted], kwargs: {scorer: additive, phases: HELC, exact: 1, canon: 1, density_feats: 1, allow_empty: 1, c_capswap: 1, l_capswap: 1, l_starts: 6, l_jaccard: 0.5}}
     workers: 2
     max_tasks_per_child: 4
     min_free_ram_gb: 6

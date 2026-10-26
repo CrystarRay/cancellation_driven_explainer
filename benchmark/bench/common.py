@@ -81,7 +81,7 @@ def canon(M, hop, mode):
     if not len(two) or not len(one):
         return M
     present1 = M[:, one] if mode == "keep" else ~M[:, one]
-    ok = (present1.astype(np.int32) @ A.T.astype(np.int32)) > 0      # [B, |two|]
+    ok = (present1.astype(np.float32) @ A.T.astype(np.float32)) > 0.5  # [B, |two|]; exact small counts (BLAS)
     M = M.copy()
     M[:, two] &= ok
     return M

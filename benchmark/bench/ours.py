@@ -33,7 +33,8 @@ import time
 import numpy as np
 import torch
 
-from . import host, packets, paths
+from . import common, host, packets, paths
+from .common import Budget, unique_rows as _unique  # noqa: F401  (shared, re-exported)
 
 DEFAULTS = {
     "scorer": "packets",
@@ -93,48 +94,17 @@ DEFAULTS = {
 }
 
 
-class Budget(Exception):
-    pass
-
-
-class Native:
-    """Counted native forwards (CPU, native get_prob) with de-duplication."""
+class Native(common.NativeEval):
+    """Counted native forwards (native get_prob through the benchmark host) with de-duplication."""
 
     def __init__(self, model, case, mode, budget):
-        self.model, self.case, self.mode, self.budget = model, case, mode, budget
-        self.cands = np.asarray(case["candidates"], dtype=np.int64)
-        self.cache, self.order, self.calls = {}, [], 0
+        self.model, self.case = model, case
 
-    def kept(self, x):
-        return sorted(map(int, self.cands[~x] if self.mode == "delete" else self.cands[x]))
-
-    def _forward(self, kept):
-        if self.calls >= self.budget:
-            raise Budget
-        self.calls += 1
-        with torch.no_grad(), contextlib.redirect_stdout(io.StringIO()):
-            v = self.model.get_prob(*host.inputs(self.case["target"]), edge_idx_preserve_list=kept, logit=True)
-        return float(v.detach().cpu().view(-1)[0])
-
-    def full(self):
-        return self._forward(sorted(map(int, self.cands)))
-
-    def __call__(self, x):
-        key = x.tobytes()
-        if key not in self.cache:
-            self.cache[key] = self._forward(self.kept(x))
-            self.order.append(x.copy())
-        return self.cache[key]
-
-    def seen(self, x):
-        return x.tobytes() in self.cache
-
-
-def _unique(M):
-    if len(M) == 0:
-        return M
-    _, idx = np.unique(np.packbits(M, axis=1), axis=0, return_index=True)
-    return M[np.sort(idx)]
+        def forward(kept):
+            with torch.no_grad(), contextlib.redirect_stdout(io.StringIO()):
+                v = model.get_prob(*host.inputs(case["target"]), edge_idx_preserve_list=kept, logit=True)
+            return float(v.detach().cpu().view(-1)[0])
+        super().__init__(forward, case["candidates"], mode, budget)
 
 
 class OursRunner:
@@ -211,19 +181,10 @@ class OursRunner:
         return self.sign * self.native(x)
 
     def _canon(self, M):
-        """Hop-canonical form: a 2-hop event whose every connecting 1-hop event is absent from
-        the evaluated graph is an exact no-op (recent-K, then filter/compact, no backfill), so its
-        flip is cleared (keep mode: not kept; delete mode: not deleted)."""
-        if not self.p["canon"] or self.hop is None or len(M) == 0:
+        """Hop-canonical form (see common.canon)."""
+        if not self.p["canon"]:
             return M
-        one, two, A = self.hop
-        if not len(two) or not len(one):
-            return M
-        present1 = M[:, one] if self.mode == "keep" else ~M[:, one]
-        ok = (present1.astype(np.int32) @ A.T.astype(np.int32)) > 0      # [B, |two|]
-        M = M.copy()
-        M[:, two] &= ok
-        return M
+        return common.canon(M, self.hop, self.mode)
 
     # -------------------------------------------------------------- moves
     def _moves(self, x, cap, swaps=True):
@@ -387,24 +348,8 @@ class OursRunner:
 
     # ------------------------------------------------------ phase S
     def _hop_structure(self, case, N):
-        """1-hop / 2-hop positions and 2-hop->1-hop connectivity from the plan hop table."""
-        pos = {int(e): i for i, e in enumerate(case["candidates"])}
-        one = []
-        for row in case["hops"]:
-            if int(row[0]) in pos and pos[int(row[0])] not in one:
-                one.append(pos[int(row[0])])
-        one = np.array(one, dtype=np.int64)
-        two = np.array([i for i in range(N) if i not in set(one.tolist())], dtype=np.int64)
-        A = np.zeros((len(two), len(one)), bool)
-        tpos = {int(t): j for j, t in enumerate(two)}
-        for row in case["hops"]:
-            if int(row[0]) not in pos:
-                continue
-            j1 = int(np.flatnonzero(one == pos[int(row[0])])[0])
-            for e in row[1:]:
-                if int(e) in pos and pos[int(e)] in tpos:
-                    A[tpos[pos[int(e)]], j1] = True
-        return one, two, A
+        """1-hop / 2-hop positions and connectivity from the plan hop table (see common.hop_structure)."""
+        return common.hop_structure(case, N)
 
     def _observe(self, pflip, cap, M, rng, caps=None, caps1=None):
         """Vectorised replica of QIEA-TGX's hop-aware observation (random order,

@@ -12,7 +12,8 @@ native head/mask coupling, and the decoder).
 
 Exact for the empty set, every singleton, and any set that flips at most one
 event per lower context. Within-context multi-flips are first-order (the only
-approximation). The surrogate never computes exact lower-layer softmax
+approximation), or second order with order=2; with exact=True every own-event
+subset of every context (at most 2^K) is tabulated and the surrogate is exact. The surrogate never computes exact lower-layer softmax
 renormalisation for multi-flip contexts; native forwards do that and are
 counted separately.
 
@@ -66,11 +67,44 @@ class _Base:
         loc = flips[:, safe]                      # [B, C, K]
         return (loc & (own_idx >= 0)[None]).float()
 
+    def _subset_variants(self, base_all_kept):
+        """Every own-event subset of every lower context (exact tables): per context c with n own events, the
+        2^n kept-indicator rows, row index = bitmask of the own events FLIPPED from the base state (bit j = own
+        event j). Returns (ctx [V], code [V], kept_local [V, K] bool)."""
+        ctx, code, kept = [], [], []
+        for c, own in enumerate(self.ctx_own):
+            n = len(own["events"])
+            codes = np.arange(1 << n)
+            flip = ((codes[:, None] >> np.arange(n)[None]) & 1).astype(bool)
+            kl = np.zeros((len(codes), K), bool)
+            kl[:, :n] = ~flip if base_all_kept else flip
+            ctx.append(np.full(len(codes), c)); code.append(codes); kept.append(kl)
+        return np.concatenate(ctx), np.concatenate(code), np.concatenate(kept)
+
+    def _compact(self, ctx, kept):
+        """Left-aligned compaction of kept own events (as the native neighbourhood without the removed events):
+        nodes/events/dts [V, K] and pad mask [V, K]."""
+        V = len(ctx)
+        own_n = np.zeros((self.C, K), np.int64); own_e = np.zeros((self.C, K), np.int64)
+        own_dt = np.zeros((self.C, K), np.float32); pad_dt = np.zeros(self.C, np.float32)
+        for c, own in enumerate(self.ctx_own):
+            n = len(own["events"])
+            own_n[c, :n], own_e[c, :n], own_dt[c, :n] = own["nodes"], own["events"], own["dt"]
+            pad_dt[c] = own["pad_dt"]
+        order = np.argsort(~kept, axis=1, kind="stable")          # kept positions first, original order
+        cnt = kept.sum(1)
+        live = np.arange(K)[None] < cnt[:, None]
+        rows = ctx[:, None]
+        nodes = np.where(live, own_n[rows, order], 0)
+        evs = np.where(live, own_e[rows, order], 0)
+        dts = np.where(live, own_dt[rows, order], pad_dt[ctx][:, None]).astype(np.float32)
+        return nodes, evs, dts, nodes == 0
+
 
 class TGATPackets(_Base):
-    def __init__(self, model, case, mode="delete", device="cuda", order=1, bidir=False):
+    def __init__(self, model, case, mode="delete", device="cuda", order=1, bidir=False, exact=False):
         super().__init__(model, case, mode, device)
-        self.order, self.bidir = order, bidir
+        self.order, self.bidir, self.exact = order, bidir, exact
         m = model
         assert m.num_layers == 2 and type(m.attn_model_list[0]).__name__ == "AttnModel"
         dev = self.device
@@ -231,8 +265,40 @@ class TGATPackets(_Base):
         self.ctx_q = q_in[starts]
         return base_heads, delta, delta2
 
+    def _exact_table(self):
+        """Exact per-context head outputs for every own-event subset: table [C, 2^K, H, dv] (all orders of the
+        within-context packets; their Mobius transform). Rows of codes beyond 2^n_c are never indexed."""
+        L, dev = self.layers[0], self.device
+        ctx, code, kept = self._subset_variants(self.mode == "delete")
+        nodes, evs, dts, masks = self._compact(ctx, kept)
+        srcs = np.asarray([self.ctx_own[c]["src"] for c in range(self.C)])
+        table = torch.zeros(self.C, 1 << K, L["H"], L["dv"], device=dev)
+        for s in range(0, len(ctx), 8192):
+            sl = slice(s, s + 8192)
+            src_feat = self.node_emb[torch.as_tensor(srcs[ctx[sl]], device=dev)]
+            q_in = torch.cat([src_feat[:, None], torch.zeros_like(src_feat)[:, None],
+                              self._tenc(torch.zeros(len(src_feat), 1, device=dev))], 2)
+            k_in = torch.cat([self.node_emb[torch.as_tensor(nodes[sl], device=dev)],
+                              self.edge_emb[torch.as_tensor(evs[sl], device=dev)],
+                              self._tenc(torch.as_tensor(dts[sl], device=dev))], 2)
+            heads = self._heads(L, q_in, k_in, torch.as_tensor(masks[sl], device=dev))
+            table[torch.as_tensor(ctx[sl], device=dev), torch.as_tensor(code[sl], device=dev)] = heads
+        self.partial_calls += len(ctx)
+        src_feat = self.node_emb[torch.as_tensor(srcs, device=dev)]
+        self.ctx_q = torch.cat([src_feat[:, None], torch.zeros_like(src_feat)[:, None],
+                                self._tenc(torch.zeros(self.C, 1, device=dev))], 2)
+        self.pow2 = (2.0 ** torch.arange(K, device=dev)).float()
+        self.c_ar = torch.arange(self.C, device=dev)
+        return table
+
     def _precompute_lower(self):
         dev = self.device
+        self.table = None
+        if getattr(self, "exact", False):
+            self.table = self._exact_table()
+            self.base_heads, self.delta, self.delta2, self.alt = None, None, None, None
+            self.ctx_src = self.node_emb[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
+            return
         self.base_heads, self.delta, self.delta2 = self._expansion(self.mode == "delete")
         self.alt = None
         if self.mode == "keep" and self.bidir:
@@ -271,11 +337,16 @@ class TGATPackets(_Base):
         B = loc.shape[0]
         self.surrogate_calls += B
         L0, L1 = self.layers
-        first = torch.einsum("bck,ckhd->bchd", loc, self.delta)
-        heads = self.base_heads[None] + first
-        if self.delta2 is not None:
+        if self.table is not None:
+            # exact: every own-event subset of every context is tabulated (no expansion, completion or bidir)
+            code = (loc * self.pow2).sum(-1).long()                            # [B, C]
+            heads = self.table[self.c_ar[None].expand(B, -1), code]            # [B, C, H, dv]
+        else:
+            first = torch.einsum("bck,ckhd->bchd", loc, self.delta)
+            heads = self.base_heads[None] + first
+        if self.table is None and self.delta2 is not None:
             heads = heads + torch.einsum("bcj,bck,cjkhd->bchd", loc, loc, self.delta2)
-        mob = getattr(self, "mobius", False)
+        mob = getattr(self, "mobius", False) and self.table is None
         if mob:
             # Mobius completion of the order-2 truncation, exact for equal attention weights
             n = loc.sum(-1)
@@ -340,10 +411,11 @@ class TGNPackets(_Base):
     second order with order=2).
     """
 
-    def __init__(self, model, case, mode="delete", device="cuda", order=1, bidir=False):
+    def __init__(self, model, case, mode="delete", device="cuda", order=1, bidir=False, exact=False):
         super().__init__(model, case, mode, device)
         self.order = order
         self.bidir = bidir
+        self.exact = exact
         m = model
         emb = m.embedding_module
         assert m.num_layers == 2 and type(emb).__name__ == "GraphAttentionEmbedding"
@@ -427,8 +499,40 @@ class TGNPackets(_Base):
         j = torch.arange(K, device=m.device)[None]
         return torch.where(j < m[:, None], 0.0, -1e10)[:, None, :].expand(-1, H, -1)
 
+    def _exact_table(self):
+        """Exact per-context head outputs for every own-event subset and every mask window:
+        table [C, 2^K, K+1, H, hd] (all orders of the within-context packets)."""
+        L, dev = self.layers[0], self.device
+        H, hd = L["H"], L["hd"]
+        ctx, code, kept = self._subset_variants(self.mode == "delete")
+        nodes, evs, dts, _ = self._compact(ctx, kept)
+        srcs = np.asarray([self.ctx_own[c]["src"] for c in range(self.C)])
+        table = torch.zeros(self.C, 1 << K, K + 1, H, hd, device=dev)
+        wins = torch.arange(K + 1, device=dev)
+        for s in range(0, len(ctx), 1024):
+            sl = slice(s, s + 1024)
+            V = len(ctx[sl])
+            q_in = torch.cat([self.x[torch.as_tensor(srcs[ctx[sl]], device=dev)], self._tenc(torch.zeros(V, device=dev))], 1)
+            k_in = torch.cat([self.x[torch.as_tensor(nodes[sl], device=dev)],
+                              self.edge_feat[torch.as_tensor(evs[sl], device=dev)],
+                              self._tenc(torch.as_tensor(dts[sl], device=dev))], 2)
+            qm, km = q_in.repeat_interleave(K + 1, 0), k_in.repeat_interleave(K + 1, 0)
+            heads = self._heads(L, qm, km, self._window(wins.repeat(V), H)).view(V, K + 1, H, hd)
+            table[torch.as_tensor(ctx[sl], device=dev), torch.as_tensor(code[sl], device=dev)] = heads
+        self.partial_calls += len(ctx) * (K + 1)
+        self.pow2 = (2.0 ** torch.arange(K, device=dev)).float()
+        return table
+
     def _precompute_lower(self):
         dev = self.device
+        self.table = None
+        if getattr(self, "exact", False):
+            self.table = self._exact_table()
+            self.base_heads, self.delta, self.delta2, self.alt = None, None, None, None
+            self.ctx_src = self.x[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
+            self.valid_own = (self.own_idx >= 0).float()
+            self._triu_t = torch.triu(torch.ones(K, K, dtype=torch.bool, device=dev), 1)
+            return
         self.base_heads, self.delta, self.delta2 = self._lower_expansion(self.mode == "delete")
         self.ctx_src = self.x[torch.as_tensor([o["src"] for o in self.ctx_own], device=dev)]
         self.valid_own = (self.own_idx >= 0).float()
@@ -548,6 +652,12 @@ class TGNPackets(_Base):
         b_idx = torch.arange(R, device=dev)
         partner = torch.stack([(2 * b_idx + h) % R for h in range(H)], 1)          # [30,H]
         m = n_valid[:, partner]                                         # [B,30,H]
+        if self.table is not None:
+            # exact: head h of row r reads its own context's subset entry under its partner row's mask window
+            code = (own_flip * self.pow2).sum(-1).long()                # [B,30]
+            heads = self.table[ctx[..., None].expand(-1, -1, H), code[..., None].expand(-1, -1, H), m,
+                               torch.arange(H, device=dev)[None, None]]          # [B,30,H,hd]
+            return self._top(heads, B, R, H, hd, e_rows, dt_rows, present_rows, ctx)
         # gather cached head outputs for (context, window) per head, then superpose own flips
         base = self.base_heads[ctx[..., None].expand(-1, -1, H), m, torch.arange(H, device=dev)[None, None]]  # [B,30,H,hd]
         if getattr(self, "fast", False):
@@ -614,6 +724,13 @@ class TGNPackets(_Base):
                         hh = hh.index_add(0, p_, ad2[cc[p_], mm[p_, h], j_, k_, h])
                     hs.append(hh)
                 heads[bi, ri] = torch.stack(hs, 1)
+        return self._top(heads, B, R, H, hd, e_rows, dt_rows, present_rows, ctx)
+
+    def _top(self, heads, B, R, H, hd, e_rows, dt_rows, present_rows, ctx):
+        """Exact remaining computation from the lower-layer head outputs [B,30,H,hd]: fc/merger, the top layer
+        with native mask coupling, and the decoder."""
+        L0, L1 = self.layers
+        dev = self.device
         h1 = self._finish(L0, heads.reshape(B * R, H, hd), self.ctx_src[ctx].reshape(B * R, -1)).view(B, R, -1)
         # top layer: rows src, dst, neg; head h of row r uses mask of row (2r+h) mod 3
         n_top = torch.stack([p.sum(1) for p in present_rows], 1)       # [B,3]
@@ -636,14 +753,16 @@ class TGNPackets(_Base):
 
 
 def engine_for(model, case, mode, device="cuda", order=1, bidir=False, fast=False, fast_pairs=False, tgn_bidir=False,
-               mobius=False):
+               mobius=False, exact=False):
+    """exact=True: tabulate every own-event subset of every lower context (all-order packets); the surrogate is
+    then exact for any set (expansion order, bidir, Mobius and the TGN complement expansion are unused)."""
     if hasattr(model, "embedding_module"):
-        eng = TGNPackets(model, case, mode, device, order=order, bidir=bool(tgn_bidir))
+        eng = TGNPackets(model, case, mode, device, order=order, bidir=bool(tgn_bidir) and not exact, exact=exact)
         eng.bidir_zone = "exact" if tgn_bidir == 2 else "half"
         eng.fast = fast
         eng.fast_pairs = fast_pairs
         eng._triu = torch.triu(torch.ones(K, K, dtype=torch.bool, device=eng.device), 1)
         return eng
-    eng = TGATPackets(model, case, mode, device, order=order, bidir=bidir)
+    eng = TGATPackets(model, case, mode, device, order=order, bidir=bidir and not exact, exact=exact)
     eng.mobius = mobius        # TGAT only (pre-check: it hurts TGN, whose heads use coupled mask windows)
     return eng

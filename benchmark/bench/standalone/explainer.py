@@ -7,9 +7,11 @@ complement expansion and the TGAT Mobius completion) and an online ridge correct
 Search (our own design; no QIEA-TGX(+) or other explainer component):
 - A: packet-scored beam pool over single additions and synergy/group blocks; the best pool sets are evaluated natively;
 - B: scorer-pruned native greedy;
+- H: 1-hop layer screen (all 1-hop-only sets of the largest sizes when they are few), best few evaluated natively;
 - E: packet-screened cross-entropy search over event subsets (Gumbel-top-k draws, packet Banzhaf + cancellation prior,
      elite updates, Jaccard-diverse native batches);
-- C: local search (add / remove / swap / synergy-block moves, at-cap block-swaps and 2-step ejections).
+- C: local search (add / remove / swap / synergy-block moves, at-cap block-swaps and 2-step ejections, and
+     packet-guided ruin-and-recreate candidates).
 Also: hop-canonical sets (a 2-hop event is a no-op while none of its 1-hop connectors is present), the empty factual
 candidate, and a hard budget of native forwards.
 
@@ -36,7 +38,11 @@ DEFAULTS = {
     'tgn_pairs': 0,
     'tgn_bidir': 0,
     'mobius': 0,
+    'exact': 0,
     'allow_empty': 0,
+    'h_enum_max': 30000,
+    'h_evals': 8,
+    'h_jaccard': 0.7,
     'e_evals': 400,
     'e_draws': 2048,
     'e_batch': 8,
@@ -69,6 +75,8 @@ DEFAULTS = {
     'c_capswap': 0,
     'c_eject_top': 10,
     'c_eject_adds': 20,
+    'c_lns': 0,
+    'c_lns_temp': 1.0,
 }
 
 
@@ -229,6 +237,39 @@ class CancellationExplainer:
             return np.zeros((0, N), bool)
         M = np.concatenate([o_[None] if o_.ndim == 1 else o_ for o_ in out])
         M = _unique(self._canon(M))
+        sz = M.sum(1)
+        return M[(sz >= 1) & (sz <= cap) & np.any(M != x[None], axis=1)]
+
+    def _lns_moves(self, x, cap, rng):
+        """Ruin-and-recreate candidates around incumbent x (c_lns per call): drop r ~ U{ceil(0.15|x|), ceil(0.5|x|)}
+        members, Gumbel-top-r on a low set-conditioned packet marginal g(x) - g(x - e), and refill to the cap,
+        Gumbel-top on the set-conditioned packet gain g(x + e) - g(x) of the non-members (packet scorer + ridge).
+        The marginals carry the cancellation inside x: a member whose routes are cancelled by other members has a
+        small marginal and is dropped first; an outside event that un-cancels x has a large gain."""
+        N = len(x)
+        S, O = np.flatnonzero(x), np.flatnonzero(~x)
+        L = self.p["c_lns"]
+        if not len(S) or not len(O):
+            return np.zeros((0, N), bool)
+        key = x.tobytes()
+        if key not in self._lns_cache:
+            R = np.repeat(x[None], len(S), 0)
+            R[np.arange(len(S)), S] = False
+            A = np.repeat(x[None], len(O), 0)
+            A[np.arange(len(O)), O] = True
+            g0 = self._ghat(x[None])[0]
+            z = lambda v: (v - v.mean()) / (v.std() + 1e-9)
+            self._lns_cache[key] = (z(self._ghat(self._canon(R)) - g0), z(self._ghat(self._canon(A)) - g0))
+        lo, ga = self._lns_cache[key]
+        s, t = len(S), self.p["c_lns_temp"]
+        r = rng.integers(max(1, int(np.ceil(0.15 * s))), max(1, int(np.ceil(0.5 * s))) + 1, L)
+        rank_d = np.argsort(np.argsort(-(lo[None] + t * rng.gumbel(size=(L, s))), 1), 1)
+        k = np.minimum(cap - s + r, len(O))
+        rank_a = np.argsort(np.argsort(-(ga[None] + t * rng.gumbel(size=(L, len(O)))), 1), 1)
+        out = np.repeat(x[None], L, 0)
+        out[:, S] &= ~(rank_d < r[:, None])
+        out[:, O] |= rank_a < k[:, None]
+        M = _unique(self._canon(out))
         sz = M.sum(1)
         return M[(sz >= 1) & (sz <= cap) & np.any(M != x[None], axis=1)]
 
@@ -443,6 +484,49 @@ class CancellationExplainer:
             q = (1 - p["e_smooth"]) * q + p["e_smooth"] * (hist + 0.5) / (hist + 0.5).sum()
         self._refit()
 
+    def _phase_h(self, case, N, cap):
+        """1-hop layer screen. A 1-hop event is a root's top-layer slot: flipping it removes (or restores) the slot
+        and its whole lower context at once, so effects couple most strongly across the 1-hop layer (top-layer
+        softmax over slots; for TGN also the head/mask-window coupling). When the 1-hop-only sets of the largest
+        sizes <= min(cap, n1) number at most h_enum_max, score them all with the packet scorer (+ridge) and natively
+        evaluate the h_evals best under a Jaccard diversity filter; phase C can then add 2-hop events to them."""
+        from math import comb
+        from itertools import combinations
+        one, _, _ = hop_structure(case, N)
+        n1 = len(one)
+        sizes, acc = [], 0
+        for k in range(min(cap, n1), 0, -1):
+            if acc + comb(n1, k) > self.p["h_enum_max"]:
+                break
+            acc += comb(n1, k)
+            sizes.append(k)
+        if not sizes:
+            return
+        X = np.zeros((acc, N), bool)
+        r = 0
+        for k in sizes:
+            for c in combinations(range(n1), k):
+                X[r, one[list(c)]] = True
+                r += 1
+        X = _unique(self._canon(X))
+        X = X[X.any(1)]
+        sc = self._ghat(X)
+        chosen = []
+        for i in np.argsort(-sc):
+            if len(chosen) >= self.p["h_evals"] or self.native.calls >= self.p["budget"]:
+                break
+            x = X[i]
+            if self.native.seen(x):
+                continue
+            if chosen:
+                R = X[chosen]
+                inter, union = (R & x).sum(1), (R | x).sum(1)
+                if np.any(inter >= self.p["h_jaccard"] * np.maximum(union, 1)):
+                    continue
+            chosen.append(i)
+            self._nobj(x)
+        self._refit()
+
     def _ctx_gains(self, case, N):
         """Context-conditioned single-event effects (still additive, no interactions): a 2-hop
         event's gain is g({c, e}) - g({c}) for its best connecting 1-hop event c."""
@@ -502,7 +586,8 @@ class CancellationExplainer:
         self.eng = packets.engine_for(self.model, case, self.mode, self.p["device"], order=order,
                                       bidir=bool(self.p["bidir"]) and self.backbone == "tgat",
                                       fast=bool(self.p["fast_tgn"]), fast_pairs=bool(self.p["tgn_pairs"]),
-                                      tgn_bidir=int(self.p["tgn_bidir"]), mobius=bool(self.p["mobius"]))
+                                      tgn_bidir=int(self.p["tgn_bidir"]), mobius=bool(self.p["mobius"]),
+                                      exact=bool(self.p["exact"]))
         self.native = NativeEval(forward, case["candidates"], self.mode, self.p["budget"])
         self.w, self.b = None, 0.0
         self.dctx = None
@@ -547,6 +632,10 @@ class CancellationExplainer:
             empty_ok = bool(self.p["allow_empty"]) and self.mode == "keep"
             if empty_ok:
                 self._nobj(np.zeros(N, bool))          # the empty explanation, one counted native forward
+            if "H" in self.p["phases"]:
+                self._phase_h(case, N, cap)
+            phase_calls["H"] = self.native.calls
+            lap("H")
             if "E" in self.p["phases"]:
                 self.hop = self._hop_structure(case, N)
                 self._phase_e(case, N, cap, np.random.default_rng(int(case["target"][3])))
@@ -577,6 +666,8 @@ class CancellationExplainer:
             lap("B")
             swept = set()
             move_cache, pool_F = {}, None
+            self._lns_cache = {}
+            lns_rng = np.random.default_rng(int(case["target"][3]) + 1)
             while "C" in self.p["phases"]:
                 ev = sorted(((self.sign * self.native.cache[k.tobytes()], j) for j, k in enumerate(self.native.order)
                              if 1 <= k.sum() <= cap), reverse=True)
@@ -609,6 +700,9 @@ class CancellationExplainer:
                             mv = _unique(np.concatenate([mv, cs])) if len(cs) else mv
                         move_cache[key] = mv
                     M = move_cache[key]
+                    if self.p["c_lns"]:
+                        Ml = self._lns_moves(inc, cap, lns_rng)
+                        M = np.concatenate([M, Ml]) if len(M) else Ml
                     if len(M):
                         parts.append(M)
                         scores.append(val + self._ghat(M) - self._ghat(inc[None])[0])

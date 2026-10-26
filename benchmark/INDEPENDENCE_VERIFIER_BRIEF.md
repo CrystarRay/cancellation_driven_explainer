@@ -33,6 +33,25 @@ The standalone path must not import, call or copy any of these:
 - Any other explainer's search, outputs or checkpoints: GreeDy, CoDy (cody_adapter), PGExplainer and its navigator
   checkpoints, T-GNNExplainer, TempME, GA, Random.
 
+## The standalone module
+- The method lives in benchmark/bench/standalone/ (explainer.py, README.md).
+- It imports only numpy/torch, bench/packets.py (the scorer) and bench/common.py (neutral helpers: NativeEval,
+  unique_rows, hop_structure, canon). bench/ours.py also uses bench/common.py.
+- Benchmark glue: bench/standalone_adapter.py loads the model through the shared host and supplies the native forward.
+  run_node.py selects it with `method: standalone`.
+
+## Mechanical checks (run them yourself and include their output)
+- `uv run --locked --project benchmark python benchmark/tools/independence_checks.py --out <DIR> [--cases ...]`. It
+  writes static_closure.json, trace.json and report.json, and exits 0 only if everything passes. It performs:
+  - **(a) Module isolation:** the static import closure of bench.standalone. List it in your report. It must contain
+    no forbidden module.
+  - **(b) Import guard:** a sys.meta_path finder that raises on any forbidden module, plus an audit hook that raises on
+    opening explainer checkpoints or QIEA search files, while the method explains dev cases (TGAT + TGN, CF + factual).
+  - **(c) Runtime trace:** a sys.setprofile trace of those cases. No forbidden module or function may be executed.
+- Review the forbidden patterns in the script. Do not trust them blindly: add patterns if anything is missing.
+- **Equivalence check:** the module version must give the same explanations as the S-node runs that support the lock.
+  The comparison is recorded in DEV_LOG.md and in the equivalence node's run. Re-check a sample yourself.
+
 ## Checks
 1. **Static independence.**
    - Build the import graph and the static call graph of the standalone path: `OursRunner.run_case` with the given

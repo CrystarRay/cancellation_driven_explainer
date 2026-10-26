@@ -62,6 +62,10 @@ def _explain_job(spec):
             _RUNNERS[key] = baselines.BaselineRunner(spec["method"], dataset, backbone, spec["kind"], spec["phi"],
                                                      scratch=spec["scratch"], device=spec.get("device", "cpu"),
                                                      **spec.get("kwargs", {}))
+        elif spec["method"] == "standalone":
+            from bench import standalone_adapter
+            _RUNNERS[key] = standalone_adapter.StandaloneRunner(spec["variant"], dataset, backbone, spec["kind"],
+                                                                spec["phi"], **spec.get("kwargs", {}))
         else:
             from bench import ours
             _RUNNERS[key] = ours.OursRunner(spec["variant"], dataset, backbone, spec["kind"], spec["phi"],

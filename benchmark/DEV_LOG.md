@@ -98,3 +98,53 @@ Gap diagnosis: the TGN surrogate is exact where designed, but evaluated sets fli
 Stacked method CGS-W5 (W5-lock) on spent v1, per component:
 - every phi=0.2 cell beats the best baseline and the conservative wall-clock comparator with CI > 0;
 - the matched ablations on v1 are not run (dev only), so this is not a claim.
+
+## Wave-5 final (held-out v2) and wave-6 start
+
+- **Final on v2** (run 1efd2a62): 14/16 + 4/4; all CF cells won.
+  - Not won: TGAT-Reddit factual/non-existing (-0.0003 vs QIEA-TGX native) and TGN-Reddit factual/non-existing
+    (CI vs the wall-clock comparator -0.00004).
+- **Comparator re-run for TGN-Wiki CF/existing** (run 2d7ec644, co-load repair): still a win (+0.0221). Verifier PASS on
+  the amended claim.
+- **Cause of both misses:** our search never returns the empty factual explanation, which the protocol allows; QIEA
+  variants return it 72 times.
+  - TGAT-Reddit heldout2/046 (N=5, cap 1) carries the whole deficit.
+  - In TGN-Reddit, an empty set beats ours on 3 targets.
+- **Next:** held-out v3 is built and locked, then wave 6 (empty-explanation candidate for factual types).
+
+## 2026-10-25 - Wave 6S round 2 (development data: dev split + spent v2)
+- **S1 (run a4ffa2fa)** is not locked: 10/12 CF CI > 0 vs the best baseline; 8/12 CF cells more than 0.002 below
+  CGS-W5; ablation 16/16; factual 8/8 (tools/standalone_eval.py).
+- **Exact per-context packet tables** (tools/check_exact.py, CPU, dev split, 40 random sets per case: half at the cap,
+  half of random size):
+  - TGAT-Wiki CF/non (3 cases): max |err| 3.5e-6 logits (order 2: 0.065).
+  - TGN-Wiki CF/ex (3 cases): max |err| 3.8e-6 (order 2: 0.089).
+  - TGN-Wiki fac/non (2 cases): max |err| 5.7e-6 (order 2: 0.60).
+  - Table build on CPU: 0.5-0.9 s (TGAT) and 1.7-6.3 s (TGN).
+- **Dev tuning** (tools/dev_tune.py, CPU, first 12 dev cases per cell): see HYPOTHESES.md, S3.
+  - S2+exact+H beats S2 and CGS-W5 on TGAT-Wiki and TGN-Wiki CF/non.
+  - Ruin-and-recreate moves: no effect.
+- **CPU dev tests next to the GPU run slow it down:** S2's RAM guard (6 GB) paused its workers. No further tests run
+  next to a GPU run.
+
+## 2026-10-26 - Speed profile and S3 design update (development data only)
+- **S2 slowness on TGN-Reddit CF/existing (run d1756536)** came from memory pressure, not search:
+  - free RAM was 5.0-6.4 GB, at the 6 GB guard, so workers waited between cases. Job wall times were 150-1668 s per
+    5 cases.
+  - per-case method times were 29-57 s under paging, against 14.5-15.2 s once 15 GB were free.
+- **GPU profile, single process, S2 config, TGN-Reddit CF/ex dev:** 8.7-14.3 s/case.
+  - natives: 2.8 s;
+  - phase-E Jaccard filter: 2.0 s;
+  - surrogate: 1.5 s, including 1.0 s in torch.nonzero GPU syncs;
+  - canon: 0.5 s; sampling: 0.6 s.
+- **S3 config (exact + H):** 8.2-12.9 s/case.
+  - exact tables cut surrogate time to 0.4 s;
+  - phase H costs about 0.33 s;
+  - the exact tables are built once per case and reused by every draw;
+  - the surrogate is batched on GPU (chunk 2048).
+- **Answer-identical speedups** (vectorised Jaccard filter, inverse-permutation ranks, float32 canon):
+  - identical objective, explanation, best index and surrogate calls on 9 dev cases (TGN-Reddit CF/ex, TGAT-Reddit
+    CF/non, TGN-Wiki fac/non);
+  - wall time: TGN-Reddit 7.7-12.0 -> 5.1-7.3 s, TGAT-Reddit 9.6-15.2 -> 6.9-8.9 s.
+  - What remains is mostly the 500 native forwards (about 9 ms each on TGAT-Reddit) and GPU syncs.
+- **Dev tuning of S3 (GPU, first 16 dev cases per cell):** see HYPOTHESES.md, "S3 design update". Phase L added.

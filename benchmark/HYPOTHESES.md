@@ -199,3 +199,276 @@ CF/existing (vs wall-clock-matched QIEA-TGX+ only). Dev diagnosis (failure analy
 - Pre-registered final criterion (unchanged): per cell, ours > every baseline mean; paired query bootstrap 95% CI of
   (ours - best baseline) excludes 0; ours > its additive ablation with CI excluding 0; and the win holds against the
   wall-clock-matched QIEA-TGX+ (budget = CGS-W5's own per-case search time). Evaluated once on split heldout2.
+
+### Note (2026-10-25, correction of the W5e entry above; no change to any locked configuration)
+- The W5e entry says block screening was kept for TGN only and dropped for TGAT. That decision was revised after W5c:
+  W5c ran TGAT CF with s_block=4 + Mobius, and was >= W5-speed on every TGAT CF dev cell. The locked CGS-W5
+  (W5-lock 76aba7b) therefore uses s_block=4 on TGAT CF as well (recorded in the W5c node notes before the lock).
+
+## Wave 6 (after held-out v2 was spent; dev + spent v1 + spent v2; held-out v3 locked before any wave-6 run)
+
+### W6a - empty explanation as a factual candidate (written before its run)
+- Evidence (spent v2): both missed cells are Reddit factual/non-existing.
+  - TGAT-Reddit: heldout2/046 (N=5, cap 1) carries the whole deficit (-0.0435). Our search used 2 forwards and
+    returned a worse singleton, while baselines returned the empty set.
+  - TGN-Reddit: empty sets from QIEA variants beat ours on 3 targets (sum 0.0105).
+  - Our method never returns size 0.
+- Change: natively evaluate the empty set once for factual types (1 of the 500 forwards) and allow size 0 in the
+  final selection. The packet scorer and search are unchanged.
+- Prediction:
+  - TGAT-Reddit factual/non-existing on v2 turns positive vs the best baseline;
+  - TGN-Reddit factual/non-existing improves vs qiea_plus_wc;
+  - no factual cell drops by more than 0.0005 (dev and v2);
+  - CF untouched (flag off).
+- Refuted if: any factual cell drops by more than 0.0005, or the TGAT-Reddit deficit does not close.
+- Ablation: the additive scorer gets the same candidate.
+
+## Wave 6S - standalone (QIEA-free) cancellation explainer (pre-registered 2026-10-25, before any standalone run)
+
+### Goal and definitions
+- The user's new goal: a standalone explainer whose search uses no QIEA-TGX(+) component. Excluded: qubits, rotation,
+  hop-aware observation (`_observe`), the QIEA-prior Banzhaf (`_banzhaf_prior`/`_phase_s`), phase P / screened_plus.py,
+  and any other explainer's search, outputs or checkpoints.
+- Allowed: the packet scorer with the wave-5 refinements and the online ridge, hop-canonical sets, generic graph rules,
+  the empty factual candidate, and searches of our own design.
+- CGS-W6 (QIEA-based reference) = CGS-W5 + W6a (empty factual candidate). W6b (block-screened phase P) is not part of it
+  and was not run.
+
+### Development evaluation (fixed for all standalone candidates)
+- Ours: spent held-out v2 (split heldout2; 100 targets per cell), all 16 cells at phi=0.2 plus CF/existing phi=0.1.
+  - Comparators: baselines and the wall-clock-matched QIEA-TGX+ from run 1efd2a62, with the TGN-Wiki CF/existing
+    comparator from re-run 2d7ec644.
+  - CGS-W6 = CGS-W5 records from 1efd2a62 for CF, and W6a records for factual.
+- Matched additive ablation: dev split (30-50 targets per cell).
+- Caveat: the v2 wall-clock comparator budgets are CGS-W5's search times. If a standalone candidate is slower, the
+  comparison is not conservative, and per-case times are reported.
+
+### Lock rule for the standalone method (pre-registered)
+Lock a standalone candidate only if ALL hold:
+1. In every CF cell (8 at phi=0.2 + 4 CF/existing at phi=0.1) on spent v2, it beats the best baseline with paired
+   CI > 0.
+2. On dev, it beats its additive ablation on average (mean of per-cell differences > 0).
+3. In no CF cell on spent v2 is it worse than CGS-W6 by more than 0.002.
+4. The independence & novelty verifier returns PASS on its commit.
+
+Further rules:
+- Factual cells are reported, but they do not block the lock (counterfactual first).
+- Time box: about one day of compute (2 dev rounds). If no candidate meets the rule, the standalone method is recorded
+  as rejected with its dev results, and v3 runs CGS-W6 alone.
+- If several candidates meet it, lock the one with the highest mean CF margin over the best baseline on spent v2. This
+  is decided before v3.
+
+### Lock rule for CGS-W6 (pre-registered before the W6a results)
+- Lock CGS-W6 if no factual cell is worse than CGS-W5 by more than 0.0005 on dev and on spent v2, and W6a beats its
+  additive ablation on average over the dev factual cells.
+- CF is identical by construction (allow_empty is off for CF).
+
+### Final
+- ONE v3 final on split heldout3. It evaluates CGS-W6 and the locked standalone method (if any) on the same targets,
+  with shared baselines.
+- Each method gets its own additive ablations, t500 variants, wall-clock-matched QIEA-TGX+ (one per method, with that
+  method's own per-target times) and phi sweep.
+- Both methods are reported regardless of outcome.
+
+### S1 - standalone CGS-ABC with the wave-5 scorer (written before its run)
+- Mechanism:
+  - A: packet beam pool (scorer-ranked sets built from single additions and synergy/group blocks); the top 20 pool sets
+    are evaluated natively.
+  - B: scorer-pruned native greedy.
+  - C: local search with add/remove/swap/block moves around the 3 best native incumbents, plus the pool.
+  - The packet scorer and ridge correction decide every native evaluation.
+- Prediction:
+  - With the wave-5 scorer, S1 beats the best baseline with CI > 0 in all 12 CF comparisons on spent v2.
+  - It is within 0.002 of CGS-W6 in every CF cell.
+  - Weakest expected cells: TGAT-Reddit CF/non-existing and factual/existing, which S1 lost in round 1 with the old
+    scorer.
+- Refuted if any CF cell fails the lock rule.
+- Ablation: the same search with the additive scorer.
+
+### S2 - packet-screened cross-entropy search (standalone; written before its run)
+- Mechanism (phase E):
+  - A Gumbel-top-k distribution over events, with logits initialised from a packet Banzhaf value over OUR uniform
+    contexts.
+  - Each of 350 native evaluations is the packet(+ridge)-best of 256 fresh draws (half at the cap, half uniform sizes).
+  - Every 25 evaluations, a cross-entropy update toward the event frequencies of the top 10% native sets (smoothing 0.5).
+  - Then phase C local search.
+  - Cancellation enters through the packet Banzhaf prior (context-dependent gains) and the packet screen of every
+    native evaluation.
+- Why it should help over S1: S1's beam/greedy is deterministic and can miss basins ("better set never proposed"),
+  whereas phase E samples diverse sets and concentrates on native elites.
+- Prediction:
+  - Lock rule met: all 12 CF comparisons on spent v2 have CI > 0 vs the best baseline, and S2 is within 0.002 of
+    CGS-W6 in every CF cell.
+  - S2 >= S1 on TGAT-Reddit CF cells.
+- Refuted if it fails the lock rule.
+- Ablation: the same search with the additive scorer (its Banzhaf prior reduces to single gains).
+
+### Amendment (2026-10-25, before any standalone result was seen): the QIEA-based method is no longer pursued
+- User decision: the QIEA-based line (CGS-W5 / CGS-W6) is dropped. W6a's run (66a7683b) was cancelled before completion,
+  and CGS-W6 is neither locked nor evaluated on v3.
+- The v3 final, if any, evaluates the locked STANDALONE method only (with its own ablations, t500 variants,
+  wall-clock-matched QIEA-TGX+ and phi sweep).
+- Standalone lock rule: conditions 1 (CI > 0 vs the best baseline in all 12 CF comparisons on spent v2), 2 (beats its
+  additive ablation on average on dev) and 4 (independence & novelty verifier PASS) are unchanged.
+- Condition 3 (no CF cell worse than CGS-W6 by more than 0.002) no longer blocks the lock. The CGS-W5 records on
+  spent v2 (run 1efd2a62) are reported as a reference only.
+- Time box unchanged (about one day of compute). If no standalone candidate meets the rule, it is recorded as rejected
+  and no v3 final is run.
+- The empty factual candidate (allow_empty) is QIEA-free and stays part of the standalone configurations.
+
+### S2 design update (2026-10-25, before its run; supersedes the S2 mechanism above)
+- Following the wildcard scout (proposals 1 + 3). Its evidence from the spent-v2 records:
+  - Losses are different basins (Jaccard 0.24-0.48 with QIEA+wc).
+  - Masked events are about 3x enriched in winning CF answers.
+  - The add-only block moves are dead at the cap, where 45-99% of CF answers sit.
+- Phase E:
+  - Initial logits = z(packet Banzhaf over our uniform contexts) + 0.5 z(packet cancellation index).
+  - Per round: 2048 Gumbel-top-k draws, 25% seeded with packet-synergy/group blocks; packet(+ridge) screen; 8 native
+    evaluations under a Jaccard < 0.7 diversity filter.
+  - Elite update of the logits and the size distribution (native top 10% + top-32 screened draws at weight 0.25,
+    smoothing 0.3); 400 forwards.
+  - Exhaustive screening when there are <= 150k candidate sets.
+- Phase C adds at-cap block-swap (drop the lowest packet-marginal members) and 2-step ejection moves.
+- Prediction, lock rule and refutation as before.
+- Ablation: the same search with the additive scorer and masking index 0.
+- Cost: CPU profile on TGAT-Reddit CF/non dev 000 was setup 6 s, E 20 s, C 8-11 s (GPU several times faster). Search
+  time is reported, because on v2 the wall-clock comparator was budgeted by CGS-W5's times.
+
+### Amendment 2 (2026-10-25 17:05, before any standalone result was seen): lock condition 3 restored as blocking
+- The user's restated goal keeps "no counterfactual cell is more than 0.002 worse than CGS-W5/W6" as a BLOCKING lock
+  condition. This replaces the previous amendment's "reference only". The CGS-W5/W6 CF records (identical on CF) on
+  spent v2 are run 1efd2a62, with re-run 2d7ec644 for the TGN-Wiki CF/existing comparator.
+- The other conditions are unchanged:
+  - 1: CI > 0 vs the best baseline in all 12 CF comparisons on spent v2;
+  - 2: beats the additive ablation on average on dev;
+  - 4: independence & novelty verifier PASS.
+- Also required before any lock: the move into the dedicated module, with a recorded equivalence check (on a child
+  node of the candidate).
+- Final: ONE v3 final for the locked standalone method only, from the module, under its own variant name.
+- If no candidate meets the rules within the time box, the line is recorded as rejected, and the user is asked how to
+  proceed before v3 is spent.
+- The runs of S1 (7875ab32) and S2 (9ecd7f97) were cancelled externally through the dashboard; both nodes are
+  relaunched (S1 resumes from its complete shards).
+
+### S1 result (run a4ffa2fa; recorded 2026-10-25 before S3 was designed): not locked
+- Condition 1: 10/12 CF comparisons with CI > 0 vs the best baseline. Fails: tgat_reddit cf_non (+0.0142
+  [-0.0045, +0.0348]) and tgn_reddit cf_ex phi=0.1 (-0.0017).
+- Condition 2: passes (16/16 dev cells, mean +0.054).
+- Condition 3: fails in 8/12 CF cells (worst: tgat_reddit cf_non -0.039 vs CGS-W5).
+- Factual: CI > 0 vs the best baseline in 8/8.
+
+### Round-2 scouts (2026-10-25; development data only)
+- Failure analyst (S1 vs CGS-W5 on spent v2, records only):
+  - 65% of the CF deficit is "better set never proposed" (different basins at the cap, S1 stagnant);
+  - 14% is the TGN 1-hop layer (CGS-W5's winning sets are 1-hop heavy, out of small 1-hop subspaces);
+  - 12% is budget, 9% set size;
+  - scorer mis-ranking of proposed sets is about 0%.
+- Wildcard: the order-2 packets are inexact at the cap on TGAT (MAE 0.17-0.66 logits). Every lower context has at
+  most K = 10 own events and no backfill, so all own-event subsets can be tabulated exactly.
+- Literature: Hamming trust regions with restarts (CASMOPOLITAN 2102.07188), MCBO (2306.09803), BruSLeAttack
+  (2404.05311); novelty checks in LIT_NOTES.md.
+
+### S3 - exact per-context packet tables + 1-hop layer screen (standalone module; written before its run)
+- Mechanism (on S2's search: phase E 400 forwards, then phase C with at-cap moves):
+  1. **Exact packets.** Per lower context, tabulate the head outputs of every own-event subset (<= 2^10; for TGN per
+     mask window). This is the all-order packet decomposition; its Mobius transform gives the signed packets of every
+     order. The surrogate is then exact for any set.
+     - Dev check (tools/check_exact.py, dev split): max |err| vs native is 3.5e-6 logits (TGAT-Wiki) and 5.7e-6
+       (TGN-Wiki), against up to 0.065 / 0.60 for the order-2 packets.
+     - Every screen, move and phase-H choice is then ranked by the exact route composition.
+  2. **Phase H (1-hop layer screen).** If the 1-hop-only sets of the largest sizes <= min(cap, n1) number at most 30k,
+     score them all and natively evaluate the 8 best (Jaccard < 0.7).
+     - Justification from the model's computation: a 1-hop event is a root's top-layer slot, and flipping it moves
+       the slot and its whole lower context. The top-layer softmax over slots and, for TGN, the head/mask-window
+       coupling act across this layer.
+     - This is an exhaustive enumeration screened by the packets. It has no sampling order and no 2-hop
+       conditioning, so it is not QIEA's hop-aware observation.
+- Also tried on dev, not included:
+  - ruin-and-recreate candidates in phase C (c_lns 256, with or without 100 forwards moved from E to C): identical
+    objectives on 12/12 TGN-Wiki CF/non dev cases.
+- Dev evidence (dev split, CPU, first 12 dev cases per cell; objective converted to fidelity):
+  - TGAT-Wiki CF/non: S2+exact+H +0.0014 vs S2 (4/8/0); CGS-W5 +0.0008 vs S2.
+  - TGN-Wiki CF/non: +0.019 vs S2 (6/6/0); CGS-W5 +0.002 vs S2. CGS-W5 still wins 3/12 cases (small margins).
+  - TGN-Wiki CF/ex: +0.006 vs S2 (5/7/0), +0.016 vs S1 (no matching CGS-W5 dev records for this pool).
+  - Exact alone (without H) was worse than S2 on 1 of 4 TGAT-Wiki cases; the change in search trajectory is not
+    monotone.
+- Prediction:
+  - Lock conditions 1-3 are met on spent v2: CI > 0 vs the best baseline in 12/12 CF comparisons, and no CF cell more
+    than 0.002 below CGS-W5.
+  - It beats its additive ablation on average on dev.
+  - Weakest expected cells: tgat_reddit cf_non and tgn_reddit cf_ex phi=0.1, neither tested on dev because Reddit did
+    not fit in RAM next to S2's run.
+- Refuted if any CF cell fails the lock rule.
+- Ablation: cgs_s3_additive, the same search (H/E/C) with the additive scorer.
+- Module: S3 runs from bench/standalone (method: standalone). Task 1 is the module-move equivalence check.
+- Cost: S2 took about 15-16 s per case on GPU on TGAT-Reddit (CGS-W5: 11 s), so the v2 wall-clock comparison (budgeted
+  by CGS-W5's times) is not conservative for S2/S3. Per-case times are reported.
+
+### S2 result (run d1756536, stopped early as partial on 2026-10-26 00:16): rejected
+- Cancelled during task 1 after 190/320 jobs. CF fidelity was taken from the explain records with
+  tools/record_fidelity.py (max |record - replay| = 2.3e-6 on 1760 CGS-W5 cases).
+- Rule 3 fails:
+  - tgat_reddit cf_non: -0.0044 [-0.0081, -0.0013] vs CGS-W5;
+  - tgn_reddit cf_ex: -0.0030 [-0.0083, +0.0001].
+- Rule 1 fails: tgn_reddit cf_ex is +0.0028 [-0.0035, +0.0084] vs qiea_plus.
+- Full table: in the S2 node notes.
+- Speed: about 15-16 s/case search time on both Reddit settings (CGS-W5: 11 s).
+  - The ~120 s/case wall time on TGN-Reddit CF/existing came from memory pressure: the RAM guard paused workers at
+    5-6 GB free, and pages were swapped.
+
+### Amendment 3 (2026-10-26, user request, written before any S3 result): stricter speed check in the lock rule
+A standalone candidate is locked only if conditions 1-4 hold AND:
+5. **Speed.**
+   - Report the candidate's mean per-case search time (explain records' `search_seconds`) against CGS-W5's, per cell,
+     on spent v2.
+   - Run a development wall-clock comparator `qiea_plus_wc_own` in the candidate's own run: QIEA-TGX+ restarted
+     within the CANDIDATE's own per-case search time (not CGS-W5's), on spent v2. It covers all 12 CF comparisons
+     (8 cells at phi=0.2 + 4 CF/existing at phi=0.1).
+   - The candidate must beat it with paired CI > 0 in every CF comparison where it is slower than CGS-W5, and in all
+     six Reddit CF comparisons regardless of speed. Every cell is reported.
+- Speed changes that can change answers each get their own CF check (no CF cell worse by more than 0.002).
+- Answer-identical speedups are verified on dev cases (same objective, set, best index and surrogate-call count) and
+  recorded in DEV_LOG.md.
+- Evaluation: tools/standalone_eval.py, conditions 1-3 and 5. Condition 4 is the independence & novelty verifier.
+
+### S3 design update (2026-10-26, before its run; supersedes the S3 mechanism above)
+- Why: GPU dev checks on Reddit, dev split only, first 16 dev cases per cell. Fidelity differences come from the
+  objectives (tools/dev_tune.py).
+  - TGAT-Reddit CF/non: S3 as first designed (exact + H) is +0.0103 vs S2, but -0.0043 vs CGS-W5.
+  - Slower or broader cross-entropy updates (e_smooth 0.1, e_clip 0.1) and 4096 draws per round were within +-0.0013.
+- Added **phase L**, packet local search to convergence:
+  - after phase E, start from the 6 best natively evaluated sets that are Jaccard < 0.5 apart;
+  - repeatedly take the packet-best add / remove / swap / synergy-block / at-cap block-swap / ejection move while it
+    improves the predicted objective, with no native forward per step;
+  - evaluate each local optimum natively; phase C then continues.
+  - Cancellation enters through the exact all-order packet composition, which ranks every move, and through the
+    synergy blocks. With exact tables the predicted objective is the model's own.
+- Dev evidence for phase L (6 starts, Jaccard 0.5), against S3 without L:
+
+  | cell | S3+L vs S3 (W/T/L) | CGS-W5 vs S3 | s/case S3+L | s/case CGS-W5 |
+  |---|---|---|---|---|
+  | TGAT-Reddit CF/non | +0.0090 (9/7/0) | +0.0043 | 9.2 | 11.9 |
+  | TGAT-Reddit CF/ex | +0.00001 (5/11/0) | -0.00004 | 9.1 | 11.9 |
+  | TGN-Reddit CF/non | +0.0158 (4/12/0) | -0.0039 | 9.1 | 12.1 |
+  | TGN-Reddit CF/ex | +0.0049 (6/9/1) | (no matching dev records) | 7.7 | |
+
+  - S3+L times are single-process GPU. CGS-W5's are from its own run with 2 workers.
+  - 3 starts (Jaccard 0.7) gave +0.0071 on TGAT-Reddit CF/non; 10 starts gave +0.0098 but cost 10.9 s.
+- **Answer-identical speedups** (checked on 9 dev cases: same objective, set, best index and surrogate-call count):
+  - phase-E Jaccard filter vectorised in blocks;
+  - one argsort plus an inverse permutation in Gumbel-top-k;
+  - float32 BLAS in canon.
+  - They cut S3 wall time by 35-45% on Reddit; see DEV_LOG.
+- Configuration (cgs_s3): `phases HELC, exact 1, canon 1, c_capswap 1, l_capswap 1, l_starts 6, l_jaccard 0.5`;
+  factual adds `density_feats 1, allow_empty 1`. Ablation cgs_s3_additive: the same with the additive scorer.
+- Prediction:
+  - Lock conditions 1-3 hold: CI > 0 vs the best baseline in 12/12 CF comparisons; no CF cell more than 0.002 below
+    CGS-W5.
+  - Condition 5 (Amendment 3) holds: CI > 0 vs the own-time QIEA-TGX+ in every binding CF comparison.
+  - The additive ablation is beaten on average on dev.
+  - Riskiest: the CF/existing cells, where margins over QIEA-TGX+ were only +0.0008 to +0.003 on v2 (S1/S2).
+- Refuted if any CF condition fails.
+- Also tried on dev and not used:
+  - ruin-and-recreate moves (no effect);
+  - e_smooth 0.1, e_clip 0.1, e_draws 4096 (noise-level);
+  - 3 and 10 phase-L starts (see above).

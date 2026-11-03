@@ -1,0 +1,298 @@
+def forward_withcontribution(self, query, key, value, key_padding_mask=None, attn_mask=None, need_weights=True):
+    """
+    Args:
+        query: [seq_len_q, batch_size, embed_dim] - PyTorch MultiheadAttention 标准格式
+        key: [seq_len_k, batch_size, kdim]
+        value: [seq_len_v, batch_size, vdim]
+        key_padding_mask: [batch_size, seq_len_k], True 表示需要 mask（padding）
+        attn_mask: attention mask（可选）
+        need_weights: 是否需要返回 attention weights
+
+    Returns:
+        output: [seq_len_q, batch_size, embed_dim]
+        attn_weights: [batch_size, seq_len_q, seq_len_k] (如果 need_weights=True)
+    """
+
+    seq_len_q, batch_size, _ = query.shape
+    seq_len_k = key.shape[0]
+    seq_len_v = value.shape[0]
+
+    model_dtype = next(self.parameters()).dtype
+    model_device = next(self.parameters()).device
+
+    query = query.to(dtype=model_dtype, device=model_device)
+    key = key.to(dtype=model_dtype, device=model_device)
+    value = value.to(dtype=model_dtype, device=model_device)
+
+    # 转换为 [batch_size, seq_len, embed_dim] 格式
+    query_bt = query.transpose(0, 1)  # [batch_size, seq_len_q, embed_dim]
+    key_bt = key.transpose(0, 1)  # [batch_size, seq_len_k, kdim]
+    value_bt = value.transpose(0, 1)  # [batch_size, seq_len_v, vdim]
+
+    # 线性投影
+    Q = self.q_proj(query_bt)  # [batch_size, seq_len_q, embed_dim]
+    K = self.k_proj(key_bt)  # [batch_size, seq_len_k, embed_dim]
+    V = self.v_proj(value_bt)  # [batch_size, seq_len_v, embed_dim]
+
+    Q_original = Q.clone()
+    K_original = K.clone()
+    V_original = V.clone()
+
+    # 重塑为多头格式
+    Q = Q.view(batch_size, seq_len_q, self.num_heads, self.head_dim).transpose(1, 2)
+    # [batch_size, num_heads, seq_len_q, head_dim]
+    K = K.view(batch_size, seq_len_k, self.num_heads, self.head_dim).transpose(1, 2)
+    # [batch_size, num_heads, seq_len_k, head_dim]
+    V = V.view(batch_size, seq_len_v, self.num_heads, self.head_dim).transpose(1, 2)
+    # [batch_size, num_heads, seq_len_v, head_dim]
+
+    # Scaled Dot-Product Attention
+    attn_weights_pre_softmax = native_scores(Q, K, attn_mask)
+    attn_mask = None
+    # [batch_size, num_heads, seq_len_q, seq_len_k]
+
+
+
+    # 处理 key_padding_mask
+    if key_padding_mask is not None:
+        key_padding_mask_expanded = key_padding_mask.unsqueeze(1).unsqueeze(2)
+        key_padding_mask_expanded = key_padding_mask_expanded.expand(
+            batch_size, self.num_heads, seq_len_q, seq_len_k
+        )
+        attn_weights_pre_softmax = attn_weights_pre_softmax.masked_fill(key_padding_mask_expanded, float('-inf'))
+
+    # 处理 attn_mask
+    if attn_mask is not None:
+        if attn_mask.dtype == torch.bool:
+            attn_weights = attn_weights.masked_fill(attn_mask, float('-inf'))
+        else:
+            attn_weights = attn_weights + attn_mask
+
+    # Softmax
+    attn_weights = F.softmax(attn_weights_pre_softmax, dim=-1)
+
+    # Dropout
+    attn_weights = self.dropout(attn_weights)
+
+    # 计算注意力输出
+    attn_output = torch.matmul(attn_weights, V)
+    # [batch_size, num_heads, seq_len_q, head_dim]
+
+    attn_output_multihead = attn_output.clone()
+
+    # 合并所有头
+    attn_output = attn_output.transpose(1, 2).contiguous().view(
+        batch_size, seq_len_q, self.embed_dim
+    )  # [batch_size, seq_len_q, embed_dim]
+
+    # 输出投影
+    output = self.out_proj(attn_output)  # [batch_size, seq_len_q, embed_dim]
+
+    C_attn_to_output = self.linear_contribution_ratio(
+        self.out_proj.weight,  # [embed_dim, embed_dim]
+        attn_output,  # [batch_size, seq_len_q, embed_dim]
+        output  # [batch_size, seq_len_q, embed_dim]
+    )
+
+    # print('C_attn_to_output',C_attn_to_output.shape)
+    # contrib_sum = C_attn_to_output.sum(dim=2)  # [batch_size, seq_len_q, embed_dim_out]
+    #
+    # print(f'contrib_sum.shape: {contrib_sum.shape}')  # 应该是 [batch_size, seq_len_q, embed_dim]
+    # print(f'output.shape: {output.shape}')  # 应该是 [batch_size, seq_len_q, embed_dim]
+    #
+    # # ★ 验证是否相等
+    # is_conserved = torch.allclose(contrib_sum, output, atol=1e-5, rtol=1e-5)
+    # print(f'贡献守恒验证 (attn_output -> output): {is_conserved}')
+
+    C_attn_to_output_multihead = C_attn_to_output.view(
+        batch_size, seq_len_q, self.num_heads, self.head_dim, self.embed_dim
+    )  # [batch_size, seq_len_q, num_heads, head_dim, embed_dim]
+
+    C_attn_to_output_multihead = C_attn_to_output_multihead.transpose(1, 2)
+    # [batch_size, num_heads, seq_len_q, head_dim, embed_dim]
+
+    # 转换回 PyTorch 格式：[seq_len, batch_size, embed_dim]
+    output = output.transpose(0, 1)  # [seq_len_q, batch_size, embed_dim]
+
+    C_attn_to_output_sum = C_attn_to_output_multihead.sum(dim=(1, 3))
+    # [batch_size, seq_len_q, embed_dim]
+
+    # 转换维度顺序以匹配 output: [seq_len_q, batch_size, embed_dim]
+    C_attn_to_output_sum = C_attn_to_output_sum.transpose(0, 1)
+    # [seq_len_q, batch_size, embed_dim]
+
+    R_attn_output = C_attn_to_output_multihead.sum(dim=-1)
+    # [batch_size, num_heads, seq_len_q, head_dim]
+
+    C_attn_weights, C_V = self.matrix_multiply_contribution_ratio(
+        X=attn_weights,  # [B, H, seq_len_q, seq_len_k]
+        Y=V,  # [B, H, seq_len_k, head_dim]
+        Z=attn_output_multihead,  # [B, H, seq_len_q, head_dim]
+        R_Z=R_attn_output,  # [B, H, seq_len_q, head_dim]
+        transpose_Y=False,
+        scale_factor=1.0,
+    )
+
+    C_weights_tooutput=torch.einsum('bhjdk,bhjkp->bhjdp', C_attn_weights, C_attn_to_output_multihead)
+    C_V_tooutput = torch.einsum('bhjdk,bhjkp->bhjdp', C_V , C_attn_to_output_multihead)
+
+    C_weights_tooutput=C_weights_tooutput/2
+
+    C_V_tooutput=C_V_tooutput/2
+
+
+
+    # is_conserved_attn_weights = torch.allclose(
+    #             C_weights_tooutput.sum(dim=(1,2,3)),
+    #             output.sum(dim=0),
+    #             atol=1e-5,
+    #             rtol=1e-5
+    #         )
+    # print(f'验证2 - C_attn_weights 守恒: {is_conserved_attn_weights}')
+    #
+    # is_conserved_V = torch.allclose(
+    #     C_V_tooutput.sum(dim=(1, 2, 3)),
+    #     output.sum(dim=0),
+    #     atol=1e-5,
+    #     rtol=1e-5
+    # )
+    # print(f'验证2 - C_V 守恒: {is_conserved_V}')
+
+    Q_attention,K_attention=self.matrix_multiply_contribution_ratio(Q,K,torch.matmul(Q,K.transpose(-2,-1))/(self.head_dim ** 0.5),attn_weights,True, 1/self.head_dim ** 0.5)
+
+
+    Q_to_output = torch.einsum('bhjdk,bhjkp->bhjdp', Q_attention, C_weights_tooutput)
+    K_to_output = torch.einsum('bhjdk,bhjkp->bhjdp', K_attention, C_weights_tooutput)
+
+    K_to_output= K_to_output.permute(0, 1, 3, 2, 4)
+
+
+
+
+    Q_to_output=Q_to_output/2
+    K_to_output=K_to_output/2
+
+    # is_conserved_Q = torch.allclose(
+    #     Q_to_output.sum(dim=(1, 2, 3)),
+    #     output.sum(dim=0),
+    #     atol=1e-5,
+    #     rtol=1e-5
+    # )
+    # print(f'验证2 - Q_to_output 守恒: {is_conserved_Q}')
+    #
+    # is_conserved_K = torch.allclose(
+    #     K_to_output.sum(dim=(1, 2, 3)),
+    #     output.sum(dim=0),
+    #     atol=1e-5,
+    #     rtol=1e-5
+    # )
+    # print(f'验证2 - K_to_output 守恒: {is_conserved_K}')
+    #
+    # print('query_bt.shape',query_bt.shape)
+    # print('Q_original',Q_original.shape)
+
+    C_query_to_Q = self.linear_contribution_ratio(
+        self.q_proj.weight,  # [embed_dim, embed_dim] - Linear层的权重矩阵
+        query_bt,  # [batch_size, seq_len_q, embed_dim] - 输入
+        Q_original  # [batch_size, seq_len_q, embed_dim] - 输出
+    )
+    C_query_to_Q_multihead = C_query_to_Q.view(
+        batch_size, seq_len_q, self.embed_dim, self.num_heads, self.head_dim
+    )
+
+    C_query_to_Q_multihead = C_query_to_Q_multihead.permute(0, 3, 1, 2, 4)
+
+
+    query_to_output = torch.einsum('bhjdk,bhjkp->bhjdp',C_query_to_Q_multihead, Q_to_output)
+
+    # is_conserved_query = torch.allclose(
+    #     query_to_output.sum(dim=(1, 2, 3)),
+    #     output.sum(dim=0),
+    #     atol=1e-5,
+    #     rtol=1e-5
+    # )
+    #
+    # print(f'验证2 - query_to_output 守恒: {is_conserved_query}')
+
+    C_key_to_K = self.linear_contribution_ratio(
+        self.k_proj.weight,  # [embed_dim, embed_dim] - Linear层的权重矩阵
+        key_bt,  # [batch_size, seq_len_q, embed_dim] - 输入
+        K_original  # [batch_size, seq_len_q, embed_dim] - 输出
+    )
+
+
+    # C_key_to_K_multihead = C_key_to_K.view(
+    #     batch_size, seq_len_q, self.embed_dim, self.num_heads, self.head_dim
+    # )
+    # print('C_key_to_K_multihead', C_key_to_K_multihead.shape)
+
+    kdim = key_bt.shape[2]  # 获取 kdim 的实际值
+    C_key_to_K_multihead = C_key_to_K.view(
+        batch_size, seq_len_k, kdim, self.num_heads, self.head_dim
+    )
+
+    C_key_to_K_multihead = C_key_to_K_multihead.permute(0, 3, 1,2,4)
+    key_to_output = torch.einsum('bhjdk,bhjkp->bhjdp',  C_key_to_K_multihead,K_to_output)
+
+    # is_conserved_key = torch.allclose(
+    #     key_to_output.sum(dim=(1, 2, 3)),
+    #     output.sum(dim=0),
+    #     atol=1e-5,
+    #     rtol=1e-5
+    # )
+    #
+    # print(f'验证2 - key_to_output 守恒: {is_conserved_key}')
+
+    C_value_to_V = self.linear_contribution_ratio(
+        self.v_proj.weight,  # [embed_dim, embed_dim] - Linear层的权重矩阵
+        value_bt,  # [batch_size, seq_len_q, embed_dim] - 输入
+        V_original  # [batch_size, seq_len_q, embed_dim] - 输出
+    )
+    vdim = value_bt.shape[2]  # 获取 kdim 的实际值
+    C_value_to_V_multihead = C_value_to_V.view(
+        batch_size, seq_len_k, kdim, self.num_heads, self.head_dim
+    )
+
+    C_value_to_V_multihead  = C_value_to_V_multihead.permute(0, 3, 1, 2, 4)
+
+    value_to_output = torch.einsum('bhjdk,bhjkp->bhjdp', C_value_to_V_multihead, C_V_tooutput)
+
+    is_conserved_value = torch.allclose(
+        value_to_output.sum(dim=(1, 2, 3))+key_to_output.sum(dim=(1, 2, 3))+query_to_output.sum(dim=(1, 2, 3)),
+        output.sum(dim=0),
+        atol=1e-5,
+        rtol=1e-5
+    )
+    # print('value',value.shape)
+    # print('query', query.shape)
+    # print('key', key.shape)
+    #
+    # print('value_to_output.shape', value_to_output.shape)
+    # print('query_to_output.shape', query_to_output.shape)
+    # print('key_to_output.shape',key_to_output.shape)
+
+    C_query=query_to_output.sum(dim=1)
+    C_query=C_query.permute(1,0,2,3)
+
+    C_key=key_to_output.sum(dim=1)
+    C_key =C_key.permute(1,0,2,3)
+
+    C_value= value_to_output.sum(dim=1)
+    C_value = C_value.permute(1, 0, 2, 3)
+
+    test_sum=C_value.sum(dim=(0,2)) + C_key.sum(dim=(0,2)) + C_query.sum(dim=(0,2))
+
+    is_conserved_value = torch.allclose(
+        test_sum,
+        torch.ones_like(test_sum),
+        atol=1e-5,
+        rtol=1e-5
+    )
+
+    # 处理 attention weights
+    if need_weights:
+        # 对所有头求平均
+        attn_weights_avg = attn_weights.mean(dim=1)  # [batch_size, seq_len_q, seq_len_k]
+        return output, attn_weights_avg,C_query,C_key,C_value
+    else:
+        return output

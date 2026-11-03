@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "1227f396bc621a2d41f590c00b1a7b5578bcc5fdc6ac7a49dadbd2008160c5ef",
+  "best_epoch": 3,
+  "validation_ap": 0.7867112250082657,
+  "native_training_test_ap": 0.7557161384272034,
+  "native_training_new_node_test_ap": 0.7412172344160203,
+  "epochs_completed": 24,
+  "checkpoint_selection": "maximum validation AP",
+  "training_config_sha256": "69eaba6952d8843977d619e4cd345761bb15cae4c2082285184a742fa11cf29c"
+}

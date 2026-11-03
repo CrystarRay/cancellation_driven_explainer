@@ -1,0 +1,48 @@
+{
+  "query": 605202,
+  "coordinate_event": 605150,
+  "native_logit": 6.515614032745361,
+  "native_autograd": -2.531017780303955,
+  "native_fd": 0.19669532775878906,
+  "diagnostic_recentered_logit": 6.298823833465576,
+  "diagnostic_recentered_autograd": 0.08720267564058304,
+  "diagnostic_recentered_fd": 0.08702278137207031,
+  "mask_records": [
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    },
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    },
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    },
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    }
+  ],
+  "native_restored_logit": 6.515614032745361,
+  "permanent_model_changes": false,
+  "code_sha256": "ace687fd2e41e461a124b63e0c58d53e9fa1add43858818a990782345c94ccb3",
+  "checkpoint_sha256": "8477a6f27bab0b84c94663c051eaae53e357f787a0c141f52fda64ad0cd3015e"
+}

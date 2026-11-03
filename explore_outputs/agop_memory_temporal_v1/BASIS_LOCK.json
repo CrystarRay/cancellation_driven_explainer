@@ -1,0 +1,32 @@
+{
+  "protocol_sha256": "69e4f87e15d68b6f3e52e90137bf78b30f4fb1fb719494d3311a1ca38e011065",
+  "cases": [
+    {
+      "node": 8802,
+      "sha256": "0ebee5bd4b7746fd3579c8b9c7be9ad34387412f493a4013a26f0bc479899cea",
+      "fit_sha256": "4c30429704b8665371177320310bd198d7b47d2820367c82ea4dc092abf9629f"
+    },
+    {
+      "node": 4086,
+      "sha256": "d761bc2e6b4818b347e6e963d6ac4f61f259d61183f796f91d805341927946a1",
+      "fit_sha256": "bef60ee4f460a0b05d307774a9a70229864d0bf0c058daa312195027737f87d4"
+    },
+    {
+      "node": 41,
+      "sha256": "d78fdc32f17c5cd6ec202ca4a23705f362bb587fe8cb626d341755561edd181f",
+      "fit_sha256": "f309824bbe507e35b6d3eedb975d09552c855ec1197e69a7b8f00e5f65b040be"
+    },
+    {
+      "node": 9169,
+      "sha256": "6d6ff4ad73c1340924c505c840950ba32f3544c957a05b71d0af049e8ee3a130",
+      "fit_sha256": "8fe465798bc4a8875bf8cf739c5d7fe2ca3e568efa01acd8786dd6a68ff208cc"
+    },
+    {
+      "node": 8348,
+      "sha256": "fd5cdd77a926638a4c9901471441db78f4bfabe577bb8bfc96bcebd618df5485",
+      "fit_sha256": "d8782d3fc56fc78d364b4f720861640cbf6a13fe13fbd4613f1ebe3aa3b8982f"
+    }
+  ],
+  "test_gradients_used_for_fitting": false,
+  "new_test_set": false
+}

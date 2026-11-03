@@ -1,0 +1,47 @@
+I'm studying what a temporal graph model actually uses from its memory.
+
+Imagine a model predicting whether a user will interact with a page. Each
+user and page has a memory vector that gets updated as interactions happen.
+In our model, that memory has 172 dimensions.
+
+My first question was: which changes in that memory affect the model's
+predictions?
+
+For each prediction, I calculate a gradient. You can think of it as an arrow
+showing which small changes in memory would change the prediction.
+
+I collect these arrows across different prediction partners and combine them
+into a matrix called AGOP. It helps identify important directions in the
+memory space. A direction can combine many memory coordinates.
+
+Then I tested whether those directions also matter for predictions that
+weren't used to find them.
+
+On 20 nodes, a space with eight learned directions captured about 95% of the
+measured prediction sensitivity. A comparable space using random additional
+directions captured about 75%.
+
+That 95% is not prediction accuracy. It means most of the local sensitivity
+was concentrated in a small space. I also changed the memory slightly along
+those directions and confirmed that the actual model responded.
+
+Next, I asked: can these directions help explain which past interactions
+support a prediction?
+
+For each historical event, I removed it and replayed the remaining history
+to see how memory changed. I then used the sensitive directions to estimate
+how much that change mattered.
+
+The method selected a few events. To evaluate them, I reset the model's
+memory, replayed only those selected events, and checked whether the
+prediction stayed close to the original one.
+
+I compared this with MemExplainer on 60 new prediction queries.
+
+The results were mixed. Our method had a lower average error in one setting,
+but the advantage wasn't consistent. When the original neighbor information
+remained available, MemExplainer did better.
+
+So my main finding so far is: we found useful structure in how the model
+responds to memory changes. We're still figuring out how to turn that
+structure into a reliably better explanation of past events.

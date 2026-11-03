@@ -1,0 +1,109 @@
+setting,method,fraction,mean_absolute_logit_change
+wikipedia_tgat,Single gradient,0.1,1.8332334019243717
+wikipedia_tgat,Single gradient,0.25,2.9109792187809944
+wikipedia_tgat,Single gradient,0.5,3.2620470207184553
+wikipedia_tgat,Absolute mean gradient,0.1,1.6123819567263127
+wikipedia_tgat,Absolute mean gradient,0.25,2.5137330524623396
+wikipedia_tgat,Absolute mean gradient,0.5,3.461270801474651
+wikipedia_tgat,Mean absolute gradient,0.1,1.999426247427861
+wikipedia_tgat,Mean absolute gradient,0.25,2.7670816048979754
+wikipedia_tgat,Mean absolute gradient,0.5,3.584681682661176
+wikipedia_tgat,AGOP diagonal,0.1,2.0444201848159236
+wikipedia_tgat,AGOP diagonal,0.25,2.7422863744199275
+wikipedia_tgat,AGOP diagonal,0.5,3.435992254316807
+wikipedia_tgat,AGOP rank-2,0.1,1.9572606830547254
+wikipedia_tgat,AGOP rank-2,0.25,2.624207303548853
+wikipedia_tgat,AGOP rank-2,0.5,3.7295859027653933
+wikipedia_tgat,Integrated Gradients (64),0.1,2.2586180750280618
+wikipedia_tgat,Integrated Gradients (64),0.25,2.7527462136000396
+wikipedia_tgat,Integrated Gradients (64),0.5,4.4611447177827355
+wikipedia_tgat,Attention sum,0.1,1.6754931669682265
+wikipedia_tgat,Attention sum,0.25,2.284091293439269
+wikipedia_tgat,Attention sum,0.5,3.325699732452631
+wikipedia_tgat,Recent events,0.1,3.038878587260842
+wikipedia_tgat,Recent events,0.25,4.50226067006588
+wikipedia_tgat,Recent events,0.5,5.291546162962914
+wikipedia_tgat,Random (32 average),0.1,0.5119934804155492
+wikipedia_tgat,Random (32 average),0.25,0.9009396380046383
+wikipedia_tgat,Random (32 average),0.5,1.6015325567685068
+reddit_tgat,Single gradient,0.1,2.1069688379764555
+reddit_tgat,Single gradient,0.25,4.374742881953717
+reddit_tgat,Single gradient,0.5,6.569536041840911
+reddit_tgat,Absolute mean gradient,0.1,2.5406039878726006
+reddit_tgat,Absolute mean gradient,0.25,5.2469758241126945
+reddit_tgat,Absolute mean gradient,0.5,7.076455445463457
+reddit_tgat,Mean absolute gradient,0.1,2.6655805394053464
+reddit_tgat,Mean absolute gradient,0.25,5.588643804565073
+reddit_tgat,Mean absolute gradient,0.5,7.503978599111238
+reddit_tgat,AGOP diagonal,0.1,2.861952543258667
+reddit_tgat,AGOP diagonal,0.25,5.630041203399499
+reddit_tgat,AGOP diagonal,0.5,7.495161058505376
+reddit_tgat,AGOP rank-2,0.1,2.7248970319827395
+reddit_tgat,AGOP rank-2,0.25,5.693559565395118
+reddit_tgat,AGOP rank-2,0.5,7.571704506874083
+reddit_tgat,Integrated Gradients (64),0.1,4.971816144883633
+reddit_tgat,Integrated Gradients (64),0.25,6.648149416595698
+reddit_tgat,Integrated Gradients (64),0.5,7.107333917170763
+reddit_tgat,Attention sum,0.1,2.7209844928234816
+reddit_tgat,Attention sum,0.25,4.752937182411552
+reddit_tgat,Attention sum,0.5,6.861528918147087
+reddit_tgat,Recent events,0.1,7.275431987643242
+reddit_tgat,Recent events,0.25,8.369691893458366
+reddit_tgat,Recent events,0.5,8.963258734345436
+reddit_tgat,Random (32 average),0.1,0.3586097575724125
+reddit_tgat,Random (32 average),0.25,0.7892743208503816
+reddit_tgat,Random (32 average),0.5,1.8605894748470746
+wikipedia_tgn,Single gradient,0.1,1.0995137970894575
+wikipedia_tgn,Single gradient,0.25,1.4658615216612816
+wikipedia_tgn,Single gradient,0.5,2.290319586917758
+wikipedia_tgn,Absolute mean gradient,0.1,1.0447632604589066
+wikipedia_tgn,Absolute mean gradient,0.25,1.5178144879639148
+wikipedia_tgn,Absolute mean gradient,0.5,2.4061013933271167
+wikipedia_tgn,Mean absolute gradient,0.1,1.128505375608802
+wikipedia_tgn,Mean absolute gradient,0.25,1.659286896387736
+wikipedia_tgn,Mean absolute gradient,0.5,2.2676493596285585
+wikipedia_tgn,AGOP diagonal,0.1,1.0652362171560525
+wikipedia_tgn,AGOP diagonal,0.25,1.6245000602056585
+wikipedia_tgn,AGOP diagonal,0.5,2.295329302673539
+wikipedia_tgn,AGOP rank-2,0.1,1.0759176404525834
+wikipedia_tgn,AGOP rank-2,0.25,1.5570879239588977
+wikipedia_tgn,AGOP rank-2,0.5,2.3314947213977577
+wikipedia_tgn,Integrated Gradients (64),0.1,1.3340711649507284
+wikipedia_tgn,Integrated Gradients (64),0.25,1.4875737007707357
+wikipedia_tgn,Integrated Gradients (64),0.5,2.608403132483363
+wikipedia_tgn,Attention sum,0.1,0.5935266207903623
+wikipedia_tgn,Attention sum,0.25,1.2528370458632707
+wikipedia_tgn,Attention sum,0.5,1.2195257660001517
+wikipedia_tgn,Recent events,0.1,1.8286172661930322
+wikipedia_tgn,Recent events,0.25,3.043727235123515
+wikipedia_tgn,Recent events,0.5,3.320675617083907
+wikipedia_tgn,Random (32 average),0.1,0.30842652719584296
+wikipedia_tgn,Random (32 average),0.25,0.5409525126451626
+wikipedia_tgn,Random (32 average),0.5,0.8790674104297068
+reddit_tgn,Single gradient,0.1,5.390362896025181
+reddit_tgn,Single gradient,0.25,5.821131217293441
+reddit_tgn,Single gradient,0.5,5.972866418771446
+reddit_tgn,Absolute mean gradient,0.1,5.235806537419558
+reddit_tgn,Absolute mean gradient,0.25,5.7627759241188565
+reddit_tgn,Absolute mean gradient,0.5,5.8956549574310575
+reddit_tgn,Mean absolute gradient,0.1,5.015169867873191
+reddit_tgn,Mean absolute gradient,0.25,5.347189484847088
+reddit_tgn,Mean absolute gradient,0.5,5.634678932030996
+reddit_tgn,AGOP diagonal,0.1,4.947444493571917
+reddit_tgn,AGOP diagonal,0.25,5.657329900873203
+reddit_tgn,AGOP diagonal,0.5,5.705415926376978
+reddit_tgn,AGOP rank-2,0.1,5.037573021401962
+reddit_tgn,AGOP rank-2,0.25,5.5754058448597785
+reddit_tgn,AGOP rank-2,0.5,5.775339655081431
+reddit_tgn,Integrated Gradients (64),0.1,4.131631509773433
+reddit_tgn,Integrated Gradients (64),0.25,5.542428573966026
+reddit_tgn,Integrated Gradients (64),0.5,5.61524606347084
+reddit_tgn,Attention sum,0.1,0.8066104054450989
+reddit_tgn,Attention sum,0.25,3.442674846947193
+reddit_tgn,Attention sum,0.5,5.595624296367168
+reddit_tgn,Recent events,0.1,6.849127528630197
+reddit_tgn,Recent events,0.25,7.386461317539215
+reddit_tgn,Recent events,0.5,7.158122381567955
+reddit_tgn,Random (32 average),0.1,0.4369792067387607
+reddit_tgn,Random (32 average),0.25,0.9649011440225876
+reddit_tgn,Random (32 average),0.5,1.9176036478340392

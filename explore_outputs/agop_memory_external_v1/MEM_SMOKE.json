@@ -1,0 +1,89 @@
+{
+  "forward_parity": [
+    {
+      "case": {
+        "anchor": 8802,
+        "partner": 4262,
+        "role": "i",
+        "source": 4262,
+        "destination": 8802,
+        "timestamp": 2249228.5,
+        "events": [
+          135098,
+          135131,
+          135195,
+          135233,
+          135418,
+          135605,
+          135748,
+          135813
+        ],
+        "direct_event_count": 4,
+        "eligible_count": 20,
+        "read_node_count": 25,
+        "partner_kind": "historical_neighbor",
+        "id": "8802_4262"
+      },
+      "native": 1.2565428018569946,
+      "memexplainer": 1.9352896136078965,
+      "error": 0.6787468117509019
+    },
+    {
+      "case": {
+        "anchor": 8802,
+        "partner": 558,
+        "role": "i",
+        "source": 558,
+        "destination": 8802,
+        "timestamp": 2249228.5,
+        "events": [
+          134860,
+          135131,
+          135195,
+          135247,
+          135418,
+          135605,
+          135748,
+          135813
+        ],
+        "direct_event_count": 4,
+        "eligible_count": 45,
+        "read_node_count": 39,
+        "partner_kind": "historical_neighbor",
+        "id": "8802_558"
+      },
+      "native": 0.5536389350891113,
+      "memexplainer": 1.9160609347745012,
+      "error": 1.36242199968539
+    },
+    {
+      "case": {
+        "anchor": 8802,
+        "partner": 5538,
+        "role": "i",
+        "source": 5538,
+        "destination": 8802,
+        "timestamp": 2249228.5,
+        "events": [
+          134418,
+          134423,
+          135098,
+          135195,
+          135418,
+          135605,
+          135748,
+          135813
+        ],
+        "direct_event_count": 4,
+        "eligible_count": 16,
+        "read_node_count": 23,
+        "partner_kind": "historical_nonneighbor",
+        "id": "8802_5538"
+      },
+      "native": -0.6325218677520752,
+      "memexplainer": 0.4015690024160795,
+      "error": 1.0340908701681548
+    }
+  ],
+  "max_error": 1.36242199968539
+}

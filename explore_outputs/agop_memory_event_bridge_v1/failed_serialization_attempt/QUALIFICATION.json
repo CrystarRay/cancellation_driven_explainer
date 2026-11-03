@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "case": "8242_2430",
+  "finite_differences": [
+    {
+      "mask": 0,
+      "direction": "gradient",
+      "expected": 2.3030832660046032,
+      "finite_differences": [
+        2.3031600430650325,
+        2.3029910988029445
+      ],
+      "passed": 

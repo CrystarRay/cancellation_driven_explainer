@@ -1,0 +1,22 @@
+{
+  "all60_cases_retained": true,
+  "rows": 6600,
+  "source_locked_files": 64,
+  "fit_source_locked_files": 9,
+  "selection_locked_files": 245,
+  "reconstructed_geometry_blocks": 390,
+  "projection_max_error": 2.7755575615628914e-16,
+  "agop_covariance_identity_max_error": 6.418476861114186e-17,
+  "selection_scores_recomputed": 2700,
+  "surrogate_relative_score_error": 1.0538354348456208e-14,
+  "real_case_exhaustive_objective_checks": 945,
+  "probability_metric_recompute_error": 2.220446049250313e-16,
+  "kl_metric_recompute_error": 8.881784197001252e-16,
+  "heldout_target_pairs_excluded_from_all_geometry_probes": true,
+  "native_original_attribution_parity_cases": 40,
+  "native_original_selection_identical": 200,
+  "native_original_selection_total": 200,
+  "native_selected_histories": 1948,
+  "finite_difference_passed": 180,
+  "finite_difference_total": 180
+}

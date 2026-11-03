@@ -1,0 +1,65 @@
+{
+  "query": 140654,
+  "directions": [
+    {
+      "direction": "largest",
+      "autograd": 0.827160120010376,
+      "steps": [
+        {
+          "epsilon": 0.01,
+          "central_difference": 0.9085416793823242
+        },
+        {
+          "epsilon": 0.003,
+          "central_difference": 0.8742809295654297
+        },
+        {
+          "epsilon": 0.001,
+          "central_difference": 0.8711814880371094
+        },
+        {
+          "epsilon": 0.0003,
+          "central_difference": 0.8638699849446615
+        },
+        {
+          "epsilon": 0.0001,
+          "central_difference": 0.8344650268554688
+        },
+        {
+          "epsilon": 3e-05,
+          "central_difference": 0.8265177408854166
+        }
+      ]
+    },
+    {
+      "direction": "random",
+      "autograd": 0.1380058338289433,
+      "steps": [
+        {
+          "epsilon": 0.01,
+          "central_difference": 0.11150836944580078
+        },
+        {
+          "epsilon": 0.003,
+          "central_difference": 0.11213620503743489
+        },
+        {
+          "epsilon": 0.001,
+          "central_difference": 0.11444091796875
+        },
+        {
+          "epsilon": 0.0003,
+          "central_difference": 0.12556711832682294
+        },
+        {
+          "epsilon": 0.0001,
+          "central_difference": 0.1430511474609375
+        },
+        {
+          "epsilon": 3e-05,
+          "central_difference": 0.1430511474609375
+        }
+      ]
+    }
+  ]
+}

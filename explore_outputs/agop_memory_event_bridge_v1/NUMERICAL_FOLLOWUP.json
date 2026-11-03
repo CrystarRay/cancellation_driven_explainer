@@ -1,0 +1,447 @@
+{
+  "type": "post-hoc diagnostic; primary 20-query results unchanged",
+  "failed_queries": [
+    "4086_8741",
+    "41_8626"
+  ],
+  "step_sweep": [
+    {
+      "query": "4086_8741",
+      "direction": "gradient",
+      "gradient_prediction": 2.0943975093063294,
+      "steps": [
+        {
+          "fraction": 0.003,
+          "derivative": 1.9150858662763892
+        },
+        {
+          "fraction": 0.001,
+          "derivative": 1.9450557497613972
+        },
+        {
+          "fraction": 0.0003,
+          "derivative": 1.961392245600608
+        },
+        {
+          "fraction": 0.0001,
+          "derivative": 2.007223555501188
+        },
+        {
+          "fraction": 3e-05,
+          "derivative": 2.0973026105568886
+        },
+        {
+          "fraction": 1e-05,
+          "derivative": 2.077600118956398
+        }
+      ]
+    },
+    {
+      "query": "4086_8741",
+      "direction": "maximum_coordinate",
+      "gradient_prediction": 0.4699457287788391,
+      "steps": [
+        {
+          "fraction": 0.003,
+          "derivative": 0.43548030500149615
+        },
+        {
+          "fraction": 0.001,
+          "derivative": 0.4401021044330131
+        },
+        {
+          "fraction": 0.0003,
+          "derivative": 0.4563060227586503
+        },
+        {
+          "fraction": 0.0001,
+          "derivative": 0.4698768043563712
+        },
+        {
+          "fraction": 3e-05,
+          "derivative": 0.4699136314434749
+        },
+        {
+          "fraction": 1e-05,
+          "derivative": 0.47065017318554936
+        }
+      ]
+    },
+    {
+      "query": "41_8626",
+      "direction": "gradient",
+      "gradient_prediction": 3.6437360170114403,
+      "steps": [
+        {
+          "fraction": 0.003,
+          "derivative": 3.436565666942568
+        },
+        {
+          "fraction": 0.001,
+          "derivative": 3.4092362856028973
+        },
+        {
+          "fraction": 0.0003,
+          "derivative": 3.443148508762359
+        },
+        {
+          "fraction": 0.0001,
+          "derivative": 3.5392672061030686
+        },
+        {
+          "fraction": 3e-05,
+          "derivative": 3.6445926752197098
+        },
+        {
+          "fraction": 1e-05,
+          "derivative": 3.643119591735561
+        }
+      ]
+    },
+    {
+      "query": "41_8626",
+      "direction": "maximum_coordinate",
+      "gradient_prediction": 1.0972155332565308,
+      "steps": [
+        {
+          "fraction": 0.003,
+          "derivative": 1.0283779938278461
+        },
+        {
+          "fraction": 0.001,
+          "derivative": 1.0380653590904798
+        },
+        {
+          "fraction": 0.0003,
+          "derivative": 1.071907610784444
+        },
+        {
+          "fraction": 0.0001,
+          "derivative": 1.0971341654504925
+        },
+        {
+          "fraction": 3e-05,
+          "derivative": 1.097447195690874
+        },
+        {
+          "fraction": 1e-05,
+          "derivative": 1.0948692995936136
+        }
+      ]
+    }
+  ],
+  "qualified_query_sensitivity_table": [
+    {
+      "method": "agop_full",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.03269794207191137,
+      "kl": 0.005154337658660437,
+      "absolute_logit_change": 0.16028225132160717
+    },
+    {
+      "method": "agop_full",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0008461279220584825,
+      "kl": 1.4758361413460493e-05,
+      "absolute_logit_change": 0.004449586073557536
+    },
+    {
+      "method": "agop_full",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "agop_rank1",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.036137884249860745,
+      "kl": 0.006236072335907104,
+      "absolute_logit_change": 0.17635282625754675
+    },
+    {
+      "method": "agop_rank1",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0033312978618084917,
+      "kl": 0.00029976971362464963,
+      "absolute_logit_change": 0.014900056852234734
+    },
+    {
+      "method": "agop_rank1",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 3.0588441554112324e-05,
+      "kl": 3.1285906023134425e-08,
+      "absolute_logit_change": 0.00019312567181057401
+    },
+    {
+      "method": "agop_rank8",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.03269794207191137,
+      "kl": 0.005154337658660437,
+      "absolute_logit_change": 0.16028225132160717
+    },
+    {
+      "method": "agop_rank8",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0008461279220584825,
+      "kl": 1.4758361413460493e-05,
+      "absolute_logit_change": 0.004449586073557536
+    },
+    {
+      "method": "agop_rank8",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "mean_abs_event",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.04481264702809029,
+      "kl": 0.009316365116086047,
+      "absolute_logit_change": 0.20786840344468752
+    },
+    {
+      "method": "mean_abs_event",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0035789679048978287,
+      "kl": 0.0003704831286889069,
+      "absolute_logit_change": 0.01568807495964898
+    },
+    {
+      "method": "mean_abs_event",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "mean_joint",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.03624839700025311,
+      "kl": 0.006924325312528099,
+      "absolute_logit_change": 0.175722266236941
+    },
+    {
+      "method": "mean_joint",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0011405925353790687,
+      "kl": 2.3660646040628587e-05,
+      "absolute_logit_change": 0.005719539191987779
+    },
+    {
+      "method": "mean_joint",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "memory_diagonal",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.04175059081031482,
+      "kl": 0.008722969009147534,
+      "absolute_logit_change": 0.19820818098054993
+    },
+    {
+      "method": "memory_diagonal",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.002359304398601811,
+      "kl": 0.00015080684623474527,
+      "absolute_logit_change": 0.0109717415438758
+    },
+    {
+      "method": "memory_diagonal",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "oracle",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.006818209988154873,
+      "kl": 0.00021085768683876038,
+      "absolute_logit_change": 0.03432096623712116
+    },
+    {
+      "method": "oracle",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0006098049603300771,
+      "kl": 6.412499875292568e-06,
+      "absolute_logit_change": 0.003091626697116428
+    },
+    {
+      "method": "oracle",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 1.5037375229386295e-05,
+      "kl": 6.429246259670712e-09,
+      "absolute_logit_change": 9.144677056206597e-05
+    },
+    {
+      "method": "random",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.08270004154473733,
+      "kl": 0.0321080625371355,
+      "absolute_logit_change": 0.3820222988872537
+    },
+    {
+      "method": "random",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.07447990727911721,
+      "kl": 0.03181606695608283,
+      "absolute_logit_change": 0.3455522996713481
+    },
+    {
+      "method": "random",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 0.04947036500210684,
+      "kl": 0.021070757125355208,
+      "absolute_logit_change": 0.23163208847362846
+    },
+    {
+      "method": "read_context_only",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.0522313714400756,
+      "kl": 0.009332249904976934,
+      "absolute_logit_change": 0.24802682507369253
+    },
+    {
+      "method": "read_context_only",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.026775595184918823,
+      "kl": 0.006845154094687574,
+      "absolute_logit_change": 0.12050309694475597
+    },
+    {
+      "method": "read_context_only",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 0.0345163083372542,
+      "kl": 0.011867927217413213,
+      "absolute_logit_change": 0.15263945940468046
+    },
+    {
+      "method": "recency",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.08000702690418428,
+      "kl": 0.03462372911900799,
+      "absolute_logit_change": 0.38097592526012
+    },
+    {
+      "method": "recency",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.07909191672057264,
+      "kl": 0.034174529112845894,
+      "absolute_logit_change": 0.37695852749877506
+    },
+    {
+      "method": "recency",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 0.04066376465472488,
+      "kl": 0.007624892686239155,
+      "absolute_logit_change": 0.1951814422176944
+    },
+    {
+      "method": "rms_event",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.05622238319438439,
+      "kl": 0.016836585274312532,
+      "absolute_logit_change": 0.25558316500650513
+    },
+    {
+      "method": "rms_event",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0035789679048978287,
+      "kl": 0.0003704831286889069,
+      "absolute_logit_change": 0.01568807495964898
+    },
+    {
+      "method": "rms_event",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "single_joint",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.04299716835405333,
+      "kl": 0.008586508633070054,
+      "absolute_logit_change": 0.20907315984368324
+    },
+    {
+      "method": "single_joint",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.002922332218170646,
+      "kl": 0.00019462089353346865,
+      "absolute_logit_change": 0.013219836685392592
+    },
+    {
+      "method": "single_joint",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 2.298053999340145e-05,
+      "kl": 1.5566978788602867e-08,
+      "absolute_logit_change": 0.00014337566163804795
+    },
+    {
+      "method": "singleton_native",
+      "retained": 2,
+      "queries": 18,
+      "probability_difference": 0.04007071660770293,
+      "kl": 0.008436688299792173,
+      "absolute_logit_change": 0.18829932477739122
+    },
+    {
+      "method": "singleton_native",
+      "retained": 4,
+      "queries": 18,
+      "probability_difference": 0.0016032662400442405,
+      "kl": 5.849590731696865e-05,
+      "absolute_logit_change": 0.007591254181332058
+    },
+    {
+      "method": "singleton_native",
+      "retained": 6,
+      "queries": 18,
+      "probability_difference": 0.00011827915672545252,
+      "kl": 5.789850069942573e-07,
+      "absolute_logit_change": 0.000694062974717882
+    }
+  ]
+}

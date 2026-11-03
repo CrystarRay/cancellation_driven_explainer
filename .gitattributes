@@ -1,0 +1,4 @@
+# Frozen AGOP outputs contain byte-level hashes; preserve their original EOLs.
+explore_outputs/agop*/** -text
+# Python's CSV writer uses CRLF; its CR is a line ending, not trailing content.
+explore_outputs/agop*/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

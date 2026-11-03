@@ -1,0 +1,108 @@
+{
+  "id": "41_8926",
+  "selections": {
+    "agop_full": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "mean_joint": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "single_joint": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "read_context_only": {
+      "2": 252,
+      "4": 240,
+      "6": 192
+    },
+    "mean_abs_event": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "rms_event": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "memory_diagonal": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "agop_rank1": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "agop_rank8": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "singleton_native": {
+      "2": 215,
+      "4": 212,
+      "6": 192
+    },
+    "recency": {
+      "2": 63,
+      "4": 15,
+      "6": 3
+    }
+  },
+  "npz_sha256": "e5b53cd1a28f8b51baf9672e22edf84fc0cc39c92328091ebddba66eb8a82100",
+  "seconds": 1.8633872251957655,
+  "counts": {
+    "replay_batches": 230,
+    "native_query_forwards": 45,
+    "gradient_forwards": 16,
+    "backwards": 16
+  },
+  "finite_differences": [
+    {
+      "mask": 0,
+      "direction": "gradient",
+      "expected": 1.5861110551228301,
+      "finite_differences": [
+        1.5861518483290225,
+        1.5862347092750062
+      ],
+      "passed": true,
+      "resolved": true,
+      "tolerance": 0.049587041278250185
+    },
+    {
+      "mask": 0,
+      "direction": "maximum_coordinate",
+      "expected": -0.5008441209793091,
+      "finite_differences": [
+        -0.5008502259649554,
+        -0.5008667981541522
+      ],
+      "passed": true,
+      "resolved": true,
+      "tolerance": 0.017026003944624567
+    },
+    {
+      "mask": 0,
+      "direction": "singleton_state_change",
+      "expected": 0.0,
+      "finite_differences": [
+        0.0,
+        0.0
+      ],
+      "passed": true,
+      "resolved": false,
+      "tolerance": 0.002
+    }
+  ],
+  "all_finite_differences_pass": true,
+  "rank8_fit_energy": 1.0
+}

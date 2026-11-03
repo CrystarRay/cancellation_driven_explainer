@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrr}
+\toprule
+方法 & Strict $D_p$ & Strict KL & Memory-only $D_p$ & Memory-only KL \\
+\midrule
+Native MemExplainer & 0.26188 & 0.28118 & 0.13940 & 0.11354 \\
+Mean & 0.23507 & 0.25258 & 0.15645 & 0.13396 \\
+Mean + random & 0.23742 & 0.25532 & 0.15813 & 0.13189 \\
+Mean + residual & 0.23044 & 0.23689 & 0.15747 & 0.13521 \\
+AGOP top8 & 0.25114 & 0.26643 & 0.15498 & 0.13075 \\
+AGOP full span & 0.24043 & 0.25512 & 0.14395 & 0.11276 \\
+Target gradient & 0.22633 & 0.22866 & 0.15080 & 0.11264 \\
+Recency & 0.29437 & 0.32912 & 0.15610 & 0.11063 \\
+\bottomrule
+\end{tabular}

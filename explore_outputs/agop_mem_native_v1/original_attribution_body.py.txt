@@ -1,0 +1,262 @@
+target_source_node = sources_batch[target_idx].item()
+target_desitination_node = destinations_batch[target_idx].item()
+
+target_desitination_idx = target_idx + len(sources_batch)
+
+edge_source_node_reults = attribution_debug_module.compute_edge_memory_contributions(
+    target_source_node,
+    target_idx,
+    message_dict,
+    C_memory_features[target_idx],
+    max_depth,
+    child_prune_ratio=backtrace_child_prune_ratio,
+    verbose=args.verbose_debug,
+)
+
+edge_destination_node_reults = attribution_debug_module.compute_edge_memory_contributions(
+    target_desitination_node,
+    target_desitination_idx,
+    message_dict,
+    C_memory_features[target_desitination_idx],
+    max_depth,
+    child_prune_ratio=backtrace_child_prune_ratio,
+    verbose=args.verbose_debug,
+)
+
+final_edge_sum = None
+for edge_idx, contrib in edge_source_node_reults.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+target_C_memory = C_memory_features[target_idx]
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+
+# print('final_edge_sum',final_edge_sum)
+# print('target_C_memory.sum(dim=0)',target_C_memory.sum(dim=0))
+
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory.sum(dim=0), atol=1e-4)
+if args.verbose_debug:
+    print('source edge is_equal', is_equal)
+
+if not is_equal:
+    diff = torch.abs(final_edge_sum - target_C_memory)
+    max_diff = torch.max(diff)
+    mean_diff = torch.mean(diff)
+    print(f'source edge 最大差异值: {max_diff:.6f}')
+    print(f'source edge 平均差异值: {mean_diff:.6f}')
+    print(f'source edge 差异值之和: {torch.sum(diff):.6f}')
+    # print(f'final_edge_sum: {final_edge_sum}')
+    # print(f'target_C_memory: {target_C_memory}')
+
+final_edge_sum = None
+for edge_idx, contrib in edge_destination_node_reults.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+target_C_memory = C_memory_features[target_desitination_idx]
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory.sum(dim=0), atol=1e-4)
+if args.verbose_debug:
+    print('desitination edge is_equal', is_equal)
+
+neighbor_source_node_reults = attribution_debug_module.compute_neighbor_memory_contributions(
+    target_source_node, target_idx, message_dict, C_neighbor_memory_features,
+    sample_neighbors, sample_neighbor_edgeidx, max_depth,
+    child_prune_ratio=backtrace_child_prune_ratio,
+    verbose=args.verbose_debug,
+)
+
+neighbor_destination_node_reults = attribution_debug_module.compute_neighbor_memory_contributions(
+    target_desitination_node, target_desitination_idx, message_dict, C_neighbor_memory_features,
+    sample_neighbors, sample_neighbor_edgeidx, max_depth,
+    child_prune_ratio=backtrace_child_prune_ratio,
+    verbose=args.verbose_debug,
+)
+
+# print('neighbor_source_node_reults',neighbor_source_node_reults)
+
+final_edge_sum = None
+for edge_idx, contrib in neighbor_source_node_reults.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+target_C_memory = C_neighbor_memory_features[target_idx]
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory.sum(dim=(0, 1)), atol=1e-4)
+if args.verbose_debug:
+    print('neighbor source edge is_equal', is_equal)
+
+final_edge_sum = None
+for edge_idx, contrib in neighbor_destination_node_reults.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+target_C_memory = C_neighbor_memory_features[target_desitination_idx]
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory.sum(dim=(0, 1)), atol=1e-4)
+if args.verbose_debug:
+    print('neighbor destination edge is_equal', is_equal)
+
+final_source_node_results = attribution_debug_module.merge_contribution_dicts(
+    [neighbor_source_node_reults, edge_source_node_reults, temporal_edge_contributions[target_idx]]
+)
+
+final_desitination_node_results = attribution_debug_module.merge_contribution_dicts(
+    [neighbor_destination_node_reults, \
+     edge_destination_node_reults, temporal_edge_contributions[target_desitination_idx]]
+)
+
+final_edge_sum = None
+for edge_idx, contrib in final_source_node_results.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+target_C_memory = source_node_embedding[target_idx].to(dtype=EXPLAIN_DTYPE)
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory, atol=1e-4)
+if args.verbose_debug:
+    print('final source edge is_equal', is_equal)
+
+if not is_equal:
+    diff = torch.abs(final_edge_sum - target_C_memory)
+    max_diff = torch.max(diff)
+    mean_diff = torch.mean(diff)
+    print(f'最大差异值: {max_diff:.6f}')
+    print(f'平均差异值: {mean_diff:.6f}')
+    print(f'final_edge_sum: {final_edge_sum}')
+    print(f'target_C_memory: {target_C_memory}')
+
+final_edge_sum = None
+for edge_idx, contrib in final_desitination_node_results.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+target_C_memory = destination_node_embedding[target_idx].to(dtype=EXPLAIN_DTYPE)
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory, atol=1e-4)
+if args.verbose_debug:
+    print('final desitination edge is_equal', is_equal)
+
+if not is_equal:
+    diff = torch.abs(final_edge_sum - target_C_memory)
+    max_diff = torch.max(diff)
+    mean_diff = torch.mean(diff)
+    print(f'最大差异值: {max_diff:.6f}')
+    print(f'平均差异值: {mean_diff:.6f}')
+
+output, x1_contrib, x2_contrib = tgn.affinity_score.forward_with_contributions(source_node_embedding,
+                                                                               destination_node_embedding)
+
+for key, value in final_source_node_results.items():
+    contributions = x1_contrib[target_idx].to(dtype=EXPLAIN_DTYPE)
+    value_converted = value.to(dtype=contributions.dtype, device=contributions.device)
+    embedding_double = source_node_embedding[target_idx].to(
+        dtype=contributions.dtype,
+        device=contributions.device,
+    )
+    value_share = torch.where(
+        embedding_double != 0,
+        value_converted / embedding_double,
+        torch.zeros_like(value_converted),
+    )
+    final_value = value_share @ contributions
+    # print('value',value.shape)
+    final_source_node_results[key] = final_value
+
+for key, value in final_desitination_node_results.items():
+    contributions = x2_contrib[target_idx].to(dtype=EXPLAIN_DTYPE)
+    value_converted = value.to(dtype=contributions.dtype, device=contributions.device)
+    embedding_double = destination_node_embedding[target_idx].to(
+        dtype=contributions.dtype,
+        device=contributions.device,
+    )
+    value_share = torch.where(
+        embedding_double != 0,
+        value_converted / embedding_double,
+        torch.zeros_like(value_converted),
+    )
+    final_value = value_share @ contributions
+    # print('value',value.shape)
+    final_desitination_node_results[key] = final_value
+
+final_edge_sum = None
+for edge_idx, contrib in final_source_node_results.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+for edge_idx, contrib in final_desitination_node_results.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+# print('final_edge_sum',final_edge_sum)
+target_C_memory = output[target_idx].to(dtype=EXPLAIN_DTYPE)
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory, atol=1e-4)
+if args.verbose_debug:
+    print('mlp edge is_equal', is_equal)
+
+final_edge_contributions = attribution_debug_module.merge_contribution_dicts(
+    [final_source_node_results, final_desitination_node_results])
+
+final_edge_sum = None
+for edge_idx, contrib in final_edge_contributions.items():
+    # print('final edge contrib',contrib.shape)
+    if final_edge_sum is None:
+        final_edge_sum = contrib.clone()
+    else:
+        final_edge_sum = final_edge_sum + contrib
+
+if final_edge_sum == None:
+    final_edge_sum = torch.zeros_like(target_C_memory)
+# print('final_edge_sum',final_edge_sum)
+target_C_memory = output[target_idx].to(dtype=EXPLAIN_DTYPE)
+is_equal = allclose_same_dtype(final_edge_sum, target_C_memory, atol=1e-4)
+if args.verbose_debug:
+    print('merge mlp edge is_equal', is_equal)
+
+if not is_equal:
+    diff = torch.abs(final_edge_sum - target_C_memory)
+    max_diff = torch.max(diff)
+    mean_diff = torch.mean(diff)
+    print(f'mlp最大差异值: {max_diff:.6f}')
+    print(f'mlp平均差异值: {mean_diff:.6f}')
+
+if 0 in final_edge_contributions:
+    final_edge_contributions.pop(0)
+

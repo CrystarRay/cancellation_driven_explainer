@@ -1,0 +1,1157 @@
+{
+  "status": "exploratory mechanism diagnostic, fitting-selected windows",
+  "parents": {
+    "agop_memory_geometry_v1": {
+      "manifest_sha256": "a03869e0140af5c37b960acd36f12b0222c4fb9d41cb85843af058f3a0aa2208",
+      "files": 87
+    },
+    "agop_memory_temporal_v1": {
+      "manifest_sha256": "7a83746d32f637c3be3970d09f2949bc0ccbdc988005695f6f4ebef901cef3f8",
+      "files": 34
+    }
+  },
+  "cases": [
+    {
+      "node": 8802,
+      "boundaries": [
+        {
+          "stop": 135200,
+          "anchor_updates": 1,
+          "timestamp": 2236104.5
+        },
+        {
+          "stop": 135400,
+          "anchor_updates": 1,
+          "timestamp": 2238883.0
+        },
+        {
+          "stop": 135600,
+          "anchor_updates": 1,
+          "timestamp": 2242259.0
+        },
+        {
+          "stop": 135800,
+          "anchor_updates": 2,
+          "timestamp": 2245752.0
+        },
+        {
+          "stop": 136000,
+          "anchor_updates": 3,
+          "timestamp": 2249228.5
+        },
+        {
+          "stop": 136200,
+          "anchor_updates": 3,
+          "timestamp": 2251358.5
+        },
+        {
+          "stop": 136400,
+          "anchor_updates": 4,
+          "timestamp": 2253587.0
+        },
+        {
+          "stop": 136600,
+          "anchor_updates": 5,
+          "timestamp": 2256403.0
+        },
+        {
+          "stop": 136800,
+          "anchor_updates": 6,
+          "timestamp": 2259164.5
+        },
+        {
+          "stop": 137000,
+          "anchor_updates": 6,
+          "timestamp": 2263208.0
+        },
+        {
+          "stop": 137200,
+          "anchor_updates": 6,
+          "timestamp": 2266591.0
+        },
+        {
+          "stop": 137400,
+          "anchor_updates": 7,
+          "timestamp": 2269935.0
+        },
+        {
+          "stop": 137600,
+          "anchor_updates": 8,
+          "timestamp": 2273019.5
+        },
+        {
+          "stop": 137800,
+          "anchor_updates": 8,
+          "timestamp": 2274989.5
+        },
+        {
+          "stop": 138000,
+          "anchor_updates": 9,
+          "timestamp": 2279892.5
+        },
+        {
+          "stop": 138200,
+          "anchor_updates": 10,
+          "timestamp": 2284122.0
+        },
+        {
+          "stop": 138400,
+          "anchor_updates": 10,
+          "timestamp": 2288920.0
+        },
+        {
+          "stop": 138600,
+          "anchor_updates": 11,
+          "timestamp": 2294418.5
+        },
+        {
+          "stop": 138800,
+          "anchor_updates": 12,
+          "timestamp": 2298805.0
+        },
+        {
+          "stop": 139000,
+          "anchor_updates": 13,
+          "timestamp": 2302007.5
+        },
+        {
+          "stop": 139200,
+          "anchor_updates": 13,
+          "timestamp": 2304769.0
+        },
+        {
+          "stop": 139400,
+          "anchor_updates": 14,
+          "timestamp": 2307983.0
+        },
+        {
+          "stop": 139600,
+          "anchor_updates": 15,
+          "timestamp": 2310868.5
+        },
+        {
+          "stop": 139800,
+          "anchor_updates": 16,
+          "timestamp": 2314076.5
+        }
+      ],
+      "tied_boundaries_skipped": [],
+      "basis_sha256": "0ebee5bd4b7746fd3579c8b9c7be9ad34387412f493a4013a26f0bc479899cea"
+    },
+    {
+      "node": 4086,
+      "boundaries": [
+        {
+          "stop": 136800,
+          "anchor_updates": 1,
+          "timestamp": 2259164.5
+        },
+        {
+          "stop": 137000,
+          "anchor_updates": 1,
+          "timestamp": 2263208.0
+        },
+        {
+          "stop": 137200,
+          "anchor_updates": 2,
+          "timestamp": 2266591.0
+        },
+        {
+          "stop": 137400,
+          "anchor_updates": 2,
+          "timestamp": 2269935.0
+        },
+        {
+          "stop": 137600,
+          "anchor_updates": 3,
+          "timestamp": 2273019.5
+        },
+        {
+          "stop": 137800,
+          "anchor_updates": 4,
+          "timestamp": 2274989.5
+        },
+        {
+          "stop": 138000,
+          "anchor_updates": 4,
+          "timestamp": 2279892.5
+        },
+        {
+          "stop": 138200,
+          "anchor_updates": 4,
+          "timestamp": 2284122.0
+        },
+        {
+          "stop": 138400,
+          "anchor_updates": 5,
+          "timestamp": 2288920.0
+        },
+        {
+          "stop": 138600,
+          "anchor_updates": 6,
+          "timestamp": 2294418.5
+        },
+        {
+          "stop": 138800,
+          "anchor_updates": 6,
+          "timestamp": 2298805.0
+        },
+        {
+          "stop": 139000,
+          "anchor_updates": 6,
+          "timestamp": 2302007.5
+        },
+        {
+          "stop": 139200,
+          "anchor_updates": 6,
+          "timestamp": 2304769.0
+        },
+        {
+          "stop": 139400,
+          "anchor_updates": 6,
+          "timestamp": 2307983.0
+        },
+        {
+          "stop": 139600,
+          "anchor_updates": 6,
+          "timestamp": 2310868.5
+        },
+        {
+          "stop": 139800,
+          "anchor_updates": 6,
+          "timestamp": 2314076.5
+        },
+        {
+          "stop": 140000,
+          "anchor_updates": 6,
+          "timestamp": 2316737.0
+        },
+        {
+          "stop": 140200,
+          "anchor_updates": 6,
+          "timestamp": 2320157.0
+        },
+        {
+          "stop": 140400,
+          "anchor_updates": 6,
+          "timestamp": 2322744.0
+        },
+        {
+          "stop": 140600,
+          "anchor_updates": 6,
+          "timestamp": 2324797.0
+        },
+        {
+          "stop": 140800,
+          "anchor_updates": 6,
+          "timestamp": 2327952.0
+        },
+        {
+          "stop": 141000,
+          "anchor_updates": 6,
+          "timestamp": 2330383.0
+        },
+        {
+          "stop": 141200,
+          "anchor_updates": 6,
+          "timestamp": 2333506.0
+        },
+        {
+          "stop": 141400,
+          "anchor_updates": 6,
+          "timestamp": 2336326.5
+        },
+        {
+          "stop": 141600,
+          "anchor_updates": 6,
+          "timestamp": 2339544.5
+        },
+        {
+          "stop": 141800,
+          "anchor_updates": 6,
+          "timestamp": 2342114.0
+        },
+        {
+          "stop": 142200,
+          "anchor_updates": 6,
+          "timestamp": 2351136.5
+        },
+        {
+          "stop": 142400,
+          "anchor_updates": 7,
+          "timestamp": 2355532.0
+        },
+        {
+          "stop": 142600,
+          "anchor_updates": 8,
+          "timestamp": 2360579.5
+        },
+        {
+          "stop": 142800,
+          "anchor_updates": 9,
+          "timestamp": 2366157.0
+        },
+        {
+          "stop": 143000,
+          "anchor_updates": 9,
+          "timestamp": 2371708.0
+        },
+        {
+          "stop": 143200,
+          "anchor_updates": 10,
+          "timestamp": 2375912.5
+        },
+        {
+          "stop": 143400,
+          "anchor_updates": 10,
+          "timestamp": 2381051.5
+        },
+        {
+          "stop": 143600,
+          "anchor_updates": 10,
+          "timestamp": 2385635.5
+        },
+        {
+          "stop": 143800,
+          "anchor_updates": 10,
+          "timestamp": 2388986.5
+        },
+        {
+          "stop": 144000,
+          "anchor_updates": 10,
+          "timestamp": 2393177.0
+        },
+        {
+          "stop": 144200,
+          "anchor_updates": 10,
+          "timestamp": 2396906.0
+        },
+        {
+          "stop": 144400,
+          "anchor_updates": 10,
+          "timestamp": 2400550.5
+        },
+        {
+          "stop": 144600,
+          "anchor_updates": 11,
+          "timestamp": 2404217.5
+        },
+        {
+          "stop": 144800,
+          "anchor_updates": 11,
+          "timestamp": 2408932.5
+        },
+        {
+          "stop": 145000,
+          "anchor_updates": 11,
+          "timestamp": 2413329.0
+        },
+        {
+          "stop": 145200,
+          "anchor_updates": 11,
+          "timestamp": 2417119.0
+        },
+        {
+          "stop": 145400,
+          "anchor_updates": 12,
+          "timestamp": 2420581.0
+        },
+        {
+          "stop": 145600,
+          "anchor_updates": 12,
+          "timestamp": 2423708.5
+        },
+        {
+          "stop": 145800,
+          "anchor_updates": 12,
+          "timestamp": 2428574.5
+        },
+        {
+          "stop": 146000,
+          "anchor_updates": 13,
+          "timestamp": 2432826.5
+        },
+        {
+          "stop": 146200,
+          "anchor_updates": 14,
+          "timestamp": 2437876.5
+        },
+        {
+          "stop": 146400,
+          "anchor_updates": 15,
+          "timestamp": 2442737.5
+        },
+        {
+          "stop": 146600,
+          "anchor_updates": 15,
+          "timestamp": 2446348.5
+        },
+        {
+          "stop": 146800,
+          "anchor_updates": 16,
+          "timestamp": 2450187.5
+        }
+      ],
+      "tied_boundaries_skipped": [
+        142000
+      ],
+      "basis_sha256": "d761bc2e6b4818b347e6e963d6ac4f61f259d61183f796f91d805341927946a1"
+    },
+    {
+      "node": 41,
+      "boundaries": [
+        {
+          "stop": 135600,
+          "anchor_updates": 1,
+          "timestamp": 2242259.0
+        },
+        {
+          "stop": 135800,
+          "anchor_updates": 1,
+          "timestamp": 2245752.0
+        },
+        {
+          "stop": 136000,
+          "anchor_updates": 1,
+          "timestamp": 2249228.5
+        },
+        {
+          "stop": 136200,
+          "anchor_updates": 2,
+          "timestamp": 2251358.5
+        },
+        {
+          "stop": 136400,
+          "anchor_updates": 3,
+          "timestamp": 2253587.0
+        },
+        {
+          "stop": 136600,
+          "anchor_updates": 4,
+          "timestamp": 2256403.0
+        },
+        {
+          "stop": 136800,
+          "anchor_updates": 4,
+          "timestamp": 2259164.5
+        },
+        {
+          "stop": 137000,
+          "anchor_updates": 4,
+          "timestamp": 2263208.0
+        },
+        {
+          "stop": 137200,
+          "anchor_updates": 5,
+          "timestamp": 2266591.0
+        },
+        {
+          "stop": 137400,
+          "anchor_updates": 6,
+          "timestamp": 2269935.0
+        },
+        {
+          "stop": 137600,
+          "anchor_updates": 6,
+          "timestamp": 2273019.5
+        },
+        {
+          "stop": 137800,
+          "anchor_updates": 6,
+          "timestamp": 2274989.5
+        },
+        {
+          "stop": 138000,
+          "anchor_updates": 6,
+          "timestamp": 2279892.5
+        },
+        {
+          "stop": 138200,
+          "anchor_updates": 6,
+          "timestamp": 2284122.0
+        },
+        {
+          "stop": 138400,
+          "anchor_updates": 6,
+          "timestamp": 2288920.0
+        },
+        {
+          "stop": 138600,
+          "anchor_updates": 6,
+          "timestamp": 2294418.5
+        },
+        {
+          "stop": 138800,
+          "anchor_updates": 6,
+          "timestamp": 2298805.0
+        },
+        {
+          "stop": 139000,
+          "anchor_updates": 6,
+          "timestamp": 2302007.5
+        },
+        {
+          "stop": 139200,
+          "anchor_updates": 6,
+          "timestamp": 2304769.0
+        },
+        {
+          "stop": 139400,
+          "anchor_updates": 6,
+          "timestamp": 2307983.0
+        },
+        {
+          "stop": 139600,
+          "anchor_updates": 6,
+          "timestamp": 2310868.5
+        },
+        {
+          "stop": 139800,
+          "anchor_updates": 6,
+          "timestamp": 2314076.5
+        },
+        {
+          "stop": 140000,
+          "anchor_updates": 6,
+          "timestamp": 2316737.0
+        },
+        {
+          "stop": 140200,
+          "anchor_updates": 6,
+          "timestamp": 2320157.0
+        },
+        {
+          "stop": 140400,
+          "anchor_updates": 6,
+          "timestamp": 2322744.0
+        },
+        {
+          "stop": 140600,
+          "anchor_updates": 6,
+          "timestamp": 2324797.0
+        },
+        {
+          "stop": 140800,
+          "anchor_updates": 6,
+          "timestamp": 2327952.0
+        },
+        {
+          "stop": 141000,
+          "anchor_updates": 6,
+          "timestamp": 2330383.0
+        },
+        {
+          "stop": 141200,
+          "anchor_updates": 6,
+          "timestamp": 2333506.0
+        },
+        {
+          "stop": 141400,
+          "anchor_updates": 7,
+          "timestamp": 2336326.5
+        },
+        {
+          "stop": 141600,
+          "anchor_updates": 8,
+          "timestamp": 2339544.5
+        },
+        {
+          "stop": 141800,
+          "anchor_updates": 8,
+          "timestamp": 2342114.0
+        },
+        {
+          "stop": 142200,
+          "anchor_updates": 8,
+          "timestamp": 2351136.5
+        },
+        {
+          "stop": 142400,
+          "anchor_updates": 8,
+          "timestamp": 2355532.0
+        },
+        {
+          "stop": 142600,
+          "anchor_updates": 9,
+          "timestamp": 2360579.5
+        },
+        {
+          "stop": 142800,
+          "anchor_updates": 9,
+          "timestamp": 2366157.0
+        },
+        {
+          "stop": 143000,
+          "anchor_updates": 9,
+          "timestamp": 2371708.0
+        },
+        {
+          "stop": 143200,
+          "anchor_updates": 9,
+          "timestamp": 2375912.5
+        },
+        {
+          "stop": 143400,
+          "anchor_updates": 9,
+          "timestamp": 2381051.5
+        },
+        {
+          "stop": 143600,
+          "anchor_updates": 9,
+          "timestamp": 2385635.5
+        },
+        {
+          "stop": 143800,
+          "anchor_updates": 9,
+          "timestamp": 2388986.5
+        },
+        {
+          "stop": 144000,
+          "anchor_updates": 9,
+          "timestamp": 2393177.0
+        },
+        {
+          "stop": 144200,
+          "anchor_updates": 9,
+          "timestamp": 2396906.0
+        },
+        {
+          "stop": 144400,
+          "anchor_updates": 9,
+          "timestamp": 2400550.5
+        },
+        {
+          "stop": 144600,
+          "anchor_updates": 9,
+          "timestamp": 2404217.5
+        },
+        {
+          "stop": 144800,
+          "anchor_updates": 9,
+          "timestamp": 2408932.5
+        },
+        {
+          "stop": 145000,
+          "anchor_updates": 9,
+          "timestamp": 2413329.0
+        },
+        {
+          "stop": 145200,
+          "anchor_updates": 9,
+          "timestamp": 2417119.0
+        },
+        {
+          "stop": 145400,
+          "anchor_updates": 9,
+          "timestamp": 2420581.0
+        },
+        {
+          "stop": 145600,
+          "anchor_updates": 9,
+          "timestamp": 2423708.5
+        },
+        {
+          "stop": 145800,
+          "anchor_updates": 9,
+          "timestamp": 2428574.5
+        },
+        {
+          "stop": 146000,
+          "anchor_updates": 9,
+          "timestamp": 2432826.5
+        },
+        {
+          "stop": 146200,
+          "anchor_updates": 9,
+          "timestamp": 2437876.5
+        },
+        {
+          "stop": 146400,
+          "anchor_updates": 9,
+          "timestamp": 2442737.5
+        },
+        {
+          "stop": 146600,
+          "anchor_updates": 9,
+          "timestamp": 2446348.5
+        },
+        {
+          "stop": 146800,
+          "anchor_updates": 10,
+          "timestamp": 2450187.5
+        },
+        {
+          "stop": 147000,
+          "anchor_updates": 11,
+          "timestamp": 2454819.5
+        },
+        {
+          "stop": 147200,
+          "anchor_updates": 11,
+          "timestamp": 2459091.5
+        },
+        {
+          "stop": 147400,
+          "anchor_updates": 11,
+          "timestamp": 2464218.0
+        },
+        {
+          "stop": 147600,
+          "anchor_updates": 11,
+          "timestamp": 2467944.0
+        },
+        {
+          "stop": 147800,
+          "anchor_updates": 11,
+          "timestamp": 2472074.0
+        },
+        {
+          "stop": 148000,
+          "anchor_updates": 11,
+          "timestamp": 2476006.0
+        },
+        {
+          "stop": 148200,
+          "anchor_updates": 11,
+          "timestamp": 2479105.5
+        },
+        {
+          "stop": 148400,
+          "anchor_updates": 11,
+          "timestamp": 2481710.5
+        },
+        {
+          "stop": 148600,
+          "anchor_updates": 11,
+          "timestamp": 2484454.0
+        },
+        {
+          "stop": 148800,
+          "anchor_updates": 11,
+          "timestamp": 2487939.5
+        },
+        {
+          "stop": 149000,
+          "anchor_updates": 11,
+          "timestamp": 2490949.0
+        },
+        {
+          "stop": 149200,
+          "anchor_updates": 11,
+          "timestamp": 2494550.5
+        },
+        {
+          "stop": 149400,
+          "anchor_updates": 11,
+          "timestamp": 2497867.0
+        },
+        {
+          "stop": 149800,
+          "anchor_updates": 13,
+          "timestamp": 2505658.5
+        },
+        {
+          "stop": 150000,
+          "anchor_updates": 13,
+          "timestamp": 2510359.5
+        },
+        {
+          "stop": 150200,
+          "anchor_updates": 14,
+          "timestamp": 2514429.0
+        },
+        {
+          "stop": 150400,
+          "anchor_updates": 14,
+          "timestamp": 2519712.0
+        },
+        {
+          "stop": 150600,
+          "anchor_updates": 14,
+          "timestamp": 2525705.5
+        },
+        {
+          "stop": 150800,
+          "anchor_updates": 15,
+          "timestamp": 2531000.0
+        },
+        {
+          "stop": 151000,
+          "anchor_updates": 16,
+          "timestamp": 2535759.5
+        }
+      ],
+      "tied_boundaries_skipped": [
+        142000,
+        149600
+      ],
+      "basis_sha256": "d78fdc32f17c5cd6ec202ca4a23705f362bb587fe8cb626d341755561edd181f"
+    },
+    {
+      "node": 9169,
+      "boundaries": [
+        {
+          "stop": 134200,
+          "anchor_updates": 1,
+          "timestamp": 2222328.0
+        },
+        {
+          "stop": 134400,
+          "anchor_updates": 2,
+          "timestamp": 2224933.0
+        },
+        {
+          "stop": 134600,
+          "anchor_updates": 3,
+          "timestamp": 2228002.5
+        },
+        {
+          "stop": 134800,
+          "anchor_updates": 4,
+          "timestamp": 2230751.5
+        },
+        {
+          "stop": 135000,
+          "anchor_updates": 5,
+          "timestamp": 2233568.5
+        },
+        {
+          "stop": 135200,
+          "anchor_updates": 6,
+          "timestamp": 2236104.5
+        },
+        {
+          "stop": 135400,
+          "anchor_updates": 7,
+          "timestamp": 2238883.0
+        },
+        {
+          "stop": 135600,
+          "anchor_updates": 8,
+          "timestamp": 2242259.0
+        },
+        {
+          "stop": 135800,
+          "anchor_updates": 9,
+          "timestamp": 2245752.0
+        },
+        {
+          "stop": 136000,
+          "anchor_updates": 10,
+          "timestamp": 2249228.5
+        },
+        {
+          "stop": 136200,
+          "anchor_updates": 10,
+          "timestamp": 2251358.5
+        },
+        {
+          "stop": 136400,
+          "anchor_updates": 10,
+          "timestamp": 2253587.0
+        },
+        {
+          "stop": 136600,
+          "anchor_updates": 10,
+          "timestamp": 2256403.0
+        },
+        {
+          "stop": 136800,
+          "anchor_updates": 10,
+          "timestamp": 2259164.5
+        },
+        {
+          "stop": 137000,
+          "anchor_updates": 11,
+          "timestamp": 2263208.0
+        },
+        {
+          "stop": 137200,
+          "anchor_updates": 12,
+          "timestamp": 2266591.0
+        },
+        {
+          "stop": 137400,
+          "anchor_updates": 13,
+          "timestamp": 2269935.0
+        },
+        {
+          "stop": 137600,
+          "anchor_updates": 13,
+          "timestamp": 2273019.5
+        },
+        {
+          "stop": 137800,
+          "anchor_updates": 13,
+          "timestamp": 2274989.5
+        },
+        {
+          "stop": 138000,
+          "anchor_updates": 14,
+          "timestamp": 2279892.5
+        },
+        {
+          "stop": 138200,
+          "anchor_updates": 14,
+          "timestamp": 2284122.0
+        },
+        {
+          "stop": 138400,
+          "anchor_updates": 14,
+          "timestamp": 2288920.0
+        },
+        {
+          "stop": 138600,
+          "anchor_updates": 14,
+          "timestamp": 2294418.5
+        },
+        {
+          "stop": 138800,
+          "anchor_updates": 14,
+          "timestamp": 2298805.0
+        },
+        {
+          "stop": 139000,
+          "anchor_updates": 14,
+          "timestamp": 2302007.5
+        },
+        {
+          "stop": 139200,
+          "anchor_updates": 15,
+          "timestamp": 2304769.0
+        },
+        {
+          "stop": 139400,
+          "anchor_updates": 15,
+          "timestamp": 2307983.0
+        },
+        {
+          "stop": 139600,
+          "anchor_updates": 16,
+          "timestamp": 2310868.5
+        }
+      ],
+      "tied_boundaries_skipped": [],
+      "basis_sha256": "6d6ff4ad73c1340924c505c840950ba32f3544c957a05b71d0af049e8ee3a130"
+    },
+    {
+      "node": 8348,
+      "boundaries": [
+        {
+          "stop": 134200,
+          "anchor_updates": 1,
+          "timestamp": 2222328.0
+        },
+        {
+          "stop": 134400,
+          "anchor_updates": 2,
+          "timestamp": 2224933.0
+        },
+        {
+          "stop": 134600,
+          "anchor_updates": 3,
+          "timestamp": 2228002.5
+        },
+        {
+          "stop": 134800,
+          "anchor_updates": 4,
+          "timestamp": 2230751.5
+        },
+        {
+          "stop": 135000,
+          "anchor_updates": 5,
+          "timestamp": 2233568.5
+        },
+        {
+          "stop": 135200,
+          "anchor_updates": 5,
+          "timestamp": 2236104.5
+        },
+        {
+          "stop": 135400,
+          "anchor_updates": 5,
+          "timestamp": 2238883.0
+        },
+        {
+          "stop": 135600,
+          "anchor_updates": 6,
+          "timestamp": 2242259.0
+        },
+        {
+          "stop": 135800,
+          "anchor_updates": 6,
+          "timestamp": 2245752.0
+        },
+        {
+          "stop": 136000,
+          "anchor_updates": 7,
+          "timestamp": 2249228.5
+        },
+        {
+          "stop": 136200,
+          "anchor_updates": 7,
+          "timestamp": 2251358.5
+        },
+        {
+          "stop": 136400,
+          "anchor_updates": 8,
+          "timestamp": 2253587.0
+        },
+        {
+          "stop": 136600,
+          "anchor_updates": 9,
+          "timestamp": 2256403.0
+        },
+        {
+          "stop": 136800,
+          "anchor_updates": 9,
+          "timestamp": 2259164.5
+        },
+        {
+          "stop": 137000,
+          "anchor_updates": 9,
+          "timestamp": 2263208.0
+        },
+        {
+          "stop": 137200,
+          "anchor_updates": 9,
+          "timestamp": 2266591.0
+        },
+        {
+          "stop": 137400,
+          "anchor_updates": 10,
+          "timestamp": 2269935.0
+        },
+        {
+          "stop": 137600,
+          "anchor_updates": 10,
+          "timestamp": 2273019.5
+        },
+        {
+          "stop": 137800,
+          "anchor_updates": 11,
+          "timestamp": 2274989.5
+        },
+        {
+          "stop": 138000,
+          "anchor_updates": 11,
+          "timestamp": 2279892.5
+        },
+        {
+          "stop": 138200,
+          "anchor_updates": 12,
+          "timestamp": 2284122.0
+        },
+        {
+          "stop": 138400,
+          "anchor_updates": 13,
+          "timestamp": 2288920.0
+        },
+        {
+          "stop": 138600,
+          "anchor_updates": 14,
+          "timestamp": 2294418.5
+        },
+        {
+          "stop": 138800,
+          "anchor_updates": 15,
+          "timestamp": 2298805.0
+        },
+        {
+          "stop": 139000,
+          "anchor_updates": 16,
+          "timestamp": 2302007.5
+        }
+      ],
+      "tied_boundaries_skipped": [],
+      "basis_sha256": "fd5cdd77a926638a4c9901471441db78f4bfabe577bb8bfc96bcebd618df5485"
+    }
+  ],
+  "fit_indices": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56
+  ],
+  "test_indices": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61
+  ],
+  "epsilons": [
+    0.001,
+    0.0003
+  ],
+  "corners": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "factor_names": [
+    "anchor_change",
+    "other_nodes_change",
+    "readout_context"
+  ],
+  "primary_step": 0.001,
+  "rank": 8,
+  "scope": "one checkpoint, one temporal origin, five existing nodes",
+  "window_rule": "largest adjacent fitting unit-response-energy increase, earliest tie; retain nonpositive maximum",
+  "source_sha256": "c6d07dfe7dd8346d412bd9fd75f12dc8644fcc649ebd0e0db364b9d549300870",
+  "plan_sha256": "38189f9a4aba74852c13f151b966516be7e5a3f2ca26a5eabc1962f1b9bd6600",
+  "expected_fitting_perturbed_queries": 25984,
+  "expected_patched_queries": 20480
+}

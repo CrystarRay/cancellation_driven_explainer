@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,graphicx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\title{What Does a Temporal Graph Model Use in Its Memory?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\section{The main idea}
+A Temporal Graph Network (TGN) predicts interactions over time. For example,
+it might predict whether a user will interact with a page. Each node has a
+memory vector that is updated as interactions happen. In our model, this
+vector has 172 dimensions.
+
+My question is: \textbf{which changes in this memory actually affect the
+model's predictions?} I first study important directions in memory, then test
+whether they help explain which past interactions support a prediction.
+
+\section{What is AGOP here?}
+A gradient tells us which small changes in memory matter for one prediction.
+I collect gradients for different interaction partners, keeping the history
+and model fixed, and combine them:
+\[
+A=\frac{1}{Q}\sum_{j=1}^{Q}g_jg_j^\top.
+\]
+Here, $g_j$ is the gradient of prediction $j$'s logit with respect to one
+node's current memory. This matrix is the \textbf{Average Gradient Outer
+Product (AGOP)}. Its leading eigenvectors identify sensitive memory
+directions. Each direction combines memory coordinates rather than selecting
+one coordinate.
+
+AGOP here describes a node's memory under a particular history and query
+distribution. We do not assign a separate AGOP matrix to each event.
+
+\section{Experiment 1: Test the sensitive directions}
+For each of 20 nodes, I used 64 partner queries to learn directions and
+64 different partner queries to test them. I compared the average gradient
+direction alone, that direction plus seven random directions, and that
+direction plus seven additional directions learned with AGOP.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Space & Held-out gradient energy captured \\
+\midrule
+Mean direction & 73.80\% \\
+Mean + seven random directions & 74.96\% \\
+Mean + seven AGOP residual directions & 95.17\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The learned space captured about \textbf{95\% of measured local prediction
+sensitivity}. This is not prediction accuracy. Eight was a preset comparison
+budget, not an established optimal dimension. Equal-size memory perturbations
+through the actual model also confirmed sensitivity beyond the mean direction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/03_geometry_coverage.pdf}
+\caption{Held-out sensitivity coverage. The paired comparison on the right
+shows the learned and random eight-dimensional spaces for the same 20 nodes.}
+\end{figure}
+
+\section{Experiment 2: Can this explain historical events?}
+An event can change node memory. I tested whether the sensitive directions
+help identify a small set of events that preserves the original prediction:
+\begin{enumerate}
+\item Remove one candidate event and replay the remaining candidate history
+to measure the memory change.
+\item Use the learned space and current prediction gradient to estimate
+its output effect, also accounting for its direct neighbor-read effect.
+\item Select a fixed number of events predicted to preserve the prediction.
+\item Reset memory, replay only the selected events, and evaluate the actual
+model prediction.
+\end{enumerate}
+
+I compared this with native MemExplainer's original attribution procedure
+and simpler controls. The comparison used one fixed Wikipedia TGN checkpoint,
+60 new queries, three history cutoffs, and one to five retained events.
+
+\section{What does removing events mean?}
+TGN accesses history through memory and through temporal neighbors. I tested:
+\begin{itemize}
+\item \textbf{Strict removal:} rebuild memory using only selected events and
+allow neighbor lookup to access only those events.
+\item \textbf{Memory-only replay:} rebuild memory using only selected events,
+but retain the original historical neighbor lookup.
+\end{itemize}
+Both start memory from zero; earlier full-history memory is not kept.
+Selected events retain their timestamps and original batch boundaries.
+The question is whether a few events preserve the full-history prediction.
+Lower absolute probability difference means better prediction preservation.
+
+\section{Results and current takeaway}
+With three retained events, mean absolute probability errors were:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Method & Strict removal & Memory-only replay \\
+\midrule
+Mean + AGOP directions & 0.2304 & 0.1575 \\
+Native MemExplainer & 0.2619 & 0.1394 \\
+Full target gradient & 0.2263 & 0.1508 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Lower is better. The full target gradient uses no learned-space projection.
+
+Our main candidate had lower mean strict error than MemExplainer, but won
+only 33 of 60 paired cases, and the descriptive interval for the mean
+difference included zero. MemExplainer did better under memory-only replay.
+
+The second experiment also changed the geometry fitting state from full
+history to candidate-only history. Most local AGOP matrices then had fewer
+than eight effective directions. The earlier 95\% result does not transfer
+automatically to this setting.
+
+\textbf{We found useful structure in how the model responds to memory
+changes. Turning this structure into a consistently better explanation of
+historical events remains an open problem.}
+\end{document}

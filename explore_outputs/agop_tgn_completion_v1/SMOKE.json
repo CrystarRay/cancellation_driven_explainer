@@ -1,0 +1,83 @@
+[
+  {
+    "dataset": "wikipedia",
+    "query": 141726,
+    "original_logit": 3.841696262359619,
+    "corrected_logit": 3.841696262359619,
+    "directions": [
+      {
+        "event": 141715,
+        "original_autograd": 4.255945682525635,
+        "corrected_gradient": 4.255945682525635,
+        "finite_differences": [
+          {
+            "epsilon": 0.001,
+            "finite_difference": 4.3773651123046875
+          },
+          {
+            "epsilon": 0.0001,
+            "finite_difference": 4.255771636962891
+          },
+          {
+            "epsilon": 3e-05,
+            "finite_difference": 4.259745279947917
+          }
+        ]
+      }
+    ],
+    "native_checks": 1,
+    "forward_difference": 0.0,
+    "mask_rows": 22,
+    "saturated_rows": 20
+  },
+  {
+    "dataset": "reddit",
+    "query": 605202,
+    "original_logit": 6.515614032745361,
+    "corrected_logit": 6.515614032745361,
+    "directions": [
+      {
+        "event": 559246,
+        "original_autograd": 0.5946717262268066,
+        "corrected_gradient": 0.5946717262268066,
+        "finite_differences": [
+          {
+            "epsilon": 0.001,
+            "finite_difference": 0.5943775177001953
+          },
+          {
+            "epsilon": 0.0001,
+            "finite_difference": 0.5936622619628906
+          },
+          {
+            "epsilon": 3e-05,
+            "finite_difference": 0.5880991617838541
+          }
+        ]
+      },
+      {
+        "event": 605150,
+        "original_autograd": -2.531017780303955,
+        "corrected_gradient": 0.19645413756370544,
+        "finite_differences": [
+          {
+            "epsilon": 0.001,
+            "finite_difference": 0.19669532775878906
+          },
+          {
+            "epsilon": 0.0001,
+            "finite_difference": 0.19788742065429688
+          },
+          {
+            "epsilon": 3e-05,
+            "finite_difference": 0.19868214925130206
+          }
+        ]
+      }
+    ],
+    "native_checks": 1,
+    "forward_difference": 0.0,
+    "mask_rows": 22,
+    "saturated_rows": 22
+  }
+]

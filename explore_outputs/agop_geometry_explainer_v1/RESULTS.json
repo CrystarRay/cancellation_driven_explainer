@@ -1,0 +1,261 @@
+{
+  "cases": 60,
+  "timepoints": [
+    142000,
+    146000,
+    150000
+  ],
+  "methods_with_seeds": 11,
+  "summary_methods": 8,
+  "raw_rows": 6600,
+  "candidate_min": 10,
+  "candidate_max": 90,
+  "candidate_mean": 29.683333333333334,
+  "strict_keep3": {
+    "memexplainer_native": {
+      "probability_difference": 0.2618809137386401,
+      "kl": 0.2811833143194901,
+      "logit_difference": 1.6573657580366623,
+      "surrogate_logit_error": 1.6832526313114684,
+      "target_gradient_capture": null
+    },
+    "mean_direction": {
+      "probability_difference": 0.23506572917403173,
+      "kl": 0.2525789195848113,
+      "logit_difference": 1.6545820705255745,
+      "surrogate_logit_error": 1.7610026720557106,
+      "target_gradient_capture": 0.09302706712476931
+    },
+    "mean_random_average": {
+      "probability_difference": 0.23742198908526363,
+      "kl": 0.2553205995969611,
+      "logit_difference": 1.664818927642257,
+      "surrogate_logit_error": 1.7786589478697112,
+      "target_gradient_capture": 0.1289746163534317
+    },
+    "mean_residual": {
+      "probability_difference": 0.23043738103171751,
+      "kl": 0.23688630760927867,
+      "logit_difference": 1.6335870869800664,
+      "surrogate_logit_error": 1.735298680852824,
+      "target_gradient_capture": 0.42352131845240076
+    },
+    "agop8": {
+      "probability_difference": 0.25113638385227255,
+      "kl": 0.2664295657886927,
+      "logit_difference": 1.7303383252467195,
+      "surrogate_logit_error": 1.870226807943079,
+      "target_gradient_capture": 0.4234983955746928
+    },
+    "agop_full_span": {
+      "probability_difference": 0.2404296422913543,
+      "kl": 0.2551182000123874,
+      "logit_difference": 1.7702453530786655,
+      "surrogate_logit_error": 1.8901229593441755,
+      "target_gradient_capture": 0.4034692457668207
+    },
+    "target_gradient": {
+      "probability_difference": 0.22633184502329953,
+      "kl": 0.22866165639955002,
+      "logit_difference": 1.638300496787513,
+      "surrogate_logit_error": 1.7636501189795937,
+      "target_gradient_capture": 1.0
+    },
+    "recency": {
+      "probability_difference": 0.2943656959565098,
+      "kl": 0.3291203192893874,
+      "logit_difference": 2.164630518738531,
+      "surrogate_logit_error": null,
+      "target_gradient_capture": null
+    }
+  },
+  "official_memory_only_keep3": {
+    "memexplainer_native": {
+      "probability_difference": 0.1393989184278092,
+      "kl": 0.11354339174062565,
+      "logit_difference": 1.203861406453737,
+      "surrogate_logit_error": 1.1946227466510793,
+      "target_gradient_capture": null
+    },
+    "mean_direction": {
+      "probability_difference": 0.15644685773140224,
+      "kl": 0.1339643017455601,
+      "logit_difference": 1.131308898470624,
+      "surrogate_logit_error": 1.6194095596947735,
+      "target_gradient_capture": 0.09302706712476931
+    },
+    "mean_random_average": {
+      "probability_difference": 0.15812898879144627,
+      "kl": 0.1318931849541364,
+      "logit_difference": 1.2119811634439008,
+      "surrogate_logit_error": 1.6953001363297882,
+      "target_gradient_capture": 0.1289746163534317
+    },
+    "mean_residual": {
+      "probability_difference": 0.15746719846270407,
+      "kl": 0.13521469127353927,
+      "logit_difference": 1.230259200432056,
+      "surrogate_logit_error": 1.7287376850590563,
+      "target_gradient_capture": 0.42352131845240076
+    },
+    "agop8": {
+      "probability_difference": 0.15497724592722337,
+      "kl": 0.1307464812829689,
+      "logit_difference": 1.15716640505521,
+      "surrogate_logit_error": 1.6607219640492485,
+      "target_gradient_capture": 0.4234983955746928
+    },
+    "agop_full_span": {
+      "probability_difference": 0.14395030380895735,
+      "kl": 0.11276462154778764,
+      "logit_difference": 1.1712487978962753,
+      "surrogate_logit_error": 1.669763549406542,
+      "target_gradient_capture": 0.4034692457668207
+    },
+    "target_gradient": {
+      "probability_difference": 0.15080183815479256,
+      "kl": 0.11263530078361256,
+      "logit_difference": 1.168291269063072,
+      "surrogate_logit_error": 1.5827427106631504,
+      "target_gradient_capture": 1.0
+    },
+    "recency": {
+      "probability_difference": 0.1560968529507975,
+      "kl": 0.11062971540034906,
+      "logit_difference": 1.1202000818316158,
+      "surrogate_logit_error": null,
+      "target_gradient_capture": null
+    }
+  },
+  "primary_paired": [
+    {
+      "protocol": "strict",
+      "budget": 3,
+      "metric": "probability_difference",
+      "method": "mean_residual",
+      "control": "mean_direction",
+      "mean_difference": -0.004628348142314198,
+      "median_difference": 0.0,
+      "wins": 28,
+      "ties": 16,
+      "losses": 16,
+      "descriptive_ci_low": -0.031324419713882244,
+      "descriptive_ci_high": 0.022044089384335046
+    },
+    {
+      "protocol": "strict",
+      "budget": 3,
+      "metric": "probability_difference",
+      "method": "mean_residual",
+      "control": "mean_random_average",
+      "mean_difference": -0.006984608053546104,
+      "median_difference": 0.0,
+      "wins": 28,
+      "ties": 10,
+      "losses": 22,
+      "descriptive_ci_low": -0.027774932302571418,
+      "descriptive_ci_high": 0.013961294663049099
+    },
+    {
+      "protocol": "strict",
+      "budget": 3,
+      "metric": "probability_difference",
+      "method": "mean_residual",
+      "control": "target_gradient",
+      "mean_difference": 0.004105536008417975,
+      "median_difference": 0.0,
+      "wins": 29,
+      "ties": 11,
+      "losses": 20,
+      "descriptive_ci_low": -0.029937946458416454,
+      "descriptive_ci_high": 0.04005964565480505
+    },
+    {
+      "protocol": "strict",
+      "budget": 3,
+      "metric": "probability_difference",
+      "method": "mean_residual",
+      "control": "memexplainer_native",
+      "mean_difference": -0.03144353270692255,
+      "median_difference": -0.029169623978598104,
+      "wins": 33,
+      "ties": 0,
+      "losses": 27,
+      "descriptive_ci_low": -0.0777302980683247,
+      "descriptive_ci_high": 0.014844433845028801
+    },
+    {
+      "protocol": "strict",
+      "budget": 3,
+      "metric": "probability_difference",
+      "method": "mean_residual",
+      "control": "agop8",
+      "mean_difference": -0.02069900282055502,
+      "median_difference": 0.0,
+      "wins": 17,
+      "ties": 36,
+      "losses": 7,
+      "descriptive_ci_low": -0.03726354023910829,
+      "descriptive_ci_high": -0.0051908881294040355
+    },
+    {
+      "protocol": "strict",
+      "budget": 3,
+      "metric": "probability_difference",
+      "method": "mean_residual",
+      "control": "agop_full_span",
+      "mean_difference": -0.009992261259636781,
+      "median_difference": 0.0,
+      "wins": 14,
+      "ties": 36,
+      "losses": 10,
+      "descriptive_ci_low": -0.025141262030005874,
+      "descriptive_ci_high": 0.004186379705973025
+    }
+  ],
+  "padding_cases": [
+    "146051",
+    "146163",
+    "150070",
+    "150472",
+    "150337",
+    "142396",
+    "150274",
+    "146062",
+    "142131"
+  ],
+  "geometry_blocks": 390,
+  "mean_fallback_blocks": 0,
+  "rank_diagnostic": {
+    "blocks": 390,
+    "rank_below8_blocks": 389,
+    "residual_rank_below7_blocks": 389,
+    "empirical_rank_counts": {
+      "1": 53,
+      "2": 113,
+      "3": 101,
+      "4": 61,
+      "5": 38,
+      "6": 16,
+      "7": 7,
+      "9": 1
+    },
+    "residual_rank_counts": {
+      "0": 53,
+      "1": 113,
+      "2": 101,
+      "3": 61,
+      "4": 38,
+      "5": 16,
+      "6": 7,
+      "8": 1
+    },
+    "mean_empirical_rank": 3.0,
+    "meaning": "The fixed top8/top7 budgets include numerically null directions when rank is insufficient. These padded directions are not learned positive-energy modes. Full-span control excludes them. No method was refit after observing this."
+  },
+  "fd_passed": 180,
+  "fd_total": 180,
+  "native_original_parity_cases": 40,
+  "native_original_contribution_max_error": 6.641442951149656e-11,
+  "successful_run_seconds": 479.0363539746031
+}

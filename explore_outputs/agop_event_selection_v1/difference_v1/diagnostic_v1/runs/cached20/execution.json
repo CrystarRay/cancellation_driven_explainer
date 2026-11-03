@@ -1,0 +1,48 @@
+{
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "actions": [
+    {
+      "action": "four_math_checks",
+      "exit_code": 0
+    },
+    {
+      "action": "prepare",
+      "exit_code": 0
+    },
+    {
+      "action": "run",
+      "exit_code": 0
+    },
+    {
+      "action": "verify_ledgers_and_hashes",
+      "exit_code": 0
+    },
+    {
+      "action": "inspect_plot",
+      "exit_code": 0
+    }
+  ],
+  "native_calls": 0,
+  "protocol_and_source_hashes_verified": true,
+  "parent_artifacts_unchanged": true,
+  "logs": {
+    "run.log": "{\"summaries\": [{\"retained_count\": 8, \"queries\": 20, \"states\": 20, \"delta_spearman\": {\"mean\": 0.6821428571428572, \"bootstrap95\": [0.5797619047619049, 0.7797619047619047], \"defined_queries\": 20}, \"rms_spearman\": {\"mean\": 0.6607142857142857, \"bootstrap95\": [0.5642857142857143, 0.7547619047619047], \"defined_queries\": 20}, \"delta_removal_regret\": {\"mean\": 0.020787033438682555, \"bootstrap95\": [0.009276254251599312, 0.035678836554288856], \"defined_queries\": 20}, \"rms_removal_regret\": {\"mean\": 0.027078202366828917, \"bootstrap95\": [0.011970907151699068, 0.046785541772842394], \"defined_queries\": 20}, \"forced_row_fraction\": {\"mean\": 0.5596815358566104, \"bootstrap95\": [0.5004759348376963, 0.6128474894009293], \"defined_queries\": 20}, \"delta_minus_rms_spearman\": {\"mean\": 0.021428571428571425, \"bootstrap95\": [-0.024999999999999998, 0.06904761904761905]}}, {\"retained_count\": 6, \"queries\": 20, \"states\": 560, \"delta_spearman\": {\"mean\": 0.6922448979591838, \"bootstrap95\": [0.6339770408163264, 0.7498979591836734], \"defined_queries\": 20}, \"rms_spearman\": {\"mean\": 0.7098979591836735, \"bootstrap95\": [0.6598954081632653, 0.7584693877551021], \"defined_queries\": 20}, \"delta_removal_regret\": {\"mean\": 0.03593928372221334, \"bootstrap95\": [0.02508791983393686, 0.049226858681067825], \"defined_queries\": 20}, \"rms_removal_regret\": {\"mean\": 0.0304544079117477, \"bootstrap95\": [0.022170575141707168, 0.03895169950223395], \"defined_queries\": 20}, \"forced_row_fraction\": {\"mean\": 0.6051174511336468, \"bootstrap95\": [0.557193260618294, 0.6504676897588799], \"defined_queries\": 20}, \"delta_minus_rms_spearman\": {\"mean\": -0.017653061224489834, \"bootstrap95\": [-0.05051020408163272, 0.0137780612244897]}}, {\"retained_count\": 4, \"queries\": 20, \"states\": 1400, \"delta_spearman\": {\"mean\": 0.7257142857142855, \"bootstrap95\": [0.6575714285714284, 0.7848571428571426], \"defined_queries\": 20}, \"rms_spearman\": {\"mean\": 0.7392857142857141, \"bootstrap95\": [0.6925714285714284, 0.7824285714285713], \"defined_queries\": 20}, \"delta_removal_regret\": {\"mean\": 0.034216018276555196, \"bootstrap95\": [0.024115854266099634, 0.04615426970153511], \"defined_queries\": 20}, \"rms_removal_regret\": {\"mean\": 0.029726366501833718, \"bootstrap95\": [0.022618310569519445, 0.0373210665498461], \"defined_queries\": 20}, \"forced_row_fraction\": {\"mean\": 0.6736562306698793, \"bootstrap95\": [0.6339842816405947, 0.7108906589912763], \"defined_queries\": 20}, \"delta_minus_rms_spearman\": {\"mean\": -0.013571428571428557, \"bootstrap95\": [-0.05314999999999999, 0.018860714285714276]}}], \"greedy_summary\": {\"steps\": 120, \"mean_query_spearman\": 0.4313690476190476, \"mean_one_step_regret\": 0.11161881592124703, \"chosen_is_best_steps\": 41, \"undefined_step_correlations\": 0}}\n"
+  },
+  "artifacts": {
+    "event_ledger.csv": "f5800986f580a6af158e9ff8a7b8aca578b7153993053446681679b974245aae",
+    "diagnostic.png": "d3eac7090d79104c67612eab059784e54ed83025dd5fe78e3fef295da63f5819",
+    "state_ledger.csv": "3531245657e37226980b4789000e0f6063022bd9d5922e1383d106d9dfc5a104",
+    "analysis.json": "821fc19217f1e3953a0f3c378314346bd262e295b5cf9a93a29c66a16e3c9519",
+    "query_ledger.csv": "01437971193808fb935b5927173f423b091568a96ff4cc2cd5d680898a68e8a4",
+    "REPORT.md": "1c770afa35f962def8cafa1a1c0e1d7738998268e4c35a5c8f70ee4987550112",
+    "diagnostic.pdf": "f167498e67f48e8259eef36264924005dee6dfd57421341a1ab7982d36a28b35",
+    "controlled_examples.json": "f95f113284668ea90c84f7f3740afb148f3265eb18249d610a4030c323b88e6c",
+    "greedy_steps.csv": "4eacd485170faa2bfa9ddc990f31cce69fcd52386c0f1405ea2b76c4cbf5d63f"
+  }
+}

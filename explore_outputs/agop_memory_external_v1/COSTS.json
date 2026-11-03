@@ -1,0 +1,14 @@
+{
+  "mem_seconds": 73.7665826426819,
+  "tempme_training_seconds": 85.29120568092912,
+  "mcts": {
+    "tgnn": {
+      "seconds": 200.2719439053908,
+      "queried_subsets": 3692
+    },
+    "tgnn_kl": {
+      "seconds": 205.44111064821482,
+      "queried_subsets": 3692
+    }
+  }
+}

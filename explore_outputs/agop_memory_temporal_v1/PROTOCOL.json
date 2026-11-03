@@ -1,0 +1,52 @@
+{
+  "status": "exploratory follow-up, previously inspected test set",
+  "ranks": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "primary_rank": 8,
+  "relative_epsilons": [
+    0.001,
+    0.0003
+  ],
+  "response_methods": [
+    "early",
+    "late_residual",
+    "random_complement"
+  ],
+  "response_directions": "all eight orthonormal columns",
+  "nodes": [
+    8802,
+    4086,
+    41,
+    9169,
+    8348
+  ],
+  "partner_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60
+  ],
+  "parent_manifest_sha256": "a03869e0140af5c37b960acd36f12b0222c4fb9d41cb85843af058f3a0aa2208",
+  "source_sha256": "e8ceeeea0ded2289edcf578358c93d70ab5b22ba5124bf44b36a1c738b3471e1",
+  "plan_sha256": "ccfff257c514d40d9ad98e3416111ed05113db4e858c7641716f80ae2a3ad1f5",
+  "parent_artifacts_verified": 87,
+  "parent_sources_verified": 82,
+  "assets_verified": 4,
+  "random_complement_forward_seed_index": 0
+}

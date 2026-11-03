@@ -1,0 +1,5 @@
+# Independent candidate construction
+
+Before any comparative fidelity evaluation, the common candidate pool is additionally constructed from history structure alone in structural_candidates.py. It uses the native one-layer temporal neighbor scope and five-step last-message dependency scope, including the trace-start convention. It reads event IDs, endpoints and timestamps only: no checkpoint, gradients, LRP values, or prediction outputs.
+
+The candidate support must equal the native attribution support for every query. On success, AGOP reads this independent history-only candidate file, not MemExplainer attribution output. Both methods still use a common scope matched to the native method, so the experiment does not compare alternative candidate-discovery scopes. This removes a runtime dependency on MemExplainer attribution without changing the intended candidate sets or budgets. Any mismatch must be reported and resolved structurally before selectors run; no score-based filtering is allowed.

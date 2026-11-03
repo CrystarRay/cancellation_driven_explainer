@@ -1,0 +1,20 @@
+{
+  "native_shared_warmup_tracing_and_attribution_seconds": 61.24616703670472,
+  "shared_delta_direct_target_gradient_and_qualification_seconds": 64.67039153538644,
+  "partner_geometry_seconds": 294.98460175842047,
+  "exact_selection_seconds": {
+    "mean_direction": 0.21922637522220612,
+    "mean_residual": 0.26917809806764126,
+    "agop8": 0.20958151947706938,
+    "agop_full_span": 0.20786057692021132,
+    "target_gradient": 0.2173810387030244,
+    "mean_random_0": 0.19733777176588774,
+    "mean_random_1": 0.19049416109919548,
+    "mean_random_2": 0.1988364877179265,
+    "mean_random_3": 0.19476680643856525,
+    "memexplainer_native": 0.5223537972196937
+  },
+  "fit_run_seconds": 365.89911007508636,
+  "evaluation_seconds": 51.89107686281204,
+  "note": "Shared computations and numerical qualification included; these are component timings, not equal-compute deployment latencies."
+}

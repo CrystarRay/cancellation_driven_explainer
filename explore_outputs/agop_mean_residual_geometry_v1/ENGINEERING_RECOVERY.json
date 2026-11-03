@@ -1,0 +1,11 @@
+{
+  "reason": "NumPy boolean in audit JSON, after all fits and lock completed",
+  "changed_source": "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_mean_residual_geometry_v1/prepare_fit.py",
+  "old_sha256": "8701c76cf5d8661e1293ef3964d3932bada0fd87af6533d355d0028a97477212",
+  "new_sha256": "ac3522d4aa178dad9982f6836db5ba4b104ccb1b09cdbf86c90344ab40a532cd",
+  "fit_and_memory_checksums_unchanged": true,
+  "all_cases_retained": true,
+  "original_locks_and_log": "failed_summary_attempt/",
+  "recovery_seconds": 0.9272566689178348,
+  "before_any_heldout_evaluation": true
+}

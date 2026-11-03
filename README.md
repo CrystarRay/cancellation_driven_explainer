@@ -1,5 +1,16 @@
 # TGNN Mechanism Discovery
 
+**2026-11-03: AGOP memory-geometry studies and native MemExplainer comparison.**
+The full-history diagnostic found 95.17% held-out gradient-energy coverage
+for a mean-plus-residual 8D space on 20 nodes, versus 74.96% for a matched
+random control. The subsequent 60-query event-explanation comparison has mixed
+results and does not establish a stable advantage over native MemExplainer.
+Start with the [short English explanation](explore_outputs/agop_geometry_documentation_v1/summary_en.pdf),
+[editable TeX](explore_outputs/agop_geometry_documentation_v1/summary_en.tex), or
+[speaking script](explore_outputs/agop_geometry_documentation_v1/talk_script_en.txt).
+The [AGOP research index](explore_outputs/AGOP_RESEARCH.md) links the experiments,
+full tables, diagnostics, and local artifact inventory.
+
 The Git repository contains code, configurations, reports, figures, and smaller
 experimental results. Additional research files are available through the
 [supplementary artifacts release](https://github.com/CrystarRay/cancellation_driven_explainer/releases/tag/artifacts-v1):

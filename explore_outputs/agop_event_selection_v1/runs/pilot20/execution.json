@@ -1,0 +1,49 @@
+{
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "actions": [
+    {
+      "action": "analytic_tests",
+      "exit_code": 0,
+      "log": "math_tests.log"
+    },
+    {
+      "action": "prepare",
+      "exit_code": 0,
+      "artifact": "plan.json"
+    },
+    {
+      "action": "run",
+      "exit_code": 0,
+      "log": "run.log"
+    },
+    {
+      "action": "audit_first_attempt",
+      "exit_code": 1,
+      "log": "audit.log",
+      "reason": "NumPy boolean JSON serialization"
+    },
+    {
+      "action": "analysis_first_attempt",
+      "exit_code": 1,
+      "reason": "audit.json absent after serialization failure"
+    },
+    {
+      "action": "audit_retry_scalar_serialization_fix",
+      "exit_code": 0,
+      "log": "audit_retry.log"
+    },
+    {
+      "action": "analysis",
+      "exit_code": 0,
+      "log": "analysis.log"
+    }
+  ],
+  "measurement_source_hash_verified": true,
+  "protocol_hash_verified": true
+}

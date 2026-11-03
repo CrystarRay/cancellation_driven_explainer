@@ -1,0 +1,20 @@
+{
+  "mean_energy_fraction": 0.9615068242173361,
+  "covariance_energy_fraction": 0.03849317578266377,
+  "covariance_along_mean_fraction": 0.009720490760615616,
+  "covariance_outside_mean_fraction": 0.02877268502204815,
+  "train_top1_energy": 0.9713584499320811,
+  "heldout_top1_energy": 0.9621862625711044,
+  "heldout_top2_energy": 0.9828761354825615,
+  "heldout_mean_direction_energy": 0.9623025850424927,
+  "queries": 20,
+  "zero_mean_queries": 0,
+  "top1_minus_mean_direction": -0.0001163224713882971,
+  "top1_minus_mean_bootstrap95": [
+    -0.0006550456321719386,
+    0.0002829448335226372
+  ],
+  "new_native_calls": 0,
+  "new_gradient_evaluations": 0,
+  "plan_sha256": "0fccd5049b09cbec21ebadc22143013280cffc399b27f6519255ca0d4e7ca218"
+}

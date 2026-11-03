@@ -1,0 +1,795 @@
+% Compile with XeLaTeX (twice), or: tectonic main.tex
+% All empirical figures and tables are generated from bundled CSV snapshots.
+\documentclass[UTF8,fontset=none,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=2.1cm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+  \setCJKsansfont{Noto Sans CJK SC}
+  \setCJKmonofont{Noto Sans Mono CJK SC}
+}{
+  \setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]
+  \setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]
+  \setCJKmonofont{FandolFang-Regular}
+}
+\usepackage{amsmath,amssymb,bm,booktabs,array,tabularx,longtable}
+\usepackage{graphicx,xcolor,enumitem,caption,placeins,fancyhdr,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=teal!60!black]{hyperref}
+\definecolor{agopgreen}{HTML}{008779}
+\definecolor{agopblue}{HTML}{2864A0}
+\definecolor{agoporange}{HTML}{CF7435}
+\hypersetup{pdftitle={AGOP Geometry in TGN: From Memory Sensitivity to Event Explanation},
+ pdfauthor={Research experiment notes},pdfsubject={Two completed experiments and native MemExplainer comparison}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small AGOP Geometry in TGN}
+\fancyhead[R]{\small 实验说明 · 2026-11-03}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.2em,topsep=0.35em}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Replay}{\operatorname{Replay}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\artifact}[1]{\nolinkurl{#1}}
+\newcommand{\keypoint}[1]{\par\noindent\textcolor{agopgreen}{\textbf{关键理解：}}#1\par}
+\newcommand{\limitation}[1]{\par\noindent\textcolor{agoporange}{\textbf{解释边界：}}#1\par}
+
+\title{\textbf{从 AGOP Geometry 到 TGN 事件解释}\\[0.5em]
+\large 定义、机制实验、事件删除、原版 MemExplainer 对比与结果边界\\[0.3em]
+\normalsize AGOP Geometry in TGN: From Memory Sensitivity to Event Explanation}
+\author{研究实验说明 · 供与 Calli 讨论}
+\date{2026 年 11 月 3 日}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+本报告整理两轮已经完成、使用同一个固定 Wikipedia TGN 检查点的实验。
+第一轮研究当前节点 memory 的局部敏感几何：对不同伙伴查询的 memory 梯度取外积平均，
+并检验平均梯度正交补中的方向是否能泛化到留出查询及真实模型扰动。
+在 20 个新节点上，平均方向加 7 个 AGOP 残余方向的留出梯度能量覆盖为 95.17\%，
+等维平均加随机方向为 74.96\%；小幅等范数扰动下，残余空间的平均响应能量约为随机空间的 18.20 倍。
+第二轮将几何空间用于独立事件解释，并与原版 MemExplainer 比较：60 个新查询、3 个历史截止点、
+保留 1--5 个事件及两种删除协议，共 6,600 条记录。
+严格删除、保留 3 个事件时，主候选与 MemExplainer 的平均概率误差为 0.23044 与 0.26188，
+但配对区间跨零，且主候选没有稳定超过平均方向、随机方向或完整当前梯度；保留原邻居读取时，
+MemExplainer 的平均概率误差更低。候选历史下 389/390 个局部 AGOP 的有效数值秩不足 8。
+结果支持特定条件下的多方向 memory 敏感结构，但尚未建立稳定的事件解释收益。
+\end{abstract}
+
+\noindent\textbf{English abstract.}
+We study query-averaged gradient outer products with respect to current node memory in a frozen TGN.
+In a full-history diagnostic, a mean-plus-residual 8D space captures 95.17\% of held-out gradient energy,
+compared with 74.96\% for a matched mean-plus-random space. Equal-norm perturbations confirm
+additional sensitivity beyond the mean direction. We then test a concrete bridge to event explanation
+using singleton replay effects and projected target gradients. Across 60 queries, five event budgets,
+and two interventions, the bridge does not establish a consistent advantage over native MemExplainer
+or simpler gradient controls. Candidate-only conditioning produces substantial rank reduction.
+The geometry finding and downstream explanation performance are separate empirical claims.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{研究问题与两轮实验的关系}
+我们最初的问题是：\textbf{TGN 的预测对节点 memory 的哪些变化方向敏感？}
+如果 172 维 memory 的主要预测敏感性集中在少数方向上，便可以进一步问：
+这些方向能否帮助理解历史事件如何影响当前预测？
+
+我们把两个问题分开检验：
+\begin{enumerate}
+\item \textbf{实验 A：机制诊断。} 固定完整历史状态，学习当前节点的敏感空间，
+用未参与拟合的伙伴查询及等范数 memory 扰动评价。终点是敏感度覆盖和真实响应。
+\item \textbf{实验 B：事件解释。} 在候选历史状态上构造一个使用几何的事件选择器，
+选择少量事件后进行真实 TGN 重放，与原版 MemExplainer 和简单对照比较。
+终点是原预测的保真度。
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/01_research_flow.pdf}
+\caption{研究流程示意。上排是机制实验，下排是事件解释实验；图中没有表示因果保证。
+两轮的历史条件和节点查询角色不同，因此下排是一次迁移检验，不能直接继承上排的覆盖率。}
+\label{fig:flow}
+\end{figure}
+
+\keypoint{找到有用的局部敏感方向，并不自动意味着已经找到更好的历史事件解释。
+本报告同时保留支持机制的结果和未支持稳定解释收益的结果。}
+
+\section{背景：TGN、memory 与历史事件}
+\subsection{一个事件和一个预测分别是什么？}
+用 $e_i=(u_i,v_i,t_i,x_i)$ 表示一次带时间戳和特征的交互。
+在 Wikipedia 数据中，可以把 $u_i$ 理解为用户、$v_i$ 理解为页面。
+查询 $q=(u,v,t)$ 要求模型预测某用户是否会在指定时间与某页面交互。
+模型先输出实数 logit $z$，再用 sigmoid 得到概率：
+\begin{equation}
+z=f_\theta(q;M,\mathcal N),\qquad p=\sigma(z)=\frac{1}{1+\exp(-z)}.
+\end{equation}
+$M$ 是全体节点的 memory，$\mathcal N$ 是预测时可访问的时间邻居结构。
+TGN 将节点 memory 与图上的邻域运算结合起来处理时间事件流\cite{tgn}。
+本实验的具体实现、参数和评估方式以保存的代码与协议为准。
+
+\subsection{172 维 memory 是怎么来的？}
+每个节点 $v$ 都有一个 $m_v\in\R^{172}$。172 是本模型的配置维数，不是 AGOP 学出来的数字。
+每次交互产生消息；消息经聚合后由 GRU 更新相应节点 memory。
+直观上，它类似每个节点持有一个循环状态，实际用的是 GRU，而不是 LSTM 的两组状态。
+示意更新可以写成：
+\begin{equation}
+m_v^{\mathrm{new}}=\operatorname{GRU}_\theta
+       (\overline{\mathrm{message}}_v,m_v^{\mathrm{old}}).
+\end{equation}
+这只是便于理解的概括；实际执行保留原模型的延迟消息、last-message 聚合和批次边界。
+172 个坐标是模型学到的状态表示，没有预先指定的“兴趣”“频率”等人类语义。
+
+\subsection{一条历史事件影响预测的两条路径}
+\begin{itemize}
+\item \textbf{Memory 路径}  事件形成消息，更新节点状态；后续事件又基于新状态继续更新。
+因此一个早期事件的影响可能经过多次更新传播到当前 memory。
+\item \textbf{邻居读取路径}  预测时，模型还可以直接查找过去的时间邻居，读取连接、事件特征和时间信息。
+仅重算 memory，并不保证这条事件在预测时不再被访问。
+\end{itemize}
+这一区分是后面两种删除协议的原因。模型参数 $\theta$ 在两轮实验中始终固定。
+\FloatBarrier
+
+\section{这里的 AGOP 究竟是什么？}
+\subsection{输入、输出、平均对象都必须说明}
+AGOP 是 \emph{Average Gradient Outer Product}，即平均梯度外积。
+AGOP 与特征学习的关系已有研究\cite{rfm}；本报告把它作为固定 TGN 的局部敏感性诊断量，
+没有训练 Recursive Feature Machine，也不把其他模型的理论结论直接用于 TGN。
+
+固定历史状态 $(M,\mathcal N)$、时间 $t$ 和一个节点 $v$。
+对 $Q$ 个不同伙伴查询 $q_1,\ldots,q_Q$，求预测 logit 对\textbf{当前节点 memory} 的梯度：
+\begin{equation}
+g_j^{(v)}=\nabla_{m_v} f_\theta(q_j;M,\mathcal N)\in\R^{172},
+\qquad
+A_v=\frac{1}{Q}\sum_{j=1}^{Q}g_j^{(v)}g_j^{(v)\top}\in\R^{172\times172}.
+\label{eq:agop}
+\end{equation}
+这里 $Q=64$。其他节点 memory、邻居、模型参数和时间固定，平均对象是不同预测伙伴。
+这是一个\textbf{按查询分布平均、以节点和历史状态为条件}的 AGOP。
+它既不是全图共享的一张矩阵，也不是每个事件天然自带一张矩阵。
+
+单个标量预测的梯度外积 $gg^\top$ 至多秩 1；多个查询的梯度方向不同，平均后才可能出现更多方向。
+本轮输入不是事件 gate，也不是模型参数。AGOP 的含义随着求导对象和平均分布改变。
+
+\subsection{为什么特征向量代表敏感方向？}
+沿单位方向 $d$ 对 memory 做小扰动 $\epsilon d$，有局部一阶近似：
+\begin{equation}
+f_\theta(q_j;m_v+\epsilon d)-f_\theta(q_j;m_v)
+\approx\epsilon\,g_j^{(v)\top}d.
+\end{equation}
+对查询取平均平方响应：
+\begin{equation}
+\frac{1}{Q}\sum_j (\Delta z_j)^2
+\approx\epsilon^2 d^\top A_v d.
+\label{eq:directional}
+\end{equation}
+因此，大特征值对应较大的平均平方局部输出响应。
+$A_v$ 是实对称半正定矩阵，可用 \texttt{eigh} 分解：
+\begin{equation}
+A_v=V\Lambda V^\top,\qquad
+\lambda_1\geq\lambda_2\geq\cdots\geq0.
+\end{equation}
+\texttt{eigh} 通常按升序返回特征值，代码需要反向排序再取前 $r$ 个方向。
+若 $U_r=[v_1,\ldots,v_r]\in\R^{172\times r}$，则
+\begin{equation}
+c=U_r^\top\delta m\in\R^r,\qquad
+\widehat{\delta m}=U_rc=U_rU_r^\top\delta m\in\R^{172}.
+\end{equation}
+前者取低维坐标，后者把保留的分量映射回原空间。映射回 172 维不会恢复被丢掉的信息。
+“8 个方向”是 8 个 172 维向量，每个方向通常混合许多原始坐标。
+对拟合查询而言，前 $r$ 个特征向量最大化 $\tr(U^\top A U)$（约束 $U^\top U=I$），
+等价于尽量少丢失这组拟合梯度的平方能量。这个最优性仅针对拟合梯度，
+因此还需要留出伙伴和真实前向扰动验证。AGOP 是梯度的未中心化二阶矩，
+不是对输出求二阶导数的 Hessian。
+
+\subsection{为什么还要去掉平均梯度方向？}
+令
+\begin{equation}
+\mu=\frac1Q\sum_j g_j,\qquad
+C_g=\frac1Q\sum_j(g_j-\mu)(g_j-\mu)^\top,
+\qquad A=C_g+\mu\mu^\top.
+\end{equation}
+如果梯度整体朝向相似，平均方向本身就会很有用。我们要问的是：
+\textbf{离开整条平均轴之后，还有没有真实敏感结构？}
+
+对非零均值定义
+\begin{equation}
+u=\mu/\norm{\mu},\qquad P=I-uu^\top,\qquad B=PAP=PC_gP.
+\end{equation}
+取 $B$ 最大的 7 个正交方向构成 $U_\perp$，主候选空间为
+\begin{equation}
+U_{\mathrm{MR}}=[u,U_\perp],\qquad
+\Pi_{\mathrm{MR}}=U_{\mathrm{MR}}U_{\mathrm{MR}}^\top.
+\end{equation}
+随机对照也在相同的平均轴正交补中抽取 7 个正交方向，再加上相同的 $u$。
+这保证两者有同样的名义 8 维预算。平均范数过小时预设回退到 AGOP 第一方向；两轮实际案例均未触发回退。
+
+仅仅出现 $A\ne\mu\mu^\top$ 并不能证明多个方向。例如 $g_j=a_jv$ 时，
+即使 $a_j$ 有正负抵消，所有梯度仍在同一条轴上，$A$ 仍至多秩 1。
+去掉整条平均轴、并加入最优单 AGOP 方向对照，正是为了区分这一解释。
+
+\subsection{“Full AGOP”与“geometry”的不同用法}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{3.4cm}X}
+\toprule 名称 & 本报告中的准确含义\\\midrule
+完整局部矩阵 $A_v$ & 172×172，保留该节点 memory 坐标之间的所有交叉项。\\
+AGOP geometry & 用特征向量、特征值和子空间描述矩阵的敏感结构。\\
+Top8 投影 & 取 8 个特征向量，对当前梯度做无特征值权重的正交投影。\\
+Full empirical span & 取全部数值上有效的特征方向，同样做无权重投影。\\
+AGOP 二次型 & $\delta m^\top A\delta m$，按特征值加权的平方敏感度；不等于上述投影评分。\\
+全节点稠密 AGOP & 对拼接的全部节点 memory 求外积，含跨节点块；本轮没有估计这张矩阵。\\
+\bottomrule
+\end{tabularx}\end{center}
+因为只有 64 个拟合查询，经验矩阵的秩最多是 64，而不是 172。
+坐标尺度与参数化也会影响 Euclidean 几何；这些方向不是与表示方式无关的因果概念。
+
+\section{实验 A：完整历史下的 memory geometry}
+\subsection{固定设置与留出设计}
+\begin{itemize}
+\item 原生一层 graph-sum TGN，GRU memory 172 维、last-message 聚合、10 个时间邻居。
+\item 从零开始完整重放前 140000 条事件，保留原始每 100 条事件的批次边界。
+查询时间设为该前缀最后时间戳加 1。
+\item 按结构和固定种子选 20 个新的源节点：最近 2000 条中活跃，至少有 8 个历史伙伴。
+排除此前比较使用的源节点。
+\item 每个节点 64 个拟合伙伴、64 个不重合的留出伙伴；包含历史伙伴及此前出现但未与该节点交互的伙伴。
+未观察到的链接只是探针，不被当成已知负标签。
+\item 只扰动当前锚点的 memory，其他节点状态与邻居读取固定；扰动后不重放未来更新。
+\end{itemize}
+
+全部方向在查看留出响应前锁定。8 是事先规定的比较预算，不是从 95\% 倒推的最优维数，
+也不是“模型真正只有 8 个维度”的估计。
+Diagonal AGOP 对照取 $A$ 对角元素最大的 8 个原始坐标轴，
+用于检查学习坐标组合是否比仅选择原始 memory 坐标更有效。
+
+\subsection{95\% 到底怎么计算？}
+设留出查询梯度为 $\widetilde g_j$，一个正交空间的投影矩阵为 $\Pi=UU^\top$。
+对每个节点计算
+\begin{equation}
+\operatorname{Capture}(U)=
+\frac{\sum_j\norm{U^\top\widetilde g_j}^2}
+     {\sum_j\norm{\widetilde g_j}^2}
+=\frac{\tr(\Pi\widetilde A)}{\tr(\widetilde A)}.
+\label{eq:capture}
+\end{equation}
+随后对 20 个节点等权平均。95.17\% 表示这些留出梯度的平方长度主要落在所学空间里。
+它不是预测准确率，不是 memory 数值的 PCA 方差比例，不是解释事件的比例。
+
+\begin{table}[htbp]\centering\small
+\input{tables/geometry_capture.tex}
+\caption{实验 A 的留出覆盖。随机空间的四个固定种子先在每个节点内平均。
+主要公平比较是两个 8 维空间，或两个平均轴正交补中的 7 维空间。}
+\label{tab:capture}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/03_geometry_coverage.pdf}
+\caption{实验 A 的真实测量数据。左：各空间的等节点平均覆盖。
+右：同一节点的随机与学习空间配对，20/20 节点上学习空间更好。
+这是同一检查点、同一时间状态下的节点差异，不是 20 次独立训练。}
+\end{figure}
+
+平均加残余方向比平均加随机方向高 20.21 个百分点；描述性节点 bootstrap 95\% 区间为
+$[17.41,23.42]$ 个百分点。最优单 AGOP 方向仅覆盖 73.77\%，
+因此额外方向的收益不能仅归因于平均轴选得不够好。
+
+\subsection{真实前向扰动：这些方向是否真的改变输出？}
+对每个基方向 $b_\ell$，施加相同 L2 大小的正负扰动：
+\begin{equation}
+m_v^{\pm}=m_v\pm\epsilon_v b_\ell,\qquad
+\epsilon_v=\alpha\max(\norm{m_v},1),\quad\alpha\in\{0.001,0.01\}.
+\end{equation}
+使用原生模型对 64 个留出伙伴重新前向。对每个节点，响应能量定义为
+\begin{equation}
+E_{\mathrm{actual}}(U,\alpha)
+=\frac{1}{2rQ_{\mathrm{test}}\epsilon_v^2}
+\sum_{\ell=1}^{r}\sum_{j=1}^{Q_{\mathrm{test}}}\sum_{s\in\{-1,1\}}
+\big[f(q_j;m_v+s\epsilon_vb_\ell)-f(q_j;m_v)\big]^2.
+\end{equation}
+小扰动时，留出梯度预测的能量是 $\tr(U^\top\widetilde A U)/r$。
+这个量除以了方向数 $r$；因此响应能量和不除方向数的覆盖率应分别解读。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/04_actual_responses.pdf}
+\caption{原生模型的等范数 memory 扰动响应。左图每个点对应一个节点和一个扰动幅度，虚线表示相等响应。
+右图是等节点平均响应能量。18.20 倍是平方响应能量之比，不是准确率提升倍数。}
+\end{figure}
+
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/geometry_responses.tex}}
+\caption{实际响应及留出梯度局部预测。各比值列为逐节点比值的平均，RMS 列为逐节点 RMS 的平均。}
+\end{table}
+
+0.1\% 幅度下，残余空间与随机正交补的平均能量之比为 18.20，20/20 节点更高；
+1\% 幅度下仍为 18.21。与此同时，残余方向的平均 RMS logit 变化只有约 0.000321，
+符合刻意选择的小扰动尺度。实际能量与拟合 AGOP 预测能量的逐节点比值为 0.37--3.57，
+中位数约 0.89：方向迁移有效，不代表幅度校准逐节点精确。
+
+\keypoint{实验 A 支持平均轴之外存在能迁移到新伙伴查询的真实敏感方向。
+这些 synthetic memory 扰动未必由自然事件历史可达，不能据此宣布事件解释、压缩或长期记忆机制已经成立。}
+\FloatBarrier
+
+\section{实验 B：把 geometry 转成独立事件解释器}
+\subsection{模型、查询和共同候选集合}
+使用同一个固定检查点。三个历史截止行为 142000、146000、150000；
+每个截止点从之后 500 行的正链接事件中选 20 个查询，共 60 个不同源节点。
+查询保留实际时间戳，但只有截止点以前的历史进入模型；没有滚动加入截止点之后的中间事件。
+所有查询按结构与固定种子选择，不按方法表现筛选。
+
+候选集 $C\subseteq H$ 根据时间拓扑和 last-message 更新依赖独立构造，
+在最后 2000 条跟踪历史上回溯深度 5，不剪枝、不做贡献值 top-$k$ 预过滤。
+60/60 候选支持均与原版归因支持一致，候选数量为 10--90，平均 29.68。
+共同候选范围匹配原版方法的覆盖，因此这是\textbf{同池选择比较}，不是独立候选发现能力的比较。
+
+\subsection{先明确三个状态：完整历史、候选历史、选中历史}
+\begin{align}
+M_H&=\Replay(H;M_0), & z_H&=f(q;M_H,\mathcal N_H),\\
+M_C&=\Replay(C;M_0), & z_C&=f(q;M_C,\mathcal N_C),\\
+M_S&=\Replay(S;M_0), & S&\subseteq C,\quad |S|=k.
+\end{align}
+$M_0$ 是重置后的初始状态。候选集不等于完整历史；即使保留全部候选事件，
+$z_C$ 也可能已经偏离 $z_H$。评分中显式保留这个基准偏差。
+
+\subsection{每个候选事件怎样获得 memory 与直接读取效应？}
+对每个 $e\in C$，重新重放 $C\setminus\{e\}$，计算
+\begin{equation}
+\Delta M_e=M_{C\setminus\{e\}}-M_C.
+\label{eq:delta}
+\end{equation}
+所有相关节点的变化都保留，不仅是目标链接两个端点。
+另外固定 $M_C$，只从邻居索引拿掉 $e$，测量
+\begin{equation}
+h_e=f(q;M_C,\mathcal N_{C\setminus\{e\}})-f(q;M_C,\mathcal N_C).
+\end{equation}
+$h_e$ 是固定 memory 时的实际直接读取变化；$\Delta M_e$ 是实际单事件重放变化。
+二者相加后的多事件近似仍然不等于联合删除的精确效应。
+
+\subsection{空间怎样作用于当前目标梯度？}
+在 $(M_C,\mathcal N_C)$ 计算当前目标梯度
+\begin{equation}
+g_q=\nabla_M f(q;M_C,\mathcal N_C).
+\end{equation}
+对当前查询读取的每个非 padding 节点，使用 64 个其他伙伴查询拟合本地 AGOP；
+伙伴遵守用户/页面角色，最多 16 个来自历史伙伴，其余来自历史节点全集中的未交互伙伴。
+\textbf{全部 60 个目标链接都从所有拟合列表排除。}
+每个拟合探针把被拟合节点放在链接端点，而真实目标查询也可能把它作为邻居使用。
+这引入了端点到邻居的角色迁移问题。
+
+令 $\Pi_{m,v}$ 为方法 $m$ 对节点 $v$ 的投影矩阵，
+$\Pi_m=\operatorname{blockdiag}_v(\Pi_{m,v})$。
+各梯度方法仅改变
+\begin{equation}
+g_{q,m}=\Pi_mg_q,
+\qquad r_{e,m}=h_e+\langle g_{q,m},\Delta M_e\rangle_F.
+\label{eq:eventscore}
+\end{equation}
+完整当前梯度对照使用 $\Pi_m=I$。
+本轮 ``Mean'' 是\textbf{当前梯度在伙伴平均轴上的投影}，
+不是直接把伙伴均值当成目标梯度，也不是旧 gate 实验的 mean absolute gradient。
+所有梯度方法共享相同的单事件重放、直接读取效应和搜索过程。
+
+\subsection{如何选择保留事件？为什么不是简单 top-k？}
+对候选保留集合 $S$，预测其相对完整历史的 logit 误差：
+\begin{equation}
+\widehat E_m(S)=(z_C-z_H)+\sum_{e\in C\setminus S}r_{e,m}.
+\end{equation}
+选择恰好 $k$ 个事件，使平方近似误差最小：
+\begin{equation}
+S_m^*\in\arg\min_{S\subseteq C,\,|S|=k}\widehat E_m(S)^2,
+\qquad k\in\{1,2,3,4,5\}.
+\label{eq:select}
+\end{equation}
+事件效应可以有正负抵消，因此 ``最大单事件分数'' 不一定得到最好的组合。
+搜索使用经过穷举小例子验证的精确基数子集求解。
+\textbf{精确只指对这个近似目标的求解精确，不代表实际 TGN 删除响应被精确建模。}
+全部选集在真实选集重放评价之前锁定。
+
+\subsection{原版 MemExplainer 比较的具体含义}
+MemExplainer 通过 topology attribution 与 memory backtracking 将预测贡献追溯到历史事件，
+并使用优化目标选择事件\cite{memexplainer}。
+本轮保持原版 LRP、归一化、解码贡献与基数约束的 Bernoulli KL 选择目标。
+用 $a_e$ 表示保存的原版事件贡献，选择可以表示为
+\begin{equation}
+S_{\mathrm{Mem}}^*\in\arg\min_{|S|=k}
+\KL\!\left(\operatorname{Ber}(p_H)\,\middle\|\,
+\operatorname{Ber}\!\left[\sigma\!\left(\sum_{e\in S}a_e\right)\right]\right).
+\end{equation}
+由于 MOSEK 不可用，用等价的精确有限子集优化替代求解器，目标不变。
+AGOP 方法不读取 $a_e$，所以不是在 MemExplainer 贡献上增加一个新评分层。
+两类方法的近似目标形式不同，这是各自方法的一部分，不能称为除方向外完全相同的消融。
+Recency 对照直接选择候选中最近的 $k$ 个事件。
+
+\section{事件究竟怎样被删除？}
+\subsection{Memory 删除：重置后只重放选集}
+对每个选出的 $S$，实际执行：
+\begin{enumerate}
+\item 清空所有节点 memory、待处理消息以及原生重置涉及的状态。
+\item 只读取 $S$ 中的事件，保留原始事件特征、时间戳和按原行号划分的 100-event 批次边界。
+不把选中事件重新密集分批，也不把它们伪装成同时发生。
+\item 调用完整原生 forward/state update，处理保留事件及延迟消息，取得有效 memory $M_S$。
+\item 用相同目标查询、相同模型权重进行预测。
+\end{enumerate}
+\textbf{更早的完整前缀 memory 不会留下；候选之外的历史也不进入此次 memory 重放。}
+这不是从已经算好的 GRU 状态中线性减去一项，也不是只把几个 memory 坐标设零。
+保留事件的输入状态会随删除改变，所以删除可通过后续保留事件传播。
+原始数据文件没有被物理删除；改变的是本次模型重放可用的历史。
+
+\subsection{两种邻居读取协议}
+\begin{align}
+z_S^{\mathrm{strict}}&=f(q;M_S,\mathcal N_S),\\
+z_S^{\mathrm{memory}}&=f(q;M_S,\mathcal N_H).
+\end{align}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{3.2cm}XX}
+\toprule 项目 & Strict：严格删除 & Memory-only：仅 memory 重放\\\midrule
+Memory 初始状态 & 从零开始 & 从零开始\\
+参与 memory 更新的事件 & 仅选中事件 $S$ & 仅选中事件 $S$\\
+查询时的邻居来源 & 过滤为 $S$ 后按原规则查找 & 原完整历史索引 $H$\\
+未选事件的连接/特征 & 不能作为历史事件读取 & 仍可能被读取\\
+被读节点的 memory & 新重放得到的 $M_S$ & 同样是 $M_S$，不是 $M_H$\\
+检验的问题 & 仅靠这些事件能否支撑原预测？ & 原邻居保留时，选集形成的 memory 能否支撑原预测？\\
+\bottomrule
+\end{tabularx}\end{center}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/02_deletion_protocols.pdf}
+\caption{删除方式的说明性示例，事件编号仅用于示意，不是某个真实案例的选集。
+两个分支共享同一份重算 memory，差别在于预测时的邻居索引。}
+\label{fig:deletion}
+\end{figure}
+
+本 checkpoint 使用原始 memory、时间和事件特征生成 identity messages，
+不把邻居聚合得到的源/目标 embedding 放入消息；因此可共享同一份 $M_S$ 再切换查询邻居。
+若换成依赖聚合 embedding 的消息配置，这个实现细节必须重新核验。
+代码字段 \texttt{official\_memory\_only} 是本地协议名称，不表示我们复现了整篇论文的全部设置。
+
+\subsection{为什么两套结果不能混成一项性能？}
+两种协议干预的信息通路不同。Memory-only 保留额外历史读取，其误差更小并不自动代表解释更完整。
+本轮使用同一组冻结选集评价两种协议，没有按第二种协议重新选择事件。
+因此协议差异反映固定解释器对不同干预定义的表现。
+
+\subsection{保真度指标与一个数值例子}
+令 $p_S=\sigma(z_S)$，主要指标为
+\begin{equation}
+D_p=|p_S-p_H|,\qquad D_z=|z_S-z_H|,
+\end{equation}
+\begin{equation}
+D_{\mathrm{KL}}=p_H\log\frac{p_H}{p_S}+(1-p_H)\log\frac{1-p_H}{1-p_S}.
+\end{equation}
+这些值都越低越好。假设完整历史概率为 0.80，某三事件选集得到 0.76，则 $D_p=0.04$；
+另一个得到 0.41，则误差是 0.39。这是说明性数字，不是实验案例。
+
+\keypoint{这是“少量历史是否足以保留原预测”的保真度测试。
+它不是分类准确率，也不证明事件是唯一原因或缺一不可。
+主结果 0.2304 指平均绝对概率差，约 23.04 个百分点，不是 23.04\% 的错误率。}
+\FloatBarrier
+
+\section{实验 B 的完整结果}
+\subsection{范围、汇总与统计单位}
+共 60 个查询、5 个事件预算、2 种协议、11 个方法/随机种子变体：
+$60\times5\times2\times11=6600$ 行。
+随机对照有 4 个种子，汇总时先在查询内部平均，最终展示 8 行方法。
+所有不同选集通过完整原生更新评价，共 1948 份不同查询选集历史。
+
+主预算 $k=3$ 在结果之前指定。配对差值定义为主候选减去对照，负数有利于主候选。
+bootstrap 在三个时间点内分别重采样查询，重复 5000 次，仅作描述性区间。
+同图查询并不完全独立，随机方向种子也不是独立训练重复；不把这些区间当成跨模型显著性结论。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/05_fidelity_curves.pdf}
+\caption{全部预算的真实选集重放结果。两面板使用相同纵轴；每条曲线是 60 个查询的平均绝对概率误差。
+每个预算独立优化，选集未强制嵌套，所以曲线不保证单调。随机对照平均四个种子。}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{\input{tables/budget_strict.tex}}
+\caption{Strict：同时删除未选 memory 历史与邻居读取。平均绝对概率误差，越低越好。}
+\label{tab:strict}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{\input{tables/budget_official_memory_only.tex}}
+\caption{Memory-only：只重放选中事件形成 memory，保留原邻居读取。平均绝对概率误差。}
+\label{tab:memory}
+\end{table}
+
+\subsection{主预算上的配对证据}
+严格删除时，Mean + residual 的均值为 0.23044，MemExplainer 为 0.26188。
+逐查询是 33 胜、27 负，差值区间 $[-0.07773,0.01484]$ 跨过零。
+相对 Mean 的均值改善只有 0.00463，而完整当前梯度的均值为 0.22633，低于主候选。
+Memory-only 下，MemExplainer 的均值为 0.13940，主候选为 0.15747。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/06_paired_differences.pdf}
+\caption{$k=3$ 的配对误差差值及分时间点 bootstrap 描述性 95\% 区间。
+负值表示 Mean + residual 更好。跨零区间与共享图、单 checkpoint 条件共同限制了优越性解释。}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\input{tables/paired_strict.tex}
+\caption{Strict，$k=3$：Mean + residual 减去对照。}
+\end{table}
+\begin{table}[htbp]\centering\small
+\input{tables/paired_official_memory_only.tex}
+\caption{Memory-only，$k=3$：同样的配对比较。胜负数量与均值方向可能不同，因为误差幅度不同。}
+\end{table}
+
+\subsection{其他指标与时间点差异}
+\begin{table}[htbp]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/keep3_metrics.tex}}
+\caption{$k=3$ 的概率误差和 KL。完整 logit 差值及所有预算的指标见附带 CSV。}
+\end{table}
+\begin{table}[htbp]\centering\small
+\input{tables/timepoints.tex}
+\caption{Strict，$k=3$，每个截止点 20 个查询的平均概率误差。排名随时间点改变。}
+\end{table}
+
+不能只挑 $k=3$ 的平均优势：例如 $k=5$ 下主候选误差 0.25155，
+反而高于 MemExplainer 的 0.24193；$k=2,4$ 下 Mean 的均值也更低。
+这些结果没有显示一条随预算持续占优的 geometry 曲线。
+\FloatBarrier
+
+\section{为什么几何结果没有直接转成稳定的解释收益？}
+\subsection{已经观察到的事实：条件变化与秩降低}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{3.1cm}XX}
+\toprule 项目 & 实验 A & 实验 B\\\midrule
+History state & 完整历史重放 & 候选事件从零重放\\
+学习对象 & 单个源节点当前 memory & 查询读取的多个节点各自 memory\\
+Probe / target 角色 & 锚点都作为链接端点 & 探针作为端点，目标可能作为邻居读取\\
+测试变化 & 小幅等范数 state 扰动 & 同时移除大量历史事件\\
+主要终点 & 留出敏感度、真实响应 & 预测保真度\\
+样本 & 20 个源节点、一个截止点 & 60 个目标查询、三个截止点\\
+\bottomrule
+\end{tabularx}\end{center}
+
+实验 B 的 390 个局部拟合块中，389 个数值秩小于 8，平均秩为 3。
+相比之下，实验 A 在相同数值阈值下的拟合秩为 26--47，但两轮的节点与条件并不完全匹配。
+389 个块没有 7 个正能量残余方向。Full-span 保留满足
+\begin{equation}
+\lambda_i>\max(10^{-10}\lambda_1,10^{-20})
+\end{equation}
+的方向。固定 Top8 或 mean+7 会包含数值零空间方向；这些方向不能都被称为学到的敏感方向，
+其具体取向也可能受到数值实现影响。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/07_transfer_diagnostics.pdf}
+\caption{实验 B 的几何诊断。左图的 390 个块是节点--查询拟合块，不是 390 个独立节点样本。
+右图是在候选历史状态上对当前目标梯度的覆盖，先逐查询计算再等权平均。
+它不是实验 A 的 64 个留出伙伴覆盖，不能与 95.17\% 当作同一指标条件下的直接退化率。}
+\end{figure}
+
+主候选在新条件下平均保留当前目标梯度能量的 42.35\%，Mean 为 9.30\%，
+Mean + random 为 12.90\%，Full-span 为 40.35\%。Full-span 常常小于 8 维，
+而名义 8 维空间含有零空间补充轴，因此两者不一定存在所想象的包含关系。
+这解释了为什么“full span”不保证比名义 Top8 的目标梯度覆盖更高。
+即使一个投影保留更多梯度，也不保证经近似组合搜索后获得更低的有限删除误差。
+
+\subsection{近似链条中的几个未解决问题}
+\begin{enumerate}
+\item \textbf{局部与有限变化。} AGOP 描述固定状态附近的局部敏感性，删除许多事件可能把 memory 推到远处。
+\item \textbf{单事件与联合删除。} $\Delta M_e$ 都在相同候选基准下测量，多项相加不保证等于联合删除后的状态变化。
+Memory 和直接读取之间还可能存在交互。
+\item \textbf{拟合查询与目标角色。} 伙伴探针分布及节点角色可能与目标查询不一致。
+\item \textbf{候选基准与完整基准。} $z_C-z_H$ 可能已经较大；候选池覆盖受限会限制所有同池方法。
+\end{enumerate}
+
+\begin{table}[htbp]\centering\small
+\input{tables/surrogate.tex}
+\caption{Strict，$k=3$ 的近似选集 logit 与实际重放 logit 的绝对差。
+MemExplainer 使用其贡献和作为近似预测；其他方法使用各自的单事件近似。
+这张表是误差诊断，不将某一种近似误差单独认定为性能差异的原因。}
+\end{table}
+
+\limitation{上述机制是需要进一步隔离检验的解释，不是已经证明的唯一原因。
+本轮没有在看到结果后改 rank、伙伴采样、选择目标或选集；Full-span 已是预先指定的对照。}
+\FloatBarrier
+
+\section{验证、可复现性与比较限制}
+\subsection{关键检查}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{p{2.4cm}p{5.2cm}X}
+\toprule 实验 & 检查 & 结果\\\midrule
+A & 普通 autograd 两步方向差分 & 180/180 通过\\
+A & 零扰动、标量/批量对照 & 20/20 零扰动一致；拟合标量误差低于 $10^{-10}$\\
+A & 独立覆盖与实际响应核算 & 160 项覆盖、320 项响应；最大误差约 $10^{-16}$\\
+B & 当前梯度两步方向差分 & 180/180 通过\\
+B & 候选与单事件重放对原生更新 & 60 组候选、60 组单事件，状态差为零\\
+B & 有界内存归因对原始全量归因 & 40 案例逐事件最大差 $6.64\times10^{-11}$\\
+B & 原始与有界归因的原版选集 & 200/200 一致\\
+B & 真实小候选集的穷举搜索核对 & 945 项目标核对通过\\
+B & 结果复算与完整性 & 60 查询全部保留；6600 行；1948 个不同选集历史\\
+\bottomrule
+\end{tabularx}\end{center}
+投影重建的最大误差为 $2.78\times10^{-16}$。
+检查支持实现的数值一致性，不会自动消除模型质量、数据范围或研究设计的限制。
+
+\subsection{工程中断与恢复}
+实验 A 在拟合结果已保存后发生 NumPy 布尔类型 JSON 序列化错误，
+通过显式类型转换只恢复摘要；校验确认拟合矩阵和 memory 未改变，之后才开始留出评价。
+
+实验 B 首次全量归因超过预定 16 GiB 工作集预算，观察到约 70.84 GiB 后停止，
+前 40 个案例及日志保留。之后按需要的回溯记录分块计算相同原版归因；
+40 案例数值对照以及 200 组选集对照通过。
+一次模块同名导入错误在开始计算前修复。
+成功归因阶段峰值约 4.39 GiB，拟合约 2.05 GiB，评估约 1.78 GiB。
+实验 A 成功拟合加评价约 244.2 秒；实验 B 三个成功计算阶段约 479.0 秒。
+这些时间不包含失败尝试、开发、文档或全部后续审计，也不代表公平的部署速度比较。
+
+\subsection{必须保留的限制}
+\begin{itemize}
+\item \textbf{一个 checkpoint、一个数据集。} 原版配置训练每个 epoch 仅 100 批，
+早停运行了 24 个 epoch，验证选择第 3 个；验证 AP 为 0.786711、测试 AP 为 0.755716。
+后期训练不稳定，因此不能把这个检查点当作已充分训练的强基准。
+这些 AP 来自先前训练记录，解释实验没有重新训练。
+\item \textbf{节点与查询范围有限。} 实验 A 偏向活跃且历史度数至少 8 的源节点；实验 B 仅正链接查询。
+没有多数据集、多训练种子或所有 TGNN 架构的实验。
+\item \textbf{计算预算不相等。} AGOP 使用额外伙伴梯度与单事件重放。
+实验 B 伙伴 geometry 约 295.0 秒，共享测量约 64.7 秒；不能宣布速度优于 MemExplainer。
+\item \textbf{原版 padding 行为保留。} 9 个案例在按原版规则移除 padding event 0 贡献时出现非零移除量；
+这些案例没有因表现不好被排除，细节在原结果 JSON 中。
+\item \textbf{没有语义或因果保证。} 特征向量是坐标组合；没有证明它们对应可命名的行为机制，
+也没有证明这些事件在真实世界中是预测的唯一原因。
+\item \textbf{“原版比较”有明确边界。} 原归因和目标保留，求解器与归因材料化方式经过等价性检查；
+本报告不是 MemExplainer 整篇论文的复现，也没有建立 SOTA 或新颖性结论。
+\end{itemize}
+
+\section{可以怎样给 Calli 讲？}
+\subsection{中文逐步讲解稿}
+\begin{enumerate}
+\item 我最初的问题是：TGN 每个节点的 172 维 memory，哪些组合变化会影响模型预测？
+\item 我固定历史状态，对多个伙伴查询计算输出对当前节点 memory 的梯度，
+然后平均梯度外积得到局部 AGOP。
+\item 我对它做特征分解，研究敏感方向；特别把平均梯度整条轴去掉，检查额外方向是否真的有用。
+\item 在 20 个节点的留出伙伴上，平均加 7 个学习方向覆盖约 95.2\% 梯度能量，
+等维随机对照约 75.0\%；真实等范数扰动也支持平均轴之外存在敏感方向。
+\item 然后我尝试把这个结构用于事件解释：测量单事件删除怎样改变 memory，
+再用投影后的目标梯度预测影响，选择少量事件保留原预测。
+\item 我用真正的原生 TGN 重放评价，并与原版 MemExplainer 比较。
+同时测试 memory 和邻居都删除，以及只重放 memory 两种协议。
+\item 现在结果是：几何机制的证据比较清楚，但事件解释没有稳定领先。
+候选历史条件还出现明显秩降低，所以不能把 95\% 直接转成解释性能的结论。
+\end{enumerate}
+
+\subsection{English discussion script}
+\begin{quote}\small
+I started with a representation question: which directions in a TGN node's memory actually matter for prediction?
+The model stores a 172-dimensional memory for each node. At a fixed history state, I compute the gradient of
+the prediction logit with respect to one node's current memory for several partner queries, and average
+the gradient outer products. That gives a query-conditioned AGOP for that node.
+
+I then study its eigenspace. A strong mean gradient could already explain much of the sensitivity,
+so I explicitly remove the entire mean direction and learn seven additional directions in its orthogonal complement.
+The main control adds seven random orthogonal directions to the same mean direction.
+
+On 20 new nodes, using 64 fitting and 64 disjoint held-out partners per node, the learned 8D space captures
+95.17 percent of held-out gradient energy, versus 74.96 percent for the matched random control.
+Equal-norm perturbations through the actual model confirm sensitivity beyond the mean.
+This is gradient energy, not classification accuracy or the percentage of explained events.
+
+Next, I tested whether this geometry could help explain historical events. I replay singleton event deletions,
+measure their memory changes and direct neighbor-read effects, and use a projected target gradient to approximate
+the effect of removing a set. I select a fixed number of events and evaluate the selected history with the native TGN.
+The comparison includes native MemExplainer and both strict deletion and memory-only replay.
+
+The downstream evidence is mixed. At three retained events, the main candidate has lower mean strict error than
+MemExplainer, but the paired interval includes zero. It does not beat the unprojected target gradient in mean error,
+and MemExplainer is better under memory-only replay. We also observe severe rank reduction under candidate-only
+conditioning. So the current finding is useful memory sensitivity geometry under a specific setting, while a
+reliable advantage for event explanation remains unresolved.
+\end{quote}
+
+\subsection{常见问题与准确回答}
+\begin{itemize}
+\item \textbf{每个事件都有一个 AGOP 吗？}  本轮没有。局部 AGOP 属于一个节点 memory、历史条件和伙伴查询分布；
+事件通过自己的重放 memory 变化与这个空间发生联系。
+\item \textbf{为什么是 8？}  预设共同空间预算，便于等维比较；没有证明 8 最优，也没有根据结果倒推选择。
+\item \textbf{我们用的是两个 AGOP 的差吗？}  这两轮不是。实验 A 研究单个条件下的谱空间，
+实验 B 将谱空间与事件移除引起的 memory 差结合；没有把两个 AGOP 矩阵相减作为本轮事件分数。
+\item \textbf{Full AGOP 一定更好吗？}  完整矩阵、全有效空间、加权二次型和 Top8 投影不是同一概念。
+有限查询估计、零空间补充、目标角色变化及事件效应近似，均使下游性能没有简单单调保证。
+\item \textbf{Mean 为什么这么强？}  在实验 A 中，很多伙伴梯度有一个共同方向。
+但它仍遗漏平均轴之外的响应；实验 B 中 Mean 的定义是目标梯度沿该轴的投影。
+\item \textbf{能说这个现象只是 cancellation 吗？}  不能。去掉整条平均轴后仍有留出和真实扰动响应，
+说明实验 A 的现象不只是在同一条轴上的正负抵消。
+\item \textbf{我们超过原版 MemExplainer 了吗？}  尚不能这样概括。一个严格删除预算的均值更低，
+但区间跨零，其他预算与 memory-only 结果不支持持续领先。
+\item \textbf{下一步值得检验什么？}  优先在保持历史条件和查询角色一致的前提下隔离几何迁移，
+或检验 rank-aware 空间及联合删除误差；这些是后续假设，本报告没有运行这些新实验。
+\end{itemize}
+
+\appendix
+\section{符号表}
+\begin{longtable}{p{2.9cm}p{12.0cm}}
+\toprule 符号 & 含义\\\midrule\endhead
+$H,C,S$ & 完整可用历史、共同候选集、最终选中事件集；$S\subseteq C\subseteq H$。\\
+$q=(u,v,t)$ & 需要解释的链接预测查询。\\
+$m_v,M$ & 单节点 172 维 memory、全节点 memory 集合。\\
+$\mathcal N_H,\mathcal N_C,\mathcal N_S$ & 允许完整、候选或选中历史的邻居索引。\\
+$z,p$ & 预测 logit 及其 sigmoid 概率。\\
+$g_j,A_v$ & 伙伴查询对节点 memory 的梯度及其平均外积矩阵。\\
+$\mu,u,P$ & 平均梯度、单位平均轴、平均轴正交补投影。\\
+$B=PAP$ & 去掉平均轴后的敏感性矩阵。\\
+$U,\Pi=UU^\top$ & 正交子空间基与其投影矩阵。\\
+$r,k$ & 子空间维数、保留事件数量；两者不是同一个预算。\\
+$\Delta M_e,h_e$ & 移除单事件造成的重放 memory 差、固定 memory 的直接邻居读取差。\\
+$g_{q,m},r_{e,m}$ & 方法 $m$ 投影后的当前目标梯度、事件移除的近似 logit 变化。\\
+$D_p,D_z,D_{\mathrm{KL}}$ & 实际重放后相对完整历史的概率、logit、KL 保真度误差。\\
+\bottomrule
+\end{longtable}
+
+\section{计算流程伪代码}
+\subsection{实验 A}
+\begin{enumerate}
+\item 完整重放历史得到 $M_H$；冻结模型参数、邻居和其他节点状态。
+\item 对每个锚点的 64 个拟合伙伴计算 $g_j$；构造 $A,\mu,PAP$。
+\item 固定所有学习与随机基；记录种子和文件校验和。
+\item 计算 64 个留出伙伴梯度，按式~\eqref{eq:capture} 计算覆盖。
+\item 沿每个基方向施加相同大小正负扰动；原生前向测量响应。
+\item 先按节点汇总随机种子，再按节点等权汇总；保留所有节点。
+\end{enumerate}
+\subsection{实验 B}
+\begin{enumerate}
+\item 完整历史计算 $z_H$，构造共同候选 $C$，重放 $C$ 得 $M_C,z_C$。
+\item 对每个候选 $e$，重放 $C\setminus\{e\}$ 得 $\Delta M_e$；固定 $M_C$ 得 $h_e$。
+\item 计算当前目标梯度；为每个读取节点拟合排除全部目标链接的伙伴 AGOP。
+\item 对各投影方案计算式~\eqref{eq:eventscore}，按式~\eqref{eq:select} 精确搜索每个预算。
+\item 独立运行原版 MemExplainer 归因与 KL 选择，及 Recency；锁定所有选集。
+\item 对每个不同选集从零进行完整原生重放，分别用 $\mathcal N_S$ 和 $\mathcal N_H$ 预测。
+\item 保存所有 6600 行；对随机种子按查询内平均，再计算配对统计和时间点拆分。
+\end{enumerate}
+
+\section{文件、来源与复现}
+本次文档生成只读取已完成实验，没有新增训练、拟合、事件选择或重放实验。
+图中的两张流程示意是解释性图形，其余数据图和所有结果表由保存的 CSV 生成。
+\begin{itemize}
+\item \artifact{main.tex}：完整正文、公式、讲解稿和参考文献。
+\item \artifact{figures/}：7 张可编辑重绘的矢量 PDF 与 PNG。
+\item \artifact{tables/}：9 个由数据生成的 LaTeX 表。
+\item \artifact{make_figures.py}：重绘图表；读取随包提供的数据，无需访问模型。
+\item \artifact{data/geometry/}、\artifact{data/events/}：原结果及协议的只读快照。
+\item \artifact{SOURCE_DATA.json}：快照原始路径与 SHA256。
+\item \artifact{README.txt}：编译及数据重绘说明。
+\end{itemize}
+研究输出原目录为
+\artifact{explore_outputs/agop_mean_residual_geometry_v1/} 和
+\artifact{explore_outputs/agop_geometry_explainer_v1/}。
+原模型 source commit 为
+\artifact{28cc0c2ab373689d9c66df46cf20112b4b8b9bb0}；
+checkpoint SHA256 为
+\artifact{1227f396bc621a2d41f590c00b1a7b5578bcc5fdc6ac7a49dadbd2008160c5ef}。
+训练来源记录位于 \artifact{explore_outputs/agop_mem_native_v1/REPORT.md}。
+
+Python 环境为 3.10.20、PyTorch 2.5.1、NumPy 2.2.6；实验使用 CPU、单线程、float64。
+实验 A 节点种子为 2026110107，实验 B 种子为 2026110113。
+完整模型缓存不包含在轻量文档包中；原始结果、协议和最终审计则有快照。
+
+使用 XeLaTeX 连续编译两次，或使用 Tectonic 编译 \artifact{main.tex}。
+字体优先使用 Noto CJK，没有时回退到 TeX Live 的 Fandol。
+在 Overleaf 中上传整个源码包、选择 XeLaTeX，并将 \artifact{main.tex} 设为主文件。
+无需重新运行 Python 即可编译已有图表。
+
+\begin{thebibliography}{9}
+\bibitem{tgn}
+Emanuele Rossi, Ben Chamberlain, Fabrizio Frasca, Davide Eynard, Federico Monti, and Michael Bronstein.
+\emph{Temporal Graph Networks for Deep Learning on Dynamic Graphs}. 2020.
+\url{https://arxiv.org/abs/2006.10637}.
+
+\bibitem{memexplainer}
+Yazheng Liu, Xi Zhang, Sihong Xie, and Hui Xiong.
+\emph{Towards the Explainability of Temporal Graph Networks via Memory Backtracking and Topological Attribution}. 2026.
+\url{https://arxiv.org/abs/2607.07716}.
+Author code: \url{https://github.com/yazhengliu/MemExplainer}.
+
+\bibitem{rfm}
+Adityanarayanan Radhakrishnan, Mikhail Belkin, and Dmitriy Drusvyatskiy.
+\emph{Linear Recursive Feature Machines provably recover low-rank matrices}. 2024 preprint.
+\url{https://arxiv.org/abs/2401.04553}.
+此处作为 AGOP 与特征学习背景引用，不将其线性恢复结论用于本 TGN 实验。
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "logit_conservation_error": -0.16990840295679815,
+      "decoder_forward_error": 0.0,
+      "n_candidates": 11,
+      "event": 1001,
+      "native_logit": -0.16318417012434155,
+      "attribution_logit": -0.16318417012434155
+    },
+    {
+      "logit_conservation_error": 0.11747120837108582,
+      "decoder_forward_error": 0.0,
+      "n_candidates": 1,
+      "event": 1002,
+      "native_logit": -0.3502166861470668,
+      "attribution_logit": -0.3502166861470668
+    },
+    {
+      "logit_conservation_error": 0.5462173428546098,
+      "decoder_forward_error": 0.0,
+      "n_candidates": 0,
+      "event": 1003,
+      "native_logit": -0.5462173428546098,
+      "attribution_logit": -0.5462173428546098
+    }
+  ],
+  "seconds": 93.91260593105108,
+  "source_modified": false,
+  "weight_status": "random smoke only"
+}

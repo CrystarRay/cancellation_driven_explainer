@@ -1,0 +1,24 @@
+{
+  "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+  "pytorch": "2.5.1+cu124",
+  "numpy": "2.2.6",
+  "platform": "Linux-5.14.0-687.42.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "device": "cpu",
+  "threads": 1,
+  "dtype": "float64",
+  "commands": [
+    "prepare_fit.py (all fits completed; audit JSON failed)",
+    "recover_summary.py (explicit bool conversion; caches unchanged)",
+    "evaluate.py",
+    "report.py",
+    "audit.py"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "scientific_protocol_unchanged": true,
+  "no_heldout_outcome_tuning": true
+}

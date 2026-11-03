@@ -1,0 +1,18 @@
+{
+  "source_hashes": {
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TempME/README.md": "20483de01b5001afebb60b12975e75ac70d33591a332b40d78dda9388e10d4d7",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TempME/models/explainer.py": "ebe555a0adb0ff990a11600802da45777fd50d30a5cf0c28f1887e7a0d5f2f89",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TGNNSHAP/Explainers/Shapley4TGNN/Explainer.py": "e276efc91e35466dd402fedd40d528737c3b7137aa276ca301b08db47eca5d4d",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/COMPARABILITY_REPORT.md": "48f9d43bb9571eb5537ee72472d27859a941570f3cf13174068abed7c27740dc",
+    "/home/chenruizhang/projects/LLM_Counterfactual_for_gnn/T-GNNExplainer/tgnnexplainer/xgraph/models/ext/tgn/model/temporal_attention.py": "8bd3b8173d28f0e3188f0bac311f8fad9317564e915f6f72ee0d3d7400867cbe"
+  },
+  "tempme_scanned_source": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/TempME",
+  "tempme_weight_candidates": [],
+  "tempme_status": "not_run_no_compatible_trained_explainer_asset_in_audited_source",
+  "tempme_interface": "models/explainer.py:104-127 requires base features/embeddings and motif inputs; README requires training explainer",
+  "tgnnshap_status": "not_run_no_verified_same_native_backbone_imputation_connector",
+  "tgnnshap_interface": "Explainer.py:13-15 imports DyGLib TGNN/BatchSubgraphs; 145-154 imputes event data and uses sigmoid;169 nsamples=4400,l1_reg=False",
+  "old_dyglib_results": "Different checkpoint, queries, candidate histories and masking; not portable to this score table",
+  "warning": "Readiness failures are not method defeats. Imputation attribution may legitimately be evaluated on a common deletion benchmark once connector/backbone alignment is verified.",
+  "audit_source_sha256": "009fc158cafdb7f78d4b183252d257cac899659007f45432780b88eebb135c21"
+}

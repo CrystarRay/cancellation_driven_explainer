@@ -1,0 +1,24 @@
+{
+  "commands": [
+    "prepare.py",
+    "official train_link_prediction.py --config train_config.json",
+    "qualify.py (failed post-padding conservation assertion; preserved)",
+    "prepare_cases.py",
+    "native_stage.py",
+    "structural_candidates.py",
+    "fit.py",
+    "evaluate.py",
+    "report.py",
+    "finalize.py"
+  ],
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "source_rules": "Original native LRP/topology/backtracking code unchanged. Exact objective solver substitution and qualified execution caching disclosed.",
+  "candidate_generation": "History-only independent candidate construction exactly matches all20 native supports.",
+  "analysis_timing": "Posthoc padding sensitivity calculated after primary fidelity tables; does not alter any selector, query or primary result."
+}

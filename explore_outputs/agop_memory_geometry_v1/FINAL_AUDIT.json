@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "source_hash_checks": 82,
+  "asset_hash_checks": 4,
+  "orthonormal_basis_checks": 1340,
+  "independent_capture_checks": 600,
+  "cached_gradient_queries": 2880,
+  "response_record_checks": 500,
+  "serialization_fix_arrays_identical": true,
+  "perturbed_native_batches": [
+    {
+      "batch_start": 134000,
+      "memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 134200,
+      "memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 139400,
+      "memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 139600,
+      "memory_error": 0.0,
+      "timestamps_exact": true
+    }
+  ],
+  "fixed_checkpoint_restoration": true
+}

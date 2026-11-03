@@ -1,0 +1,61 @@
+{
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "single_thread_environment": true,
+  "analytic_checks_passed": 2,
+  "all_targets_fixed_before_scoring": true,
+  "new_queries": 20,
+  "native_identities_passed": 20,
+  "directional_checks_passed": 40,
+  "ranked_selections_verified": 240,
+  "replayed_histories": 1061,
+  "max_replay_error": 0,
+  "source_and_input_hashes_verified": true,
+  "candidate_settings_unchanged": true,
+  "actions": [
+    {
+      "action": "prepare",
+      "exit_code": 0
+    },
+    {
+      "action": "analytic_checks",
+      "exit_code": 0
+    },
+    {
+      "action": "score",
+      "exit_code": 0
+    },
+    {
+      "action": "evaluate",
+      "exit_code": 0
+    },
+    {
+      "action": "audit",
+      "exit_code": 0
+    },
+    {
+      "action": "analyze",
+      "exit_code": 0
+    },
+    {
+      "action": "final_integrity_checks",
+      "exit_code": 0
+    }
+  ],
+  "logs": {
+    "analysis.log": "{\"summary\": [{\"method\": \"gradient\", \"mean_spearman\": 0.8049843903086469, \"bootstrap95\": [0.7646470601189934, 0.8443276910341796], \"undefined_queries\": 0, \"remove_10pct\": 1.6292943596839904, \"remove_25pct\": 2.17726858407259, \"remove_50pct\": 2.955952709913254}, {\"method\": \"mean_gradient\", \"mean_spearman\": 0.7968726146319126, \"bootstrap95\": [0.7532087886244863, 0.8377128769433241], \"undefined_queries\": 0, \"remove_10pct\": 1.8141559701412917, \"remove_25pct\": 2.3015642568469046, \"remove_50pct\": 2.616226182505488}, {\"method\": \"mean_abs_gradient\", \"mean_spearman\": 0.822938037395754, \"bootstrap95\": [0.7777371277384008, 0.8639999940043458], \"undefined_queries\": 0, \"remove_10pct\": 1.7858566623181105, \"remove_25pct\": 2.6419868364930155, \"remove_50pct\": 3.0703531499952077}, {\"method\": \"agop_diagonal\", \"mean_spearman\": 0.8275739290143436, \"bootstrap95\": [0.7818958360370344, 0.8684324927346451], \"undefined_queries\": 0, \"remove_10pct\": 1.9338987868279218, \"remove_25pct\": 2.619758687913418, \"remove_50pct\": 3.0261494547128676}], \"comparisons\": {\"gradient\": {\"mean_spearman_gain\": 0.02258953870569664, \"paired_bootstrap95\": [0.004397487132506507, 0.041602438846485866], \"queries\": 20}, \"mean_abs_gradient\": {\"mean_spearman_gain\": 0.0046358916185896045, \"paired_bootstrap95\": [0.0022075106877076653, 0.007367227494685462], \"queries\": 20}, \"mean_gradient\": {\"mean_spearman_gain\": 0.030701314382431, \"paired_bootstrap95\": [0.01795808344214883, 0.04465488065604337], \"queries\": 20}}, \"next_stage_signal\": true, \"budget\": {\"queries\": 20, \"mean_candidates\": 46.2, \"gated_forward_calls\": 420, \"backward_calls\": 340, \"native_evaluation_calls\": 1061, \"native_audit_calls\": 1061, \"scoring_seconds\": 6.065609318669885, \"evaluation_seconds\": 9.68524330900982, \"point_gradient_seconds\": 0.34172862162813544, \"shared_16_gradient_seconds\": 4.781369816977531}}\n",
+    "evaluate.log": "{\"evaluated\": 1, \"query\": 143804, \"native_calls\": 62}\n{\"evaluated\": 2, \"query\": 136425, \"native_calls\": 87}\n{\"evaluated\": 3, \"query\": 140262, \"native_calls\": 164}\n{\"evaluated\": 4, \"query\": 138827, \"native_calls\": 228}\n{\"evaluated\": 5, \"query\": 149226, \"native_calls\": 280}\n{\"evaluated\": 6, \"query\": 154303, \"native_calls\": 311}\n{\"evaluated\": 7, \"query\": 157223, \"native_calls\": 337}\n{\"evaluated\": 8, \"query\": 134656, \"native_calls\": 364}\n{\"evaluated\": 9, \"query\": 138541, \"native_calls\": 401}\n{\"evaluated\": 10, \"query\": 135580, \"native_calls\": 514}\n{\"evaluated\": 11, \"query\": 134576, \"native_calls\": 575}\n{\"evaluated\": 12, \"query\": 134231, \"native_calls\": 603}\n{\"evaluated\": 13, \"query\": 154573, \"native_calls\": 667}\n{\"evaluated\": 14, \"query\": 135383, \"native_calls\": 781}\n{\"evaluated\": 15, \"query\": 134501, \"native_calls\": 811}\n{\"evaluated\": 16, \"query\": 141028, \"native_calls\": 838}\n{\"evaluated\": 17, \"query\": 149326, \"native_calls\": 865}\n{\"evaluated\": 18, \"query\": 153156, \"native_calls\": 981}\n{\"evaluated\": 19, \"query\": 139885, \"native_calls\": 1030}\n{\"evaluated\": 20, \"query\": 137755, \"native_calls\": 1061}\n",
+    "score.log": "{\"scored\": 1, \"query\": 143804, \"events\": 54}\n{\"scored\": 2, \"query\": 136425, \"events\": 20}\n{\"scored\": 3, \"query\": 140262, \"events\": 70}\n{\"scored\": 4, \"query\": 138827, \"events\": 53}\n{\"scored\": 5, \"query\": 149226, \"events\": 42}\n{\"scored\": 6, \"query\": 154303, \"events\": 26}\n{\"scored\": 7, \"query\": 157223, \"events\": 20}\n{\"scored\": 8, \"query\": 134656, \"events\": 20}\n{\"scored\": 9, \"query\": 138541, \"events\": 30}\n{\"scored\": 10, \"query\": 135580, \"events\": 105}\n{\"scored\": 11, \"query\": 134576, \"events\": 53}\n{\"scored\": 12, \"query\": 134231, \"events\": 21}\n{\"scored\": 13, \"query\": 154573, \"events\": 58}\n{\"scored\": 14, \"query\": 135383, \"events\": 105}\n{\"scored\": 15, \"query\": 134501, \"events\": 25}\n{\"scored\": 16, \"query\": 141028, \"events\": 22}\n{\"scored\": 17, \"query\": 149326, \"events\": 22}\n{\"scored\": 18, \"query\": 153156, \"events\": 110}\n{\"scored\": 19, \"query\": 139885, \"events\": 42}\n{\"scored\": 20, \"query\": 137755, \"events\": 26}\n",
+    "audit.log": "{\"passed\": true, \"max_logit_error\": 0.0, \"native_forward_calls\": 1061, \"evaluation_sha256\": \"30c3af869bc8ece7d165925109f9371ad5e347adea122fa6258c302786c9fa03\", \"separately_loaded_model\": true}\n"
+  },
+  "analysis_script_sha256": "3117f3174d81fed44a12b014b511d076c58cd74c91aee2ba03042377ef368345",
+  "artifact_hashes": {
+    "per_query.csv": "a307201b91a90bb375741e3af698a56e64d2b2d00dab50025e10d9522dd2aadc",
+    "evaluation.json": "30c3af869bc8ece7d165925109f9371ad5e347adea122fa6258c302786c9fa03",
+    "analysis.json": "a8431ecbe7c0f2e06896c944ce676179fdfbfb0a923ed11cf1b9feb74b6574de",
+    "scores.json": "4845eeb505737e884e5f499dc1f69e19899499e29755ec3588a6639b5865fef3",
+    "REPORT.md": "f4e852c35407faa7492b082f28e0234a76a7982cb4ed5ace2d13d43da8008dfa",
+    "audit.json": "9c904dce30ad8492157db17e793f8bd4b895dcd8dbeec6c8b0a0de899aa1938d",
+    "target_inventory.json": "c3633942bf9c0826c7f9b60546d913ab786575dcce9ec22db8660083b6af72d1",
+    "plan.json": "5b460f1e88382d15558447e6bef5e2fce6d1b566807c96e1640d34086f5df6b9"
+  }
+}

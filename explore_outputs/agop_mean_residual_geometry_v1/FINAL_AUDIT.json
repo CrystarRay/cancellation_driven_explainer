@@ -1,0 +1,23 @@
+{
+  "source_lock_verified": true,
+  "fit_lock_verified": true,
+  "fit_cases": 20,
+  "test_cases": 20,
+  "response_cases": 20,
+  "capture_rows": 160,
+  "response_rows": 320,
+  "all_prespecified_cases_included": true,
+  "finite_difference_passed": 180,
+  "finite_difference_total": 180,
+  "agop_covariance_and_projection_identities_verified": true,
+  "independent_trace_checks": 160,
+  "max_capture_recompute_error": 7.771561172376096e-16,
+  "independent_response_checks": 320,
+  "max_response_recompute_error": 1.0061396160665481e-16,
+  "max_orthogonality_error": 3.885780586188048e-15,
+  "structural_selection_and_disjoint_queries_verified": true,
+  "logical_perturbed_queries_independently_counted": 271360,
+  "recovered_fit_and_memory_artifacts_unchanged": 21,
+  "source_files_checked": 96,
+  "fit_locked_files_checked": 24
+}

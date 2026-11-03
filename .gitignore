@@ -25,6 +25,18 @@ assets/**/*.csv
 /explore_outputs/**/*.joblib
 /explore_outputs/**/*.log
 /explore_outputs/**/*.progress.json
+
+# AGOP local dependencies, raw dataset copies, large scores, and TeX build files.
+/explore_outputs/agop_memory_external_v1/deps/
+/explore_outputs/agop_mem_native_v1/data/
+/explore_outputs/agop_memory_external_v1/history.csv
+/explore_outputs/agop_tgn_completion_v1/runs/reddit_tgn/scores.json
+/explore_outputs/agop_tgn_completion_v1/runs_v2/reddit_tgn/scores.json
+/explore_outputs/agop_validation_v1/runs/reddit_tgat/scores.json
+/explore_outputs/agop_geometry_documentation_v1/build/
+/explore_outputs/agop_geometry_documentation_v1/*.aux
+/explore_outputs/agop_geometry_documentation_v1/*.out
+/explore_outputs/agop_geometry_documentation_v1/*.toc
 /explore_outputs/tgnn_sota_comparison/runs/**/landscape_*.json
 
 # Existing raw artifacts above 10 MiB stay local; hashes are in LOCAL_ARTIFACTS.json.

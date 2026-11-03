@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "wikipedia",
+    "backbone": "tgn",
+    "query": 141726,
+    "events": 36,
+    "identity_error": 0.0,
+    "largest_derivative": 4.255945682525635,
+    "finite_difference": 4.255771636962891,
+    "max_memory_time": 2218036.0,
+    "query_time": 2341367.0,
+    "memory_unchanged": true
+  },
+  {
+    "dataset": "reddit",
+    "backbone": "tgn",
+    "query": 605202,
+    "events": 177,
+    "identity_error": 0.0,
+    "largest_derivative": -2.531017780303955,
+    "finite_difference": 0.19788742065429688,
+    "max_memory_time": 2261477.75,
+    "query_time": 2403783.815,
+    "memory_unchanged": true
+  }
+]

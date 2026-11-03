@@ -1,0 +1,36 @@
+{
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "threads": 1,
+  "math_checks_passed": 5,
+  "protocol_and_source_hashes_verified": true,
+  "parent_artifacts_unchanged": true,
+  "development_only": true,
+  "actions": [
+    {
+      "action": "math_checks",
+      "exit_code": 0
+    },
+    {
+      "action": "prepare",
+      "exit_code": 0
+    },
+    {
+      "action": "run",
+      "exit_code": 0
+    },
+    {
+      "action": "audit",
+      "exit_code": 0
+    },
+    {
+      "action": "analyze",
+      "exit_code": 0
+    }
+  ],
+  "logs": {
+    "analysis.log": "{\"fresh_target_signal\": false, \"comparisons\": {\"gradient_joint\": {\"mean_logit_error_reduction\": -0.16741094887256622, \"paired_bootstrap95\": [-0.3071152555942535, -0.06082974851131449], \"query_wins_ties_losses\": [5, 1, 14]}, \"agop_full\": {\"mean_logit_error_reduction\": -0.15883432924747468, \"paired_bootstrap95\": [-0.29445931084454063, -0.05919474184513093], \"query_wins_ties_losses\": [2, 5, 13]}, \"delta_diagonal_greedy\": {\"mean_logit_error_reduction\": 0.02604190707206726, \"paired_bootstrap95\": [-0.03910516485571861, 0.0955683973431587], \"query_wins_ties_losses\": [8, 7, 5]}}, \"budget\": {\"cached_parent_native_forwards\": 5120, \"new_selection_native_forwards\": 0, \"estimated_matrices\": 890, \"exact_expectation_gradients\": 14240, \"selection_and_estimation_seconds\": 0.35545903677120805, \"native_audit_forwards\": 144}}\n",
+    "audit.log": "{\"passed\": true, \"native_forward_calls\": 144, \"max_logit_error\": 0.0, \"separately_loaded_model\": true, \"results_sha256\": \"a99638ec8e2c6771dbcf5e9bcb8da5599a19a42f8f96d3da11454dfaddb0a3e6\"}\n",
+    "run.log": "{\"cases\": 20, \"seconds\": 0.4104182478040457, \"matrices\": 890}\n"
+  },
+  "report_sha256": "f84b8c1d0d16b385e07fbebae8236b6b3bd6dcc1fe9b3f6025729c4168f6e55f"
+}

@@ -1,0 +1,85 @@
+{
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "unit_checks_passed": 3,
+  "native_identity_queries_passed": 20,
+  "directional_checks_passed": 40,
+  "coarse_checks_requiring_refinement": 1,
+  "original_completed_score_records_unchanged": 18,
+  "ranked_selections_checked": 2340,
+  "native_histories_replayed": 3365,
+  "max_replay_error": 0,
+  "figure_visually_inspected": true,
+  "development_only": true,
+  "actions": [
+    {
+      "action": "unit_checks",
+      "exit_code": 0
+    },
+    {
+      "action": "original_prepare",
+      "exit_code": 0
+    },
+    {
+      "action": "original_score",
+      "exit_code": 1,
+      "reason": "query 19 coarse finite difference failed; no native-removal evaluation run"
+    },
+    {
+      "action": "step_size_investigation",
+      "exit_code": 0
+    },
+    {
+      "action": "refined_prepare",
+      "exit_code": 0
+    },
+    {
+      "action": "refined_score",
+      "exit_code": 0
+    },
+    {
+      "action": "evaluate",
+      "exit_code": 0
+    },
+    {
+      "action": "audit",
+      "exit_code": 0
+    },
+    {
+      "action": "analyze",
+      "exit_code": 0
+    },
+    {
+      "action": "structural_checks",
+      "exit_code": 0
+    },
+    {
+      "action": "source_hash_checks",
+      "exit_code": 0
+    }
+  ],
+  "logs": {
+    "analysis.log": "{\"development_signal\": false, \"primary_comparisons\": {\"gradient\": {\"mean_spearman_gain\": 0.014522441809018165, \"paired_bootstrap95\": [0.005434928522710302, 0.024574296908350904], \"paired_queries\": 20}, \"mean_gradient\": {\"mean_spearman_gain\": 0.017753923379625437, \"paired_bootstrap95\": [0.00846858477836239, 0.02858270136256025], \"paired_queries\": 20}, \"agop_diagonal\": {\"mean_spearman_gain\": -0.007975579649923964, \"paired_bootstrap95\": [-0.012836354719044792, -0.003479518893871572], \"paired_queries\": 20}, \"integrated_gradients\": {\"mean_spearman_gain\": 0.12751264581511165, \"paired_bootstrap95\": [0.09008589422089536, 0.1646911941087791], \"paired_queries\": 20}}, \"budget\": {\"queries\": 20, \"mean_candidate_count\": 57.1, \"gated_forward_calls\": 1724, \"backward_calls\": 1620, \"native_scoring_baseline_forwards\": 20, \"native_evaluation_calls\": 3365, \"native_audit_calls\": 3365, \"scoring_seconds\": 26.73068029433489, \"evaluation_seconds\": 30.761390008032322, \"gradient_seconds\": 0.347728481516242, \"shared_agop_mean_seconds\": 5.066943026613444, \"integrated_gradients_seconds\": 20.143504754640162}, \"ig_mean_abs_completeness_error\": 0.013271718699712665}\n",
+    "evaluate.log": "{\"evaluated\": 1, \"query\": 150009, \"native_calls\": 202}\n{\"evaluated\": 2, \"query\": 155343, \"native_calls\": 343}\n{\"evaluated\": 3, \"query\": 139699, \"native_calls\": 485}\n{\"evaluated\": 4, \"query\": 139210, \"native_calls\": 646}\n{\"evaluated\": 5, \"query\": 142198, \"native_calls\": 827}\n{\"evaluated\": 6, \"query\": 148769, \"native_calls\": 1050}\n{\"evaluated\": 7, \"query\": 143722, \"native_calls\": 1198}\n{\"evaluated\": 8, \"query\": 134967, \"native_calls\": 1326}\n{\"evaluated\": 9, \"query\": 153856, \"native_calls\": 1452}\n{\"evaluated\": 10, \"query\": 141511, \"native_calls\": 1641}\n{\"evaluated\": 11, \"query\": 157200, \"native_calls\": 1796}\n{\"evaluated\": 12, \"query\": 148946, \"native_calls\": 2010}\n{\"evaluated\": 13, \"query\": 142456, \"native_calls\": 2286}\n{\"evaluated\": 14, \"query\": 152158, \"native_calls\": 2519}\n{\"evaluated\": 15, \"query\": 140716, \"native_calls\": 2645}\n{\"evaluated\": 16, \"query\": 134417, \"native_calls\": 2803}\n{\"evaluated\": 17, \"query\": 141876, \"native_calls\": 2926}\n{\"evaluated\": 18, \"query\": 143776, \"native_calls\": 3096}\n{\"evaluated\": 19, \"query\": 140654, \"native_calls\": 3223}\n{\"evaluated\": 20, \"query\": 134104, \"native_calls\": 3365}\n",
+    "score.log": "{\"scored\": 1, \"query\": 150009, \"events\": 86}\n{\"scored\": 2, \"query\": 155343, \"events\": 31}\n{\"scored\": 3, \"query\": 139699, \"events\": 32}\n{\"scored\": 4, \"query\": 139210, \"events\": 48}\n{\"scored\": 5, \"query\": 142198, \"events\": 66}\n{\"scored\": 6, \"query\": 148769, \"events\": 111}\n{\"scored\": 7, \"query\": 143722, \"events\": 38}\n{\"scored\": 8, \"query\": 134967, \"events\": 20}\n{\"scored\": 9, \"query\": 153856, \"events\": 20}\n{\"scored\": 10, \"query\": 141511, \"events\": 76}\n{\"scored\": 11, \"query\": 157200, \"events\": 45}\n{\"scored\": 12, \"query\": 148946, \"events\": 98}\n{\"scored\": 13, \"query\": 142456, \"events\": 161}\n{\"scored\": 14, \"query\": 152158, \"events\": 117}\n{\"scored\": 15, \"query\": 140716, \"events\": 20}\n{\"scored\": 16, \"query\": 134417, \"events\": 45}\n{\"scored\": 17, \"query\": 141876, \"events\": 20}\n{\"scored\": 18, \"query\": 143776, \"events\": 57}\n{\"scored\": 19, \"query\": 140654, \"events\": 20}\n{\"scored\": 20, \"query\": 134104, \"events\": 31}\n",
+    "audit.log": "{\"passed\": true, \"max_logit_error\": 0.0, \"native_forward_calls\": 3365, \"evaluation_sha256\": \"5cdfe8568cd7945eedad60c91c94fccdbbf02b5db6d9c02f208a097e185b06d6\", \"separately_loaded_model\": true}\n"
+  },
+  "original_failed_score_log": "{\"scored\": 1, \"query\": 150009, \"events\": 86}\n{\"scored\": 2, \"query\": 155343, \"events\": 31}\n{\"scored\": 3, \"query\": 139699, \"events\": 32}\n{\"scored\": 4, \"query\": 139210, \"events\": 48}\n{\"scored\": 5, \"query\": 142198, \"events\": 66}\n{\"scored\": 6, \"query\": 148769, \"events\": 111}\n{\"scored\": 7, \"query\": 143722, \"events\": 38}\n{\"scored\": 8, \"query\": 134967, \"events\": 20}\n{\"scored\": 9, \"query\": 153856, \"events\": 20}\n{\"scored\": 10, \"query\": 141511, \"events\": 76}\n{\"scored\": 11, \"query\": 157200, \"events\": 45}\n{\"scored\": 12, \"query\": 148946, \"events\": 98}\n{\"scored\": 13, \"query\": 142456, \"events\": 161}\n{\"scored\": 14, \"query\": 152158, \"events\": 117}\n{\"scored\": 15, \"query\": 140716, \"events\": 20}\n{\"scored\": 16, \"query\": 134417, \"events\": 45}\n{\"scored\": 17, \"query\": 141876, \"events\": 20}\n{\"scored\": 18, \"query\": 143776, \"events\": 57}\nTraceback (most recent call last):\n  File \"/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_direct_tgat_v1/run.py\", line 229, in <module>\n    {\"prepare\": prepare, \"score\": score, \"evaluate\": evaluate, \"audit\": audit}[args.action](args.output)\n  File \"/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_direct_tgat_v1/run.py\", line 109, in score\n    raise RuntimeError(f\"Finite-difference check failed for {event_id}\")\nRuntimeError: Finite-difference check failed for 140654\n",
+  "artifact_hashes": {
+    "structural_checks.json": "11214050e989001a08b7b756b4cbc8bdeefc17e5abba60e9a5aa4c7c867ca0be",
+    "per_query.csv": "7f4e81f3e937be5ed3acdade6f094479fe99c48cbd093e906f40fc2fcad73952",
+    "evaluation.json": "5cdfe8568cd7945eedad60c91c94fccdbbf02b5db6d9c02f208a097e185b06d6",
+    "analysis.json": "ad4aed93edf6754251d722a75e92e3def0ce1c3f004e1ca3629a20b7d6328658",
+    "scores.json": "2edaab27e229af07275d484b7f8abcdaaee4e93b5bc5c157ffc66aa24110bb63",
+    "comparison.png": "0216f9df369bab97c02c9cb7c8c08e1682fddc1742779370346cefc6fedd97a6",
+    "REPORT.md": "3089328bac848b080ff5748c2e0e3682d1ee59696cdc52fb4ff84f4cb6606567",
+    "audit.json": "f1d4adb006992fa03fca137d62526698c774a57a894db5c3faf019d5e8efdfbf",
+    "comparison.pdf": "6ad23506a8a1bcd64a478682d9b40b8d20d5cf45b4081679f7816066c91eb719"
+  },
+  "analysis_script_sha256": "4d0b0dff2ddf70e9513e229e92b67c2a7eb15643f102aa22d3d93ea51b3149b6"
+}

@@ -1,0 +1,114 @@
+{
+  "reason": "Two native attribution outputs discard nonzero padding-event contribution.",
+  "excluded_in_sensitivity_only": [
+    138356,
+    138376
+  ],
+  "primary_queries_unchanged": 20,
+  "groups": [
+    {
+      "protocol": "strict",
+      "group": "all20_primary",
+      "n": 20,
+      "means": {
+        "agop_full": 0.27722565332890575,
+        "agop_rank8": 0.2841808797940798,
+        "mean_gradient": 0.29773097784047,
+        "memexplainer_native": 0.3019586280430249,
+        "recency": 0.3317380961312727
+      }
+    },
+    {
+      "protocol": "strict",
+      "group": "nonpadding18_posthoc",
+      "n": 18,
+      "means": {
+        "agop_full": 0.3062324538816197,
+        "agop_rank8": 0.3067029515837128,
+        "mean_gradient": 0.3229498892946074,
+        "memexplainer_native": 0.33172692796932046,
+        "recency": 0.3179270693627665
+      }
+    },
+    {
+      "protocol": "official_memory_only",
+      "group": "all20_primary",
+      "n": 20,
+      "means": {
+        "agop_full": 0.11793047365497142,
+        "agop_rank8": 0.1191904667416372,
+        "mean_gradient": 0.10258741009530215,
+        "memexplainer_native": 0.13402970857910676,
+        "recency": 0.15802770874297348
+      }
+    },
+    {
+      "protocol": "official_memory_only",
+      "group": "nonpadding18_posthoc",
+      "n": 18,
+      "means": {
+        "agop_full": 0.12928439929290494,
+        "agop_rank8": 0.12323312891538052,
+        "mean_gradient": 0.10499180999217665,
+        "memexplainer_native": 0.14417569113586248,
+        "recency": 0.17114125709657974
+      }
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "protocol": "strict",
+      "method": "agop_full",
+      "wins": 9,
+      "ties": 1,
+      "losses": 10,
+      "median_difference": 0.01185969712714302,
+      "mean_difference": -0.0247329747141192
+    },
+    {
+      "protocol": "strict",
+      "method": "agop_rank8",
+      "wins": 8,
+      "ties": 1,
+      "losses": 11,
+      "median_difference": 0.031524731501572076,
+      "mean_difference": -0.017777748248945145
+    },
+    {
+      "protocol": "strict",
+      "method": "mean_gradient",
+      "wins": 7,
+      "ties": 1,
+      "losses": 12,
+      "median_difference": 0.039905709481293294,
+      "mean_difference": -0.004227650202554871
+    },
+    {
+      "protocol": "official_memory_only",
+      "method": "agop_full",
+      "wins": 11,
+      "ties": 1,
+      "losses": 8,
+      "median_difference": -0.0019311915160279474,
+      "mean_difference": -0.016099234924135335
+    },
+    {
+      "protocol": "official_memory_only",
+      "method": "agop_rank8",
+      "wins": 10,
+      "ties": 1,
+      "losses": 9,
+      "median_difference": -0.0003158070204409974,
+      "mean_difference": -0.01483924183746956
+    },
+    {
+      "protocol": "official_memory_only",
+      "method": "mean_gradient",
+      "wins": 11,
+      "ties": 1,
+      "losses": 8,
+      "median_difference": -0.004349941890908446,
+      "mean_difference": -0.03144229848380463
+    }
+  ]
+}

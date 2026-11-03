@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "orthonormal_basis_checks": 740,
+  "independent_capture_trace_checks": 1100,
+  "independent_response_records": 150,
+  "exact_zero_checks": 400,
+  "test_gradients_used_for_fitting": false,
+  "parent_hash_verified": true,
+  "numerical_diagnostics_are_reported_not_filtered": true,
+  "note": "Artifact consistency passed; finite-step tolerance failures are retained in RESULTS.json."
+}

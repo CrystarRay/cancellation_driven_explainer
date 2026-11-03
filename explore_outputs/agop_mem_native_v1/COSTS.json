@@ -1,0 +1,8 @@
+{
+  "native_attribution_seconds": 7.624424749054015,
+  "native_selection_seconds": 0.14762164000421762,
+  "agop_shared_fit_all_three_selectors_seconds": 16.235330728814006,
+  "native_shared_stage_including_warmup_tracing_topology_and_per_query_seconds": 128.92243231460452,
+  "native_attribution_seconds_scope": "Per-query memory backtracking and decoder attribution only; excludes shared topology/tracing. Not total native inference cost.",
+  "agop_timing_scope": "Shared fit and selection of full/rank8/mean, including finite-difference checks and fit artifact serialization; excludes full-history warmup."
+}

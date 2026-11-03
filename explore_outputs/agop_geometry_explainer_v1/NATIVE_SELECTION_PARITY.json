@@ -1,0 +1,3206 @@
+{
+  "checks": [
+    {
+      "case": "142017",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141584
+      ],
+      "bounded_events": [
+        141584
+      ],
+      "objective_difference": -1.3676559884601147e-14
+    },
+    {
+      "case": "142017",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        136744,
+        136873
+      ],
+      "bounded_events": [
+        136744,
+        136873
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142017",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        136874,
+        136877,
+        139579
+      ],
+      "bounded_events": [
+        136874,
+        136877,
+        139579
+      ],
+      "objective_difference": -1.032702569292443e-17
+    },
+    {
+      "case": "142017",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        136873,
+        136955,
+        139719,
+        141066
+      ],
+      "bounded_events": [
+        136873,
+        136955,
+        139719,
+        141066
+      ],
+      "objective_difference": 3.101495839666346e-17
+    },
+    {
+      "case": "142017",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        136873,
+        140957,
+        141193,
+        141654,
+        141867
+      ],
+      "bounded_events": [
+        136873,
+        140957,
+        141193,
+        141654,
+        141867
+      ],
+      "objective_difference": 1.3706740092028291e-17
+    },
+    {
+      "case": "142407",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        137990
+      ],
+      "bounded_events": [
+        137990
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142407",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        135438,
+        137969
+      ],
+      "bounded_events": [
+        135438,
+        137969
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142407",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        69925,
+        137990,
+        137991
+      ],
+      "bounded_events": [
+        69925,
+        137990,
+        137991
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142407",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        137892,
+        137969,
+        137990,
+        140130
+      ],
+      "bounded_events": [
+        137892,
+        137969,
+        137990,
+        140130
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142407",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        39080,
+        106897,
+        137969,
+        137991,
+        140879
+      ],
+      "bounded_events": [
+        39080,
+        106897,
+        137969,
+        137991,
+        140879
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142487",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        132890
+      ],
+      "bounded_events": [
+        132890
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142487",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        132890,
+        141899
+      ],
+      "bounded_events": [
+        132890,
+        141899
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142487",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        132890,
+        141370,
+        141377
+      ],
+      "bounded_events": [
+        132890,
+        141370,
+        141377
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142487",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        132890,
+        140800,
+        141370,
+        141377
+      ],
+      "bounded_events": [
+        132890,
+        140800,
+        141370,
+        141377
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142487",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        131422,
+        132890,
+        140932,
+        141359,
+        141377
+      ],
+      "bounded_events": [
+        131422,
+        132890,
+        140932,
+        141359,
+        141377
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142041",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141787
+      ],
+      "bounded_events": [
+        141787
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142041",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        140756,
+        141787
+      ],
+      "bounded_events": [
+        140756,
+        141787
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142041",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        140756,
+        141771,
+        141787
+      ],
+      "bounded_events": [
+        140756,
+        141771,
+        141787
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142041",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        140729,
+        141170,
+        141787,
+        141836
+      ],
+      "bounded_events": [
+        140729,
+        141170,
+        141787,
+        141836
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142041",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        140756,
+        140992,
+        141787,
+        141832,
+        141912
+      ],
+      "bounded_events": [
+        140756,
+        140992,
+        141787,
+        141832,
+        141912
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142303",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140549
+      ],
+      "bounded_events": [
+        140549
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142303",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        127654,
+        140196
+      ],
+      "bounded_events": [
+        127654,
+        140196
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142303",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        140712,
+        141641,
+        141891
+      ],
+      "bounded_events": [
+        140712,
+        141641,
+        141891
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142303",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        130363,
+        137293,
+        139542,
+        140196
+      ],
+      "bounded_events": [
+        130363,
+        137293,
+        139542,
+        140196
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142303",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        127654,
+        137340,
+        139469,
+        140998,
+        141641
+      ],
+      "bounded_events": [
+        127654,
+        137340,
+        139469,
+        140998,
+        141641
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142247",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        138846
+      ],
+      "bounded_events": [
+        138846
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142247",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        138846,
+        141878
+      ],
+      "bounded_events": [
+        138846,
+        141878
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142247",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        138486,
+        138501,
+        141600
+      ],
+      "bounded_events": [
+        138486,
+        138501,
+        141600
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142247",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        137100,
+        138846,
+        141593,
+        141763
+      ],
+      "bounded_events": [
+        137100,
+        138846,
+        141593,
+        141763
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142247",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        136639,
+        140023,
+        141593,
+        141900,
+        141949
+      ],
+      "bounded_events": [
+        136639,
+        140023,
+        141593,
+        141900,
+        141949
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142328",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140095
+      ],
+      "bounded_events": [
+        140095
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142328",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        139969,
+        140095
+      ],
+      "bounded_events": [
+        139969,
+        140095
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142328",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        136222,
+        139969,
+        140095
+      ],
+      "bounded_events": [
+        136222,
+        139969,
+        140095
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142328",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        129342,
+        133609,
+        139956,
+        140095
+      ],
+      "bounded_events": [
+        129342,
+        133609,
+        139956,
+        140095
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142328",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        136255,
+        139948,
+        141874,
+        141915,
+        141951
+      ],
+      "bounded_events": [
+        136255,
+        139948,
+        141874,
+        141915,
+        141951
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142127",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140875
+      ],
+      "bounded_events": [
+        140875
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142127",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        140870,
+        140875
+      ],
+      "bounded_events": [
+        140870,
+        140875
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142127",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        140692,
+        141217,
+        141694
+      ],
+      "bounded_events": [
+        140692,
+        141217,
+        141694
+      ],
+      "objective_difference": 6.722392282589029e-17
+    },
+    {
+      "case": "142127",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        140875,
+        140903,
+        140994,
+        141221
+      ],
+      "bounded_events": [
+        140875,
+        140903,
+        140994,
+        141221
+      ],
+      "objective_difference": -1.6541600547810825e-16
+    },
+    {
+      "case": "142127",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        126387,
+        136984,
+        139756,
+        140875,
+        140922
+      ],
+      "bounded_events": [
+        126387,
+        136984,
+        139756,
+        140875,
+        140922
+      ],
+      "objective_difference": 1.6378250243932833e-16
+    },
+    {
+      "case": "142396",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141096
+      ],
+      "bounded_events": [
+        141096
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142396",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        136842,
+        141112
+      ],
+      "bounded_events": [
+        136842,
+        141112
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142396",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        24527,
+        140495,
+        141169
+      ],
+      "bounded_events": [
+        24527,
+        140495,
+        141169
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142396",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        137058,
+        138700,
+        140698,
+        141112
+      ],
+      "bounded_events": [
+        137058,
+        138700,
+        140698,
+        141112
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142396",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        74374,
+        136842,
+        140698,
+        141112,
+        141169
+      ],
+      "bounded_events": [
+        74374,
+        136842,
+        140698,
+        141112,
+        141169
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142010",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        115134
+      ],
+      "bounded_events": [
+        115134
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142010",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        81284,
+        115134
+      ],
+      "bounded_events": [
+        81284,
+        115134
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142010",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        113039,
+        114782,
+        115134
+      ],
+      "bounded_events": [
+        113039,
+        114782,
+        115134
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142010",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        81284,
+        139020,
+        141152,
+        141185
+      ],
+      "bounded_events": [
+        81284,
+        139020,
+        141152,
+        141185
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142010",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        98349,
+        103102,
+        139009,
+        139020,
+        141185
+      ],
+      "bounded_events": [
+        98349,
+        103102,
+        139009,
+        139020,
+        141185
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142188",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140156
+      ],
+      "bounded_events": [
+        140156
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142188",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        134696,
+        140156
+      ],
+      "bounded_events": [
+        134696,
+        140156
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142188",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        140156,
+        140338,
+        140583
+      ],
+      "bounded_events": [
+        140156,
+        140338,
+        140583
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142188",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        138380,
+        140316,
+        140435,
+        141733
+      ],
+      "bounded_events": [
+        138380,
+        140316,
+        140435,
+        141733
+      ],
+      "objective_difference": 6.339088698132777e-18
+    },
+    {
+      "case": "142188",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        140074,
+        140156,
+        140338,
+        140596,
+        141282
+      ],
+      "bounded_events": [
+        140074,
+        140156,
+        140338,
+        140596,
+        141282
+      ],
+      "objective_difference": -1.0994059175803516e-17
+    },
+    {
+      "case": "142294",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140377
+      ],
+      "bounded_events": [
+        140377
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142294",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        139560,
+        140468
+      ],
+      "bounded_events": [
+        139560,
+        140468
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142294",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        139560,
+        140371,
+        140468
+      ],
+      "bounded_events": [
+        139560,
+        140371,
+        140468
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142294",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        139560,
+        140297,
+        140377,
+        140468
+      ],
+      "bounded_events": [
+        139560,
+        140297,
+        140377,
+        140468
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142294",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        139560,
+        140297,
+        140371,
+        140377,
+        140468
+      ],
+      "bounded_events": [
+        139560,
+        140297,
+        140371,
+        140377,
+        140468
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142011",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        135806
+      ],
+      "bounded_events": [
+        135806
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142011",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        135006,
+        135806
+      ],
+      "bounded_events": [
+        135006,
+        135806
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142011",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        135006,
+        135806,
+        141930
+      ],
+      "bounded_events": [
+        135006,
+        135806,
+        141930
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142011",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        135006,
+        135806,
+        141930,
+        141994
+      ],
+      "bounded_events": [
+        135006,
+        135806,
+        141930,
+        141994
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142011",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        135006,
+        135806,
+        141930,
+        141991,
+        141994
+      ],
+      "bounded_events": [
+        135006,
+        135806,
+        141930,
+        141991,
+        141994
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142142",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        139104
+      ],
+      "bounded_events": [
+        139104
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142142",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        138680,
+        139104
+      ],
+      "bounded_events": [
+        138680,
+        139104
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142142",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        138495,
+        138760,
+        139104
+      ],
+      "bounded_events": [
+        138495,
+        138760,
+        139104
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142142",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        133292,
+        138498,
+        139095,
+        139104
+      ],
+      "bounded_events": [
+        133292,
+        138498,
+        139095,
+        139104
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142142",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        138495,
+        138498,
+        138760,
+        138763,
+        139101
+      ],
+      "bounded_events": [
+        138495,
+        138498,
+        138760,
+        138763,
+        139101
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142428",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141351
+      ],
+      "bounded_events": [
+        141351
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142428",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        132112,
+        141283
+      ],
+      "bounded_events": [
+        132112,
+        141283
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142428",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        132069,
+        140130,
+        141242
+      ],
+      "bounded_events": [
+        132069,
+        140130,
+        141242
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142428",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        133487,
+        135918,
+        140879,
+        141287
+      ],
+      "bounded_events": [
+        133487,
+        135918,
+        140879,
+        141287
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142428",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        39080,
+        141240,
+        141245,
+        141298,
+        141897
+      ],
+      "bounded_events": [
+        39080,
+        141240,
+        141245,
+        141298,
+        141897
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142385",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141896
+      ],
+      "bounded_events": [
+        141896
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142385",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        137229,
+        141896
+      ],
+      "bounded_events": [
+        137229,
+        141896
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142385",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        137229,
+        141896,
+        141904
+      ],
+      "bounded_events": [
+        137229,
+        141896,
+        141904
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142385",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        137229,
+        141892,
+        141896,
+        141980
+      ],
+      "bounded_events": [
+        137229,
+        141892,
+        141896,
+        141980
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142385",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        137229,
+        137236,
+        137238,
+        141892,
+        141896
+      ],
+      "bounded_events": [
+        137229,
+        137236,
+        137238,
+        141892,
+        141896
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142236",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        116177
+      ],
+      "bounded_events": [
+        116177
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142236",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        116177,
+        138542
+      ],
+      "bounded_events": [
+        116177,
+        138542
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142236",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        141181,
+        141185,
+        141222
+      ],
+      "bounded_events": [
+        141181,
+        141185,
+        141222
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142236",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        116559,
+        126663,
+        139033,
+        141946
+      ],
+      "bounded_events": [
+        116559,
+        126663,
+        139033,
+        141946
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142236",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        116177,
+        139009,
+        139025,
+        139033,
+        141181
+      ],
+      "bounded_events": [
+        116177,
+        139009,
+        139025,
+        139033,
+        141181
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142131",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        137760
+      ],
+      "bounded_events": [
+        137760
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142131",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        132930,
+        137760
+      ],
+      "bounded_events": [
+        132930,
+        137760
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142131",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        132914,
+        132930,
+        137760
+      ],
+      "bounded_events": [
+        132914,
+        132930,
+        137760
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142131",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        132914,
+        132930,
+        137760,
+        141995
+      ],
+      "bounded_events": [
+        132914,
+        132930,
+        137760,
+        141995
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142131",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        132914,
+        132930,
+        137760,
+        141987,
+        141995
+      ],
+      "bounded_events": [
+        132914,
+        132930,
+        137760,
+        141987,
+        141995
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142266",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141395
+      ],
+      "bounded_events": [
+        141395
+      ],
+      "objective_difference": 2.55351295663786e-15
+    },
+    {
+      "case": "142266",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        141446,
+        141739
+      ],
+      "bounded_events": [
+        141446,
+        141739
+      ],
+      "objective_difference": 2.7755575615628914e-17
+    },
+    {
+      "case": "142266",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        141446,
+        141623,
+        141739
+      ],
+      "bounded_events": [
+        141446,
+        141623,
+        141739
+      ],
+      "objective_difference": 2.47198095326695e-17
+    },
+    {
+      "case": "142266",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        141446,
+        141580,
+        141609,
+        141739
+      ],
+      "bounded_events": [
+        141446,
+        141580,
+        141609,
+        141739
+      ],
+      "objective_difference": 2.168404344971009e-17
+    },
+    {
+      "case": "142266",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        141446,
+        141580,
+        141623,
+        141714,
+        141739
+      ],
+      "bounded_events": [
+        141446,
+        141580,
+        141623,
+        141714,
+        141739
+      ],
+      "objective_difference": 2.1467203015212988e-17
+    },
+    {
+      "case": "142151",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        132082
+      ],
+      "bounded_events": [
+        132082
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142151",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        135362,
+        135460
+      ],
+      "bounded_events": [
+        135362,
+        135460
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142151",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        132082,
+        135460,
+        140443
+      ],
+      "bounded_events": [
+        132082,
+        135460,
+        140443
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142151",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        132082,
+        132126,
+        135362,
+        140443
+      ],
+      "bounded_events": [
+        132082,
+        132126,
+        135362,
+        140443
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "142151",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        131773,
+        132126,
+        135362,
+        135460,
+        140443
+      ],
+      "bounded_events": [
+        131773,
+        132126,
+        135362,
+        135460,
+        140443
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146051",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140916
+      ],
+      "bounded_events": [
+        140916
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146051",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        141537,
+        145563
+      ],
+      "bounded_events": [
+        141537,
+        145563
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146051",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        131790,
+        141537,
+        145563
+      ],
+      "bounded_events": [
+        131790,
+        141537,
+        145563
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146051",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        131790,
+        141537,
+        142255,
+        145563
+      ],
+      "bounded_events": [
+        131790,
+        141537,
+        142255,
+        145563
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146051",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        140874,
+        140916,
+        141204,
+        141532,
+        145557
+      ],
+      "bounded_events": [
+        140874,
+        140916,
+        141204,
+        141532,
+        145557
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146104",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        145955
+      ],
+      "bounded_events": [
+        145955
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146104",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        145684,
+        145955
+      ],
+      "bounded_events": [
+        145684,
+        145955
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146104",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        145570,
+        145782,
+        145955
+      ],
+      "bounded_events": [
+        145570,
+        145782,
+        145955
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146104",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        145570,
+        145742,
+        145782,
+        145955
+      ],
+      "bounded_events": [
+        145570,
+        145742,
+        145782,
+        145955
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146104",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        145570,
+        145782,
+        145940,
+        145946,
+        145955
+      ],
+      "bounded_events": [
+        145570,
+        145782,
+        145940,
+        145946,
+        145955
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146377",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        145394
+      ],
+      "bounded_events": [
+        145394
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146377",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        73515,
+        144371
+      ],
+      "bounded_events": [
+        73515,
+        144371
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146377",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        73515,
+        122846,
+        144977
+      ],
+      "bounded_events": [
+        73515,
+        122846,
+        144977
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146377",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        142751,
+        143403,
+        144877,
+        145628
+      ],
+      "bounded_events": [
+        142751,
+        143403,
+        144877,
+        145628
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146377",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        79712,
+        109792,
+        122846,
+        127262,
+        144361
+      ],
+      "bounded_events": [
+        79712,
+        109792,
+        122846,
+        127262,
+        144361
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146215",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        138934
+      ],
+      "bounded_events": [
+        138934
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146215",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        137171,
+        138934
+      ],
+      "bounded_events": [
+        137171,
+        138934
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146215",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        137171,
+        137228,
+        138934
+      ],
+      "bounded_events": [
+        137171,
+        137228,
+        138934
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146215",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        142062,
+        143288,
+        143310,
+        145983
+      ],
+      "bounded_events": [
+        142062,
+        143288,
+        143310,
+        145983
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146215",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        140698,
+        142062,
+        143288,
+        143310,
+        145983
+      ],
+      "bounded_events": [
+        140698,
+        142062,
+        143288,
+        143310,
+        145983
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146243",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        138442
+      ],
+      "bounded_events": [
+        138442
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146243",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        138442,
+        142184
+      ],
+      "bounded_events": [
+        138442,
+        142184
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146243",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        137553,
+        138442,
+        144325
+      ],
+      "bounded_events": [
+        137553,
+        138442,
+        144325
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146243",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        137553,
+        138442,
+        142184,
+        144325
+      ],
+      "bounded_events": [
+        137553,
+        138442,
+        142184,
+        144325
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146243",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        137530,
+        137559,
+        138442,
+        142184,
+        144325
+      ],
+      "bounded_events": [
+        137530,
+        137559,
+        138442,
+        142184,
+        144325
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146257",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        144039
+      ],
+      "bounded_events": [
+        144039
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146257",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        144023,
+        144039
+      ],
+      "bounded_events": [
+        144023,
+        144039
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146257",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        143545,
+        143655,
+        144055
+      ],
+      "bounded_events": [
+        143545,
+        143655,
+        144055
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146257",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        143540,
+        143567,
+        143655,
+        144055
+      ],
+      "bounded_events": [
+        143540,
+        143567,
+        143655,
+        144055
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146257",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        143533,
+        143592,
+        143655,
+        144023,
+        144055
+      ],
+      "bounded_events": [
+        143533,
+        143592,
+        143655,
+        144023,
+        144055
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146336",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        140752
+      ],
+      "bounded_events": [
+        140752
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146336",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        144348,
+        144692
+      ],
+      "bounded_events": [
+        144348,
+        144692
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146336",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        102182,
+        144348,
+        144692
+      ],
+      "bounded_events": [
+        102182,
+        144348,
+        144692
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146336",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        131651,
+        139175,
+        142837,
+        143972
+      ],
+      "bounded_events": [
+        131651,
+        139175,
+        142837,
+        143972
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146336",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        130971,
+        131848,
+        140752,
+        142588,
+        142846
+      ],
+      "bounded_events": [
+        130971,
+        131848,
+        140752,
+        142588,
+        142846
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146467",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        138596
+      ],
+      "bounded_events": [
+        138596
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146467",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        138596,
+        141216
+      ],
+      "bounded_events": [
+        138596,
+        141216
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146467",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        138596,
+        141200,
+        141216
+      ],
+      "bounded_events": [
+        138596,
+        141200,
+        141216
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146467",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        138391,
+        138596,
+        140644,
+        141216
+      ],
+      "bounded_events": [
+        138391,
+        138596,
+        140644,
+        141216
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146467",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        138391,
+        138556,
+        138596,
+        141070,
+        141200
+      ],
+      "bounded_events": [
+        138391,
+        138556,
+        138596,
+        141070,
+        141200
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146052",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        130068
+      ],
+      "bounded_events": [
+        130068
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146052",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        128281,
+        130895
+      ],
+      "bounded_events": [
+        128281,
+        130895
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146052",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        130068,
+        144818,
+        145721
+      ],
+      "bounded_events": [
+        130068,
+        144818,
+        145721
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146052",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        130068,
+        130362,
+        144154,
+        144745
+      ],
+      "bounded_events": [
+        130068,
+        130362,
+        144154,
+        144745
+      ],
+      "objective_difference": 8.440111572149706e-17
+    },
+    {
+      "case": "146052",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        128281,
+        130362,
+        136332,
+        144818,
+        145224
+      ],
+      "bounded_events": [
+        128281,
+        130362,
+        136332,
+        144818,
+        145224
+      ],
+      "objective_difference": 4.4380291271389066e-17
+    },
+    {
+      "case": "146485",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        143753
+      ],
+      "bounded_events": [
+        143753
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146485",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        141996,
+        143753
+      ],
+      "bounded_events": [
+        141996,
+        143753
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146485",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        142028,
+        143018,
+        143030
+      ],
+      "bounded_events": [
+        142028,
+        143018,
+        143030
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146485",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        142028,
+        143018,
+        143030,
+        143264
+      ],
+      "bounded_events": [
+        142028,
+        143018,
+        143030,
+        143264
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146485",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        142028,
+        142977,
+        143012,
+        143030,
+        143264
+      ],
+      "bounded_events": [
+        142028,
+        142977,
+        143012,
+        143030,
+        143264
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146011",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        110653
+      ],
+      "bounded_events": [
+        110653
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146011",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        137766,
+        145982
+      ],
+      "bounded_events": [
+        137766,
+        145982
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146011",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        110701,
+        137766,
+        145982
+      ],
+      "bounded_events": [
+        110701,
+        137766,
+        145982
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146011",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        110659,
+        110701,
+        137766,
+        145982
+      ],
+      "bounded_events": [
+        110659,
+        110701,
+        137766,
+        145982
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146011",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        110659,
+        110687,
+        120769,
+        137766,
+        145982
+      ],
+      "bounded_events": [
+        110659,
+        110687,
+        120769,
+        137766,
+        145982
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146163",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        130775
+      ],
+      "bounded_events": [
+        130775
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146163",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        130775,
+        144100
+      ],
+      "bounded_events": [
+        130775,
+        144100
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146163",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        130775,
+        140145,
+        144100
+      ],
+      "bounded_events": [
+        130775,
+        140145,
+        144100
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146163",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        130671,
+        130775,
+        144104,
+        144134
+      ],
+      "bounded_events": [
+        130671,
+        130775,
+        144104,
+        144134
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146163",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        130671,
+        130775,
+        144070,
+        144107,
+        144119
+      ],
+      "bounded_events": [
+        130671,
+        130775,
+        144070,
+        144107,
+        144119
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146151",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        143803
+      ],
+      "bounded_events": [
+        143803
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146151",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        143712,
+        143803
+      ],
+      "bounded_events": [
+        143712,
+        143803
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146151",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        143695,
+        144893,
+        144910
+      ],
+      "bounded_events": [
+        143695,
+        144893,
+        144910
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146151",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        143705,
+        144893,
+        144910,
+        145327
+      ],
+      "bounded_events": [
+        143705,
+        144893,
+        144910,
+        145327
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146151",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        143632,
+        143705,
+        143712,
+        144893,
+        144910
+      ],
+      "bounded_events": [
+        143632,
+        143705,
+        143712,
+        144893,
+        144910
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146127",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        141636
+      ],
+      "bounded_events": [
+        141636
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146127",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        141947,
+        145784
+      ],
+      "bounded_events": [
+        141947,
+        145784
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146127",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        139149,
+        145391,
+        145897
+      ],
+      "bounded_events": [
+        139149,
+        145391,
+        145897
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146127",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        119379,
+        141497,
+        141682,
+        145300
+      ],
+      "bounded_events": [
+        119379,
+        141497,
+        141682,
+        145300
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146127",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        141497,
+        141673,
+        141993,
+        144678,
+        145897
+      ],
+      "bounded_events": [
+        141497,
+        141673,
+        141993,
+        144678,
+        145897
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146462",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        124011
+      ],
+      "bounded_events": [
+        124011
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146462",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        144119,
+        145897
+      ],
+      "bounded_events": [
+        144119,
+        145897
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146462",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        120684,
+        143972,
+        145897
+      ],
+      "bounded_events": [
+        120684,
+        143972,
+        145897
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146462",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        141636,
+        141947,
+        141993,
+        144678
+      ],
+      "bounded_events": [
+        141636,
+        141947,
+        141993,
+        144678
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146462",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        102182,
+        130179,
+        139149,
+        145344,
+        145888
+      ],
+      "bounded_events": [
+        102182,
+        130179,
+        139149,
+        145344,
+        145888
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146365",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        143646
+      ],
+      "bounded_events": [
+        143646
+      ],
+      "objective_difference": -1.609823385706477e-15
+    },
+    {
+      "case": "146365",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        144624,
+        145556
+      ],
+      "bounded_events": [
+        144624,
+        145556
+      ],
+      "objective_difference": 1.7954387976359953e-16
+    },
+    {
+      "case": "146365",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        141903,
+        144623,
+        145986
+      ],
+      "bounded_events": [
+        141903,
+        144623,
+        145986
+      ],
+      "objective_difference": -3.170207152347615e-16
+    },
+    {
+      "case": "146365",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        136805,
+        141229,
+        144624,
+        145679
+      ],
+      "bounded_events": [
+        136805,
+        141229,
+        144624,
+        145679
+      ],
+      "objective_difference": -2.0958644433681506e-16
+    },
+    {
+      "case": "146365",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        122721,
+        141903,
+        144437,
+        144543,
+        144964
+      ],
+      "bounded_events": [
+        122721,
+        141903,
+        144437,
+        144543,
+        144964
+      ],
+      "objective_difference": -1.6817034486434242e-16
+    },
+    {
+      "case": "146466",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        143415
+      ],
+      "bounded_events": [
+        143415
+      ],
+      "objective_difference": -2.220446049250313e-16
+    },
+    {
+      "case": "146466",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        143415,
+        145936
+      ],
+      "bounded_events": [
+        143415,
+        145936
+      ],
+      "objective_difference": -2.220446049250313e-16
+    },
+    {
+      "case": "146466",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        142973,
+        143415,
+        145936
+      ],
+      "bounded_events": [
+        142973,
+        143415,
+        145936
+      ],
+      "objective_difference": -2.220446049250313e-16
+    },
+    {
+      "case": "146466",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        126787,
+        142973,
+        143415,
+        145936
+      ],
+      "bounded_events": [
+        126787,
+        142973,
+        143415,
+        145936
+      ],
+      "objective_difference": -2.7755575615628914e-16
+    },
+    {
+      "case": "146466",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        141985,
+        142731,
+        143957,
+        144071,
+        145943
+      ],
+      "bounded_events": [
+        141985,
+        142731,
+        143957,
+        144071,
+        145943
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146480",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        135233
+      ],
+      "bounded_events": [
+        135233
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146480",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        135233,
+        139524
+      ],
+      "bounded_events": [
+        135233,
+        139524
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146480",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        135233,
+        139524,
+        145865
+      ],
+      "bounded_events": [
+        135233,
+        139524,
+        145865
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146480",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        120854,
+        135233,
+        139524,
+        145865
+      ],
+      "bounded_events": [
+        120854,
+        135233,
+        139524,
+        145865
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146480",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        120854,
+        135233,
+        139524,
+        143080,
+        145865
+      ],
+      "bounded_events": [
+        120854,
+        135233,
+        139524,
+        143080,
+        145865
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146062",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        143050
+      ],
+      "bounded_events": [
+        143050
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146062",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        125824,
+        143050
+      ],
+      "bounded_events": [
+        125824,
+        143050
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146062",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        143050,
+        144700,
+        144719
+      ],
+      "bounded_events": [
+        143050,
+        144700,
+        144719
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146062",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        134574,
+        137271,
+        143047,
+        144719
+      ],
+      "bounded_events": [
+        134574,
+        137271,
+        143047,
+        144719
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146062",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        123683,
+        131428,
+        143919,
+        144911,
+        145562
+      ],
+      "bounded_events": [
+        123683,
+        131428,
+        143919,
+        144911,
+        145562
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146388",
+      "budget": 1,
+      "same_events": true,
+      "original_events": [
+        145786
+      ],
+      "bounded_events": [
+        145786
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146388",
+      "budget": 2,
+      "same_events": true,
+      "original_events": [
+        137946,
+        142127
+      ],
+      "bounded_events": [
+        137946,
+        142127
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146388",
+      "budget": 3,
+      "same_events": true,
+      "original_events": [
+        142127,
+        144569,
+        145786
+      ],
+      "bounded_events": [
+        142127,
+        144569,
+        145786
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146388",
+      "budget": 4,
+      "same_events": true,
+      "original_events": [
+        138422,
+        145478,
+        145561,
+        145786
+      ],
+      "bounded_events": [
+        138422,
+        145478,
+        145561,
+        145786
+      ],
+      "objective_difference": 0.0
+    },
+    {
+      "case": "146388",
+      "budget": 5,
+      "same_events": true,
+      "original_events": [
+        137834,
+        137838,
+        143369,
+        144198,
+        145080
+      ],
+      "bounded_events": [
+        137834,
+        137838,
+        143369,
+        144198,
+        145080
+      ],
+      "objective_difference": 0.0
+    }
+  ],
+  "same_selections": 200,
+  "total": 200
+}

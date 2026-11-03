@@ -1,0 +1,48 @@
+{
+  "primary_metric": "strict_keep3_mean_probability_difference",
+  "metric_goal": "minimize",
+  "variant_axes": {
+    "projection": [
+      "mean_direction",
+      "mean_residual",
+      "mean_random_0",
+      "mean_random_1",
+      "mean_random_2",
+      "mean_random_3",
+      "agop8",
+      "agop_full_span",
+      "target_gradient"
+    ]
+  },
+  "baselines": [
+    "memexplainer_native",
+    "recency"
+  ],
+  "base_command": "fit.py then evaluate.py; shared cache, all variants in one locked run",
+  "case_count": 60,
+  "history_cutoffs": [
+    142000,
+    146000,
+    150000
+  ],
+  "budgets": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "compute_budget": {
+    "cpu_minutes": 90,
+    "rss_gib": 16
+  },
+  "candidate_only": true,
+  "current_research": "checkpoint:1227f396bc621a2d41f590c00b1a7b5578bcc5fdc6ac7a49dadbd2008160c5ef",
+  "baseline_ref": "checkpoint:1227f396bc621a2d41f590c00b1a7b5578bcc5fdc6ac7a49dadbd2008160c5ef",
+  "subset_sizes": [
+    null
+  ],
+  "short_run_steps": [
+    null
+  ]
+}

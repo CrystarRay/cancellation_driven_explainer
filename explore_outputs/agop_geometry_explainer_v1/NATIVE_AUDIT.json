@@ -1,0 +1,275 @@
+{
+  "replay_checks": [
+    {
+      "stop": 142000,
+      "batch": 100,
+      "memory_error": 0.0,
+      "last_update_error": 0.0,
+      "messages_equal": true
+    },
+    {
+      "stop": 142000,
+      "batch": 140100,
+      "memory_error": 0.0,
+      "last_update_error": 0.0,
+      "messages_equal": true
+    },
+    {
+      "stop": 146000,
+      "batch": 100,
+      "memory_error": 0.0,
+      "last_update_error": 0.0,
+      "messages_equal": true
+    },
+    {
+      "stop": 146000,
+      "batch": 144100,
+      "memory_error": 0.0,
+      "last_update_error": 0.0,
+      "messages_equal": true
+    },
+    {
+      "stop": 150000,
+      "batch": 100,
+      "memory_error": 0.0,
+      "last_update_error": 0.0,
+      "messages_equal": true
+    },
+    {
+      "stop": 150000,
+      "batch": 148100,
+      "memory_error": 0.0,
+      "last_update_error": 0.0,
+      "messages_equal": true
+    }
+  ],
+  "groups": [
+    {
+      "stop": 142000,
+      "seconds": 20.692939901724458,
+      "required_records": 443,
+      "lrp_chunks": 41,
+      "max_lrp_chunk": 16
+    },
+    {
+      "stop": 146000,
+      "seconds": 19.56089877616614,
+      "required_records": 413,
+      "lrp_chunks": 42,
+      "max_lrp_chunk": 16
+    },
+    {
+      "stop": 150000,
+      "seconds": 20.55385259259492,
+      "required_records": 354,
+      "lrp_chunks": 36,
+      "max_lrp_chunk": 16
+    }
+  ],
+  "seconds": 61.24616703670472,
+  "max_rss_gib": 4.391651153564453,
+  "candidate_matches": 60,
+  "original_attribution_rules_unchanged": true,
+  "original40_case_parity": [
+    {
+      "case": "142017",
+      "event_contribution_max_error": 6.641442951149656e-11,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142407",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142487",
+      "event_contribution_max_error": 5.339506614632228e-12,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142041",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142303",
+      "event_contribution_max_error": 2.2879476091475226e-12,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142247",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142328",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142127",
+      "event_contribution_max_error": 7.427669590498454e-13,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142396",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142010",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142188",
+      "event_contribution_max_error": 3.2940317140628395e-13,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142294",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142011",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142142",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142428",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142385",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142236",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142131",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142266",
+      "event_contribution_max_error": 1.9761969838327786e-14,
+      "logit_error": 0.0
+    },
+    {
+      "case": "142151",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146051",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146104",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146377",
+      "event_contribution_max_error": 2.913225216616411e-13,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146215",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146243",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146257",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146336",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146467",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146052",
+      "event_contribution_max_error": 1.4876988529977098e-14,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146485",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146011",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146163",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146151",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146127",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146462",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146365",
+      "event_contribution_max_error": 7.616129948928574e-13,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146466",
+      "event_contribution_max_error": 1.5265566588595902e-15,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146480",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146062",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    },
+    {
+      "case": "146388",
+      "event_contribution_max_error": 0.0,
+      "logit_error": 0.0
+    }
+  ]
+}

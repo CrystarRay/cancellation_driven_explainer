@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "native_full_batch_checks": [
+    {
+      "batch_start": 0,
+      "max_memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 200,
+      "max_memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 400,
+      "max_memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 133400,
+      "max_memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 133600,
+      "max_memory_error": 0.0,
+      "timestamps_exact": true
+    },
+    {
+      "batch_start": 133800,
+      "max_memory_error": 0.0,
+      "timestamps_exact": true
+    }
+  ],
+  "seconds": 5.379330203868449,
+  "selection_sha256": "537ddf33a984f799cd79bfaa620c0e93d6deab9e7000604d1c140d5cae432d5b",
+  "initial_sha256": "dd6291c6f18222804bbb601b73b91381e57bf9995397bf4592697868f21a206d",
+  "shortcut": "only omit attention embeddings unused by native raw messages"
+}

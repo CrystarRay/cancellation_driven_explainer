@@ -1,0 +1,22 @@
+[
+  {
+    "mask": "none",
+    "forward_error": 1.0162571972838208e-07,
+    "column_conservation_error": 1.5543122344752192e-15
+  },
+  {
+    "mask": "partial",
+    "forward_error": 1.1544768074855938e-07,
+    "column_conservation_error": 3.2862601528904634e-14
+  },
+  {
+    "mask": "full",
+    "forward_error": 4.472366149643747e-08,
+    "column_conservation_error": 2.886579864025407e-15
+  },
+  {
+    "mask": "mixed",
+    "forward_error": 9.43234773065349e-08,
+    "column_conservation_error": 2.842170943040401e-14
+  }
+]

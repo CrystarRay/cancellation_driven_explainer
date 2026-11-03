@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "inherited_metric_checks": 2160,
+  "optimizer": {
+    "wikipedia_tgat": {
+      "selected_sets": 180,
+      "locally_optimal_winners": 180,
+      "minimum_predicted_gain_over_diagonal": -4.440892098500626e-16
+    },
+    "reddit_tgat": {
+      "selected_sets": 180,
+      "locally_optimal_winners": 180,
+      "minimum_predicted_gain_over_diagonal": 1.7839633612580743
+    },
+    "wikipedia_tgn": {
+      "selected_sets": 180,
+      "locally_optimal_winners": 180,
+      "minimum_predicted_gain_over_diagonal": -1.4210854715202004e-14
+    },
+    "reddit_tgn": {
+      "selected_sets": 180,
+      "locally_optimal_winners": 180,
+      "minimum_predicted_gain_over_diagonal": 0.5932649023235809
+    }
+  },
+  "results_sha256": "1f4845e79e3086dd4701275ea748ac2e7c0075dbe8425dee95874e227c4f3866"
+}

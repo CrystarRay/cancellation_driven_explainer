@@ -1,0 +1,1 @@
+Initial smoke failed before any performance evaluation: TorchFunctionMode intercepted the whole multi_head_attention_forward call, so nested baddbmm was not observed. Replaced the unused interception with a scoped Python baddbmm wrapper restored in finally/context exit. No gradient or outcome results were produced by the failed smoke.

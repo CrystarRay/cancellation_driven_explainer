@@ -1,0 +1,161 @@
+{
+  "created": "2026-11-03",
+  "purpose": "Read-only snapshot for figures and tables; no new experimental runs.",
+  "files": [
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/PROTOCOL.md",
+      "snapshot": "data/geometry/PROTOCOL.md",
+      "sha256": "e85825212ddcfc802491fba1112fa9a4b55266ce827a9900236557ab643b2133"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/REPORT.md",
+      "snapshot": "data/geometry/REPORT.md",
+      "sha256": "359ed4df0b797789f4bc7c78584484087f1261d5db2c75c433c26bc98691823f"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/RESULTS.json",
+      "snapshot": "data/geometry/RESULTS.json",
+      "sha256": "baad8aa11c2c55f9443e743ecb3a579786af3948cb1cd223cc9343374fa9536f"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/FINAL_AUDIT.json",
+      "snapshot": "data/geometry/FINAL_AUDIT.json",
+      "sha256": "4cc8134f31191240dcccb1b670a503cb284629c67d2c5f9c954e7dc45d2b443b"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/FIT_AUDIT.json",
+      "snapshot": "data/geometry/FIT_AUDIT.json",
+      "sha256": "6fedc2e690c235bc1eb10496e0b1aff83dcc7127c14aef76a349ece89c45fc31"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/capture_table.csv",
+      "snapshot": "data/geometry/capture_table.csv",
+      "sha256": "8bc7333772f98b33f9bcfb51194594683a37a2297595129e362bc2d70c3c7b25"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/response_table.csv",
+      "snapshot": "data/geometry/response_table.csv",
+      "sha256": "7b2eddea4a4a8d0cff5c2cec2cade9e8418f6bbc4b151c65fc900a4ba0550753"
+    },
+    {
+      "source": "explore_outputs/agop_mean_residual_geometry_v1/geometry_table.csv",
+      "snapshot": "data/geometry/geometry_table.csv",
+      "sha256": "fb3d2b9ca91c9145ca6b1a0ae8404fd43a5598ce3a851a174c23a6dad4412755"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/PROTOCOL.md",
+      "snapshot": "data/events/PROTOCOL.md",
+      "sha256": "ddf9dc1c24e4aecc5e24a9631f6188864d47f05d490d48887d30e5b902c3fee3"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/REPORT.md",
+      "snapshot": "data/events/REPORT.md",
+      "sha256": "993df4ac74ae12fc07b605bccc40864f6061ada20abfa3fb6d7c09a45d5877a9"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/RESULTS.json",
+      "snapshot": "data/events/RESULTS.json",
+      "sha256": "57e6a51d6e9990885696c07b384d8f1a9927a765066bb7bad6bc642c617e90e0"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/FINAL_AUDIT.json",
+      "snapshot": "data/events/FINAL_AUDIT.json",
+      "sha256": "ada78da55f90ef23fb0bd22e1abd9d50c5d3a42bc6be944fc65a91e79bdc3f6c"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/RANK_DIAGNOSTIC.json",
+      "snapshot": "data/events/RANK_DIAGNOSTIC.json",
+      "sha256": "e844e69397a4300d7a718bedc46861264f28c8bf387c204df5a12ed0438b6ce1"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/COST_SUMMARY.json",
+      "snapshot": "data/events/COST_SUMMARY.json",
+      "sha256": "4970605973705bbd38b6b2a238fa1cb37f539c6ea67e14b15023db6ead8f9c1b"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/RUN_RECORD.json",
+      "snapshot": "data/events/RUN_RECORD.json",
+      "sha256": "2b2538bf17fbb3cedb8f330577b35c773f93fb21f01934fbe64e4716418b3840"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/aggregate_table.csv",
+      "snapshot": "data/events/aggregate_table.csv",
+      "sha256": "49a55d8f32fa465a0980976f5d767d474b30ee395890cbeaf5955d26117faf3d"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/per_case_table.csv",
+      "snapshot": "data/events/per_case_table.csv",
+      "sha256": "50cf7a3b2e2bc61d3ee11dacd881039833dc8320ebdc901f61a6da4110e80ccb"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/full_table.csv",
+      "snapshot": "data/events/full_table.csv",
+      "sha256": "f6a0078ebb42039adfe8980f7b4934d228148877ea0d229c1d132cc49aa42463"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/paired_comparisons.csv",
+      "snapshot": "data/events/paired_comparisons.csv",
+      "sha256": "8bb98cef1df2f411405a9f15f57cccb2fa6c2bf9558c3243dca7ed992126905b"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/by_time_table.csv",
+      "snapshot": "data/events/by_time_table.csv",
+      "sha256": "089346c76ba49941e2faa5eeb1ee79e0aac83e7b11d7223f82b95a6aa6dfe0d2"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/geometry_capture.csv",
+      "snapshot": "data/events/geometry_capture.csv",
+      "sha256": "3fb300c88a692f9a45c8a0a869850a13c886e83479f15e354ce73b494128977c"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/geometry_blocks.csv",
+      "snapshot": "data/events/geometry_blocks.csv",
+      "sha256": "cdf08b6beccfbf95c3e79e3fff5266c27566e981ade0f7312ce70d56a75e9b97"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/surrogate_error.csv",
+      "snapshot": "data/events/surrogate_error.csv",
+      "sha256": "5c15eac66109254f51bd51267ace476485371cfd89e0dd97bd36d0dbaed00708"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/selection_overlap.csv",
+      "snapshot": "data/events/selection_overlap.csv",
+      "sha256": "5293ccb6e53987dd6ac95890d83bccca06f4326ecad1af7fb6d9fa5b046abb15"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/EVALUATION_AUDIT.json",
+      "snapshot": "data/events/EVALUATION_AUDIT.json",
+      "sha256": "e616b23ace8c3f56e9ef7d872d2958edcbee2787141039cce293203828559bb8"
+    },
+    {
+      "source": "explore_outputs/agop_mem_native_v1/REPORT.md",
+      "snapshot": "data/provenance/checkpoint_report.md",
+      "sha256": "750320aa375d39b5600f2d579946edc610e1f2980f80e117f49020bac11f2aaf"
+    },
+    {
+      "source": "explore_outputs/agop_mem_native_v1/MODEL.json",
+      "snapshot": "data/provenance/checkpoint_model.json",
+      "sha256": "cfe6474b34920ef4c71095dd4331f9b5979a611717d8a1a2e08e24158d0df688"
+    },
+    {
+      "source": "explore_outputs/agop_mem_native_v1/train_config.json",
+      "snapshot": "data/provenance/checkpoint_train_config.json",
+      "sha256": "69eaba6952d8843977d619e4cd345761bb15cae4c2082285184a742fa11cf29c"
+    },
+    {
+      "source": "explore_outputs/agop_mem_native_v1/native.py",
+      "snapshot": "data/provenance/native_replay.py",
+      "sha256": "8366807cdb928f0665945ceac110c9551aef85c897f41d99ab9c36ee06d117ae"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/fit.py",
+      "snapshot": "data/provenance/event_fit.py",
+      "sha256": "48318f2962d00479889c1eacd510cfd11eef965b79562b568e1529e0fc32a161"
+    },
+    {
+      "source": "explore_outputs/agop_geometry_explainer_v1/evaluate.py",
+      "snapshot": "data/provenance/event_evaluate.py",
+      "sha256": "b804cff7dca4b1c3efc100af67b69dfa5ae4ecedb878f5eb4575265aba441e1d"
+    }
+  ]
+}

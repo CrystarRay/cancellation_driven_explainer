@@ -1,0 +1,37 @@
+{
+  "python": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "analytic_checks_passed": 3,
+  "profiles_verified": 20,
+  "new_native_calls": 0,
+  "new_gradient_evaluations": 0,
+  "code_protocol_inputs_verified": true,
+  "illustration_visually_inspected": true,
+  "actions": [
+    {
+      "action": "analytic_checks",
+      "exit_code": 0
+    },
+    {
+      "action": "prepare",
+      "exit_code": 0
+    },
+    {
+      "action": "run",
+      "exit_code": 0
+    },
+    {
+      "action": "verify_profiles_and_hashes",
+      "exit_code": 0
+    }
+  ],
+  "logs": {
+    "run.log": "{\"mean_energy_fraction\": 0.9615068242173361, \"covariance_energy_fraction\": 0.03849317578266377, \"covariance_along_mean_fraction\": 0.009720490760615616, \"covariance_outside_mean_fraction\": 0.02877268502204815, \"train_top1_energy\": 0.9713584499320811, \"heldout_top1_energy\": 0.9621862625711044, \"heldout_top2_energy\": 0.9828761354825615, \"heldout_mean_direction_energy\": 0.9623025850424927, \"queries\": 20, \"zero_mean_queries\": 0, \"top1_minus_mean_direction\": -0.0001163224713882971, \"top1_minus_mean_bootstrap95\": [-0.0006550456321719386, 0.0002829448335226372], \"new_native_calls\": 0, \"new_gradient_evaluations\": 0, \"plan_sha256\": \"0fccd5049b09cbec21ebadc22143013280cffc399b27f6519255ca0d4e7ca218\"}\n"
+  },
+  "artifacts": {
+    "summary.json": "98ce47280ef0d2672333b0550b78e83add1e3a9e6221dd36f1d9e3da698dfa2b",
+    "REPORT.md": "6c717d282680216b8b2468aead860ac0a80f8f5c7c4d8796d041693402c80675",
+    "profiles.json": "74a6d23f6703f0da1334511fabd6c2dc189784542c4deb9d012039d954f8b2c1",
+    "response_profile.png": "4445e7abd8004e51067a7800e458672a2dd90abf216dba25e4890160ac8c8698",
+    "response_profile.pdf": "120b13aade89467581f90eb059fb53208924028a1ab1a1551d7f971cc3e444a1"
+  }
+}

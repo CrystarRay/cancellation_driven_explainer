@@ -1,0 +1,27 @@
+{
+  "blocks": 390,
+  "rank_below8_blocks": 389,
+  "residual_rank_below7_blocks": 389,
+  "empirical_rank_counts": {
+    "1": 53,
+    "2": 113,
+    "3": 101,
+    "4": 61,
+    "5": 38,
+    "6": 16,
+    "7": 7,
+    "9": 1
+  },
+  "residual_rank_counts": {
+    "0": 53,
+    "1": 113,
+    "2": 101,
+    "3": 61,
+    "4": 38,
+    "5": 16,
+    "6": 7,
+    "8": 1
+  },
+  "mean_empirical_rank": 3.0,
+  "meaning": "The fixed top8/top7 budgets include numerically null directions when rank is insufficient. These padded directions are not learned positive-energy modes. Full-span control excludes them. No method was refit after observing this."
+}

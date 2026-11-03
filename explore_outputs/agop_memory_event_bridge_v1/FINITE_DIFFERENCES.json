@@ -1,0 +1,782 @@
+[
+  {
+    "query": "8802_4262",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.0568242831953873,
+    "finite_differences": [
+      1.056764312567394,
+      1.0568085050719187
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.03370472849586162
+  },
+  {
+    "query": "8802_4262",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.2058795988559723,
+    "finite_differences": [
+      0.2059149748317434,
+      0.20604755234531683
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.008181426570359505
+  },
+  {
+    "query": "8802_4262",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "8802_558",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 2.686892678765429,
+    "finite_differences": [
+      2.6868711307090622,
+      2.6871068240665266
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.08261320472199579
+  },
+  {
+    "query": "8802_558",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.5309352874755859,
+    "finite_differences": [
+      0.5309729418614437,
+      0.5309729418614438
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.017929188255843317
+  },
+  {
+    "query": "8802_558",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": -0.1453174830723818,
+    "finite_differences": [
+      -0.14534086128636617,
+      -0.14554064823390386
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.006366219447017115
+  },
+  {
+    "query": "8802_5538",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.299240907137993,
+    "finite_differences": [
+      1.2992762052084597,
+      1.2993332871934706
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.04097999861580412
+  },
+  {
+    "query": "8802_5538",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.3948371708393097,
+    "finite_differences": [
+      -0.39484621776842843,
+      -0.39474033989300533
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.013845386533052853
+  },
+  {
+    "query": "8802_5538",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "8802_3036",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.4525168049742818,
+    "finite_differences": [
+      1.452491618394779,
+      1.4524787289142929
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.04557550414922845
+  },
+  {
+    "query": "8802_3036",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.2983124554157257,
+    "finite_differences": [
+      -0.2983049296032025,
+      -0.29829940554013695
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.01094937366247177
+  },
+  {
+    "query": "8802_3036",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0010695163057469958,
+    "finite_differences": [
+      0.001088240423914944,
+      0.000957504264696736
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.0020326472127174485
+  },
+  {
+    "query": "4086_8474",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 2.194225572585376,
+    "finite_differences": [
+      2.194722685088127,
+      2.194051971764251
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.06784168055264382
+  },
+  {
+    "query": "4086_8474",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.5986770391464233,
+    "finite_differences": [
+      -0.5986737872692741,
+      -0.5987255753605139
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.019961767260815416
+  },
+  {
+    "query": "4086_8474",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "4086_8373",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 2.751668156809882,
+    "finite_differences": [
+      2.753739914117643,
+      2.752172231053497
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.08461219742352928
+  },
+  {
+    "query": "4086_8373",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.633667528629303,
+    "finite_differences": [
+      0.6330507222341253,
+      0.6336997996443285
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.021010993989329853
+  },
+  {
+    "query": "4086_8373",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": -0.048499303528781984,
+    "finite_differences": [
+      -0.04842221056297424,
+      -0.048485161864992174
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.0034549791058634594
+  },
+  {
+    "query": "4086_8741",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 2.0943975093063294,
+    "finite_differences": [
+      1.9450557497613972,
+      1.961392245600608
+    ],
+    "passed": false,
+    "resolved": true,
+    "tolerance": 0.06483192527918988
+  },
+  {
+    "query": "4086_8741",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.4699457287788391,
+    "finite_differences": [
+      0.4401021044330131,
+      0.4563060227586503
+    ],
+    "passed": false,
+    "resolved": true,
+    "tolerance": 0.01609837186336517
+  },
+  {
+    "query": "4086_8741",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "4086_8345",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 2.6711964702656403,
+    "finite_differences": [
+      2.670624861233256,
+      2.671197522437719
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.08213592567313158
+  },
+  {
+    "query": "4086_8345",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.7199875116348267,
+    "finite_differences": [
+      0.7199621874603171,
+      0.7200247935083935
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.023600743805251803
+  },
+  {
+    "query": "4086_8345",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "41_8961",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.488199442854622,
+    "finite_differences": [
+      1.4886466111588565,
+      1.4881089356871426
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.0466593983347657
+  },
+  {
+    "query": "41_8961",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.4679552912712097,
+    "finite_differences": [
+      -0.4680814838600649,
+      -0.46799862291408156
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.016042444515801946
+  },
+  {
+    "query": "41_8961",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "41_8626",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 3.6437360170114403,
+    "finite_differences": [
+      3.4092362856028973,
+      3.443148508762359
+    ],
+    "passed": false,
+    "resolved": true,
+    "tolerance": 0.1113120805103432
+  },
+  {
+    "query": "41_8626",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 1.0972155332565308,
+    "finite_differences": [
+      1.0380653590904798,
+      1.071907610784444
+    ],
+    "passed": false,
+    "resolved": true,
+    "tolerance": 0.03491646599769593
+  },
+  {
+    "query": "41_8626",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "41_9164",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.8444534845534577,
+    "finite_differences": [
+      1.844432006363753,
+      1.8445341439881426
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.057336024319644276
+  },
+  {
+    "query": "41_9164",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.5459229946136475,
+    "finite_differences": [
+      0.5459258900720263,
+      0.5459345214205663
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.01837803564261699
+  },
+  {
+    "query": "41_9164",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.17429012359883567,
+    "finite_differences": [
+      0.1743057680897076,
+      0.1742059321582624
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.0072291730426912275
+  },
+  {
+    "query": "41_8926",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.5861110551228301,
+    "finite_differences": [
+      1.5861518483290225,
+      1.5862347092750062
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.049587041278250185
+  },
+  {
+    "query": "41_8926",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.5008441209793091,
+    "finite_differences": [
+      -0.5008502259649554,
+      -0.5008667981541522
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.017026003944624567
+  },
+  {
+    "query": "41_8926",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "9169_4779",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.159980486467077,
+    "finite_differences": [
+      1.1599372384428224,
+      1.160117691169631
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.03680353073508893
+  },
+  {
+    "query": "9169_4779",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.27586546540260315,
+    "finite_differences": [
+      -0.27588275762010217,
+      -0.27595457043995447
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.010278637113198635
+  },
+  {
+    "query": "9169_4779",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "9169_2133",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.3846239773040077,
+    "finite_differences": [
+      1.3864569685090975,
+      1.3848826105354137
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.043593709055272926
+  },
+  {
+    "query": "9169_2133",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.34723424911499023,
+    "finite_differences": [
+      -0.3471597433549982,
+      -0.34715053658322237
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.012417027473449707
+  },
+  {
+    "query": "9169_2133",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "9169_1980",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.5777138270441253,
+    "finite_differences": [
+      1.5777304141855792,
+      1.5777184453822708
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.04933191242556738
+  },
+  {
+    "query": "9169_1980",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.6286073327064514,
+    "finite_differences": [
+      0.6285997084190519,
+      0.628619963316959
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.020858598899508772
+  },
+  {
+    "query": "9169_1980",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "9169_1578",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 2.2048718360499358,
+    "finite_differences": [
+      2.204819291356201,
+      2.204975806476392
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.06814927419429176
+  },
+  {
+    "query": "9169_1578",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.7580196857452393,
+    "finite_differences": [
+      0.758039554171209,
+      0.7580579677147611
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.024741739031442833
+  },
+  {
+    "query": "9169_1578",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  },
+  {
+    "query": "8348_1489",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 0.6030062616725061,
+    "finite_differences": [
+      0.6030177723624524,
+      0.6032092732153918
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.020096278196461752
+  },
+  {
+    "query": "8348_1489",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": -0.1287466287612915,
+    "finite_differences": [
+      -0.1287272416167002,
+      -0.12874749651460726
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.005862424895438218
+  },
+  {
+    "query": "8348_1489",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.006141050846753971,
+    "finite_differences": [
+      0.0061427581289005976,
+      0.0060764693721139015
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.002184282743867018
+  },
+  {
+    "query": "8348_5553",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.0777471834721317,
+    "finite_differences": [
+      1.0778054687841048,
+      1.0779012192105746
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.03433703657631724
+  },
+  {
+    "query": "8348_5553",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.35410505533218384,
+    "finite_differences": [
+      0.35411453875453586,
+      0.35414768313292927
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.012624430493987877
+  },
+  {
+    "query": "8348_5553",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.06241460117003229,
+    "finite_differences": [
+      0.06244677092460144,
+      0.06242191264080644
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.0038734031277380433
+  },
+  {
+    "query": "8348_2055",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.0210832513657215,
+    "finite_differences": [
+      1.0192669724783856,
+      1.0210033696353262
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.032632497540971646
+  },
+  {
+    "query": "8348_2055",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.22373580932617188,
+    "finite_differences": [
+      0.22338758630810365,
+      0.22376138124220646
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.008712841437266194
+  },
+  {
+    "query": "8348_2055",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": -0.000633326298111346,
+    "finite_differences": [
+      -0.00066564959939975,
+      -0.0006813011114188313
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002020439033342565
+  },
+  {
+    "query": "8348_540",
+    "mask": 0,
+    "direction": "gradient",
+    "expected": 1.155162390232654,
+    "finite_differences": [
+      1.1551589238911146,
+      1.155238102128388
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.03665714306385164
+  },
+  {
+    "query": "8348_540",
+    "mask": 0,
+    "direction": "maximum_coordinate",
+    "expected": 0.30520206689834595,
+    "finite_differences": [
+      0.3051879121828879,
+      0.30522289791563645
+    ],
+    "passed": true,
+    "resolved": true,
+    "tolerance": 0.011156686937469093
+  },
+  {
+    "query": "8348_540",
+    "mask": 0,
+    "direction": "singleton_state_change",
+    "expected": 0.0,
+    "finite_differences": [
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "resolved": false,
+    "tolerance": 0.002
+  }
+]

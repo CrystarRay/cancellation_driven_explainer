@@ -1,0 +1,345 @@
+{
+  "checks": [
+    {
+      "trial": 0,
+      "k": 1,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 0,
+      "k": 2,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 0,
+      "k": 3,
+      "objective_error": 3.0357660829594124e-18
+    },
+    {
+      "trial": 0,
+      "k": 4,
+      "objective_error": 6.808789643208968e-17
+    },
+    {
+      "trial": 0,
+      "k": 5,
+      "objective_error": 6.808789643208968e-17
+    },
+    {
+      "trial": 1,
+      "k": 1,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 1,
+      "k": 2,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 1,
+      "k": 3,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 1,
+      "k": 4,
+      "objective_error": 4.6132802439258214e-17
+    },
+    {
+      "trial": 1,
+      "k": 5,
+      "objective_error": 4.618701254788249e-17
+    },
+    {
+      "trial": 2,
+      "k": 1,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 2,
+      "k": 2,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 2,
+      "k": 3,
+      "objective_error": 3.0357660829594124e-17
+    },
+    {
+      "trial": 2,
+      "k": 4,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 2,
+      "k": 5,
+      "objective_error": 3.0357660829594124e-17
+    },
+    {
+      "trial": 3,
+      "k": 1,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 3,
+      "k": 2,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 3,
+      "k": 3,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 3,
+      "k": 4,
+      "objective_error": 0.0
+    },
+    {
+      "trial": 3,
+      "k": 5,
+      "objective_error": 1.7780915628762273e-17
+    },
+    {
+      "objective": "squared_error",
+      "trial": 0,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 0,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 0,
+      "k": 3,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 0,
+      "k": 4,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 0,
+      "k": 5,
+      "error": 2.728537968567417e-20
+    },
+    {
+      "objective": "squared_error",
+      "trial": 1,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 1,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 1,
+      "k": 3,
+      "error": 8.321251673826247e-18
+    },
+    {
+      "objective": "squared_error",
+      "trial": 1,
+      "k": 4,
+      "error": 1.9353008778866254e-17
+    },
+    {
+      "objective": "squared_error",
+      "trial": 1,
+      "k": 5,
+      "error": 3.2932640989247197e-18
+    },
+    {
+      "objective": "squared_error",
+      "trial": 2,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 2,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 2,
+      "k": 3,
+      "error": 8.538092108323347e-19
+    },
+    {
+      "objective": "squared_error",
+      "trial": 2,
+      "k": 4,
+      "error": 2.418676111105053e-20
+    },
+    {
+      "objective": "squared_error",
+      "trial": 2,
+      "k": 5,
+      "error": 1.802486111757151e-18
+    },
+    {
+      "objective": "squared_error",
+      "trial": 3,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 3,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 3,
+      "k": 3,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 3,
+      "k": 4,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 3,
+      "k": 5,
+      "error": 5.3939058081153846e-18
+    },
+    {
+      "objective": "squared_error",
+      "trial": 4,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 4,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 4,
+      "k": 3,
+      "error": 1.2685165418080402e-17
+    },
+    {
+      "objective": "squared_error",
+      "trial": 4,
+      "k": 4,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 4,
+      "k": 5,
+      "error": 2.6967411458208787e-19
+    },
+    {
+      "objective": "squared_error",
+      "trial": 5,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 5,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 5,
+      "k": 3,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 5,
+      "k": 4,
+      "error": 1.4224732503009818e-16
+    },
+    {
+      "objective": "squared_error",
+      "trial": 5,
+      "k": 5,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 6,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 6,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 6,
+      "k": 3,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 6,
+      "k": 4,
+      "error": 3.163668057994812e-19
+    },
+    {
+      "objective": "squared_error",
+      "trial": 6,
+      "k": 5,
+      "error": 7.2029564252137565e-19
+    },
+    {
+      "objective": "squared_error",
+      "trial": 7,
+      "k": 1,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 7,
+      "k": 2,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 7,
+      "k": 3,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 7,
+      "k": 4,
+      "error": 0.0
+    },
+    {
+      "objective": "squared_error",
+      "trial": 7,
+      "k": 5,
+      "error": 0.0
+    }
+  ],
+  "all_pass": true
+}

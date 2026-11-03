@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "anchor": 2243,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.0658141036401503e-14,
+      "memory_norm": 5.044698384738895,
+      "fit_gradient_norm": 3.2444599332770583,
+      "fit_rank": 47
+    },
+    {
+      "anchor": 351,
+      "mean_fallback": false,
+      "batch_scalar_error": 7.105427357601002e-15,
+      "memory_norm": 5.108259682697133,
+      "fit_gradient_norm": 3.029870204312746,
+      "fit_rank": 46
+    },
+    {
+      "anchor": 1450,
+      "mean_fallback": false,
+      "batch_scalar_error": 8.526512829121202e-14,
+      "memory_norm": 4.789713332554737,
+      "fit_gradient_norm": 2.941941740366109,
+      "fit_rank": 44
+    },
+    {
+      "anchor": 525,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.0658141036401503e-14,
+      "memory_norm": 5.218176793257141,
+      "fit_gradient_norm": 2.76043465034153,
+      "fit_rank": 40
+    },
+    {
+      "anchor": 481,
+      "mean_fallback": false,
+      "batch_scalar_error": 8.881784197001252e-15,
+      "memory_norm": 5.16930074136354,
+      "fit_gradient_norm": 2.9227868566119843,
+      "fit_rank": 44
+    },
+    {
+      "anchor": 1278,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.2434497875801753e-14,
+      "memory_norm": 4.933730069029388,
+      "fit_gradient_norm": 3.103711694149565,
+      "fit_rank": 42
+    },
+    {
+      "anchor": 1755,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.5987211554602254e-14,
+      "memory_norm": 4.708932994703392,
+      "fit_gradient_norm": 2.4594586639551044,
+      "fit_rank": 26
+    },
+    {
+      "anchor": 372,
+      "mean_fallback": false,
+      "batch_scalar_error": 3.552713678800501e-15,
+      "memory_norm": 4.925936274987771,
+      "fit_gradient_norm": 2.8907449077511265,
+      "fit_rank": 44
+    },
+    {
+      "anchor": 422,
+      "mean_fallback": false,
+      "batch_scalar_error": 3.552713678800501e-15,
+      "memory_norm": 4.755783648216636,
+      "fit_gradient_norm": 2.671161667603858,
+      "fit_rank": 29
+    },
+    {
+      "anchor": 1398,
+      "mean_fallback": false,
+      "batch_scalar_error": 3.552713678800501e-15,
+      "memory_norm": 5.127128226252915,
+      "fit_gradient_norm": 3.1308217769628657,
+      "fit_rank": 45
+    },
+    {
+      "anchor": 2217,
+      "mean_fallback": false,
+      "batch_scalar_error": 5.329070518200751e-15,
+      "memory_norm": 5.554892801745697,
+      "fit_gradient_norm": 2.8538881047317517,
+      "fit_rank": 34
+    },
+    {
+      "anchor": 507,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.7763568394002505e-15,
+      "memory_norm": 4.580345831084796,
+      "fit_gradient_norm": 3.0266526592554728,
+      "fit_rank": 46
+    },
+    {
+      "anchor": 221,
+      "mean_fallback": false,
+      "batch_scalar_error": 5.329070518200751e-15,
+      "memory_norm": 4.723508061120709,
+      "fit_gradient_norm": 3.6647196857134725,
+      "fit_rank": 39
+    },
+    {
+      "anchor": 57,
+      "mean_fallback": false,
+      "batch_scalar_error": 7.105427357601002e-15,
+      "memory_norm": 4.1829143593055615,
+      "fit_gradient_norm": 3.6009809138939817,
+      "fit_rank": 46
+    },
+    {
+      "anchor": 145,
+      "mean_fallback": false,
+      "batch_scalar_error": 7.105427357601002e-15,
+      "memory_norm": 4.856557569462723,
+      "fit_gradient_norm": 3.058466237561285,
+      "fit_rank": 44
+    },
+    {
+      "anchor": 5623,
+      "mean_fallback": false,
+      "batch_scalar_error": 3.552713678800501e-15,
+      "memory_norm": 5.387311015262099,
+      "fit_gradient_norm": 2.9772199144856435,
+      "fit_rank": 46
+    },
+    {
+      "anchor": 483,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.0658141036401503e-14,
+      "memory_norm": 5.076331427983044,
+      "fit_gradient_norm": 3.331914759794582,
+      "fit_rank": 45
+    },
+    {
+      "anchor": 2154,
+      "mean_fallback": false,
+      "batch_scalar_error": 4.263256414560601e-14,
+      "memory_norm": 4.3531584605377445,
+      "fit_gradient_norm": 2.6638962369670858,
+      "fit_rank": 36
+    },
+    {
+      "anchor": 46,
+      "mean_fallback": false,
+      "batch_scalar_error": 1.2434497875801753e-14,
+      "memory_norm": 5.5602415116722455,
+      "fit_gradient_norm": 3.0826752519000067,
+      "fit_rank": 43
+    },
+    {
+      "anchor": 6471,
+      "mean_fallback": false,
+      "batch_scalar_error": 4.263256414560601e-14,
+      "memory_norm": 4.77288676548221,
+      "fit_gradient_norm": 2.777900468269053,
+      "fit_rank": 41
+    }
+  ],
+  "native_replay_rows": 140000,
+  "seconds": 192.59394463989884,
+  "original_last_completed_stage_seconds": 191.666687970981,
+  "recovery_seconds": 0.9272566689178348,
+  "max_rss_gib": null,
+  "rss_note": "Original process peak was not saved after JSON failure; observed during run at 2.21 GiB, not a measured peak.",
+  "recovered_summary_only": true,
+  "all_fitted_files_unchanged": true
+}

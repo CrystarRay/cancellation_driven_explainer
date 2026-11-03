@@ -1,0 +1,13 @@
+\begin{tabular}{lrrr}
+\toprule
+方法 & 平均近似 logit 误差 & 中位数 & 最大值 \\
+\midrule
+Native MemExplainer & 1.68325 & 1.24341 & 6.00628 \\
+Mean & 1.76100 & 1.43423 & 7.50546 \\
+Mean + random & 1.77866 & 1.59826 & 7.27753 \\
+Mean + residual & 1.73530 & 1.69782 & 6.65108 \\
+AGOP top8 & 1.87023 & 1.72210 & 6.68061 \\
+AGOP full span & 1.89012 & 1.62506 & 9.00375 \\
+Target gradient & 1.76365 & 1.51774 & 8.41597 \\
+\bottomrule
+\end{tabular}

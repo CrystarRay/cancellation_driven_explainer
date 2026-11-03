@@ -1,0 +1,81 @@
+{
+  "query": 605202,
+  "coordinate": 170,
+  "event_id": 605150,
+  "baseline": 6.515614032745361,
+  "autograd": -2.531017780303955,
+  "steps": [
+    {
+      "epsilon": 0.01,
+      "finite_difference": 0.1965045928955078,
+      "plus_derivative": -2.589047431945801,
+      "minus_derivative": -2.4739508628845215,
+      "plus": 6.517589092254639,
+      "minus": 6.5136590003967285
+    },
+    {
+      "epsilon": 0.003,
+      "finite_difference": 0.19653638203938803,
+      "plus_derivative": -2.548325538635254,
+      "minus_derivative": -2.513796806335449,
+      "plus": 6.516204833984375,
+      "minus": 6.515025615692139
+    },
+    {
+      "epsilon": 0.001,
+      "finite_difference": 0.19669532775878906,
+      "plus_derivative": -2.5367772579193115,
+      "minus_derivative": -2.5252676010131836,
+      "plus": 6.515811443328857,
+      "minus": 6.51541805267334
+    },
+    {
+      "epsilon": 0.0003,
+      "finite_difference": 0.19550323486328128,
+      "plus_derivative": -2.532744884490967,
+      "minus_derivative": -2.5292911529541016,
+      "plus": 6.5156731605529785,
+      "minus": 6.5155558586120605
+    },
+    {
+      "epsilon": 0.0001,
+      "finite_difference": 0.19788742065429688,
+      "plus_derivative": -2.5315935611724854,
+      "minus_derivative": -2.5304417610168457,
+      "plus": 6.515634059906006,
+      "minus": 6.515594482421875
+    },
+    {
+      "epsilon": 3e-05,
+      "finite_difference": 0.19868214925130206,
+      "plus_derivative": -2.5311899185180664,
+      "minus_derivative": -2.5308456420898438,
+      "plus": 6.515620708465576,
+      "minus": 6.515608787536621
+    },
+    {
+      "epsilon": 1e-05,
+      "finite_difference": 0.21457672119140622,
+      "plus_derivative": -2.5310752391815186,
+      "minus_derivative": -2.5309598445892334,
+      "plus": 6.515616416931152,
+      "minus": 6.5156121253967285
+    },
+    {
+      "epsilon": 3e-06,
+      "finite_difference": 0.07947285970052083,
+      "plus_derivative": -2.5310349464416504,
+      "minus_derivative": -2.5310001373291016,
+      "plus": 6.515614986419678,
+      "minus": 6.5156145095825195
+    },
+    {
+      "epsilon": 1e-06,
+      "finite_difference": 0.476837158203125,
+      "plus_derivative": -2.5310230255126953,
+      "minus_derivative": -2.531012535095215,
+      "plus": 6.515614986419678,
+      "minus": 6.515614032745361
+    }
+  ]
+}

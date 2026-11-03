@@ -1,0 +1,551 @@
+{
+  "event_id": 142456,
+  "full_logit": -3.053030014038086,
+  "panel_empty_logit": -2.801250457763672,
+  "identity_error": 0.0,
+  "native_table_forwards": 256,
+  "native_identity_forwards": 1,
+  "native_seconds": 1.7378974095918238,
+  "expectation_gradient_evaluations": 33,
+  "gradient_seconds": 0.0009809411130845547,
+  "spectrum": {
+    "eigenvalues": [
+      0.5936805962180209,
+      0.003233135424723287,
+      0.0013617792259343106,
+      0.0011024581862534484,
+      0.0005632151246637116,
+      0.0004150532130478625,
+      0.00023519105163212007,
+      9.333204674965228e-05
+    ],
+    "top2_energy": 0.9937221166636582,
+    "rank90": 1,
+    "effective_rank": 1.0236940375372385,
+    "heldout_top2_energy": 0.9884458250743795
+  },
+  "selections": [
+    {
+      "k": 2,
+      "method": "recent",
+      "masks": [
+        192
+      ],
+      "logits": [
+        -2.7020795345306396
+      ],
+      "abs_logit_error": 0.3509504795074463,
+      "abs_probability_error_pp": 1.7763919698737196,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 2,
+      "method": "gradient_abs",
+      "masks": [
+        24
+      ],
+      "logits": [
+        -2.726903200149536
+      ],
+      "abs_logit_error": 0.3261268138885498,
+      "abs_probability_error_pp": 1.631756199715337,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 2,
+      "method": "gradient_joint",
+      "masks": [
+        132
+      ],
+      "logits": [
+        -3.075861692428589
+      ],
+      "abs_logit_error": 0.02283167839050293,
+      "abs_probability_error_pp": 0.09728487634756561,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 2,
+      "method": "agop_diag",
+      "masks": [
+        24
+      ],
+      "logits": [
+        -2.726903200149536
+      ],
+      "abs_logit_error": 0.3261268138885498,
+      "abs_probability_error_pp": 1.631756199715337,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 2,
+      "method": "agop_full",
+      "masks": [
+        132
+      ],
+      "logits": [
+        -3.075861692428589
+      ],
+      "abs_logit_error": 0.02283167839050293,
+      "abs_probability_error_pp": 0.09728487634756561,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 2,
+      "method": "agop_rank2",
+      "masks": [
+        33
+      ],
+      "logits": [
+        -3.087999105453491
+      ],
+      "abs_logit_error": 0.03496909141540527,
+      "abs_probability_error_pp": 0.14818359290482072,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 2,
+      "method": "random",
+      "masks": [
+        5,
+        66,
+        40,
+        6,
+        132,
+        129,
+        24,
+        12,
+        10,
+        34,
+        36,
+        68,
+        17,
+        12,
+        136,
+        6,
+        18,
+        40,
+        34,
+        34,
+        80,
+        68,
+        129,
+        129,
+        34,
+        66,
+        65,
+        72,
+        24,
+        40,
+        80,
+        48
+      ],
+      "logits": [
+        -3.401519298553467,
+        -2.9520034790039062,
+        -3.37337327003479,
+        -2.9942893981933594,
+        -3.075861692428589,
+        -2.8780570030212402,
+        -2.726903200149536,
+        -3.5826120376586914,
+        -3.1451876163482666,
+        -2.7087254524230957,
+        -3.214268684387207,
+        -3.2046942710876465,
+        -2.3646721839904785,
+        -3.5826120376586914,
+        -3.154308795928955,
+        -2.9942893981933594,
+        -2.308009624481201,
+        -3.37337327003479,
+        -2.7087254524230957,
+        -2.7087254524230957,
+        -2.259289503097534,
+        -3.2046942710876465,
+        -2.8780570030212402,
+        -2.8780570030212402,
+        -2.7087254524230957,
+        -2.9520034790039062,
+        -3.008819103240967,
+        -3.2666139602661133,
+        -2.726903200149536,
+        -3.37337327003479,
+        -2.259289503097534,
+        -2.272881507873535
+      ],
+      "abs_logit_error": 0.31194519251585007,
+      "abs_probability_error_pp": 1.5531137348688064,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.02283167839050293,
+      "oracle_mask": 132,
+      "all_methods_selection_seconds": 0.00020968588069081306
+    },
+    {
+      "k": 4,
+      "method": "recent",
+      "masks": [
+        240
+      ],
+      "logits": [
+        -2.2672579288482666
+      ],
+      "abs_logit_error": 0.7857720851898193,
+      "abs_probability_error_pp": 4.8784352295656825,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 4,
+      "method": "gradient_abs",
+      "masks": [
+        30
+      ],
+      "logits": [
+        -2.754807710647583
+      ],
+      "abs_logit_error": 0.29822230339050293,
+      "abs_probability_error_pp": 1.4728863056975765,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 4,
+      "method": "gradient_joint",
+      "masks": [
+        156
+      ],
+      "logits": [
+        -3.073390245437622
+      ],
+      "abs_logit_error": 0.020360231399536133,
+      "abs_probability_error_pp": 0.08685154203418102,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 4,
+      "method": "agop_diag",
+      "masks": [
+        30
+      ],
+      "logits": [
+        -2.754807710647583
+      ],
+      "abs_logit_error": 0.29822230339050293,
+      "abs_probability_error_pp": 1.4728863056975765,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 4,
+      "method": "agop_full",
+      "masks": [
+        156
+      ],
+      "logits": [
+        -3.073390245437622
+      ],
+      "abs_logit_error": 0.020360231399536133,
+      "abs_probability_error_pp": 0.08685154203418102,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 4,
+      "method": "agop_rank2",
+      "masks": [
+        170
+      ],
+      "logits": [
+        -3.006389617919922
+      ],
+      "abs_logit_error": 0.04664039611816406,
+      "abs_probability_error_pp": 0.20512056526148167,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 4,
+      "method": "random",
+      "masks": [
+        195,
+        170,
+        60,
+        27,
+        23,
+        27,
+        60,
+        108,
+        202,
+        29,
+        89,
+        149,
+        46,
+        141,
+        30,
+        170,
+        172,
+        204,
+        201,
+        177,
+        108,
+        149,
+        58,
+        204,
+        232,
+        202,
+        198,
+        101,
+        178,
+        78,
+        170,
+        89
+      ],
+      "logits": [
+        -2.856663227081299,
+        -3.006389617919922,
+        -3.2126834392547607,
+        -2.641723155975342,
+        -2.504835844039917,
+        -2.641723155975342,
+        -3.2126834392547607,
+        -3.543757438659668,
+        -3.034865140914917,
+        -3.17790150642395,
+        -2.861260414123535,
+        -2.8401758670806885,
+        -3.4315574169158936,
+        -3.61771559715271,
+        -2.754807710647583,
+        -3.006389617919922,
+        -3.5189876556396484,
+        -3.525794506072998,
+        -3.31561541557312,
+        -2.4905354976654053,
+        -3.543757438659668,
+        -2.8401758670806885,
+        -2.616511583328247,
+        -3.525794506072998,
+        -3.194026231765747,
+        -3.034865140914917,
+        -2.923283815383911,
+        -3.405510425567627,
+        -2.074033737182617,
+        -3.4202890396118164,
+        -3.006389617919922,
+        -2.861260414123535
+      ],
+      "abs_logit_error": 0.308197021484375,
+      "abs_probability_error_pp": 1.3941776152692942,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.018164873123168945,
+      "oracle_mask": 202,
+      "all_methods_selection_seconds": 0.0002129129134118557
+    },
+    {
+      "k": 6,
+      "method": "recent",
+      "masks": [
+        252
+      ],
+      "logits": [
+        -3.1466891765594482
+      ],
+      "abs_logit_error": 0.0936591625213623,
+      "abs_probability_error_pp": 0.38649069876796616,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    },
+    {
+      "k": 6,
+      "method": "gradient_abs",
+      "masks": [
+        159
+      ],
+      "logits": [
+        -2.9583182334899902
+      ],
+      "abs_logit_error": 0.0947117805480957,
+      "abs_probability_error_pp": 0.42579986151925625,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    },
+    {
+      "k": 6,
+      "method": "gradient_joint",
+      "masks": [
+        231
+      ],
+      "logits": [
+        -3.1277012825012207
+      ],
+      "abs_logit_error": 0.07467126846313477,
+      "abs_probability_error_pp": 0.3107882571760555,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    },
+    {
+      "k": 6,
+      "method": "agop_diag",
+      "masks": [
+        159
+      ],
+      "logits": [
+        -2.9583182334899902
+      ],
+      "abs_logit_error": 0.0947117805480957,
+      "abs_probability_error_pp": 0.42579986151925625,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    },
+    {
+      "k": 6,
+      "method": "agop_full",
+      "masks": [
+        252
+      ],
+      "logits": [
+        -3.1466891765594482
+      ],
+      "abs_logit_error": 0.0936591625213623,
+      "abs_probability_error_pp": 0.38649069876796616,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    },
+    {
+      "k": 6,
+      "method": "agop_rank2",
+      "masks": [
+        252
+      ],
+      "logits": [
+        -3.1466891765594482
+      ],
+      "abs_logit_error": 0.0936591625213623,
+      "abs_probability_error_pp": 0.38649069876796616,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    },
+    {
+      "k": 6,
+      "method": "random",
+      "masks": [
+        222,
+        159,
+        238,
+        63,
+        245,
+        221,
+        190,
+        183,
+        190,
+        159,
+        126,
+        231,
+        159,
+        231,
+        125,
+        190,
+        231,
+        222,
+        252,
+        190,
+        189,
+        219,
+        119,
+        190,
+        243,
+        63,
+        231,
+        249,
+        189,
+        237,
+        207,
+        159
+      ],
+      "logits": [
+        -2.837480306625366,
+        -2.9583182334899902,
+        -3.2731502056121826,
+        -3.0474612712860107,
+        -2.922654867172241,
+        -3.262737512588501,
+        -2.8404345512390137,
+        -2.5992448329925537,
+        -2.8404345512390137,
+        -2.9583182334899902,
+        -2.7992851734161377,
+        -3.1277012825012207,
+        -2.9583182334899902,
+        -3.1277012825012207,
+        -3.2413370609283447,
+        -2.8404345512390137,
+        -3.1277012825012207,
+        -2.837480306625366,
+        -3.1466891765594482,
+        -2.8404345512390137,
+        -3.2621870040893555,
+        -2.7422280311584473,
+        -2.5666441917419434,
+        -2.8404345512390137,
+        -2.3355422019958496,
+        -3.0474612712860107,
+        -3.1277012825012207,
+        -2.9665169715881348,
+        -3.2621870040893555,
+        -3.659602642059326,
+        -3.514479637145996,
+        -2.9583182334899902
+      ],
+      "abs_logit_error": 0.21312407404184341,
+      "abs_probability_error_pp": 0.976808598349109,
+      "decision_agreement": 1.0,
+      "oracle_abs_logit_error": 0.005568742752075195,
+      "oracle_mask": 63,
+      "all_methods_selection_seconds": 0.00015860097482800484
+    }
+  ]
+}

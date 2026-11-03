@@ -1,0 +1,108 @@
+{
+  "id": "9169_1980",
+  "selections": {
+    "agop_full": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "mean_joint": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "single_joint": {
+      "2": 243,
+      "4": 226,
+      "6": 96
+    },
+    "read_context_only": {
+      "2": 231,
+      "4": 240,
+      "6": 192
+    },
+    "mean_abs_event": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "rms_event": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "memory_diagonal": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "agop_rank1": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "agop_rank8": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "singleton_native": {
+      "2": 243,
+      "4": 240,
+      "6": 96
+    },
+    "recency": {
+      "2": 63,
+      "4": 15,
+      "6": 3
+    }
+  },
+  "npz_sha256": "7bffd24952124f04a9a9a8ea72ab2f3fccc2357f8fe5687974ec8d58c38df500",
+  "seconds": 1.8794439993798733,
+  "counts": {
+    "replay_batches": 230,
+    "native_query_forwards": 45,
+    "gradient_forwards": 16,
+    "backwards": 16
+  },
+  "finite_differences": [
+    {
+      "mask": 0,
+      "direction": "gradient",
+      "expected": 1.5777138270441253,
+      "finite_differences": [
+        1.5777304141855792,
+        1.5777184453822708
+      ],
+      "passed": true,
+      "resolved": true,
+      "tolerance": 0.04933191242556738
+    },
+    {
+      "mask": 0,
+      "direction": "maximum_coordinate",
+      "expected": 0.6286073327064514,
+      "finite_differences": [
+        0.6285997084190519,
+        0.628619963316959
+      ],
+      "passed": true,
+      "resolved": true,
+      "tolerance": 0.020858598899508772
+    },
+    {
+      "mask": 0,
+      "direction": "singleton_state_change",
+      "expected": 0.0,
+      "finite_differences": [
+        0.0,
+        0.0
+      ],
+      "passed": true,
+      "resolved": false,
+      "tolerance": 0.002
+    }
+  ],
+  "all_finite_differences_pass": true,
+  "rank8_fit_energy": 1.0
+}

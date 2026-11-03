@@ -1,0 +1,34 @@
+{
+  "query": 605202,
+  "original_logit": 6.515614032745361,
+  "diagnostic_recentered_logit": 6.298823833465576,
+  "diagnostic_autograd": 0.08720267564058304,
+  "diagnostic_finite_difference": 0.08702278137207031,
+  "mask_records": [
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    },
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    },
+    {
+      "rows": 60,
+      "fully_masked_rows": 20
+    },
+    {
+      "rows": 6,
+      "fully_masked_rows": 2
+    }
+  ],
+  "permanent_model_changes": false
+}

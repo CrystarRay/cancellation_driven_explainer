@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d3" for="edge" attr.name="timestamp" attr.type="double" />
+  <key id="d2" for="edge" attr.name="event_id" attr.type="long" />
+  <key id="d1" for="node" attr.name="memory_dimension" attr.type="long" />
+  <key id="d0" for="node" attr.name="role" attr.type="string" />
+  <graph edgedefault="undirected">
+    <node id="U500">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="P8735">
+      <data key="d0">page</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="P8884">
+      <data key="d0">page</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="P9150">
+      <data key="d0">page</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U7634">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U7652">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U222">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U2770">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U1137">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U3361">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <node id="U7662">
+      <data key="d0">user</data>
+      <data key="d1">172</data>
+    </node>
+    <edge source="U500" target="P8735" id="136744">
+      <data key="d2">136744</data>
+      <data key="d3">2258309.0</data>
+    </edge>
+    <edge source="U500" target="P8735" id="136873">
+      <data key="d2">136873</data>
+      <data key="d3">2260723.0</data>
+    </edge>
+    <edge source="U500" target="P8735" id="136955">
+      <data key="d2">136955</data>
+      <data key="d3">2262332.0</data>
+    </edge>
+    <edge source="U500" target="P8735" id="141201">
+      <data key="d2">141201</data>
+      <data key="d3">2333515.0</data>
+    </edge>
+    <edge source="U500" target="P8735" id="141933">
+      <data key="d2">141933</data>
+      <data key="d3">2345011.0</data>
+    </edge>
+    <edge source="U500" target="P8884" id="136807">
+      <data key="d2">136807</data>
+      <data key="d3">2259327.0</data>
+    </edge>
+    <edge source="U500" target="P8884" id="136886">
+      <data key="d2">136886</data>
+      <data key="d3">2260855.0</data>
+    </edge>
+    <edge source="U500" target="P8884" id="136967">
+      <data key="d2">136967</data>
+      <data key="d3">2262537.0</data>
+    </edge>
+    <edge source="U500" target="P9150" id="136874">
+      <data key="d2">136874</data>
+      <data key="d3">2260732.0</data>
+    </edge>
+    <edge source="U500" target="P9150" id="136877">
+      <data key="d2">136877</data>
+      <data key="d3">2260743.0</data>
+    </edge>
+    <edge source="P8735" target="U7634" id="141640">
+      <data key="d2">141640</data>
+      <data key="d3">2340195.0</data>
+    </edge>
+    <edge source="P8735" target="U7634" id="141867">
+      <data key="d2">141867</data>
+      <data key="d3">2343099.0</data>
+    </edge>
+    <edge source="P8735" target="U7652" id="141654">
+      <data key="d2">141654</data>
+      <data key="d3">2340338.0</data>
+    </edge>
+    <edge source="P8735" target="U222" id="141694">
+      <data key="d2">141694</data>
+      <data key="d3">2340836.0</data>
+    </edge>
+    <edge source="P8735" target="U222" id="141805">
+      <data key="d2">141805</data>
+      <data key="d3">2342174.0</data>
+    </edge>
+    <edge source="P8735" target="U2770" id="141725">
+      <data key="d2">141725</data>
+      <data key="d3">2341334.0</data>
+    </edge>
+    <edge source="P8735" target="U1137" id="141733">
+      <data key="d2">141733</data>
+      <data key="d3">2341421.0</data>
+    </edge>
+    <edge source="P8735" target="U3361" id="141881">
+      <data key="d2">141881</data>
+      <data key="d3">2343334.0</data>
+    </edge>
+    <edge source="P8735" target="U7662" id="141997">
+      <data key="d2">141997</data>
+      <data key="d3">2346072.0</data>
+    </edge>
+  </graph>
+</graphml>

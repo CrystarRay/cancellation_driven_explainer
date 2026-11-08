@@ -1,0 +1,793 @@
+{
+  "cases": [
+    {
+      "id": "142396",
+      "event": 142396,
+      "source": 2409,
+      "destination": 9091,
+      "timestamp": 2355432.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        128916,
+        141098,
+        141112,
+        141169,
+        141449,
+        141453,
+        141457,
+        141484
+      ],
+      "nodes": [
+        0,
+        95,
+        287,
+        2409,
+        8309,
+        9091
+      ],
+      "fit_contexts": [
+        255,
+        191,
+        127,
+        247,
+        239
+      ],
+      "held_contexts": [
+        126,
+        221,
+        245,
+        123
+      ]
+    },
+    {
+      "id": "142010",
+      "event": 142010,
+      "source": 3325,
+      "destination": 9092,
+      "timestamp": 2346300.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        115566,
+        139216,
+        139329,
+        141152,
+        141181,
+        141185,
+        141222,
+        141946
+      ],
+      "nodes": [
+        0,
+        23,
+        1601,
+        3325,
+        4447,
+        8266,
+        9092
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        191,
+        223,
+        239
+      ],
+      "held_contexts": [
+        123,
+        249,
+        159,
+        221
+      ]
+    },
+    {
+      "id": "142188",
+      "event": 142188,
+      "source": 69,
+      "destination": 8759,
+      "timestamp": 2350655.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        141912,
+        141957,
+        141965,
+        141972,
+        141974,
+        141982,
+        141984,
+        141997
+      ],
+      "nodes": [
+        0,
+        69,
+        1102,
+        7662,
+        8311,
+        8735,
+        8759
+      ],
+      "fit_contexts": [
+        255,
+        254,
+        223,
+        127,
+        239
+      ],
+      "held_contexts": [
+        249,
+        250,
+        235,
+        231
+      ]
+    },
+    {
+      "id": "142294",
+      "event": 142294,
+      "source": 5295,
+      "destination": 9109,
+      "timestamp": 2353425.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        140352,
+        140371,
+        140377,
+        140452,
+        140455,
+        140458,
+        140464,
+        140468
+      ],
+      "nodes": [
+        0,
+        5295,
+        9109
+      ],
+      "fit_contexts": [
+        255,
+        253,
+        251,
+        254,
+        191
+      ],
+      "held_contexts": [
+        215,
+        250,
+        175,
+        249
+      ]
+    },
+    {
+      "id": "142011",
+      "event": 142011,
+      "source": 2515,
+      "destination": 8405,
+      "timestamp": 2346302.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        141930,
+        141948,
+        141952,
+        141959,
+        141964,
+        141971,
+        141991,
+        141994
+      ],
+      "nodes": [
+        0,
+        2515,
+        8405
+      ],
+      "fit_contexts": [
+        255,
+        191,
+        239,
+        127,
+        254
+      ],
+      "held_contexts": [
+        252,
+        125,
+        238,
+        189
+      ]
+    },
+    {
+      "id": "142142",
+      "event": 142142,
+      "source": 642,
+      "destination": 8629,
+      "timestamp": 2348729.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        136049,
+        138763,
+        139095,
+        139099,
+        139101,
+        139104,
+        140099,
+        141464
+      ],
+      "nodes": [
+        0,
+        642,
+        835,
+        1350,
+        3740,
+        4202,
+        8581,
+        8629
+      ],
+      "fit_contexts": [
+        255,
+        223,
+        254,
+        127,
+        191
+      ],
+      "held_contexts": [
+        231,
+        119,
+        215,
+        235
+      ]
+    },
+    {
+      "id": "146052",
+      "event": 146052,
+      "source": 684,
+      "destination": 8265,
+      "timestamp": 2434105.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        142128,
+        145224,
+        145484,
+        145487,
+        145514,
+        145680,
+        145721,
+        145889
+      ],
+      "nodes": [
+        0,
+        37,
+        571,
+        684,
+        1221,
+        2116,
+        4086,
+        8265,
+        8412,
+        8848
+      ],
+      "fit_contexts": [
+        255,
+        253,
+        251,
+        254,
+        247
+      ],
+      "held_contexts": [
+        126,
+        235,
+        231,
+        215
+      ]
+    },
+    {
+      "id": "146485",
+      "event": 146485,
+      "source": 775,
+      "destination": 8339,
+      "timestamp": 2444796.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        143012,
+        143018,
+        143023,
+        143030,
+        143262,
+        143264,
+        143753,
+        145757
+      ],
+      "nodes": [
+        0,
+        40,
+        685,
+        775,
+        968,
+        8339
+      ],
+      "fit_contexts": [
+        255,
+        223,
+        247,
+        251,
+        127
+      ],
+      "held_contexts": [
+        95,
+        238,
+        246,
+        126
+      ]
+    },
+    {
+      "id": "146011",
+      "event": 146011,
+      "source": 6537,
+      "destination": 8323,
+      "timestamp": 2433175.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        110687,
+        110701,
+        117613,
+        120508,
+        120518,
+        120769,
+        137766,
+        145982
+      ],
+      "nodes": [
+        0,
+        6537,
+        8323
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        253,
+        239,
+        127
+      ],
+      "held_contexts": [
+        119,
+        231,
+        222,
+        250
+      ]
+    },
+    {
+      "id": "146163",
+      "event": 146163,
+      "source": 6246,
+      "destination": 8912,
+      "timestamp": 2436906.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        103018,
+        144134,
+        144212,
+        145300,
+        145344,
+        145391,
+        145784,
+        145897
+      ],
+      "nodes": [
+        0,
+        173,
+        360,
+        431,
+        3147,
+        6246,
+        6852,
+        7794,
+        8352,
+        8475,
+        8912
+      ],
+      "fit_contexts": [
+        255,
+        254,
+        191,
+        127,
+        239
+      ],
+      "held_contexts": [
+        207,
+        221,
+        189,
+        252
+      ]
+    },
+    {
+      "id": "146151",
+      "event": 146151,
+      "source": 782,
+      "destination": 8618,
+      "timestamp": 2436607.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        143705,
+        143712,
+        143724,
+        143803,
+        144893,
+        144910,
+        145327,
+        145362
+      ],
+      "nodes": [
+        0,
+        782,
+        8618
+      ],
+      "fit_contexts": [
+        255,
+        247,
+        127,
+        191,
+        251
+      ],
+      "held_contexts": [
+        111,
+        245,
+        222,
+        215
+      ]
+    },
+    {
+      "id": "146127",
+      "event": 146127,
+      "source": 1412,
+      "destination": 8352,
+      "timestamp": 2435843.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        144212,
+        144678,
+        145300,
+        145391,
+        145784,
+        145888,
+        145897,
+        145899
+      ],
+      "nodes": [
+        0,
+        173,
+        360,
+        1412,
+        2252,
+        3147,
+        7794,
+        8352,
+        8455,
+        8475
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        253,
+        191,
+        223
+      ],
+      "held_contexts": [
+        250,
+        183,
+        175,
+        243
+      ]
+    },
+    {
+      "id": "150274",
+      "event": 150274,
+      "source": 6829,
+      "destination": 8299,
+      "timestamp": 2516615.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        131239,
+        148845,
+        148940,
+        149081,
+        149084,
+        149396,
+        149527,
+        149614
+      ],
+      "nodes": [
+        0,
+        466,
+        1201,
+        4077,
+        4708,
+        5481,
+        6829,
+        7926,
+        8299,
+        8315,
+        8503
+      ],
+      "fit_contexts": [
+        255,
+        191,
+        223,
+        127,
+        253
+      ],
+      "held_contexts": [
+        159,
+        119,
+        246,
+        243
+      ]
+    },
+    {
+      "id": "150472",
+      "event": 150472,
+      "source": 7961,
+      "destination": 8251,
+      "timestamp": 2521912.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        149265,
+        149400,
+        149419,
+        149463,
+        149537,
+        149641,
+        149714,
+        149883
+      ],
+      "nodes": [
+        0,
+        18,
+        69,
+        1662,
+        5553,
+        7961,
+        8251,
+        8344,
+        8348,
+        8578,
+        8938
+      ],
+      "fit_contexts": [
+        255,
+        239,
+        251,
+        253,
+        223
+      ],
+      "held_contexts": [
+        249,
+        190,
+        189,
+        119
+      ]
+    },
+    {
+      "id": "150070",
+      "event": 150070,
+      "source": 7945,
+      "destination": 8245,
+      "timestamp": 2511490.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        139889,
+        139922,
+        145221,
+        145261,
+        146818,
+        147391,
+        149584,
+        149660
+      ],
+      "nodes": [
+        0,
+        41,
+        486,
+        1037,
+        2435,
+        6294,
+        7945,
+        8245,
+        8276,
+        8518,
+        8865,
+        9078,
+        9170
+      ],
+      "fit_contexts": [
+        255,
+        239,
+        247,
+        223,
+        253
+      ],
+      "held_contexts": [
+        175,
+        187,
+        243,
+        250
+      ]
+    },
+    {
+      "id": "150337",
+      "event": 150337,
+      "source": 6046,
+      "destination": 8407,
+      "timestamp": 2518100.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        141993,
+        144705,
+        149284,
+        149380,
+        149409,
+        149674,
+        149862,
+        149984
+      ],
+      "nodes": [
+        0,
+        143,
+        646,
+        1180,
+        1412,
+        6046,
+        8305,
+        8352,
+        8391,
+        8407,
+        8703
+      ],
+      "fit_contexts": [
+        255,
+        223,
+        191,
+        247,
+        239
+      ],
+      "held_contexts": [
+        63,
+        249,
+        189,
+        183
+      ]
+    },
+    {
+      "id": "150201",
+      "event": 150201,
+      "source": 1377,
+      "destination": 8503,
+      "timestamp": 2514432.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        139096,
+        143859,
+        148963,
+        149149,
+        149239,
+        149303,
+        149505,
+        149769
+      ],
+      "nodes": [
+        0,
+        57,
+        351,
+        360,
+        372,
+        375,
+        1377,
+        1803,
+        4482,
+        8280,
+        8475,
+        8503,
+        8550,
+        8688
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        239,
+        254,
+        127
+      ],
+      "held_contexts": [
+        175,
+        111,
+        126,
+        231
+      ]
+    },
+    {
+      "id": "150128",
+      "event": 150128,
+      "source": 1180,
+      "destination": 8703,
+      "timestamp": 2512578.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        149674,
+        149858,
+        149862,
+        149865,
+        149981,
+        149985,
+        149987,
+        149989
+      ],
+      "nodes": [
+        0,
+        143,
+        1180,
+        7938,
+        8703
+      ],
+      "fit_contexts": [
+        255,
+        247,
+        239,
+        253,
+        254
+      ],
+      "held_contexts": [
+        235,
+        238,
+        237,
+        125
+      ]
+    }
+  ],
+  "methods": [
+    "pending_message--updated_memory",
+    "pending_message--embedding",
+    "pending_message--prelogit",
+    "pending_message--logit",
+    "pending_message--probability",
+    "pre_update_memory--updated_memory",
+    "pre_update_memory--embedding",
+    "pre_update_memory--prelogit",
+    "pre_update_memory--logit",
+    "pre_update_memory--probability",
+    "query_memory--embedding",
+    "query_memory--prelogit",
+    "query_memory--logit",
+    "query_memory--probability",
+    "pre_encoder--neighbor_sum",
+    "pre_encoder--embedding",
+    "pre_encoder--prelogit",
+    "pre_encoder--logit",
+    "pre_encoder--probability",
+    "encoder_fusion--embedding",
+    "encoder_fusion--prelogit",
+    "encoder_fusion--logit",
+    "encoder_fusion--probability",
+    "embedding--preactivation",
+    "embedding--prelogit",
+    "embedding--logit",
+    "embedding--probability",
+    "preactivation--prelogit",
+    "preactivation--logit",
+    "preactivation--probability",
+    "prelogit--logit",
+    "prelogit--probability"
+  ],
+  "seed": 2026110801
+}

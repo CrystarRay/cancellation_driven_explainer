@@ -1,0 +1,2328 @@
+{
+  "posthoc": true,
+  "tolerance": 1e-06,
+  "events_tested": 144,
+  "events_with_sign_flip": 47,
+  "illustrative_example": {
+    "case": "146257",
+    "event": 144023,
+    "minimum_effect": -0.13302816856084038,
+    "maximum_effect": 0.14604198748867403,
+    "minimum_context_events": [
+      143545,
+      144055
+    ],
+    "maximum_context_events": [
+      143603,
+      143655
+    ],
+    "sign_flip": true,
+    "two_sided_magnitude": 0.13302816856084038
+  },
+  "events": [
+    {
+      "case": "142487",
+      "event": 141370,
+      "minimum_effect": -0.08697109025314426,
+      "maximum_effect": -0.004847252984140074,
+      "minimum_context_events": [
+        141377,
+        141397
+      ],
+      "maximum_context_events": [
+        141379,
+        141899
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.004847252984140074
+    },
+    {
+      "case": "142487",
+      "event": 141377,
+      "minimum_effect": 0.001956488100868195,
+      "maximum_effect": 0.034414567574669874,
+      "minimum_context_events": [
+        141386,
+        141899
+      ],
+      "maximum_context_events": [
+        141397,
+        141793
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.001956488100868195
+    },
+    {
+      "case": "142487",
+      "event": 141379,
+      "minimum_effect": -0.05141573364142393,
+      "maximum_effect": -0.001827340324753058,
+      "minimum_context_events": [
+        141377,
+        141397
+      ],
+      "maximum_context_events": [
+        141370,
+        141899
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.001827340324753058
+    },
+    {
+      "case": "142487",
+      "event": 141382,
+      "minimum_effect": -0.02093894948372469,
+      "maximum_effect": -0.000617226150900459,
+      "minimum_context_events": [
+        141377,
+        141793
+      ],
+      "maximum_context_events": [
+        141370,
+        141379
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.000617226150900459
+    },
+    {
+      "case": "142487",
+      "event": 141386,
+      "minimum_effect": -0.07103304938776983,
+      "maximum_effect": -0.002209168668946949,
+      "minimum_context_events": [
+        141377,
+        141397
+      ],
+      "maximum_context_events": [
+        141370,
+        141899
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.002209168668946949
+    },
+    {
+      "case": "142487",
+      "event": 141397,
+      "minimum_effect": 0.018156724547991793,
+      "maximum_effect": 0.11448400501219133,
+      "minimum_context_events": [
+        141370,
+        141899
+      ],
+      "maximum_context_events": [
+        141377,
+        141382
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.018156724547991793
+    },
+    {
+      "case": "142487",
+      "event": 141793,
+      "minimum_effect": -1.6653345369377348e-16,
+      "maximum_effect": 0.017639502272940602,
+      "minimum_context_events": [
+        141377,
+        141382
+      ],
+      "maximum_context_events": [
+        141386,
+        141397
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 1.6653345369377348e-16
+    },
+    {
+      "case": "142487",
+      "event": 141899,
+      "minimum_effect": -0.10759137492734311,
+      "maximum_effect": -0.008278813861262654,
+      "minimum_context_events": [
+        141377,
+        141397
+      ],
+      "maximum_context_events": [
+        141370,
+        141386
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.008278813861262654
+    },
+    {
+      "case": "142041",
+      "event": 141787,
+      "minimum_effect": -0.2768755212065702,
+      "maximum_effect": 0.030157217537310488,
+      "minimum_context_events": [
+        141823,
+        141836
+      ],
+      "maximum_context_events": [
+        141836,
+        141858
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.030157217537310488
+    },
+    {
+      "case": "142041",
+      "event": 141823,
+      "minimum_effect": -0.15613413996600728,
+      "maximum_effect": -0.02678992384148804,
+      "minimum_context_events": [
+        141787,
+        141836
+      ],
+      "maximum_context_events": [
+        141828,
+        141832
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.02678992384148804
+    },
+    {
+      "case": "142041",
+      "event": 141828,
+      "minimum_effect": 0.0052127251605783576,
+      "maximum_effect": 0.10459962184806104,
+      "minimum_context_events": [
+        141858,
+        141912
+      ],
+      "maximum_context_events": [
+        141823,
+        141832
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0052127251605783576
+    },
+    {
+      "case": "142041",
+      "event": 141832,
+      "minimum_effect": -0.238381066923737,
+      "maximum_effect": -0.062163114131269404,
+      "minimum_context_events": [
+        141787,
+        141823
+      ],
+      "maximum_context_events": [
+        141823,
+        141828
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.062163114131269404
+    },
+    {
+      "case": "142041",
+      "event": 141836,
+      "minimum_effect": -0.29147106746416307,
+      "maximum_effect": -0.06613582249149674,
+      "minimum_context_events": [
+        141787,
+        141823
+      ],
+      "maximum_context_events": [
+        141828,
+        141912
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.06613582249149674
+    },
+    {
+      "case": "142041",
+      "event": 141858,
+      "minimum_effect": -0.18525704726734304,
+      "maximum_effect": 0.0996800673340244,
+      "minimum_context_events": [
+        141836,
+        141912
+      ],
+      "maximum_context_events": [
+        141787,
+        141836
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0996800673340244
+    },
+    {
+      "case": "142041",
+      "event": 141860,
+      "minimum_effect": -0.1939821594857596,
+      "maximum_effect": 0.034932576285498285,
+      "minimum_context_events": [
+        141836,
+        141912
+      ],
+      "maximum_context_events": [
+        141787,
+        141836
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.034932576285498285
+    },
+    {
+      "case": "142041",
+      "event": 141912,
+      "minimum_effect": -0.08910836986620951,
+      "maximum_effect": 0.03695224402511904,
+      "minimum_context_events": [
+        141832,
+        141860
+      ],
+      "maximum_context_events": [
+        141787,
+        141836
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.03695224402511904
+    },
+    {
+      "case": "142303",
+      "event": 137395,
+      "minimum_effect": -0.19928679097911284,
+      "maximum_effect": -0.08652853333015309,
+      "minimum_context_events": [
+        141174,
+        141641
+      ],
+      "maximum_context_events": [
+        140784,
+        141641
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.08652853333015309
+    },
+    {
+      "case": "142303",
+      "event": 140784,
+      "minimum_effect": 0.10213195936611952,
+      "maximum_effect": 0.1940220762851136,
+      "minimum_context_events": [
+        141174,
+        141295
+      ],
+      "maximum_context_events": [
+        137395,
+        141174
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.10213195936611952
+    },
+    {
+      "case": "142303",
+      "event": 141174,
+      "minimum_effect": -0.027093570816687063,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        137395,
+        141641
+      ],
+      "maximum_context_events": [
+        140784,
+        141295
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142303",
+      "event": 141295,
+      "minimum_effect": -7.771561172376096e-16,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        137395,
+        141174
+      ],
+      "maximum_context_events": [
+        137395,
+        140784
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142303",
+      "event": 141347,
+      "minimum_effect": -7.771561172376096e-16,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        137395,
+        141174
+      ],
+      "maximum_context_events": [
+        137395,
+        140784
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142303",
+      "event": 141379,
+      "minimum_effect": -7.771561172376096e-16,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        137395,
+        141174
+      ],
+      "maximum_context_events": [
+        137395,
+        140784
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142303",
+      "event": 141641,
+      "minimum_effect": -0.009964009019502229,
+      "maximum_effect": 0.006180149326285411,
+      "minimum_context_events": [
+        137395,
+        141174
+      ],
+      "maximum_context_events": [
+        137395,
+        141295
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.006180149326285411
+    },
+    {
+      "case": "142303",
+      "event": 141891,
+      "minimum_effect": -7.771561172376096e-16,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        137395,
+        141174
+      ],
+      "maximum_context_events": [
+        137395,
+        140784
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142247",
+      "event": 138501,
+      "minimum_effect": -0.1587703634700341,
+      "maximum_effect": -0.15658896922437987,
+      "minimum_context_events": [
+        141600,
+        141619
+      ],
+      "maximum_context_events": [
+        141533,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.15658896922437987
+    },
+    {
+      "case": "142247",
+      "event": 141533,
+      "minimum_effect": 0.009457791332615373,
+      "maximum_effect": 0.011639185578269595,
+      "minimum_context_events": [
+        141600,
+        141619
+      ],
+      "maximum_context_events": [
+        138501,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.009457791332615373
+    },
+    {
+      "case": "142247",
+      "event": 141600,
+      "minimum_effect": -1.609823385706477e-15,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        138501,
+        141533
+      ],
+      "maximum_context_events": [
+        138501,
+        141619
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142247",
+      "event": 141619,
+      "minimum_effect": -1.609823385706477e-15,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        138501,
+        141533
+      ],
+      "maximum_context_events": [
+        138501,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142247",
+      "event": 141763,
+      "minimum_effect": -1.609823385706477e-15,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        138501,
+        141533
+      ],
+      "maximum_context_events": [
+        138501,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142247",
+      "event": 141878,
+      "minimum_effect": -1.609823385706477e-15,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        138501,
+        141533
+      ],
+      "maximum_context_events": [
+        138501,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142247",
+      "event": 141900,
+      "minimum_effect": -1.609823385706477e-15,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        138501,
+        141533
+      ],
+      "maximum_context_events": [
+        138501,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142247",
+      "event": 141949,
+      "minimum_effect": -1.609823385706477e-15,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        138501,
+        141533
+      ],
+      "maximum_context_events": [
+        138501,
+        141600
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "142328",
+      "event": 133351,
+      "minimum_effect": -0.03476519646728779,
+      "maximum_effect": 0.06669162673844858,
+      "minimum_context_events": [
+        140095,
+        141874
+      ],
+      "maximum_context_events": [
+        141915,
+        141951
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.03476519646728779
+    },
+    {
+      "case": "142328",
+      "event": 139969,
+      "minimum_effect": 0.021763219668303704,
+      "maximum_effect": 0.10578253808822125,
+      "minimum_context_events": [
+        133351,
+        140176
+      ],
+      "maximum_context_events": [
+        141874,
+        141915
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.021763219668303704
+    },
+    {
+      "case": "142328",
+      "event": 140095,
+      "minimum_effect": 0.039883295616833785,
+      "maximum_effect": 0.17191394419543524,
+      "minimum_context_events": [
+        133351,
+        140176
+      ],
+      "maximum_context_events": [
+        141915,
+        141951
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.039883295616833785
+    },
+    {
+      "case": "142328",
+      "event": 140176,
+      "minimum_effect": -0.0005211520717737783,
+      "maximum_effect": 0.0004983389358051982,
+      "minimum_context_events": [
+        139969,
+        141874
+      ],
+      "maximum_context_events": [
+        139969,
+        140095
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0004983389358051982
+    },
+    {
+      "case": "142328",
+      "event": 140899,
+      "minimum_effect": -0.012859676049011143,
+      "maximum_effect": 0.14003460115907196,
+      "minimum_context_events": [
+        133351,
+        141951
+      ],
+      "maximum_context_events": [
+        141874,
+        141915
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.012859676049011143
+    },
+    {
+      "case": "142328",
+      "event": 141874,
+      "minimum_effect": 0.055560348901189854,
+      "maximum_effect": 0.1705507685711677,
+      "minimum_context_events": [
+        133351,
+        141915
+      ],
+      "maximum_context_events": [
+        140095,
+        140899
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.055560348901189854
+    },
+    {
+      "case": "142328",
+      "event": 141915,
+      "minimum_effect": 0.05496225499723493,
+      "maximum_effect": 0.13999924575824033,
+      "minimum_context_events": [
+        140176,
+        141951
+      ],
+      "maximum_context_events": [
+        140095,
+        141951
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.05496225499723493
+    },
+    {
+      "case": "142328",
+      "event": 141951,
+      "minimum_effect": -0.00300156969134803,
+      "maximum_effect": 0.09975944740591594,
+      "minimum_context_events": [
+        139969,
+        140899
+      ],
+      "maximum_context_events": [
+        141874,
+        141915
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.00300156969134803
+    },
+    {
+      "case": "142127",
+      "event": 141731,
+      "minimum_effect": -0.006005888219040911,
+      "maximum_effect": 3.3306690738754696e-16,
+      "minimum_context_events": [
+        141796,
+        141807
+      ],
+      "maximum_context_events": [
+        141733,
+        141805
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 3.3306690738754696e-16
+    },
+    {
+      "case": "142127",
+      "event": 141733,
+      "minimum_effect": -7.771561172376096e-16,
+      "maximum_effect": 0.047917597730818495,
+      "minimum_context_events": [
+        141796,
+        141807
+      ],
+      "maximum_context_events": [
+        141796,
+        141805
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 7.771561172376096e-16
+    },
+    {
+      "case": "142127",
+      "event": 141796,
+      "minimum_effect": -0.06506008811695596,
+      "maximum_effect": -0.05523300072388304,
+      "minimum_context_events": [
+        141731,
+        141805
+      ],
+      "maximum_context_events": [
+        141733,
+        141807
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.05523300072388304
+    },
+    {
+      "case": "142127",
+      "event": 141805,
+      "minimum_effect": -0.07968322731473898,
+      "maximum_effect": -0.015796989035596787,
+      "minimum_context_events": [
+        141796,
+        141881
+      ],
+      "maximum_context_events": [
+        141731,
+        141733
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.015796989035596787
+    },
+    {
+      "case": "142127",
+      "event": 141807,
+      "minimum_effect": -0.003984349913651153,
+      "maximum_effect": 0.0021630039667142054,
+      "minimum_context_events": [
+        141731,
+        141796
+      ],
+      "maximum_context_events": [
+        141796,
+        141805
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0021630039667142054
+    },
+    {
+      "case": "142127",
+      "event": 141881,
+      "minimum_effect": -0.04023811741416328,
+      "maximum_effect": 0.0008011910935421529,
+      "minimum_context_events": [
+        141733,
+        141805
+      ],
+      "maximum_context_events": [
+        141805,
+        141997
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0008011910935421529
+    },
+    {
+      "case": "142127",
+      "event": 141983,
+      "minimum_effect": -7.771561172376096e-16,
+      "maximum_effect": 3.3306690738754696e-16,
+      "minimum_context_events": [
+        141796,
+        141807
+      ],
+      "maximum_context_events": [
+        141733,
+        141805
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 3.3306690738754696e-16
+    },
+    {
+      "case": "142127",
+      "event": 141997,
+      "minimum_effect": -0.007320178383740994,
+      "maximum_effect": 0.02877631176298545,
+      "minimum_context_events": [
+        141733,
+        141805
+      ],
+      "maximum_context_events": [
+        141805,
+        141881
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.007320178383740994
+    },
+    {
+      "case": "146377",
+      "event": 141914,
+      "minimum_effect": 0.15857128510894847,
+      "maximum_effect": 0.22852879475423843,
+      "minimum_context_events": [
+        145628,
+        145812
+      ],
+      "maximum_context_events": [
+        145158,
+        145720
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.15857128510894847
+    },
+    {
+      "case": "146377",
+      "event": 145158,
+      "minimum_effect": -0.10955671378443405,
+      "maximum_effect": -0.05156188278716012,
+      "minimum_context_events": [
+        145628,
+        145720
+      ],
+      "maximum_context_events": [
+        141914,
+        145628
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.05156188278716012
+    },
+    {
+      "case": "146377",
+      "event": 145628,
+      "minimum_effect": 0.0,
+      "maximum_effect": 7.771561172376096e-16,
+      "minimum_context_events": [
+        141914,
+        145158
+      ],
+      "maximum_context_events": [
+        141914,
+        145812
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146377",
+      "event": 145720,
+      "minimum_effect": -0.025725840522918042,
+      "maximum_effect": 7.771561172376096e-16,
+      "minimum_context_events": [
+        145158,
+        145628
+      ],
+      "maximum_context_events": [
+        141914,
+        145812
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 7.771561172376096e-16
+    },
+    {
+      "case": "146377",
+      "event": 145793,
+      "minimum_effect": 0.0,
+      "maximum_effect": 7.771561172376096e-16,
+      "minimum_context_events": [
+        141914,
+        145158
+      ],
+      "maximum_context_events": [
+        141914,
+        145812
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146377",
+      "event": 145812,
+      "minimum_effect": -0.03386601371534914,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        141914,
+        145158
+      ],
+      "maximum_context_events": [
+        145158,
+        145628
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146377",
+      "event": 145815,
+      "minimum_effect": 0.0,
+      "maximum_effect": 7.771561172376096e-16,
+      "minimum_context_events": [
+        141914,
+        145158
+      ],
+      "maximum_context_events": [
+        141914,
+        145812
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146377",
+      "event": 145827,
+      "minimum_effect": 0.0,
+      "maximum_effect": 7.771561172376096e-16,
+      "minimum_context_events": [
+        141914,
+        145158
+      ],
+      "maximum_context_events": [
+        141914,
+        145812
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145582,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145661,
+        145665
+      ],
+      "maximum_context_events": [
+        145661,
+        145665
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145661,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145582,
+        145665
+      ],
+      "maximum_context_events": [
+        145582,
+        145665
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145665,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145582,
+        145661
+      ],
+      "maximum_context_events": [
+        145582,
+        145661
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145699,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145582,
+        145661
+      ],
+      "maximum_context_events": [
+        145582,
+        145661
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145708,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145582,
+        145661
+      ],
+      "maximum_context_events": [
+        145582,
+        145661
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145880,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145582,
+        145661
+      ],
+      "maximum_context_events": [
+        145582,
+        145661
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145925,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        145582,
+        145661
+      ],
+      "maximum_context_events": [
+        145582,
+        145661
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146215",
+      "event": 145983,
+      "minimum_effect": -0.18787786559823716,
+      "maximum_effect": -0.18787786559823716,
+      "minimum_context_events": [
+        145582,
+        145661
+      ],
+      "maximum_context_events": [
+        145582,
+        145661
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.18787786559823716
+    },
+    {
+      "case": "146243",
+      "event": 137559,
+      "minimum_effect": -0.04683676062061137,
+      "maximum_effect": 0.07548256361679784,
+      "minimum_context_events": [
+        142184,
+        143580
+      ],
+      "maximum_context_events": [
+        139437,
+        144325
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.04683676062061137
+    },
+    {
+      "case": "146243",
+      "event": 138442,
+      "minimum_effect": -0.09732068236604297,
+      "maximum_effect": 0.07984724205859073,
+      "minimum_context_events": [
+        142200,
+        143580
+      ],
+      "maximum_context_events": [
+        139431,
+        142184
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.07984724205859073
+    },
+    {
+      "case": "146243",
+      "event": 139431,
+      "minimum_effect": -0.16997872007140813,
+      "maximum_effect": 0.05086185238353225,
+      "minimum_context_events": [
+        142184,
+        142200
+      ],
+      "maximum_context_events": [
+        138442,
+        144325
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.05086185238353225
+    },
+    {
+      "case": "146243",
+      "event": 139437,
+      "minimum_effect": -0.12020184871975409,
+      "maximum_effect": 0.022703829378404983,
+      "minimum_context_events": [
+        142184,
+        142200
+      ],
+      "maximum_context_events": [
+        138442,
+        144325
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.022703829378404983
+    },
+    {
+      "case": "146243",
+      "event": 142184,
+      "minimum_effect": -0.08570803867999621,
+      "maximum_effect": 0.011207412082860246,
+      "minimum_context_events": [
+        137559,
+        144325
+      ],
+      "maximum_context_events": [
+        138442,
+        139431
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.011207412082860246
+    },
+    {
+      "case": "146243",
+      "event": 142200,
+      "minimum_effect": -0.10070015104086716,
+      "maximum_effect": 0.03572895918633456,
+      "minimum_context_events": [
+        138442,
+        139431
+      ],
+      "maximum_context_events": [
+        138442,
+        144325
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.03572895918633456
+    },
+    {
+      "case": "146243",
+      "event": 143580,
+      "minimum_effect": -0.10875417684762212,
+      "maximum_effect": 0.033092325009980494,
+      "minimum_context_events": [
+        137559,
+        142200
+      ],
+      "maximum_context_events": [
+        138442,
+        144325
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.033092325009980494
+    },
+    {
+      "case": "146243",
+      "event": 144325,
+      "minimum_effect": -0.09114891373355449,
+      "maximum_effect": 0.031819286062889085,
+      "minimum_context_events": [
+        137559,
+        142184
+      ],
+      "maximum_context_events": [
+        139431,
+        143580
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.031819286062889085
+    },
+    {
+      "case": "146257",
+      "event": 143545,
+      "minimum_effect": -0.27062043106349726,
+      "maximum_effect": -0.030883764322427232,
+      "minimum_context_events": [
+        143603,
+        144023
+      ],
+      "maximum_context_events": [
+        143567,
+        144055
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.030883764322427232
+    },
+    {
+      "case": "146257",
+      "event": 143567,
+      "minimum_effect": -0.2434897570631383,
+      "maximum_effect": -0.015990520125318763,
+      "minimum_context_events": [
+        143603,
+        143655
+      ],
+      "maximum_context_events": [
+        143545,
+        144023
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.015990520125318763
+    },
+    {
+      "case": "146257",
+      "event": 143592,
+      "minimum_effect": -0.0832706886719713,
+      "maximum_effect": 0.10750814760059013,
+      "minimum_context_events": [
+        143603,
+        144023
+      ],
+      "maximum_context_events": [
+        143567,
+        143603
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0832706886719713
+    },
+    {
+      "case": "146257",
+      "event": 143603,
+      "minimum_effect": -0.24794269482455417,
+      "maximum_effect": 0.10112926521630305,
+      "minimum_context_events": [
+        143567,
+        143655
+      ],
+      "maximum_context_events": [
+        144039,
+        144055
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.10112926521630305
+    },
+    {
+      "case": "146257",
+      "event": 143655,
+      "minimum_effect": -0.13353237592122857,
+      "maximum_effect": 0.10353973451460097,
+      "minimum_context_events": [
+        143545,
+        143567
+      ],
+      "maximum_context_events": [
+        144039,
+        144055
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.10353973451460097
+    },
+    {
+      "case": "146257",
+      "event": 144023,
+      "minimum_effect": -0.13302816856084038,
+      "maximum_effect": 0.14604198748867403,
+      "minimum_context_events": [
+        143545,
+        144055
+      ],
+      "maximum_context_events": [
+        143603,
+        143655
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.13302816856084038
+    },
+    {
+      "case": "146257",
+      "event": 144039,
+      "minimum_effect": 0.024102168314988126,
+      "maximum_effect": 0.19910673547618474,
+      "minimum_context_events": [
+        143592,
+        144055
+      ],
+      "maximum_context_events": [
+        143603,
+        143655
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.024102168314988126
+    },
+    {
+      "case": "146257",
+      "event": 144055,
+      "minimum_effect": -0.1704165842673977,
+      "maximum_effect": 0.06694035591338787,
+      "minimum_context_events": [
+        143545,
+        144039
+      ],
+      "maximum_context_events": [
+        143603,
+        143655
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.06694035591338787
+    },
+    {
+      "case": "146336",
+      "event": 139175,
+      "minimum_effect": -0.050392116811504795,
+      "maximum_effect": -0.048356075870711335,
+      "minimum_context_events": [
+        142995,
+        144573
+      ],
+      "maximum_context_events": [
+        144573,
+        144615
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.048356075870711335
+    },
+    {
+      "case": "146336",
+      "event": 142995,
+      "minimum_effect": -0.09189116411657683,
+      "maximum_effect": -0.08985512317578337,
+      "minimum_context_events": [
+        139175,
+        144573
+      ],
+      "maximum_context_events": [
+        144573,
+        144615
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.08985512317578337
+    },
+    {
+      "case": "146336",
+      "event": 144573,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        139175,
+        142995
+      ],
+      "maximum_context_events": [
+        139175,
+        142995
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146336",
+      "event": 144615,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        139175,
+        142995
+      ],
+      "maximum_context_events": [
+        139175,
+        142995
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146336",
+      "event": 144692,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        139175,
+        142995
+      ],
+      "maximum_context_events": [
+        139175,
+        142995
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146336",
+      "event": 145344,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        139175,
+        142995
+      ],
+      "maximum_context_events": [
+        139175,
+        142995
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146336",
+      "event": 145899,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        139175,
+        142995
+      ],
+      "maximum_context_events": [
+        139175,
+        142995
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146336",
+      "event": 145948,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        139175,
+        142995
+      ],
+      "maximum_context_events": [
+        139175,
+        142995
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "146467",
+      "event": 110139,
+      "minimum_effect": -0.14811563777946601,
+      "maximum_effect": -0.0071592921427682255,
+      "minimum_context_events": [
+        141803,
+        145654
+      ],
+      "maximum_context_events": [
+        141070,
+        141216
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0071592921427682255
+    },
+    {
+      "case": "146467",
+      "event": 141070,
+      "minimum_effect": -6.661338147750939e-16,
+      "maximum_effect": 1.887379141862766e-15,
+      "minimum_context_events": [
+        143807,
+        145654
+      ],
+      "maximum_context_events": [
+        141813,
+        143807
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 6.661338147750939e-16
+    },
+    {
+      "case": "146467",
+      "event": 141200,
+      "minimum_effect": 0.005652744254647124,
+      "maximum_effect": 0.17790703341453884,
+      "minimum_context_events": [
+        110139,
+        141216
+      ],
+      "maximum_context_events": [
+        141070,
+        143807
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.005652744254647124
+    },
+    {
+      "case": "146467",
+      "event": 141216,
+      "minimum_effect": -0.02117661670109472,
+      "maximum_effect": 0.1358192833981542,
+      "minimum_context_events": [
+        141200,
+        145654
+      ],
+      "maximum_context_events": [
+        110139,
+        141070
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.02117661670109472
+    },
+    {
+      "case": "146467",
+      "event": 141803,
+      "minimum_effect": -0.04602736040933886,
+      "maximum_effect": 0.13217129891460966,
+      "minimum_context_events": [
+        141200,
+        145654
+      ],
+      "maximum_context_events": [
+        141070,
+        143807
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.04602736040933886
+    },
+    {
+      "case": "146467",
+      "event": 141813,
+      "minimum_effect": -0.0780461385810185,
+      "maximum_effect": 0.0755657510019142,
+      "minimum_context_events": [
+        141200,
+        145654
+      ],
+      "maximum_context_events": [
+        141070,
+        143807
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0755657510019142
+    },
+    {
+      "case": "146467",
+      "event": 143807,
+      "minimum_effect": -0.04963477032131014,
+      "maximum_effect": 0.017693164812191298,
+      "minimum_context_events": [
+        141200,
+        145654
+      ],
+      "maximum_context_events": [
+        141070,
+        141813
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.017693164812191298
+    },
+    {
+      "case": "146467",
+      "event": 145654,
+      "minimum_effect": -0.07989369210363728,
+      "maximum_effect": 0.07773498463378303,
+      "minimum_context_events": [
+        110139,
+        141803
+      ],
+      "maximum_context_events": [
+        141070,
+        143807
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.07773498463378303
+    },
+    {
+      "case": "150308",
+      "event": 143390,
+      "minimum_effect": -0.22071231173914319,
+      "maximum_effect": -0.15807204692416466,
+      "minimum_context_events": [
+        148240,
+        148582
+      ],
+      "maximum_context_events": [
+        148032,
+        148050
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.15807204692416466
+    },
+    {
+      "case": "150308",
+      "event": 148029,
+      "minimum_effect": -0.015425251065965373,
+      "maximum_effect": 0.13448640299583714,
+      "minimum_context_events": [
+        148032,
+        148050
+      ],
+      "maximum_context_events": [
+        143390,
+        148240
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.015425251065965373
+    },
+    {
+      "case": "150308",
+      "event": 148032,
+      "minimum_effect": -0.018010362680028535,
+      "maximum_effect": 0.10470149253450034,
+      "minimum_context_events": [
+        148029,
+        148050
+      ],
+      "maximum_context_events": [
+        143390,
+        148240
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.018010362680028535
+    },
+    {
+      "case": "150308",
+      "event": 148050,
+      "minimum_effect": -0.042889578420811314,
+      "maximum_effect": 0.06356717411776691,
+      "minimum_context_events": [
+        148029,
+        148032
+      ],
+      "maximum_context_events": [
+        143390,
+        148240
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.042889578420811314
+    },
+    {
+      "case": "150308",
+      "event": 148062,
+      "minimum_effect": 0.05457729743041817,
+      "maximum_effect": 0.1352702714315428,
+      "minimum_context_events": [
+        148050,
+        148240
+      ],
+      "maximum_context_events": [
+        143390,
+        148240
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.05457729743041817
+    },
+    {
+      "case": "150308",
+      "event": 148240,
+      "minimum_effect": -5.551115123125783e-16,
+      "maximum_effect": 6.661338147750939e-16,
+      "minimum_context_events": [
+        148029,
+        148062
+      ],
+      "maximum_context_events": [
+        148050,
+        148062
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 5.551115123125783e-16
+    },
+    {
+      "case": "150308",
+      "event": 148582,
+      "minimum_effect": -5.551115123125783e-16,
+      "maximum_effect": 6.661338147750939e-16,
+      "minimum_context_events": [
+        148029,
+        148062
+      ],
+      "maximum_context_events": [
+        148050,
+        148062
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 5.551115123125783e-16
+    },
+    {
+      "case": "150308",
+      "event": 148639,
+      "minimum_effect": -5.551115123125783e-16,
+      "maximum_effect": 6.661338147750939e-16,
+      "minimum_context_events": [
+        148029,
+        148062
+      ],
+      "maximum_context_events": [
+        148050,
+        148062
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 5.551115123125783e-16
+    },
+    {
+      "case": "150027",
+      "event": 142955,
+      "minimum_effect": -0.12500267016532318,
+      "maximum_effect": 0.03475749420585916,
+      "minimum_context_events": [
+        149953,
+        149978
+      ],
+      "maximum_context_events": [
+        149930,
+        149953
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.03475749420585916
+    },
+    {
+      "case": "150027",
+      "event": 142964,
+      "minimum_effect": -0.19947259898816744,
+      "maximum_effect": -0.01709205275618919,
+      "minimum_context_events": [
+        149953,
+        149986
+      ],
+      "maximum_context_events": [
+        142968,
+        149949
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.01709205275618919
+    },
+    {
+      "case": "150027",
+      "event": 142968,
+      "minimum_effect": -0.038160018209686064,
+      "maximum_effect": 0.21356715657519865,
+      "minimum_context_events": [
+        149949,
+        149978
+      ],
+      "maximum_context_events": [
+        142964,
+        149986
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.038160018209686064
+    },
+    {
+      "case": "150027",
+      "event": 149930,
+      "minimum_effect": -0.13953069618763547,
+      "maximum_effect": -0.029272847003368963,
+      "minimum_context_events": [
+        149949,
+        149953
+      ],
+      "maximum_context_events": [
+        142968,
+        149949
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.029272847003368963
+    },
+    {
+      "case": "150027",
+      "event": 149949,
+      "minimum_effect": -0.051500745641114176,
+      "maximum_effect": 0.05751087713655656,
+      "minimum_context_events": [
+        142955,
+        149930
+      ],
+      "maximum_context_events": [
+        142968,
+        149930
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.051500745641114176
+    },
+    {
+      "case": "150027",
+      "event": 149953,
+      "minimum_effect": -0.1550835161919487,
+      "maximum_effect": -0.027590355120148735,
+      "minimum_context_events": [
+        149930,
+        149949
+      ],
+      "maximum_context_events": [
+        149949,
+        149978
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.027590355120148735
+    },
+    {
+      "case": "150027",
+      "event": 149978,
+      "minimum_effect": -0.11625287399668283,
+      "maximum_effect": 0.06258221601881253,
+      "minimum_context_events": [
+        142955,
+        149930
+      ],
+      "maximum_context_events": [
+        142964,
+        149930
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.06258221601881253
+    },
+    {
+      "case": "150027",
+      "event": 149986,
+      "minimum_effect": -0.2268744136774436,
+      "maximum_effect": 0.03203455378659492,
+      "minimum_context_events": [
+        142964,
+        149978
+      ],
+      "maximum_context_events": [
+        142968,
+        149978
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.03203455378659492
+    },
+    {
+      "case": "150292",
+      "event": 149372,
+      "minimum_effect": 0.025808877771477556,
+      "maximum_effect": 0.22327225724297417,
+      "minimum_context_events": [
+        149413,
+        149960
+      ],
+      "maximum_context_events": [
+        149964,
+        149967
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.025808877771477556
+    },
+    {
+      "case": "150292",
+      "event": 149413,
+      "minimum_effect": -0.06462008903289829,
+      "maximum_effect": 0.16635232414193823,
+      "minimum_context_events": [
+        149372,
+        149960
+      ],
+      "maximum_context_events": [
+        149963,
+        149964
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.06462008903289829
+    },
+    {
+      "case": "150292",
+      "event": 149584,
+      "minimum_effect": -4.440892098500626e-16,
+      "maximum_effect": 1.887379141862766e-15,
+      "minimum_context_events": [
+        149963,
+        149964
+      ],
+      "maximum_context_events": [
+        149960,
+        149964
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 4.440892098500626e-16
+    },
+    {
+      "case": "150292",
+      "event": 149660,
+      "minimum_effect": -4.440892098500626e-16,
+      "maximum_effect": 1.887379141862766e-15,
+      "minimum_context_events": [
+        149963,
+        149964
+      ],
+      "maximum_context_events": [
+        149960,
+        149964
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 4.440892098500626e-16
+    },
+    {
+      "case": "150292",
+      "event": 149960,
+      "minimum_effect": -0.029751390306030356,
+      "maximum_effect": 0.12295379351559454,
+      "minimum_context_events": [
+        149372,
+        149413
+      ],
+      "maximum_context_events": [
+        149964,
+        149967
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.029751390306030356
+    },
+    {
+      "case": "150292",
+      "event": 149963,
+      "minimum_effect": -0.06629307443109722,
+      "maximum_effect": 0.0231133429000826,
+      "minimum_context_events": [
+        149584,
+        149960
+      ],
+      "maximum_context_events": [
+        149413,
+        149964
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0231133429000826
+    },
+    {
+      "case": "150292",
+      "event": 149964,
+      "minimum_effect": -0.07562940882201052,
+      "maximum_effect": 0.046214946488171704,
+      "minimum_context_events": [
+        149584,
+        149960
+      ],
+      "maximum_context_events": [
+        149413,
+        149960
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.046214946488171704
+    },
+    {
+      "case": "150292",
+      "event": 149967,
+      "minimum_effect": -0.13862596891838086,
+      "maximum_effect": 0.005319077372880954,
+      "minimum_context_events": [
+        149584,
+        149960
+      ],
+      "maximum_context_events": [
+        149413,
+        149960
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.005319077372880954
+    },
+    {
+      "case": "150072",
+      "event": 149462,
+      "minimum_effect": 0.01777215887366368,
+      "maximum_effect": 0.15465154900095202,
+      "minimum_context_events": [
+        149974,
+        149979
+      ],
+      "maximum_context_events": [
+        149467,
+        149523
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.01777215887366368
+    },
+    {
+      "case": "150072",
+      "event": 149467,
+      "minimum_effect": -0.023386134916482115,
+      "maximum_effect": 6.661338147750939e-16,
+      "minimum_context_events": [
+        149462,
+        149611
+      ],
+      "maximum_context_events": [
+        149611,
+        149974
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 6.661338147750939e-16
+    },
+    {
+      "case": "150072",
+      "event": 149520,
+      "minimum_effect": 0.020817146168988998,
+      "maximum_effect": 0.21973750765027955,
+      "minimum_context_events": [
+        149974,
+        149979
+      ],
+      "maximum_context_events": [
+        149462,
+        149611
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.020817146168988998
+    },
+    {
+      "case": "150072",
+      "event": 149523,
+      "minimum_effect": -0.014013497043895429,
+      "maximum_effect": 8.881784197001252e-16,
+      "minimum_context_events": [
+        149467,
+        149520
+      ],
+      "maximum_context_events": [
+        149462,
+        149611
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 8.881784197001252e-16
+    },
+    {
+      "case": "150072",
+      "event": 149611,
+      "minimum_effect": -0.17262834870165322,
+      "maximum_effect": -0.02119239851755894,
+      "minimum_context_events": [
+        149462,
+        149467
+      ],
+      "maximum_context_events": [
+        149916,
+        149974
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.02119239851755894
+    },
+    {
+      "case": "150072",
+      "event": 149916,
+      "minimum_effect": 0.024932734271083112,
+      "maximum_effect": 0.24655575188627799,
+      "minimum_context_events": [
+        149974,
+        149979
+      ],
+      "maximum_context_events": [
+        149523,
+        149611
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.024932734271083112
+    },
+    {
+      "case": "150072",
+      "event": 149974,
+      "minimum_effect": 0.06705173207307946,
+      "maximum_effect": 0.37885765809911465,
+      "minimum_context_events": [
+        149520,
+        149916
+      ],
+      "maximum_context_events": [
+        149467,
+        149611
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.06705173207307946
+    },
+    {
+      "case": "150072",
+      "event": 149979,
+      "minimum_effect": 0.04361047768659476,
+      "maximum_effect": 0.2942269245829716,
+      "minimum_context_events": [
+        149916,
+        149974
+      ],
+      "maximum_context_events": [
+        149467,
+        149611
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.04361047768659476
+    },
+    {
+      "case": "150368",
+      "event": 149365,
+      "minimum_effect": -0.220735299879718,
+      "maximum_effect": -0.03306843187276759,
+      "minimum_context_events": [
+        149775,
+        149780
+      ],
+      "maximum_context_events": [
+        149641,
+        149888
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.03306843187276759
+    },
+    {
+      "case": "150368",
+      "event": 149641,
+      "minimum_effect": -8.326672684688674e-16,
+      "maximum_effect": 6.661338147750939e-16,
+      "minimum_context_events": [
+        149775,
+        149780
+      ],
+      "maximum_context_events": [
+        149365,
+        149780
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 6.661338147750939e-16
+    },
+    {
+      "case": "150368",
+      "event": 149675,
+      "minimum_effect": -0.07210501490727,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149775,
+        149780
+      ],
+      "maximum_context_events": [
+        149365,
+        149641
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150368",
+      "event": 149714,
+      "minimum_effect": -8.326672684688674e-16,
+      "maximum_effect": 6.661338147750939e-16,
+      "minimum_context_events": [
+        149775,
+        149780
+      ],
+      "maximum_context_events": [
+        149365,
+        149780
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 6.661338147750939e-16
+    },
+    {
+      "case": "150368",
+      "event": 149775,
+      "minimum_effect": -0.03676853793896445,
+      "maximum_effect": 0.10504460397444543,
+      "minimum_context_events": [
+        149365,
+        149888
+      ],
+      "maximum_context_events": [
+        149641,
+        149714
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.03676853793896445
+    },
+    {
+      "case": "150368",
+      "event": 149780,
+      "minimum_effect": -0.015126303607247482,
+      "maximum_effect": 0.19790090805241262,
+      "minimum_context_events": [
+        149365,
+        149888
+      ],
+      "maximum_context_events": [
+        149641,
+        149714
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.015126303607247482
+    },
+    {
+      "case": "150368",
+      "event": 149781,
+      "minimum_effect": -0.11612325766998927,
+      "maximum_effect": 0.0751253102079183,
+      "minimum_context_events": [
+        149775,
+        149888
+      ],
+      "maximum_context_events": [
+        149641,
+        149714
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.0751253102079183
+    },
+    {
+      "case": "150368",
+      "event": 149888,
+      "minimum_effect": -0.07701001049156436,
+      "maximum_effect": 0.041985964377439566,
+      "minimum_context_events": [
+        149780,
+        149781
+      ],
+      "maximum_context_events": [
+        149365,
+        149641
+      ],
+      "sign_flip": true,
+      "two_sided_magnitude": 0.041985964377439566
+    },
+    {
+      "case": "150163",
+      "event": 149265,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149400,
+        149419
+      ],
+      "maximum_context_events": [
+        149400,
+        149419
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150163",
+      "event": 149400,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149265,
+        149419
+      ],
+      "maximum_context_events": [
+        149265,
+        149419
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150163",
+      "event": 149419,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149265,
+        149400
+      ],
+      "maximum_context_events": [
+        149265,
+        149400
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150163",
+      "event": 149463,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149265,
+        149400
+      ],
+      "maximum_context_events": [
+        149265,
+        149400
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150163",
+      "event": 149537,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149265,
+        149400
+      ],
+      "maximum_context_events": [
+        149265,
+        149400
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150163",
+      "event": 149578,
+      "minimum_effect": 0.13006101025235928,
+      "maximum_effect": 0.13006101025235928,
+      "minimum_context_events": [
+        149265,
+        149400
+      ],
+      "maximum_context_events": [
+        149265,
+        149400
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.13006101025235928
+    },
+    {
+      "case": "150163",
+      "event": 149641,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149265,
+        149400
+      ],
+      "maximum_context_events": [
+        149265,
+        149400
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    },
+    {
+      "case": "150163",
+      "event": 149714,
+      "minimum_effect": 0.0,
+      "maximum_effect": 0.0,
+      "minimum_context_events": [
+        149265,
+        149400
+      ],
+      "maximum_context_events": [
+        149265,
+        149400
+      ],
+      "sign_flip": false,
+      "two_sided_magnitude": 0.0
+    }
+  ]
+}

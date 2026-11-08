@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d3" for="edge" attr.name="is_query" attr.type="boolean" />
+  <key id="d2" for="edge" attr.name="timestamp" attr.type="double" />
+  <key id="d1" for="edge" attr.name="event_id" attr.type="long" />
+  <key id="d0" for="node" attr.name="role" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="7363">
+      <data key="d0">source</data>
+    </node>
+    <node id="9212">
+      <data key="d0">destination</data>
+    </node>
+    <edge source="7363" target="9212" id="143545">
+      <data key="d1">143545</data>
+      <data key="d2">2384634.0</data>
+      <data key="d3">False</data>
+    </edge>
+    <edge source="7363" target="9212" id="143603">
+      <data key="d1">143603</data>
+      <data key="d2">2385722.0</data>
+      <data key="d3">False</data>
+    </edge>
+    <edge source="7363" target="9212" id="143655">
+      <data key="d1">143655</data>
+      <data key="d2">2386809.0</data>
+      <data key="d3">False</data>
+    </edge>
+    <edge source="7363" target="9212" id="144023">
+      <data key="d1">144023</data>
+      <data key="d2">2393525.0</data>
+      <data key="d3">False</data>
+    </edge>
+    <edge source="7363" target="9212" id="144055">
+      <data key="d1">144055</data>
+      <data key="d2">2394015.0</data>
+      <data key="d3">False</data>
+    </edge>
+    <edge source="7363" target="9212" id="146257">
+      <data key="d1">146257</data>
+      <data key="d2">2439302.0</data>
+      <data key="d3">True</data>
+    </edge>
+  </graph>
+</graphml>

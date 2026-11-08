@@ -1,0 +1,16 @@
+{
+  "stage_seconds": {
+    "GEOMETRY_LOCK.json": 351.1848600478843,
+    "SELECTION_LOCK.json": 35.47335940413177,
+    "DEV_EVALUATION.json": 65.59080534428358,
+    "VALIDATION_EVALUATION.json": 64.73925116844475
+  },
+  "total_stage_seconds": 516.9882759647444,
+  "peak_rss_kib": 1670256,
+  "native_history_outputs": 4608,
+  "additional_repeat_replays": 72,
+  "repeat_max_error": 0.0,
+  "mean_full8_probability_error": 0.2884336646101763,
+  "mean_oracle_keep3_probability_error": 0.24850131700917968,
+  "timing_scope": "Measured geometry, selection and native evaluation stages; excludes prior model training, cached full-history references/LRP, report generation and setup."
+}

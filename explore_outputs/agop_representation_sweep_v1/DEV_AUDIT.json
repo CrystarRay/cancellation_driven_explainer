@@ -1,0 +1,475 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "case": "142017",
+      "repeat_error": 0.0,
+      "representations": [
+        {
+          "method": "memory_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.3350432698521217e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "embedding_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 8.675047347139753e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "preactivation",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.4846436847146833e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.4846436847146833e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "unit_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 8.783504305831524e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "standardized_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.99210672799677e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_components",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.2094099055559582e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.685063448306437e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "probability",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.0465976136030406e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "hellinger",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.3203410587081521e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "fisher_logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.685063448306437e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_mix",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 8.962852682259381e-11,
+          "binary_error": 0.0
+        }
+      ]
+    },
+    {
+      "case": "142407",
+      "repeat_error": 0.0,
+      "representations": [
+        {
+          "method": "memory_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.695324436390422e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "embedding_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 5.3777534161914e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "preactivation",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.7711774200068753e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.5538073050436196e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "unit_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.2309913288363616e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "standardized_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.253166375698612e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_components",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.4190643932442413e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.0772411568614757e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "probability",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.4298544986912631e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "hellinger",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.7449928654822422e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "fisher_logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.0772411568614757e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_mix",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.052161349521466e-10,
+          "binary_error": 0.0
+        }
+      ]
+    },
+    {
+      "case": "146051",
+      "repeat_error": 0.0,
+      "representations": [
+        {
+          "method": "memory_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.2631701240550797e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "embedding_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 6.610471059431688e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "preactivation",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.3288855571502722e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.3172503088298981e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "unit_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.4607076319220775e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "standardized_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 5.539672054410971e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_components",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.8097085769118735e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.54513077280194e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "probability",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.3385224312555408e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "hellinger",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.3227587348250154e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "fisher_logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.54513077280194e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_mix",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.462666694515782e-11,
+          "binary_error": 0.0
+        }
+      ]
+    },
+    {
+      "case": "146104",
+      "repeat_error": 0.0,
+      "representations": [
+        {
+          "method": "memory_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.5214579596189992e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "embedding_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.907722006564086e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "preactivation",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.534797426458681e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.534797426458681e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "unit_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.3521207551113754e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "standardized_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.8642993815376485e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_components",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.103120455565488e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.4661051806494925e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "probability",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.5716456741875504e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "hellinger",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 6.377418038105986e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "fisher_logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.4661051806494925e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_mix",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 9.0881580039337e-11,
+          "binary_error": 0.0
+        }
+      ]
+    },
+    {
+      "case": "150243",
+      "repeat_error": 0.0,
+      "representations": [
+        {
+          "method": "memory_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.869632309554504e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "embedding_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 6.868307866891854e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "preactivation",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.380186631649849e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.380186631649849e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "unit_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.664939619146823e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "standardized_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.157078515807598e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_components",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.8148749997569666e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.893862844326577e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "probability",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 8.162026610136763e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "hellinger",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 7.815864622173763e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "fisher_logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.893862844326577e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_mix",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 6.734465762825437e-11,
+          "binary_error": 0.0
+        }
+      ]
+    },
+    {
+      "case": "150400",
+      "repeat_error": 0.0,
+      "representations": [
+        {
+          "method": "memory_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.8475834457661904e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "embedding_pair",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.5766879175346276e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "preactivation",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.1454447935175267e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.1454447935175267e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "unit_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 7.97364015092672e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "standardized_prelogit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 3.0616928992088788e-09,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_components",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.1767917329773567e-10,
+          "binary_error": 0.0
+        },
+        {
+          "method": "logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.221500761123707e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "probability",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.873684789075128e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "hellinger",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 4.1252862237328713e-11,
+          "binary_error": 0.0
+        },
+        {
+          "method": "fisher_logit",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 2.221500761123707e-12,
+          "binary_error": 0.0
+        },
+        {
+          "method": "head_mix",
+          "jacobian_max_error": 0.0,
+          "fd_max_error": 1.870303356632519e-10,
+          "binary_error": 0.0
+        }
+      ]
+    }
+  ],
+  "seconds": 39.20808238070458,
+  "max_rss_kib": 1415560
+}

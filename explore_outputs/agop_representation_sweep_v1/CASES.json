@@ -1,0 +1,499 @@
+{
+  "cases": [
+    {
+      "id": "142017",
+      "event": 142017,
+      "source": 500,
+      "destination": 8735,
+      "timestamp": 2346411.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        141733,
+        141796,
+        141805,
+        141862,
+        141867,
+        141881,
+        141933,
+        141997
+      ],
+      "original_candidate_count": 56
+    },
+    {
+      "id": "142407",
+      "event": 142407,
+      "source": 172,
+      "destination": 8296,
+      "timestamp": 2355660.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        139179,
+        140738,
+        140879,
+        140897,
+        141287,
+        141298,
+        141351,
+        141842
+      ],
+      "original_candidate_count": 30
+    },
+    {
+      "id": "142487",
+      "event": 142487,
+      "source": 74,
+      "destination": 8540,
+      "timestamp": 2357025.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        141370,
+        141377,
+        141379,
+        141382,
+        141386,
+        141397,
+        141793,
+        141899
+      ],
+      "original_candidate_count": 48
+    },
+    {
+      "id": "142041",
+      "event": 142041,
+      "source": 97,
+      "destination": 8311,
+      "timestamp": 2346725.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        141787,
+        141823,
+        141828,
+        141832,
+        141836,
+        141858,
+        141860,
+        141912
+      ],
+      "original_candidate_count": 23
+    },
+    {
+      "id": "142303",
+      "event": 142303,
+      "source": 234,
+      "destination": 9158,
+      "timestamp": 2353514.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        137395,
+        140784,
+        141174,
+        141295,
+        141347,
+        141379,
+        141641,
+        141891
+      ],
+      "original_candidate_count": 59
+    },
+    {
+      "id": "142247",
+      "event": 142247,
+      "source": 1140,
+      "destination": 8509,
+      "timestamp": 2352440.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        138501,
+        141533,
+        141600,
+        141619,
+        141763,
+        141878,
+        141900,
+        141949
+      ],
+      "original_candidate_count": 26
+    },
+    {
+      "id": "142328",
+      "event": 142328,
+      "source": 6331,
+      "destination": 9167,
+      "timestamp": 2354054.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        133351,
+        139969,
+        140095,
+        140176,
+        140899,
+        141874,
+        141915,
+        141951
+      ],
+      "original_candidate_count": 27
+    },
+    {
+      "id": "142127",
+      "event": 142127,
+      "source": 222,
+      "destination": 8884,
+      "timestamp": 2348185.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        141731,
+        141733,
+        141796,
+        141805,
+        141807,
+        141881,
+        141983,
+        141997
+      ],
+      "original_candidate_count": 68
+    },
+    {
+      "id": "146051",
+      "event": 146051,
+      "source": 7252,
+      "destination": 8839,
+      "timestamp": 2434098.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        141765,
+        144563,
+        144734,
+        144877,
+        145557,
+        145563,
+        145812,
+        145963
+      ],
+      "original_candidate_count": 20
+    },
+    {
+      "id": "146104",
+      "event": 146104,
+      "source": 5792,
+      "destination": 9147,
+      "timestamp": 2435276.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        145844,
+        145907,
+        145928,
+        145935,
+        145940,
+        145946,
+        145951,
+        145955
+      ],
+      "original_candidate_count": 12
+    },
+    {
+      "id": "146377",
+      "event": 146377,
+      "source": 692,
+      "destination": 8356,
+      "timestamp": 2442263.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        141914,
+        145158,
+        145628,
+        145720,
+        145793,
+        145812,
+        145815,
+        145827
+      ],
+      "original_candidate_count": 63
+    },
+    {
+      "id": "146215",
+      "event": 146215,
+      "source": 6083,
+      "destination": 9152,
+      "timestamp": 2438061.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        145582,
+        145661,
+        145665,
+        145699,
+        145708,
+        145880,
+        145925,
+        145983
+      ],
+      "original_candidate_count": 39
+    },
+    {
+      "id": "146243",
+      "event": 146243,
+      "source": 5969,
+      "destination": 9159,
+      "timestamp": 2439074.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        137559,
+        138442,
+        139431,
+        139437,
+        142184,
+        142200,
+        143580,
+        144325
+      ],
+      "original_candidate_count": 10
+    },
+    {
+      "id": "146257",
+      "event": 146257,
+      "source": 7363,
+      "destination": 9212,
+      "timestamp": 2439302.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        143545,
+        143567,
+        143592,
+        143603,
+        143655,
+        144023,
+        144039,
+        144055
+      ],
+      "original_candidate_count": 10
+    },
+    {
+      "id": "146336",
+      "event": 146336,
+      "source": 64,
+      "destination": 8372,
+      "timestamp": 2440885.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        139175,
+        142995,
+        144573,
+        144615,
+        144692,
+        145344,
+        145899,
+        145948
+      ],
+      "original_candidate_count": 48
+    },
+    {
+      "id": "146467",
+      "event": 146467,
+      "source": 115,
+      "destination": 8325,
+      "timestamp": 2444448.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        110139,
+        141070,
+        141200,
+        141216,
+        141803,
+        141813,
+        143807,
+        145654
+      ],
+      "original_candidate_count": 22
+    },
+    {
+      "id": "150243",
+      "event": 150243,
+      "source": 1087,
+      "destination": 8709,
+      "timestamp": 2515755.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        145071,
+        145077,
+        145082,
+        145110,
+        145163,
+        145228,
+        146516,
+        148959
+      ],
+      "original_candidate_count": 17
+    },
+    {
+      "id": "150400",
+      "event": 150400,
+      "source": 6821,
+      "destination": 9195,
+      "timestamp": 2519660.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        142581,
+        142607,
+        142618,
+        145663,
+        146523,
+        146754,
+        147241,
+        147257
+      ],
+      "original_candidate_count": 15
+    },
+    {
+      "id": "150308",
+      "event": 150308,
+      "source": 120,
+      "destination": 9081,
+      "timestamp": 2517442.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        143390,
+        148029,
+        148032,
+        148050,
+        148062,
+        148240,
+        148582,
+        148639
+      ],
+      "original_candidate_count": 28
+    },
+    {
+      "id": "150027",
+      "event": 150027,
+      "source": 1090,
+      "destination": 9219,
+      "timestamp": 2510839.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        142955,
+        142964,
+        142968,
+        149930,
+        149949,
+        149953,
+        149978,
+        149986
+      ],
+      "original_candidate_count": 10
+    },
+    {
+      "id": "150292",
+      "event": 150292,
+      "source": 1672,
+      "destination": 8781,
+      "timestamp": 2517147.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        149372,
+        149413,
+        149584,
+        149660,
+        149960,
+        149963,
+        149964,
+        149967
+      ],
+      "original_candidate_count": 18
+    },
+    {
+      "id": "150072",
+      "event": 150072,
+      "source": 503,
+      "destination": 8477,
+      "timestamp": 2511521.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        149462,
+        149467,
+        149520,
+        149523,
+        149611,
+        149916,
+        149974,
+        149979
+      ],
+      "original_candidate_count": 49
+    },
+    {
+      "id": "150368",
+      "event": 150368,
+      "source": 1067,
+      "destination": 9198,
+      "timestamp": 2518608.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        149365,
+        149641,
+        149675,
+        149714,
+        149775,
+        149780,
+        149781,
+        149888
+      ],
+      "original_candidate_count": 46
+    },
+    {
+      "id": "150163",
+      "event": 150163,
+      "source": 94,
+      "destination": 8308,
+      "timestamp": 2513693.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        149265,
+        149400,
+        149419,
+        149463,
+        149537,
+        149578,
+        149641,
+        149714
+      ],
+      "original_candidate_count": 39
+    }
+  ],
+  "seed": 2026110401,
+  "methods": [
+    "memory_pair",
+    "embedding_pair",
+    "preactivation",
+    "prelogit",
+    "unit_prelogit",
+    "standardized_prelogit",
+    "head_components",
+    "logit",
+    "probability",
+    "hellinger",
+    "fisher_logit",
+    "head_mix"
+  ]
+}

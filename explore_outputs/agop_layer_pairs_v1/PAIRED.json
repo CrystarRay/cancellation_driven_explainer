@@ -1,0 +1,834 @@
+{
+  "pending_message--updated_memory": {
+    "recency": {
+      "difference": -0.05455740847026017,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.020004930564397023,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.030338047768648384,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.03103789957263012,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7
+    }
+  },
+  "pending_message--embedding": {
+    "recency": {
+      "difference": -0.06132453026143546,
+      "wins": 4,
+      "ties": 0,
+      "losses": 5
+    },
+    "native_lrp_restricted": {
+      "difference": -0.0267720523555723,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.03710516955982366,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.024270777781454846,
+      "wins": 2,
+      "ties": 1,
+      "losses": 6
+    }
+  },
+  "pending_message--prelogit": {
+    "recency": {
+      "difference": -0.08499617286139574,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.050443694955532574,
+      "wins": 7,
+      "ties": 0,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.060776812159783936,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.0005991351814945747,
+      "wins": 4,
+      "ties": 0,
+      "losses": 5
+    }
+  },
+  "pending_message--logit": {
+    "recency": {
+      "difference": -0.08505841963094217,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.05050594172507901,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.060839058929330364,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.0005368884119481338,
+      "wins": 1,
+      "ties": 7,
+      "losses": 1
+    }
+  },
+  "pending_message--probability": {
+    "recency": {
+      "difference": -0.08437694317234315,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.049824465266479996,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.060157582470731365,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.0012183648705471433,
+      "wins": 1,
+      "ties": 6,
+      "losses": 2
+    }
+  },
+  "pre_update_memory--updated_memory": {
+    "recency": {
+      "difference": -0.04456126128704252,
+      "wins": 4,
+      "ties": 0,
+      "losses": 5
+    },
+    "native_lrp_restricted": {
+      "difference": -0.010008783381179368,
+      "wins": 5,
+      "ties": 1,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.020341900585430728,
+      "wins": 4,
+      "ties": 0,
+      "losses": 5
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.04103404675584778,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7
+    }
+  },
+  "pre_update_memory--embedding": {
+    "recency": {
+      "difference": -0.07841537401512655,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04386289610926339,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.05419601331351475,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.007179934027763756,
+      "wins": 3,
+      "ties": 1,
+      "losses": 5
+    }
+  },
+  "pre_update_memory--prelogit": {
+    "recency": {
+      "difference": -0.07707854568067098,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04252606777480781,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.05285918497905917,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.008516762362219332,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "pre_update_memory--logit": {
+    "recency": {
+      "difference": -0.06757438443784317,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "native_lrp_restricted": {
+      "difference": -0.03302190653198,
+      "wins": 6,
+      "ties": 2,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.04335502373623136,
+      "wins": 8,
+      "ties": 0,
+      "losses": 1
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.018020923605047142,
+      "wins": 0,
+      "ties": 7,
+      "losses": 2
+    }
+  },
+  "pre_update_memory--probability": {
+    "recency": {
+      "difference": -0.0855953080428903,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.05104283013702714,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.061375947341278506,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.0,
+      "wins": 0,
+      "ties": 9,
+      "losses": 0
+    }
+  },
+  "query_memory--embedding": {
+    "recency": {
+      "difference": -0.08393428738583657,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.049381809479973414,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.05971492668422478,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.00166102065705373,
+      "wins": 3,
+      "ties": 1,
+      "losses": 5
+    }
+  },
+  "query_memory--prelogit": {
+    "recency": {
+      "difference": -0.06668129749309232,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.03212881958722917,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.042461936791480526,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.01891401054979797,
+      "wins": 2,
+      "ties": 1,
+      "losses": 6
+    }
+  },
+  "query_memory--logit": {
+    "recency": {
+      "difference": -0.09780789610292312,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06325541819705999,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07358853540131134,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.012212588060032833,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "query_memory--probability": {
+    "recency": {
+      "difference": -0.09780789610292312,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06325541819705999,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07358853540131134,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.012212588060032833,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "pre_encoder--neighbor_sum": {
+    "recency": {
+      "difference": -0.05595833584300274,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "native_lrp_restricted": {
+      "difference": -0.021405857937139585,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7
+    },
+    "random_mean": {
+      "difference": -0.03173897514139095,
+      "wins": 4,
+      "ties": 0,
+      "losses": 5
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.029636972199887552,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7
+    }
+  },
+  "pre_encoder--embedding": {
+    "recency": {
+      "difference": -0.07507949028561206,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.040527012379748886,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.05086012958400024,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.010515817757278258,
+      "wins": 3,
+      "ties": 1,
+      "losses": 5
+    }
+  },
+  "pre_encoder--prelogit": {
+    "recency": {
+      "difference": -0.07707854568067098,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04252606777480781,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.05285918497905917,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.008516762362219332,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "pre_encoder--logit": {
+    "recency": {
+      "difference": -0.10159551227999761,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06704303437413445,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07737615157838583,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.01600020423710731,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "pre_encoder--probability": {
+    "recency": {
+      "difference": -0.10159551227999761,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06704303437413445,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07737615157838583,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.01600020423710731,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "encoder_fusion--embedding": {
+    "recency": {
+      "difference": -0.06132453026143546,
+      "wins": 4,
+      "ties": 0,
+      "losses": 5
+    },
+    "native_lrp_restricted": {
+      "difference": -0.0267720523555723,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "random_mean": {
+      "difference": -0.03710516955982366,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.024270777781454846,
+      "wins": 2,
+      "ties": 1,
+      "losses": 6
+    }
+  },
+  "encoder_fusion--prelogit": {
+    "recency": {
+      "difference": -0.07707854568067098,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04252606777480781,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.05285918497905917,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.008516762362219332,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "encoder_fusion--logit": {
+    "recency": {
+      "difference": -0.10079864827422225,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06624617036835907,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07657928757261044,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.015203340231331944,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "encoder_fusion--probability": {
+    "recency": {
+      "difference": -0.07261957498431422,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "native_lrp_restricted": {
+      "difference": -0.038067097078451066,
+      "wins": 6,
+      "ties": 2,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.048400214282702435,
+      "wins": 8,
+      "ties": 0,
+      "losses": 1
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.012975733058576074,
+      "wins": 1,
+      "ties": 6,
+      "losses": 2
+    }
+  },
+  "embedding--preactivation": {
+    "recency": {
+      "difference": -0.08134616991730864,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04679369201144548,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.05712680921569686,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.004249138125581656,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "embedding--prelogit": {
+    "recency": {
+      "difference": -0.07707854568067098,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04252606777480781,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.05285918497905917,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.008516762362219332,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "embedding--logit": {
+    "recency": {
+      "difference": -0.10079864827422225,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06624617036835907,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07657928757261044,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.015203340231331944,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "embedding--probability": {
+    "recency": {
+      "difference": -0.07261957498431422,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "native_lrp_restricted": {
+      "difference": -0.038067097078451066,
+      "wins": 6,
+      "ties": 2,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.048400214282702435,
+      "wins": 8,
+      "ties": 0,
+      "losses": 1
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.012975733058576074,
+      "wins": 1,
+      "ties": 6,
+      "losses": 2
+    }
+  },
+  "preactivation--prelogit": {
+    "recency": {
+      "difference": -0.07707854568067098,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "native_lrp_restricted": {
+      "difference": -0.04252606777480781,
+      "wins": 6,
+      "ties": 0,
+      "losses": 3
+    },
+    "random_mean": {
+      "difference": -0.05285918497905917,
+      "wins": 5,
+      "ties": 0,
+      "losses": 4
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.008516762362219332,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6
+    }
+  },
+  "preactivation--logit": {
+    "recency": {
+      "difference": -0.10079864827422225,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06624617036835907,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07657928757261044,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.015203340231331944,
+      "wins": 2,
+      "ties": 6,
+      "losses": 1
+    }
+  },
+  "preactivation--probability": {
+    "recency": {
+      "difference": -0.07261957498431422,
+      "wins": 6,
+      "ties": 1,
+      "losses": 2
+    },
+    "native_lrp_restricted": {
+      "difference": -0.038067097078451066,
+      "wins": 6,
+      "ties": 2,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.048400214282702435,
+      "wins": 8,
+      "ties": 0,
+      "losses": 1
+    },
+    "pre_update_memory--probability": {
+      "difference": 0.012975733058576074,
+      "wins": 1,
+      "ties": 6,
+      "losses": 2
+    }
+  },
+  "prelogit--logit": {
+    "recency": {
+      "difference": -0.09639891951415386,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.06184644160829072,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.07217955881254207,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.010803611471263568,
+      "wins": 1,
+      "ties": 6,
+      "losses": 2
+    }
+  },
+  "prelogit--probability": {
+    "recency": {
+      "difference": -0.09406583117322974,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "native_lrp_restricted": {
+      "difference": -0.05951335326736659,
+      "wins": 7,
+      "ties": 1,
+      "losses": 1
+    },
+    "random_mean": {
+      "difference": -0.06984647047161796,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "pre_update_memory--probability": {
+      "difference": -0.008470523130339457,
+      "wins": 1,
+      "ties": 6,
+      "losses": 2
+    }
+  }
+}

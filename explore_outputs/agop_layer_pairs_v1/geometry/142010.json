@@ -1,0 +1,1330 @@
+{
+  "pending_message--updated_memory": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pending_message",
+    "output": "updated_memory",
+    "method": "pending_message--updated_memory",
+    "input_dim": 1376,
+    "stored_dim": 1376,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.11715920068569491,
+    "held_probability_capture": 0.3714226198721957,
+    "diagonal_own_capture": 0.006866238834529957,
+    "diagonal_probability_capture": 0.004166518285677417,
+    "random_expected_capture": 0.0029069767441860465,
+    "top4_fit_energy": 0.12166241326225782,
+    "local_probe_nrmse": 1.940448299661698e-06,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.238642126205129e-13,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      2.2779086299063165,
+      1.4544278701315803,
+      1.2115489101515626,
+      1.1772709167515145
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 1.93668553416515e-11,
+        "tolerance": 4.179010736627332e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 8.414215504903844e-12,
+        "tolerance": 4.179010736627332e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pending_message--embedding": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pending_message",
+    "output": "embedding",
+    "method": "pending_message--embedding",
+    "input_dim": 1376,
+    "stored_dim": 1376,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.40326717015813834,
+    "held_probability_capture": 0.4877664976127507,
+    "diagonal_own_capture": 0.01421757209396819,
+    "diagonal_probability_capture": 0.01080322717058867,
+    "random_expected_capture": 0.0029069767441860465,
+    "top4_fit_energy": 0.4244251578379642,
+    "local_probe_nrmse": 8.293725274116293e-07,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 1.4657681933271488e-12,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      3.3380108412894725,
+      0.8161936488365529,
+      0.6561583330648462,
+      0.4789099429320312
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 4.081718470161366e-12,
+        "tolerance": 1.587813717184806e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 3.792497132310002e-11,
+        "tolerance": 1.587813717184806e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pending_message--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pending_message",
+    "output": "prelogit",
+    "method": "pending_message--prelogit",
+    "input_dim": 1376,
+    "stored_dim": 1376,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.7444566983584514,
+    "held_probability_capture": 0.42957476533038474,
+    "diagonal_own_capture": 0.02515070234793237,
+    "diagonal_probability_capture": 0.009502381756925006,
+    "random_expected_capture": 0.0029069767441860465,
+    "top4_fit_energy": 0.7694675816768982,
+    "local_probe_nrmse": 6.1612245466843e-07,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 5.556909764234525e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      6.767160256561687,
+      0.9891158260566943,
+      0.7052266186232732,
+      0.48021902864569393
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 2.1694084029189042e-11,
+        "tolerance": 3.6684150540486558e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.0238604408741026e-10,
+        "tolerance": 3.6684150540486558e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pending_message--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pending_message",
+    "output": "logit",
+    "method": "pending_message--logit",
+    "input_dim": 1376,
+    "stored_dim": 1376,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9328126209930682,
+    "held_probability_capture": 0.926074267966866,
+    "diagonal_own_capture": 0.030381093872385488,
+    "diagonal_probability_capture": 0.030203743034310185,
+    "random_expected_capture": 0.002180232558139535,
+    "top4_fit_energy": 1.0,
+    "local_probe_nrmse": 4.177422262378246e-07,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 3.8142856054291215e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.08946994245006032,
+      0.005490377092231151,
+      0.0017690697120662155
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.562588592187499e-12,
+        "tolerance": 4.343852613272866e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.7011248312770455e-11,
+        "tolerance": 4.343852613272866e-07,
+        "pass": true
+      }
+    ]
+  },
+  "pending_message--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pending_message",
+    "output": "probability",
+    "method": "pending_message--probability",
+    "input_dim": 1376,
+    "stored_dim": 1376,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9260742679668656,
+    "held_probability_capture": 0.9260742679668656,
+    "diagonal_own_capture": 0.030203743034310185,
+    "diagonal_probability_capture": 0.030203743034310185,
+    "random_expected_capture": 0.002180232558139535,
+    "top4_fit_energy": 0.9999999999999999,
+    "local_probe_nrmse": 8.004304885056717e-08,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.196080218279092e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.0006642391779292011,
+      3.2054251498510584e-05,
+      1.4461166635232001e-05
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 4.031116261106471e-13,
+        "tolerance": 1.2995657944319854e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.0335175640655003e-12,
+        "tolerance": 1.2995657944319854e-07,
+        "pass": true
+      }
+    ]
+  },
+  "pre_update_memory--updated_memory": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_update_memory",
+    "output": "updated_memory",
+    "method": "pre_update_memory--updated_memory",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.026835459023801436,
+    "held_probability_capture": 0.06212598926010927,
+    "diagonal_own_capture": 0.02565407336723841,
+    "diagonal_probability_capture": 0.010434139858041534,
+    "random_expected_capture": 0.011627906976744186,
+    "top4_fit_energy": 0.02666632413735894,
+    "local_probe_nrmse": 1.7171901823632903e-09,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 2.5780542223470083e-09,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      1.0969868809743064,
+      1.057959934526168,
+      1.0441840478031592,
+      1.0344465473183515
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 5.081834258957585e-12,
+        "tolerance": 1.5154139994878675e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 3.2868568977661994e-11,
+        "tolerance": 1.5154139994878675e-05,
+        "pass": true
+      }
+    ]
+  },
+  "pre_update_memory--embedding": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_update_memory",
+    "output": "embedding",
+    "method": "pre_update_memory--embedding",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.2208692882130634,
+    "held_probability_capture": 0.5321503724694883,
+    "diagonal_own_capture": 0.03267976487350799,
+    "diagonal_probability_capture": 0.019194444481112093,
+    "random_expected_capture": 0.011627906976744186,
+    "top4_fit_energy": 0.22061456328555504,
+    "local_probe_nrmse": 2.0446452507833874e-11,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 9.747971127693149e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      3.1631415027314405,
+      1.468471610960028,
+      1.0348523396279534,
+      0.9119972232200316
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.181249361161598e-11,
+        "tolerance": 5.142412595529245e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 4.2413543510644303e-10,
+        "tolerance": 5.142412595529245e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pre_update_memory--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_update_memory",
+    "output": "prelogit",
+    "method": "pre_update_memory--prelogit",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.6629385899769762,
+    "held_probability_capture": 0.4479860550807699,
+    "diagonal_own_capture": 0.06304760553423484,
+    "diagonal_probability_capture": 0.07770738909615924,
+    "random_expected_capture": 0.011627906976744186,
+    "top4_fit_energy": 0.6632926898752081,
+    "local_probe_nrmse": 2.3450525118085302e-11,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 7.356277432348672e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      8.239735374164121,
+      2.248505097184892,
+      1.8461083524338484,
+      1.0673132377420127
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.681232679797475e-10,
+        "tolerance": 1.0626781573403818e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.5825964566618111e-09,
+        "tolerance": 1.0626781573403818e-05,
+        "pass": true
+      }
+    ]
+  },
+  "pre_update_memory--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_update_memory",
+    "output": "logit",
+    "method": "pre_update_memory--logit",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9985566794511743,
+    "held_probability_capture": 0.9984758983531884,
+    "diagonal_own_capture": 0.11226280472556173,
+    "diagonal_probability_capture": 0.11242366395812364,
+    "random_expected_capture": 0.00872093023255814,
+    "top4_fit_energy": 1.0,
+    "local_probe_nrmse": 2.7336188265263532e-11,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 3.7747958729459787e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.1782802252884945,
+      0.0003887491996648391,
+      6.878829138822474e-05
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 1.4230269740345136e-11,
+        "tolerance": 4.307715042762872e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 3.108896959314045e-10,
+        "tolerance": 4.307715042762872e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pre_update_memory--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_update_memory",
+    "output": "probability",
+    "method": "pre_update_memory--probability",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9984758983531877,
+    "held_probability_capture": 0.9984758983531877,
+    "diagonal_own_capture": 0.11242366395812364,
+    "diagonal_probability_capture": 0.11242366395812364,
+    "random_expected_capture": 0.00872093023255814,
+    "top4_fit_energy": 0.9999999999999998,
+    "local_probe_nrmse": 2.6067594250979283e-09,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 2.9502225745961924e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.0016734189840021654,
+      3.9723969239962025e-06,
+      7.484453454861927e-07
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 6.96722193826993e-13,
+        "tolerance": 4.769566560814848e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 3.23232738318191e-11,
+        "tolerance": 4.769566560814848e-07,
+        "pass": true
+      }
+    ]
+  },
+  "query_memory--embedding": {
+    "case": "142010",
+    "split": "dev",
+    "input": "query_memory",
+    "output": "embedding",
+    "method": "query_memory--embedding",
+    "input_dim": 1204,
+    "stored_dim": 1204,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.5199807151999297,
+    "held_probability_capture": 0.7758612621272835,
+    "diagonal_own_capture": 0.047702096530918864,
+    "diagonal_probability_capture": 0.03654893938128896,
+    "random_expected_capture": 0.0033222591362126247,
+    "top4_fit_energy": 0.5191646572795038,
+    "local_probe_nrmse": 5.917731664451172e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 6.880043255312149e-14,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      166.7295028966941,
+      63.89568360602917,
+      48.57376904679372,
+      26.61172721008772
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 1.2651990566325821e-11,
+        "tolerance": 1.58749552807589e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.855677209117168e-10,
+        "tolerance": 1.58749552807589e-05,
+        "pass": true
+      }
+    ]
+  },
+  "query_memory--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "query_memory",
+    "output": "prelogit",
+    "method": "query_memory--prelogit",
+    "input_dim": 1204,
+    "stored_dim": 1204,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.9078516460432204,
+    "held_probability_capture": 0.7666083345575762,
+    "diagonal_own_capture": 0.07054222948481624,
+    "diagonal_probability_capture": 0.031312998117056984,
+    "random_expected_capture": 0.0033222591362126247,
+    "top4_fit_energy": 0.9093749092761017,
+    "local_probe_nrmse": 5.8824178879374e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 6.19510563833197e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      517.5986232250891,
+      236.56527783116712,
+      62.622517841916164,
+      50.54506472862353
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.8379789797649e-11,
+        "tolerance": 0.0001268271733469901,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.862037857236487e-09,
+        "tolerance": 0.0001268271733469901,
+        "pass": true
+      }
+    ]
+  },
+  "query_memory--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "query_memory",
+    "output": "logit",
+    "method": "query_memory--logit",
+    "input_dim": 1204,
+    "stored_dim": 1204,
+    "output_dim": 1,
+    "retained_rank": 4,
+    "held_own_capture": 0.9882576178044056,
+    "held_probability_capture": 0.9920749367131478,
+    "diagonal_own_capture": 0.06357155884694686,
+    "diagonal_probability_capture": 0.06301387206015333,
+    "random_expected_capture": 0.0033222591362126247,
+    "top4_fit_energy": 1.0,
+    "local_probe_nrmse": 1.2784401042751974e-12,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 2.4829107095815804e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      5.511533867396924,
+      0.1781415337828346,
+      0.012784702351822427,
+      0.0026864256802792766
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 4.771942823528219e-11,
+        "tolerance": 8.509330648758504e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 6.918031598968089e-10,
+        "tolerance": 8.509330648758504e-07,
+        "pass": true
+      }
+    ]
+  },
+  "query_memory--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "query_memory",
+    "output": "probability",
+    "method": "query_memory--probability",
+    "input_dim": 1204,
+    "stored_dim": 1204,
+    "output_dim": 1,
+    "retained_rank": 4,
+    "held_own_capture": 0.9920749367131493,
+    "held_probability_capture": 0.9920749367131493,
+    "diagonal_own_capture": 0.06652126227624866,
+    "diagonal_probability_capture": 0.06652126227624866,
+    "random_expected_capture": 0.0033222591362126247,
+    "top4_fit_energy": 0.9999999999999998,
+    "local_probe_nrmse": 5.695519442902768e-07,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 6.787238555447795e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.056823777527304394,
+      0.0026845087987258515,
+      4.155260806444461e-05,
+      1.9800553303753407e-05
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 5.107688360803109e-12,
+        "tolerance": 1.6727385628537085e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 6.136179639491118e-11,
+        "tolerance": 1.6727385628537085e-07,
+        "pass": true
+      }
+    ]
+  },
+  "pre_encoder--neighbor_sum": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_encoder",
+    "output": "neighbor_sum",
+    "method": "pre_encoder--neighbor_sum",
+    "input_dim": 11008,
+    "stored_dim": 1720,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.13030941788463538,
+    "held_probability_capture": 0.5382816044072303,
+    "diagonal_own_capture": 0.0006723817704470708,
+    "diagonal_probability_capture": 0.00015821912781374778,
+    "random_expected_capture": 0.0003633720930232558,
+    "top4_fit_energy": 0.13026076245942575,
+    "local_probe_nrmse": 4.571536165041677e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 1.4208885838142514e-12,
+    "compression_max_error": 3.469446951953614e-18,
+    "eigenvalues": [
+      41.73225540083999,
+      41.365808694869905,
+      22.184490183829933,
+      20.051718910839345
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 1.3863410419645561e-11,
+        "tolerance": 1.4361551611158728e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 8.516936114699725e-11,
+        "tolerance": 1.4361551611158728e-05,
+        "pass": true
+      }
+    ]
+  },
+  "pre_encoder--embedding": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_encoder",
+    "output": "embedding",
+    "method": "pre_encoder--embedding",
+    "input_dim": 11008,
+    "stored_dim": 1720,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.41294342552424257,
+    "held_probability_capture": 0.7765116964622529,
+    "diagonal_own_capture": 0.002265365378472678,
+    "diagonal_probability_capture": 0.0009446239900215722,
+    "random_expected_capture": 0.0003633720930232558,
+    "top4_fit_energy": 0.41780408457000784,
+    "local_probe_nrmse": 1.8759135888270454e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 1.727798210135721e-13,
+    "compression_max_error": 3.469446951953614e-18,
+    "eigenvalues": [
+      63.4705191452017,
+      61.67779247276686,
+      23.358724444474216,
+      16.1021842716507
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 5.648405354552466e-12,
+        "tolerance": 7.5488202655562454e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 5.6820466734497366e-11,
+        "tolerance": 7.5488202655562454e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pre_encoder--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_encoder",
+    "output": "prelogit",
+    "method": "pre_encoder--prelogit",
+    "input_dim": 11008,
+    "stored_dim": 1720,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.856248463860994,
+    "held_probability_capture": 0.7790438465814774,
+    "diagonal_own_capture": 0.0025303749488223204,
+    "diagonal_probability_capture": 0.005677928386551281,
+    "random_expected_capture": 0.0003633720930232558,
+    "top4_fit_energy": 0.8616450562102993,
+    "local_probe_nrmse": 2.0022133931574262e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 7.579594361362781e-16,
+    "compression_max_error": 3.469446951953614e-18,
+    "eigenvalues": [
+      267.0079919498586,
+      106.82389590456127,
+      80.92922535120228,
+      22.129429135590314
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 2.6531930298612227e-11,
+        "tolerance": 1.428913632094159e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.1428386015310821e-10,
+        "tolerance": 1.428913632094159e-05,
+        "pass": true
+      }
+    ]
+  },
+  "pre_encoder--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_encoder",
+    "output": "logit",
+    "method": "pre_encoder--logit",
+    "input_dim": 11008,
+    "stored_dim": 1720,
+    "output_dim": 1,
+    "retained_rank": 4,
+    "held_own_capture": 0.9860697944640692,
+    "held_probability_capture": 0.985107506404353,
+    "diagonal_own_capture": 0.00686259885552033,
+    "diagonal_probability_capture": 0.00662723191699069,
+    "random_expected_capture": 0.0003633720930232558,
+    "top4_fit_energy": 0.9996139183850516,
+    "local_probe_nrmse": 8.276681217989322e-14,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.0509057851017917e-16,
+    "compression_max_error": 3.469446951953614e-18,
+    "eigenvalues": [
+      6.141543527564,
+      0.10619333274423698,
+      0.04398631882031097,
+      0.009175940626046314
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 2.2577495428777183e-12,
+        "tolerance": 6.199392561401595e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 6.313831402149361e-12,
+        "tolerance": 6.199392561401595e-06,
+        "pass": true
+      }
+    ]
+  },
+  "pre_encoder--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "pre_encoder",
+    "output": "probability",
+    "method": "pre_encoder--probability",
+    "input_dim": 11008,
+    "stored_dim": 1720,
+    "output_dim": 1,
+    "retained_rank": 4,
+    "held_own_capture": 0.9851038211101258,
+    "held_probability_capture": 0.9851038211101258,
+    "diagonal_own_capture": 0.00662723191699069,
+    "diagonal_probability_capture": 0.00662723191699069,
+    "random_expected_capture": 0.0003633720930232558,
+    "top4_fit_energy": 0.9998369091873884,
+    "local_probe_nrmse": 1.1964227319045924e-05,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.256573557001305e-16,
+    "compression_max_error": 3.469446951953614e-18,
+    "eigenvalues": [
+      0.12279293545405738,
+      0.0021057574812568154,
+      0.0004943876119013162,
+      6.391690812059637e-05
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 5.111414763669941e-13,
+        "tolerance": 6.464264097514842e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.2262066362289659e-13,
+        "tolerance": 6.464264097514842e-07,
+        "pass": true
+      }
+    ]
+  },
+  "encoder_fusion--embedding": {
+    "case": "142010",
+    "split": "dev",
+    "input": "encoder_fusion",
+    "output": "embedding",
+    "method": "encoder_fusion--embedding",
+    "input_dim": 1032,
+    "stored_dim": 1032,
+    "output_dim": 344,
+    "retained_rank": 4,
+    "held_own_capture": 0.15564107575145722,
+    "held_probability_capture": 0.6065760445189532,
+    "diagonal_own_capture": 0.019806396643021598,
+    "diagonal_probability_capture": 0.06076013795691174,
+    "random_expected_capture": 0.003875968992248062,
+    "top4_fit_energy": 0.1556410757514574,
+    "local_probe_nrmse": 5.099314857875481e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 2.103028935683991e-11,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      8.144676832648756,
+      8.144676832648754,
+      4.372189880938567,
+      4.372189880938566
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.827070604867089e-12,
+        "tolerance": 7.608662170879082e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 2.7813432112999692e-11,
+        "tolerance": 7.608662170879082e-06,
+        "pass": true
+      }
+    ]
+  },
+  "encoder_fusion--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "encoder_fusion",
+    "output": "prelogit",
+    "method": "encoder_fusion--prelogit",
+    "input_dim": 1032,
+    "stored_dim": 1032,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.6741361233969078,
+    "held_probability_capture": 0.5616892434980466,
+    "diagonal_own_capture": 0.03901697775342497,
+    "diagonal_probability_capture": 0.1065306377829964,
+    "random_expected_capture": 0.003875968992248062,
+    "top4_fit_energy": 0.676118742931537,
+    "local_probe_nrmse": 2.28280275708192e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 9.104238379122425e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      45.06458830018804,
+      15.7930462308982,
+      12.803319306305081,
+      6.488724832240785
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 7.353617714755956e-12,
+        "tolerance": 1.432430672536655e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.4123377467534226e-10,
+        "tolerance": 1.432430672536655e-05,
+        "pass": true
+      }
+    ]
+  },
+  "encoder_fusion--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "encoder_fusion",
+    "output": "logit",
+    "method": "encoder_fusion--logit",
+    "input_dim": 1032,
+    "stored_dim": 1032,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9987935461003319,
+    "held_probability_capture": 0.9990950299052399,
+    "diagonal_own_capture": 0.09848712711266544,
+    "diagonal_probability_capture": 0.09640475278769627,
+    "random_expected_capture": 0.0029069767441860465,
+    "top4_fit_energy": 1.0,
+    "local_probe_nrmse": 7.279410494718769e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.721654177706257e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      1.1170961776193813,
+      0.024853402067669252,
+      0.0001426530696008421
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.062413170273892e-12,
+        "tolerance": 9.637656148524751e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 3.062414904997368e-12,
+        "tolerance": 9.637656148524751e-07,
+        "pass": true
+      }
+    ]
+  },
+  "encoder_fusion--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "encoder_fusion",
+    "output": "probability",
+    "method": "encoder_fusion--probability",
+    "input_dim": 1032,
+    "stored_dim": 1032,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9990950299052386,
+    "held_probability_capture": 0.9990950299052386,
+    "diagonal_own_capture": 0.09640475278769627,
+    "diagonal_probability_capture": 0.09640475278769627,
+    "random_expected_capture": 0.0029069767441860465,
+    "top4_fit_energy": 0.9999999999999999,
+    "local_probe_nrmse": 5.042360626019062e-06,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 3.784769325049271e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.02077445722793022,
+      0.0005641937377466039,
+      1.5284840127918158e-06
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 2.2632492668178683e-13,
+        "tolerance": 1.7738218831452982e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 2.2632503510200408e-13,
+        "tolerance": 1.7738218831452982e-07,
+        "pass": true
+      }
+    ]
+  },
+  "embedding--preactivation": {
+    "case": "142010",
+    "split": "dev",
+    "input": "embedding",
+    "output": "preactivation",
+    "method": "embedding--preactivation",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.12464355833604666,
+    "held_probability_capture": 0.14801797794612864,
+    "diagonal_own_capture": 0.015085483641999785,
+    "diagonal_probability_capture": 0.016135624811498432,
+    "random_expected_capture": 0.011627906976744186,
+    "top4_fit_energy": 0.12464355833604678,
+    "local_probe_nrmse": 4.947344608300187e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.457376123410223e-14,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      13.273838938686215,
+      7.8967664801792425,
+      6.114868234258497,
+      5.084668181230982
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 5.7617521864727905e-12,
+        "tolerance": 1.6254517186813457e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 5.754854925932307e-11,
+        "tolerance": 1.6254517186813457e-05,
+        "pass": true
+      }
+    ]
+  },
+  "embedding--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "embedding",
+    "output": "prelogit",
+    "method": "embedding--prelogit",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.23070446655403473,
+    "held_probability_capture": 0.14740762147297268,
+    "diagonal_own_capture": 0.017747985904379943,
+    "diagonal_probability_capture": 0.014309940843257707,
+    "random_expected_capture": 0.011627906976744186,
+    "top4_fit_energy": 0.23339041837663985,
+    "local_probe_nrmse": 4.90153558934823e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.737386079023082e-15,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      10.27441763409767,
+      6.2078384309689465,
+      5.190945058339224,
+      3.3654251109948956
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 5.7617521864727905e-12,
+        "tolerance": 1.6254517186813457e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 5.754854925932307e-11,
+        "tolerance": 1.6254517186813457e-05,
+        "pass": true
+      }
+    ]
+  },
+  "embedding--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "embedding",
+    "output": "logit",
+    "method": "embedding--logit",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9976602739381989,
+    "held_probability_capture": 0.9981261635142248,
+    "diagonal_own_capture": 0.0714426854274876,
+    "diagonal_probability_capture": 0.06764506426249109,
+    "random_expected_capture": 0.00872093023255814,
+    "top4_fit_energy": 1.0,
+    "local_probe_nrmse": 2.8701772459290185e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.160075430448886e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      1.00800936594606,
+      0.022804162885921287,
+      0.00027470628508640034
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.6071007292193258e-12,
+        "tolerance": 7.763410143866872e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.2129131032878604e-11,
+        "tolerance": 7.763410143866872e-06,
+        "pass": true
+      }
+    ]
+  },
+  "embedding--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "embedding",
+    "output": "probability",
+    "method": "embedding--probability",
+    "input_dim": 344,
+    "stored_dim": 344,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9981261635142245,
+    "held_probability_capture": 0.9981261635142245,
+    "diagonal_own_capture": 0.07233044946486428,
+    "diagonal_probability_capture": 0.07233044946486428,
+    "random_expected_capture": 0.00872093023255814,
+    "top4_fit_energy": 1.0,
+    "local_probe_nrmse": 7.489063160376119e-06,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 3.461211170046568e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.01674378578582056,
+      0.0005779283841242059,
+      2.9517592230903113e-06
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 1.7423718717823888e-12,
+        "tolerance": 7.865420858243663e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 4.5471525850215855e-13,
+        "tolerance": 7.865420858243663e-07,
+        "pass": true
+      }
+    ]
+  },
+  "preactivation--prelogit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "preactivation",
+    "output": "prelogit",
+    "method": "preactivation--prelogit",
+    "input_dim": 172,
+    "stored_dim": 172,
+    "output_dim": 172,
+    "retained_rank": 4,
+    "held_own_capture": 0.06177606177606177,
+    "held_probability_capture": 0.06937142087285879,
+    "diagonal_own_capture": 0.06177606177606178,
+    "diagonal_probability_capture": 0.06021466947781968,
+    "random_expected_capture": 0.023255813953488372,
+    "top4_fit_energy": 0.06230529595015578,
+    "local_probe_nrmse": 5.503136618319191e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 9.356419295838021e-17,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 1.4357959265964837e-12,
+        "tolerance": 1.468919220721761e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 2.2851304182225363e-11,
+        "tolerance": 1.468919220721761e-05,
+        "pass": true
+      }
+    ]
+  },
+  "preactivation--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "preactivation",
+    "output": "logit",
+    "method": "preactivation--logit",
+    "input_dim": 172,
+    "stored_dim": 172,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.9981919353462535,
+    "held_probability_capture": 0.9985165972720168,
+    "diagonal_own_capture": 0.24207149990090504,
+    "diagonal_probability_capture": 0.24596707572519014,
+    "random_expected_capture": 0.01744186046511628,
+    "top4_fit_energy": 0.9999999999999998,
+    "local_probe_nrmse": 1.0698110512243791e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 4.404873715431518e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.9324106219940737,
+      0.010482205310377869,
+      0.00020035458343440032
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.8719027983802334e-15,
+        "tolerance": 1.0174953767284944e-05,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 2.2394031073957876e-12,
+        "tolerance": 1.0174953767284944e-05,
+        "pass": true
+      }
+    ]
+  },
+  "preactivation--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "preactivation",
+    "output": "probability",
+    "method": "preactivation--probability",
+    "input_dim": 172,
+    "stored_dim": 172,
+    "output_dim": 1,
+    "retained_rank": 3,
+    "held_own_capture": 0.998516597272017,
+    "held_probability_capture": 0.998516597272017,
+    "diagonal_own_capture": 0.24596707572519014,
+    "diagonal_probability_capture": 0.24596707572519014,
+    "random_expected_capture": 0.01744186046511628,
+    "top4_fit_energy": 1.0000000000000002,
+    "local_probe_nrmse": 5.838223543106855e-05,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 3.5850308695305946e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.015042475804963616,
+      0.0002738652108701456,
+      2.150127839535644e-06
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 4.011029529349397e-11,
+        "tolerance": 1.0025850951630896e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 4.997165875542109e-13,
+        "tolerance": 1.0025850951630896e-06,
+        "pass": true
+      }
+    ]
+  },
+  "prelogit--logit": {
+    "case": "142010",
+    "split": "dev",
+    "input": "prelogit",
+    "output": "logit",
+    "method": "prelogit--logit",
+    "input_dim": 172,
+    "stored_dim": 172,
+    "output_dim": 1,
+    "retained_rank": 1,
+    "held_own_capture": 1.0000000000000002,
+    "held_probability_capture": 1.0000000000000004,
+    "diagonal_own_capture": 0.055687862204932444,
+    "diagonal_probability_capture": 0.05568786220493244,
+    "random_expected_capture": 0.005813953488372093,
+    "top4_fit_energy": 1.0000000000000002,
+    "local_probe_nrmse": 1.592910322974212e-13,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 2.1935798757784859e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      2.1617789030919803
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 2.9378582899752814e-13,
+        "tolerance": 5.136313594596441e-06,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.3459525161074737e-11,
+        "tolerance": 5.136313594596441e-06,
+        "pass": true
+      }
+    ]
+  },
+  "prelogit--probability": {
+    "case": "142010",
+    "split": "dev",
+    "input": "prelogit",
+    "output": "probability",
+    "method": "prelogit--probability",
+    "input_dim": 172,
+    "stored_dim": 172,
+    "output_dim": 1,
+    "retained_rank": 1,
+    "held_own_capture": 1.0000000000000009,
+    "held_probability_capture": 1.0000000000000009,
+    "diagonal_own_capture": 0.05568786220493244,
+    "diagonal_probability_capture": 0.05568786220493244,
+    "random_expected_capture": 0.005813953488372093,
+    "top4_fit_energy": 0.9999999999999998,
+    "local_probe_nrmse": 9.723046172810326e-05,
+    "fd_pass": true,
+    "native_parity_max_error": 0.0,
+    "eigen_residual": 5.272315909878422e-16,
+    "compression_max_error": 0.0,
+    "eigenvalues": [
+      0.0358608460291435
+    ],
+    "finite_differences": [
+      {
+        "relative_step": 1e-05,
+        "max_error": 3.6492319582803745e-12,
+        "tolerance": 5.511883319812985e-07,
+        "pass": true
+      },
+      {
+        "relative_step": 1e-06,
+        "max_error": 1.2629446100032027e-12,
+        "tolerance": 5.511883319812985e-07,
+        "pass": true
+      }
+    ]
+  }
+}

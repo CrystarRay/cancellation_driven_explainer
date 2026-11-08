@@ -1,0 +1,53 @@
+{
+  "status": "posthoc descriptive only; no selections changed",
+  "cases": [
+    {
+      "case": "142017",
+      "oracle_prelogit_mask": 133,
+      "oracle_prelogit_probability_error": 0.7192325317254831,
+      "oracle_probability_error": 0.0025848642710036007,
+      "true_prelogit_vs_probability_spearman": -0.8153530518037269,
+      "prelogit_surrogate_vs_true_prelogit_spearman": 0.7789023764746108
+    },
+    {
+      "case": "142407",
+      "oracle_prelogit_mask": 28,
+      "oracle_prelogit_probability_error": 0.27295350723755063,
+      "oracle_probability_error": 0.19067970729113387,
+      "true_prelogit_vs_probability_spearman": 0.7617341080686127,
+      "prelogit_surrogate_vs_true_prelogit_spearman": 0.9853672885924061
+    },
+    {
+      "case": "146051",
+      "oracle_prelogit_mask": 50,
+      "oracle_prelogit_probability_error": 0.43395402494244684,
+      "oracle_probability_error": 0.15773933157014663,
+      "true_prelogit_vs_probability_spearman": 0.3661527680448493,
+      "prelogit_surrogate_vs_true_prelogit_spearman": 0.7897687456201821
+    },
+    {
+      "case": "146104",
+      "oracle_prelogit_mask": 176,
+      "oracle_prelogit_probability_error": 0.2156044115283825,
+      "oracle_probability_error": 0.005292070022147266,
+      "true_prelogit_vs_probability_spearman": -0.7472317156527684,
+      "prelogit_surrogate_vs_true_prelogit_spearman": 0.9285030758714969
+    },
+    {
+      "case": "150243",
+      "oracle_prelogit_mask": 140,
+      "oracle_prelogit_probability_error": 0.3771412710287808,
+      "oracle_probability_error": 0.0788176233380623,
+      "true_prelogit_vs_probability_spearman": 0.11613123718386877,
+      "prelogit_surrogate_vs_true_prelogit_spearman": 0.9527682843472318
+    },
+    {
+      "case": "150400",
+      "oracle_prelogit_mask": 22,
+      "oracle_prelogit_probability_error": 0.4415753668351543,
+      "oracle_probability_error": 0.13925627475816627,
+      "true_prelogit_vs_probability_spearman": -0.40813397129186607,
+      "prelogit_surrogate_vs_true_prelogit_spearman": 0.9341079972658921
+    }
+  ]
+}

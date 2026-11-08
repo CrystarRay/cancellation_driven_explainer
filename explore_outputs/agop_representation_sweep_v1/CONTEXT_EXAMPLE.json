@@ -1,0 +1,67 @@
+{
+  "posthoc": true,
+  "case": {
+    "id": "146257",
+    "event": 146257,
+    "source": 7363,
+    "destination": 9212,
+    "timestamp": 2439302.0,
+    "stop": 146000,
+    "split": "validation",
+    "events": [
+      143545,
+      143567,
+      143592,
+      143603,
+      143655,
+      144023,
+      144039,
+      144055
+    ],
+    "original_candidate_count": 10
+  },
+  "added_event": 144023,
+  "histories": [
+    {
+      "history": "History A",
+      "context": [
+        143603,
+        143655
+      ],
+      "mask_before": 24,
+      "mask_after": 56,
+      "probability_before": 0.6237834315562174,
+      "probability_after": 0.7698254190448914,
+      "layer_change_l2": {
+        "memory_pair": 5.841399651866999,
+        "embedding_pair": 6.645251577874629,
+        "preactivation": 12.703219821745504,
+        "prelogit": 10.718544303799549,
+        "logit": 0.7016874061707359,
+        "probability": 0.14604198748867403
+      }
+    },
+    {
+      "history": "History B",
+      "context": [
+        143545,
+        144055
+      ],
+      "mask_before": 129,
+      "mask_after": 161,
+      "probability_before": 0.5282214695443566,
+      "probability_after": 0.3951933009835162,
+      "layer_change_l2": {
+        "memory_pair": 0.0,
+        "embedding_pair": 3.6600777599683956,
+        "preactivation": 7.229397193125328,
+        "prelogit": 5.994490448691115,
+        "logit": 0.5385398717657441,
+        "probability": 0.13302816856084038
+      }
+    }
+  ],
+  "graph_nodes": 2,
+  "graph_events_including_query": 6,
+  "graph_edge_orientation": "dataset source -> destination; model memory/messages and neighbors use both endpoints"
+}

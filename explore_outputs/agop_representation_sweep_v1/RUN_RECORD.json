@@ -1,0 +1,28 @@
+{
+  "training": false,
+  "cases": 24,
+  "representations": 12,
+  "calibration_replays": 888,
+  "unique_native_history_replays": 6144,
+  "repeated_replays": 96,
+  "full_history_references": "existing memory caches",
+  "phases": {
+    "DEV_AUDIT.json": {
+      "pass": true,
+      "seconds": 39.20808238070458,
+      "max_rss_kib": 1415560
+    },
+    "VALIDATION_AUDIT.json": {
+      "pass": true,
+      "seconds": 126.85047707520425,
+      "max_rss_kib": 1431924
+    },
+    "DEV_FIT": {
+      "seconds": 12.30169496499002
+    },
+    "VALIDATION_FIT": {
+      "seconds": 35.419406581670046
+    }
+  },
+  "native_fit_and_evaluation_seconds": 213.7796610025689
+}

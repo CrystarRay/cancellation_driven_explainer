@@ -1,0 +1,282 @@
+{
+  "memory_pair": {
+    "prelogit": {
+      "mean_difference": -0.02985027003305159,
+      "wins": 10,
+      "ties": 1,
+      "losses": 7
+    },
+    "probability": {
+      "mean_difference": 0.057494102272435885,
+      "wins": 3,
+      "ties": 4,
+      "losses": 11
+    },
+    "random_mean": {
+      "mean_difference": -0.017675407848215377,
+      "wins": 13,
+      "ties": 0,
+      "losses": 5
+    }
+  },
+  "embedding_pair": {
+    "prelogit": {
+      "mean_difference": 0.0101122467177449,
+      "wins": 1,
+      "ties": 13,
+      "losses": 4
+    },
+    "probability": {
+      "mean_difference": 0.09745661902323237,
+      "wins": 1,
+      "ties": 1,
+      "losses": 16
+    },
+    "random_mean": {
+      "mean_difference": 0.022287108902581114,
+      "wins": 7,
+      "ties": 0,
+      "losses": 11
+    }
+  },
+  "preactivation": {
+    "prelogit": {
+      "mean_difference": 0.0008739540174991808,
+      "wins": 1,
+      "ties": 16,
+      "losses": 1
+    },
+    "probability": {
+      "mean_difference": 0.08821832632298666,
+      "wins": 2,
+      "ties": 1,
+      "losses": 15
+    },
+    "random_mean": {
+      "mean_difference": 0.013048816202335395,
+      "wins": 8,
+      "ties": 0,
+      "losses": 10
+    }
+  },
+  "prelogit": {
+    "prelogit": {
+      "mean_difference": 0.0,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0
+    },
+    "probability": {
+      "mean_difference": 0.08734437230548747,
+      "wins": 2,
+      "ties": 1,
+      "losses": 15
+    },
+    "random_mean": {
+      "mean_difference": 0.012174862184836212,
+      "wins": 9,
+      "ties": 0,
+      "losses": 9
+    }
+  },
+  "unit_prelogit": {
+    "prelogit": {
+      "mean_difference": 0.0018674013224348658,
+      "wins": 5,
+      "ties": 8,
+      "losses": 5
+    },
+    "probability": {
+      "mean_difference": 0.08921177362792233,
+      "wins": 1,
+      "ties": 1,
+      "losses": 16
+    },
+    "random_mean": {
+      "mean_difference": 0.014042263507271079,
+      "wins": 7,
+      "ties": 0,
+      "losses": 11
+    }
+  },
+  "standardized_prelogit": {
+    "prelogit": {
+      "mean_difference": -0.014525961859385464,
+      "wins": 4,
+      "ties": 11,
+      "losses": 3
+    },
+    "probability": {
+      "mean_difference": 0.07281841044610202,
+      "wins": 3,
+      "ties": 1,
+      "losses": 14
+    },
+    "random_mean": {
+      "mean_difference": -0.0023510996745492504,
+      "wins": 10,
+      "ties": 0,
+      "losses": 8
+    }
+  },
+  "head_components": {
+    "prelogit": {
+      "mean_difference": 0.0008739540174991808,
+      "wins": 1,
+      "ties": 16,
+      "losses": 1
+    },
+    "probability": {
+      "mean_difference": 0.08821832632298666,
+      "wins": 2,
+      "ties": 1,
+      "losses": 15
+    },
+    "random_mean": {
+      "mean_difference": 0.013048816202335395,
+      "wins": 8,
+      "ties": 0,
+      "losses": 10
+    }
+  },
+  "logit": {
+    "prelogit": {
+      "mean_difference": -0.08337209665084483,
+      "wins": 15,
+      "ties": 1,
+      "losses": 2
+    },
+    "probability": {
+      "mean_difference": 0.0039722756546426395,
+      "wins": 0,
+      "ties": 16,
+      "losses": 2
+    },
+    "random_mean": {
+      "mean_difference": -0.07119723446600862,
+      "wins": 16,
+      "ties": 0,
+      "losses": 2
+    }
+  },
+  "probability": {
+    "prelogit": {
+      "mean_difference": -0.08734437230548747,
+      "wins": 15,
+      "ties": 1,
+      "losses": 2
+    },
+    "probability": {
+      "mean_difference": 0.0,
+      "wins": 0,
+      "ties": 18,
+      "losses": 0
+    },
+    "random_mean": {
+      "mean_difference": -0.07516951012065126,
+      "wins": 17,
+      "ties": 0,
+      "losses": 1
+    }
+  },
+  "hellinger": {
+    "prelogit": {
+      "mean_difference": -0.07983026489986661,
+      "wins": 15,
+      "ties": 1,
+      "losses": 2
+    },
+    "probability": {
+      "mean_difference": 0.007514107405620878,
+      "wins": 0,
+      "ties": 16,
+      "losses": 2
+    },
+    "random_mean": {
+      "mean_difference": -0.06765540271503039,
+      "wins": 15,
+      "ties": 0,
+      "losses": 3
+    }
+  },
+  "fisher_logit": {
+    "prelogit": {
+      "mean_difference": -0.083300598921411,
+      "wins": 15,
+      "ties": 1,
+      "losses": 2
+    },
+    "probability": {
+      "mean_difference": 0.004043773384076483,
+      "wins": 0,
+      "ties": 16,
+      "losses": 2
+    },
+    "random_mean": {
+      "mean_difference": -0.07112573673657478,
+      "wins": 16,
+      "ties": 0,
+      "losses": 2
+    }
+  },
+  "head_mix": {
+    "prelogit": {
+      "mean_difference": -0.06292905420611052,
+      "wins": 14,
+      "ties": 3,
+      "losses": 1
+    },
+    "probability": {
+      "mean_difference": 0.02441531809937696,
+      "wins": 2,
+      "ties": 10,
+      "losses": 6
+    },
+    "random_mean": {
+      "mean_difference": -0.05075419202127429,
+      "wins": 14,
+      "ties": 0,
+      "losses": 4
+    }
+  },
+  "logit_diagonal": {
+    "prelogit": {
+      "mean_difference": -0.05445575811799852,
+      "wins": 13,
+      "ties": 2,
+      "losses": 3
+    },
+    "probability": {
+      "mean_difference": 0.03288861418748896,
+      "wins": 0,
+      "ties": 13,
+      "losses": 5
+    },
+    "random_mean": {
+      "mean_difference": -0.042280895933162296,
+      "wins": 15,
+      "ties": 0,
+      "losses": 3
+    }
+  },
+  "probability_diagonal": {
+    "prelogit": {
+      "mean_difference": -0.05693804800639432,
+      "wins": 14,
+      "ties": 1,
+      "losses": 3
+    },
+    "probability": {
+      "mean_difference": 0.030406324299093162,
+      "wins": 1,
+      "ties": 13,
+      "losses": 4
+    },
+    "random_mean": {
+      "mean_difference": -0.0447631858215581,
+      "wins": 15,
+      "ties": 0,
+      "losses": 3
+    }
+  }
+}

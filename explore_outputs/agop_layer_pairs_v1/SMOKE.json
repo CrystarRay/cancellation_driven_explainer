@@ -1,0 +1,198 @@
+{
+  "case": "142396",
+  "pass": true,
+  "cuts": {
+    "pending_message": {
+      "native_parity": 0.0,
+      "input_dim": 1376,
+      "stored_dim": 1376,
+      "jac_shapes": {
+        "updated_memory": [
+          344,
+          1376
+        ],
+        "embedding": [
+          344,
+          1376
+        ],
+        "prelogit": [
+          172,
+          1376
+        ],
+        "logit": [
+          1,
+          1376
+        ],
+        "probability": [
+          1,
+          1376
+        ]
+      },
+      "seconds": 0.6700590047985315
+    },
+    "pre_update_memory": {
+      "native_parity": 0.0,
+      "input_dim": 344,
+      "stored_dim": 344,
+      "jac_shapes": {
+        "updated_memory": [
+          344,
+          344
+        ],
+        "embedding": [
+          344,
+          344
+        ],
+        "prelogit": [
+          172,
+          344
+        ],
+        "logit": [
+          1,
+          344
+        ],
+        "probability": [
+          1,
+          344
+        ]
+      },
+      "seconds": 0.43361441884189844
+    },
+    "query_memory": {
+      "native_parity": 0.0,
+      "input_dim": 1032,
+      "stored_dim": 1032,
+      "jac_shapes": {
+        "embedding": [
+          344,
+          1032
+        ],
+        "prelogit": [
+          172,
+          1032
+        ],
+        "logit": [
+          1,
+          1032
+        ],
+        "probability": [
+          1,
+          1032
+        ]
+      },
+      "seconds": 0.22433528397232294
+    },
+    "pre_encoder": {
+      "native_parity": 0.0,
+      "input_dim": 11008,
+      "stored_dim": 1720,
+      "jac_shapes": {
+        "neighbor_sum": [
+          344,
+          1720
+        ],
+        "embedding": [
+          344,
+          1720
+        ],
+        "prelogit": [
+          172,
+          1720
+        ],
+        "logit": [
+          1,
+          1720
+        ],
+        "probability": [
+          1,
+          1720
+        ]
+      },
+      "seconds": 0.4713347852230072
+    },
+    "encoder_fusion": {
+      "native_parity": 0.0,
+      "input_dim": 1032,
+      "stored_dim": 1032,
+      "jac_shapes": {
+        "embedding": [
+          344,
+          1032
+        ],
+        "prelogit": [
+          172,
+          1032
+        ],
+        "logit": [
+          1,
+          1032
+        ],
+        "probability": [
+          1,
+          1032
+        ]
+      },
+      "seconds": 0.006033563986420631
+    },
+    "embedding": {
+      "native_parity": 0.0,
+      "input_dim": 344,
+      "stored_dim": 344,
+      "jac_shapes": {
+        "preactivation": [
+          172,
+          344
+        ],
+        "prelogit": [
+          172,
+          344
+        ],
+        "logit": [
+          1,
+          344
+        ],
+        "probability": [
+          1,
+          344
+        ]
+      },
+      "seconds": 0.0015277406200766563
+    },
+    "preactivation": {
+      "native_parity": 0.0,
+      "input_dim": 172,
+      "stored_dim": 172,
+      "jac_shapes": {
+        "prelogit": [
+          172,
+          172
+        ],
+        "logit": [
+          1,
+          172
+        ],
+        "probability": [
+          1,
+          172
+        ]
+      },
+      "seconds": 0.0004928382113575935
+    },
+    "prelogit": {
+      "native_parity": 0.0,
+      "input_dim": 172,
+      "stored_dim": 172,
+      "jac_shapes": {
+        "logit": [
+          1,
+          172
+        ],
+        "probability": [
+          1,
+          172
+        ]
+      },
+      "seconds": 0.00031484104692935944
+    }
+  }
+}

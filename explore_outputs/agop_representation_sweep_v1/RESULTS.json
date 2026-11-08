@@ -1,0 +1,45 @@
+{
+  "dev_selected": "probability",
+  "validation_descriptive_ranking": [
+    "probability",
+    "logit",
+    "fisher_logit",
+    "hellinger",
+    "head_mix",
+    "memory_pair",
+    "standardized_prelogit",
+    "prelogit",
+    "head_components",
+    "preactivation",
+    "unit_prelogit",
+    "embedding_pair"
+  ],
+  "initial_validation_errors": {
+    "memory_pair": 0.2341283323721127,
+    "embedding_pair": 0.2740908491229092,
+    "preactivation": 0.2648525564226635,
+    "prelogit": 0.2639786024051644,
+    "unit_prelogit": 0.2658460037275992,
+    "standardized_prelogit": 0.2494526405457789,
+    "head_components": 0.2648525564226635,
+    "logit": 0.1806065057543195,
+    "probability": 0.1766342300996769,
+    "hellinger": 0.1841483375052978,
+    "fisher_logit": 0.1806780034837534,
+    "head_mix": 0.2010495481990538
+  },
+  "dev_selected_vs_prelogit": {
+    "mean_difference": -0.08734437230548747,
+    "wins": 15,
+    "ties": 1,
+    "losses": 2
+  },
+  "dev_selected_vs_random": {
+    "mean_difference": -0.07516951012065126,
+    "wins": 17,
+    "ties": 0,
+    "losses": 1
+  },
+  "source_and_selection_locks_verified": true,
+  "all_audits_pass": true
+}

@@ -8,6 +8,16 @@ seven vector figures, plot-generation code, and snapshots of the reported tables
 
 ## Latest studies
 
+- [Layer-to-layer feature AGOP](agop_layer_pairs_v1/REPORT_ZH.md):
+  eight actual input locations and 32 reachable input/output pairs; representation
+  geometry is completed before event selection. Includes 9 development and 9
+  validation queries, full/top4/diagonal comparisons, native replay, and random
+  search controls. See the [model dimensions](agop_layer_pairs_v1/model_locations.png).
+- [Output representation sweep](agop_representation_sweep_v1/REPORT_ZH.md):
+  12 output definitions with event-retention inputs, separated from the later
+  feature-input study. Reports calibration and replay costs explicitly.
+- [Event-gate pre-logit pilot](agop_event_gate_prelogit_v1/REPORT_ZH.md)
+  and [real event graph with source rows](../research_outputs/agop_real_graph_example_20261103/README.md).
 - [Mean-orthogonal memory geometry](agop_mean_residual_geometry_v1/REPORT.md):
   20 nodes, disjoint fit/test partner queries, and actual equal-norm perturbations.
   The 95.17% result is gradient-energy coverage, not prediction accuracy.
@@ -21,7 +31,7 @@ seven vector figures, plot-generation code, and snapshots of the reported tables
 ## Earlier experiments preserved for provenance
 
 These use different model/input/averaging/evaluation settings. Their numbers
-should not be pooled with the two latest studies as independent replications.
+should not be pooled with the latest studies as independent replications.
 
 - [Event selection pilot](agop_event_selection_v1/README.md)
 - [Direct TGAT diagnostic](agop_direct_tgat_v1/README.md)

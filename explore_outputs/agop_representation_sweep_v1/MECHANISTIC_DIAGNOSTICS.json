@@ -1,0 +1,17 @@
+{
+  "posthoc_illustration_only": true,
+  "max_null_logit_change": 1.004888419363278e-15,
+  "mean_real_null_energy_fraction": 0.9992350956045607,
+  "pair_example": {
+    "case": "146243",
+    "event_i": 139431,
+    "event_j": 144325,
+    "single_i_logit_change": 0.24305674157778334,
+    "single_j_logit_change": -0.4830007389542139,
+    "joint_logit_change": 0.00018519905626845912,
+    "nonadditivity": 0.24012919643269903,
+    "cancellation_ratio": 0.0002550749234520109,
+    "opposite_sign": true,
+    "single_total_magnitude": 0.7260574805319973
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "completed_candidate_negative",
+  "commands": [
+    "run.py prepare",
+    "run.py fit",
+    "run.py evaluate",
+    "run.py report",
+    "write_report.py"
+  ],
+  "interpreter": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+  "main_sources_locked_before_model_measurements": true,
+  "posthoc_reporting_did_not_change_selections": true,
+  "new_training_runs": 0,
+  "new_targets": 0,
+  "reused_targets": 6,
+  "distinct_native_subset_replays": 1536,
+  "repeat_native_replays": 24,
+  "fit_seconds": 11.65444882772863,
+  "evaluation_seconds": 38.78362353146076,
+  "implementation_note": "Before measurements, corrected audit tensor dtype to float64 and regenerated source lock; no model results were read before this correction."
+}

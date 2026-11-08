@@ -1,0 +1,19 @@
+{
+  "winner": "probability",
+  "criterion": "dev initial mean absolute probability error",
+  "validation_unread": true,
+  "development_ranking": {
+    "probability": 0.23588236908632007,
+    "logit": 0.25014413847673445,
+    "hellinger": 0.25014413847673445,
+    "fisher_logit": 0.25014413847673445,
+    "head_mix": 0.2709998324106669,
+    "memory_pair": 0.32016466214614137,
+    "unit_prelogit": 0.34856210169049423,
+    "preactivation": 0.3996218403981004,
+    "prelogit": 0.3996218403981004,
+    "embedding_pair": 0.405096211610114,
+    "head_components": 0.40622260130368276,
+    "standardized_prelogit": 0.4153030806920275
+  }
+}

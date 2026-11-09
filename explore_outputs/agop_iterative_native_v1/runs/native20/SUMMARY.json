@@ -1,0 +1,30 @@
+{
+  "memexplainer_native": {
+    "probability_error": 0.10807038543114549,
+    "kl": 0.06478931383209507
+  },
+  "refit_r1": {
+    "probability_error": 0.045925565018908196,
+    "kl": 0.020834192591222694
+  },
+  "refit_final": {
+    "probability_error": 0.01988823233576035,
+    "kl": 0.008300028185564147
+  },
+  "frozen_final": {
+    "probability_error": 0.015558853331467445,
+    "kl": 0.004001906772768119
+  },
+  "random8": {
+    "probability_error": 0.05122331932556871,
+    "kl": 0.025447905559966788
+  },
+  "random_refit_final_search": {
+    "probability_error": 0.031726936368460065,
+    "kl": 0.013513274515182236
+  },
+  "random_refit_final_total": {
+    "probability_error": 0.018015987001917318,
+    "kl": 0.0066146082366345975
+  }
+}

@@ -1,5 +1,28 @@
 # TGNN Mechanism Discovery
 
+**2026-11-08: Native MemExplainer KL is now the primary evaluation.**
+On the same 20 consecutive native targets with full candidate pools and keep3,
+iterative AGOP scores mean KL **0.008300**, native MemExplainer **0.064789**,
+and random8 **0.025099** (lower is better). Replay acceptance and random
+best-of-budget selection also use the native KL, including its clipping rules.
+The iterative method beats MemExplainer on all 20 targets. Frozen-AGOP iteration
+scores **0.004002**, and random matched to all required replays **0.006356**;
+a refitting or compute-efficiency advantage is not established.
+The literal native evaluator checks all retained winners. Unavailable MOSEK is
+replaced by exact enumeration of the same native subset objective.
+See the [KL report](explore_outputs/agop_iterative_native_v1/runs/native20_kl/REPORT.md)
+and [running instructions](explore_outputs/agop_iterative_native_v1/README.md).
+The earlier probability-acceptance experiment is preserved separately.
+
+**2026-11-08: Iterative pre-encoder → logit AGOP is implemented on main.**
+On 18 reused cases, four rounds reached the keep3-of8 oracle, with mean
+probability error 23.177 pp versus 25.728 for the original one-round search,
+34.932 for restricted native MemExplainer and 27.003 for random8. Frozen-AGOP
+iteration scored 23.397; random matched to total replay calls scored 23.254.
+The small extra refitting benefit and compute limits are documented in the
+[pilot report](explore_outputs/agop_iterative_v1/runs/pilot18/REPORT.md) and
+[implementation instructions](explore_outputs/agop_iterative_v1/README.md).
+
 **2026-11-03: AGOP memory-geometry studies and native MemExplainer comparison.**
 The full-history diagnostic found 95.17% held-out gradient-energy coverage
 for a mean-plus-residual 8D space on 20 nodes, versus 74.96% for a matched
@@ -10,6 +33,7 @@ Start with the [short English explanation](explore_outputs/agop_geometry_documen
 [speaking script](explore_outputs/agop_geometry_documentation_v1/talk_script_en.txt).
 The [AGOP research index](explore_outputs/AGOP_RESEARCH.md) links the experiments,
 full tables, diagnostics, and local artifact inventory.
+
 
 The Git repository contains code, configurations, reports, figures, and smaller
 experimental results. Additional research files are available through the

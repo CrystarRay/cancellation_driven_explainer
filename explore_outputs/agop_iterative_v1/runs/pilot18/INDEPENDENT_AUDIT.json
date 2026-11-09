@@ -1,0 +1,1014 @@
+{
+  "passed": true,
+  "rounds_checked": 144,
+  "metric_changes": [
+    {
+      "case": "142396",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 0.9999999999999999
+    },
+    {
+      "case": "142396",
+      "method": "refit",
+      "round": 2,
+      "center": 76,
+      "cosine_to_initial": 0.8707242473332274
+    },
+    {
+      "case": "142396",
+      "method": "refit",
+      "round": 3,
+      "center": 28,
+      "cosine_to_initial": 0.832893177253699
+    },
+    {
+      "case": "142396",
+      "method": "refit",
+      "round": 4,
+      "center": 28,
+      "cosine_to_initial": 0.832893177253699
+    },
+    {
+      "case": "142396",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 0.9999999999999999
+    },
+    {
+      "case": "142396",
+      "method": "frozen",
+      "round": 2,
+      "center": 76,
+      "cosine_to_initial": 0.9999999999999999
+    },
+    {
+      "case": "142396",
+      "method": "frozen",
+      "round": 3,
+      "center": 14,
+      "cosine_to_initial": 0.9999999999999999
+    },
+    {
+      "case": "142396",
+      "method": "frozen",
+      "round": 4,
+      "center": 26,
+      "cosine_to_initial": 0.9999999999999999
+    },
+    {
+      "case": "142010",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "142010",
+      "method": "refit",
+      "round": 2,
+      "center": 196,
+      "cosine_to_initial": 0.6708661920248812
+    },
+    {
+      "case": "142010",
+      "method": "refit",
+      "round": 3,
+      "center": 196,
+      "cosine_to_initial": 0.6708661920248812
+    },
+    {
+      "case": "142010",
+      "method": "refit",
+      "round": 4,
+      "center": 196,
+      "cosine_to_initial": 0.6708661920248812
+    },
+    {
+      "case": "142010",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "142010",
+      "method": "frozen",
+      "round": 2,
+      "center": 196,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "142010",
+      "method": "frozen",
+      "round": 3,
+      "center": 196,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "142010",
+      "method": "frozen",
+      "round": 4,
+      "center": 196,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "142188",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142188",
+      "method": "refit",
+      "round": 2,
+      "center": 41,
+      "cosine_to_initial": 0.8176244885772478
+    },
+    {
+      "case": "142188",
+      "method": "refit",
+      "round": 3,
+      "center": 25,
+      "cosine_to_initial": 0.8485087695639296
+    },
+    {
+      "case": "142188",
+      "method": "refit",
+      "round": 4,
+      "center": 25,
+      "cosine_to_initial": 0.8485087695639296
+    },
+    {
+      "case": "142188",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142188",
+      "method": "frozen",
+      "round": 2,
+      "center": 41,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142188",
+      "method": "frozen",
+      "round": 3,
+      "center": 25,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142188",
+      "method": "frozen",
+      "round": 4,
+      "center": 25,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142294",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142294",
+      "method": "refit",
+      "round": 2,
+      "center": 7,
+      "cosine_to_initial": 0.5774038274884464
+    },
+    {
+      "case": "142294",
+      "method": "refit",
+      "round": 3,
+      "center": 7,
+      "cosine_to_initial": 0.5774038274884464
+    },
+    {
+      "case": "142294",
+      "method": "refit",
+      "round": 4,
+      "center": 7,
+      "cosine_to_initial": 0.5774038274884464
+    },
+    {
+      "case": "142294",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142294",
+      "method": "frozen",
+      "round": 2,
+      "center": 7,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142294",
+      "method": "frozen",
+      "round": 3,
+      "center": 7,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142294",
+      "method": "frozen",
+      "round": 4,
+      "center": 7,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142011",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142011",
+      "method": "refit",
+      "round": 2,
+      "center": 49,
+      "cosine_to_initial": 0.4965781514736051
+    },
+    {
+      "case": "142011",
+      "method": "refit",
+      "round": 3,
+      "center": 19,
+      "cosine_to_initial": 0.4587898995114331
+    },
+    {
+      "case": "142011",
+      "method": "refit",
+      "round": 4,
+      "center": 19,
+      "cosine_to_initial": 0.4587898995114331
+    },
+    {
+      "case": "142011",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142011",
+      "method": "frozen",
+      "round": 2,
+      "center": 49,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142011",
+      "method": "frozen",
+      "round": 3,
+      "center": 49,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142011",
+      "method": "frozen",
+      "round": 4,
+      "center": 49,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "142142",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 0.9999999999999998
+    },
+    {
+      "case": "142142",
+      "method": "refit",
+      "round": 2,
+      "center": 38,
+      "cosine_to_initial": 0.8634748378151215
+    },
+    {
+      "case": "142142",
+      "method": "refit",
+      "round": 3,
+      "center": 38,
+      "cosine_to_initial": 0.8634748378151215
+    },
+    {
+      "case": "142142",
+      "method": "refit",
+      "round": 4,
+      "center": 38,
+      "cosine_to_initial": 0.8634748378151215
+    },
+    {
+      "case": "142142",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 0.9999999999999998
+    },
+    {
+      "case": "142142",
+      "method": "frozen",
+      "round": 2,
+      "center": 38,
+      "cosine_to_initial": 0.9999999999999998
+    },
+    {
+      "case": "142142",
+      "method": "frozen",
+      "round": 3,
+      "center": 38,
+      "cosine_to_initial": 0.9999999999999998
+    },
+    {
+      "case": "142142",
+      "method": "frozen",
+      "round": 4,
+      "center": 38,
+      "cosine_to_initial": 0.9999999999999998
+    },
+    {
+      "case": "146052",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146052",
+      "method": "refit",
+      "round": 2,
+      "center": 14,
+      "cosine_to_initial": 0.9812562002005905
+    },
+    {
+      "case": "146052",
+      "method": "refit",
+      "round": 3,
+      "center": 14,
+      "cosine_to_initial": 0.9812562002005905
+    },
+    {
+      "case": "146052",
+      "method": "refit",
+      "round": 4,
+      "center": 14,
+      "cosine_to_initial": 0.9812562002005905
+    },
+    {
+      "case": "146052",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146052",
+      "method": "frozen",
+      "round": 2,
+      "center": 14,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146052",
+      "method": "frozen",
+      "round": 3,
+      "center": 14,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146052",
+      "method": "frozen",
+      "round": 4,
+      "center": 14,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146485",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146485",
+      "method": "refit",
+      "round": 2,
+      "center": 82,
+      "cosine_to_initial": 0.6422624742981473
+    },
+    {
+      "case": "146485",
+      "method": "refit",
+      "round": 3,
+      "center": 176,
+      "cosine_to_initial": 0.5757344531549209
+    },
+    {
+      "case": "146485",
+      "method": "refit",
+      "round": 4,
+      "center": 176,
+      "cosine_to_initial": 0.5757344531549209
+    },
+    {
+      "case": "146485",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146485",
+      "method": "frozen",
+      "round": 2,
+      "center": 82,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146485",
+      "method": "frozen",
+      "round": 3,
+      "center": 82,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146485",
+      "method": "frozen",
+      "round": 4,
+      "center": 194,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146011",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "146011",
+      "method": "refit",
+      "round": 2,
+      "center": 21,
+      "cosine_to_initial": 0.5221182227572612
+    },
+    {
+      "case": "146011",
+      "method": "refit",
+      "round": 3,
+      "center": 41,
+      "cosine_to_initial": 0.5765570637957823
+    },
+    {
+      "case": "146011",
+      "method": "refit",
+      "round": 4,
+      "center": 41,
+      "cosine_to_initial": 0.5765570637957823
+    },
+    {
+      "case": "146011",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "146011",
+      "method": "frozen",
+      "round": 2,
+      "center": 21,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "146011",
+      "method": "frozen",
+      "round": 3,
+      "center": 37,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "146011",
+      "method": "frozen",
+      "round": 4,
+      "center": 37,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "146163",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146163",
+      "method": "refit",
+      "round": 2,
+      "center": 49,
+      "cosine_to_initial": 0.9992587065940857
+    },
+    {
+      "case": "146163",
+      "method": "refit",
+      "round": 3,
+      "center": 49,
+      "cosine_to_initial": 0.9992587065940857
+    },
+    {
+      "case": "146163",
+      "method": "refit",
+      "round": 4,
+      "center": 49,
+      "cosine_to_initial": 0.9992587065940857
+    },
+    {
+      "case": "146163",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146163",
+      "method": "frozen",
+      "round": 2,
+      "center": 49,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146163",
+      "method": "frozen",
+      "round": 3,
+      "center": 49,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146163",
+      "method": "frozen",
+      "round": 4,
+      "center": 49,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146151",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146151",
+      "method": "refit",
+      "round": 2,
+      "center": 88,
+      "cosine_to_initial": 0.7580052883881963
+    },
+    {
+      "case": "146151",
+      "method": "refit",
+      "round": 3,
+      "center": 88,
+      "cosine_to_initial": 0.7580052883881963
+    },
+    {
+      "case": "146151",
+      "method": "refit",
+      "round": 4,
+      "center": 88,
+      "cosine_to_initial": 0.7580052883881963
+    },
+    {
+      "case": "146151",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146151",
+      "method": "frozen",
+      "round": 2,
+      "center": 88,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146151",
+      "method": "frozen",
+      "round": 3,
+      "center": 88,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146151",
+      "method": "frozen",
+      "round": 4,
+      "center": 88,
+      "cosine_to_initial": 1.0000000000000004
+    },
+    {
+      "case": "146127",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146127",
+      "method": "refit",
+      "round": 2,
+      "center": 196,
+      "cosine_to_initial": 0.8509074406531819
+    },
+    {
+      "case": "146127",
+      "method": "refit",
+      "round": 3,
+      "center": 224,
+      "cosine_to_initial": 0.8408651167544546
+    },
+    {
+      "case": "146127",
+      "method": "refit",
+      "round": 4,
+      "center": 224,
+      "cosine_to_initial": 0.8408651167544546
+    },
+    {
+      "case": "146127",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146127",
+      "method": "frozen",
+      "round": 2,
+      "center": 196,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146127",
+      "method": "frozen",
+      "round": 3,
+      "center": 224,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "146127",
+      "method": "frozen",
+      "round": 4,
+      "center": 224,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "150274",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000013
+    },
+    {
+      "case": "150274",
+      "method": "refit",
+      "round": 2,
+      "center": 26,
+      "cosine_to_initial": 0.9273077988280022
+    },
+    {
+      "case": "150274",
+      "method": "refit",
+      "round": 3,
+      "center": 26,
+      "cosine_to_initial": 0.9273077988280022
+    },
+    {
+      "case": "150274",
+      "method": "refit",
+      "round": 4,
+      "center": 26,
+      "cosine_to_initial": 0.9273077988280022
+    },
+    {
+      "case": "150274",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000013
+    },
+    {
+      "case": "150274",
+      "method": "frozen",
+      "round": 2,
+      "center": 26,
+      "cosine_to_initial": 1.0000000000000013
+    },
+    {
+      "case": "150274",
+      "method": "frozen",
+      "round": 3,
+      "center": 26,
+      "cosine_to_initial": 1.0000000000000013
+    },
+    {
+      "case": "150274",
+      "method": "frozen",
+      "round": 4,
+      "center": 26,
+      "cosine_to_initial": 1.0000000000000013
+    },
+    {
+      "case": "150472",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "refit",
+      "round": 2,
+      "center": 131,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "refit",
+      "round": 3,
+      "center": 131,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "refit",
+      "round": 4,
+      "center": 131,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "frozen",
+      "round": 2,
+      "center": 131,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "frozen",
+      "round": 3,
+      "center": 131,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150472",
+      "method": "frozen",
+      "round": 4,
+      "center": 131,
+      "cosine_to_initial": 0.9999999999999997
+    },
+    {
+      "case": "150070",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "refit",
+      "round": 2,
+      "center": 7,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "refit",
+      "round": 3,
+      "center": 7,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "refit",
+      "round": 4,
+      "center": 7,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "frozen",
+      "round": 2,
+      "center": 7,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "frozen",
+      "round": 3,
+      "center": 7,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150070",
+      "method": "frozen",
+      "round": 4,
+      "center": 7,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150337",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000009
+    },
+    {
+      "case": "150337",
+      "method": "refit",
+      "round": 2,
+      "center": 133,
+      "cosine_to_initial": 0.8744224266127598
+    },
+    {
+      "case": "150337",
+      "method": "refit",
+      "round": 3,
+      "center": 133,
+      "cosine_to_initial": 0.8744224266127598
+    },
+    {
+      "case": "150337",
+      "method": "refit",
+      "round": 4,
+      "center": 133,
+      "cosine_to_initial": 0.8744224266127598
+    },
+    {
+      "case": "150337",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000009
+    },
+    {
+      "case": "150337",
+      "method": "frozen",
+      "round": 2,
+      "center": 133,
+      "cosine_to_initial": 1.0000000000000009
+    },
+    {
+      "case": "150337",
+      "method": "frozen",
+      "round": 3,
+      "center": 133,
+      "cosine_to_initial": 1.0000000000000009
+    },
+    {
+      "case": "150337",
+      "method": "frozen",
+      "round": 4,
+      "center": 133,
+      "cosine_to_initial": 1.0000000000000009
+    },
+    {
+      "case": "150201",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "150201",
+      "method": "refit",
+      "round": 2,
+      "center": 28,
+      "cosine_to_initial": 0.9490167187877001
+    },
+    {
+      "case": "150201",
+      "method": "refit",
+      "round": 3,
+      "center": 28,
+      "cosine_to_initial": 0.9490167187877001
+    },
+    {
+      "case": "150201",
+      "method": "refit",
+      "round": 4,
+      "center": 28,
+      "cosine_to_initial": 0.9490167187877001
+    },
+    {
+      "case": "150201",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "150201",
+      "method": "frozen",
+      "round": 2,
+      "center": 28,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "150201",
+      "method": "frozen",
+      "round": 3,
+      "center": 28,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "150201",
+      "method": "frozen",
+      "round": 4,
+      "center": 28,
+      "cosine_to_initial": 1.0
+    },
+    {
+      "case": "150128",
+      "method": "refit",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150128",
+      "method": "refit",
+      "round": 2,
+      "center": 81,
+      "cosine_to_initial": 0.6836080465382459
+    },
+    {
+      "case": "150128",
+      "method": "refit",
+      "round": 3,
+      "center": 81,
+      "cosine_to_initial": 0.6836080465382459
+    },
+    {
+      "case": "150128",
+      "method": "refit",
+      "round": 4,
+      "center": 81,
+      "cosine_to_initial": 0.6836080465382459
+    },
+    {
+      "case": "150128",
+      "method": "frozen",
+      "round": 1,
+      "center": 255,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150128",
+      "method": "frozen",
+      "round": 2,
+      "center": 81,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150128",
+      "method": "frozen",
+      "round": 3,
+      "center": 81,
+      "cosine_to_initial": 1.0000000000000002
+    },
+    {
+      "case": "150128",
+      "method": "frozen",
+      "round": 4,
+      "center": 81,
+      "cosine_to_initial": 1.0000000000000002
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "memexplainer": {
+    "mask": 8228,
+    "events": [
+      6424,
+      7371,
+      9937
+    ],
+    "objective": 0.03782238502872115,
+    "enumerated_subsets": 1330
+  },
+  "refit": [
+    {
+      "round": 1,
+      "center": 2097151,
+      "fit_contexts": [
+        2097151,
+        2096895,
+        1048575,
+        2080767,
+        2095103
+      ],
+      "probes": [
+        1296,
+        1168,
+        1044,
+        1048,
+        1041,
+        3088,
+        5136,
+        9232
+      ],
+      "errors": {
+        "1296": 0.06757964081732162,
+        "1168": 0.02814845333082351,
+        "1044": 0.06757964081732162,
+        "1048": 0.06757964081732162,
+        "1041": 0.047018694767036524,
+        "3088": 0.03143839611869742,
+        "5136": 0.0382389524652738,
+        "9232": 0.07903090861938525
+      },
+      "best_mask": 1168,
+      "best_error": 0.02814845333082351,
+      "accepted": true,
+      "search_replays": 8,
+      "unique_native_replays": 30,
+      "gradient_evaluations": 5,
+      "seconds": 0.4796912372112274,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/refit/round_1.npz",
+      "factors_sha256": "caf2f3acb0e90f3b919dfff13c6bb4cdc306b6b2a8a1e82ab8573626167012b2",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 2,
+      "center": 1168,
+      "fit_contexts": [
+        1168,
+        1424,
+        1049744,
+        17552,
+        3216
+      ],
+      "probes": [
+        397312,
+        268288,
+        395264,
+        790528,
+        151552,
+        143360,
+        135170,
+        917504
+      ],
+      "errors": {
+        "397312": 0.058951221080296864,
+        "268288": 0.058951221080296864,
+        "395264": 0.058951221080296864,
+        "790528": 0.06393141732746022,
+        "151552": 0.04576083256852094,
+        "143360": 0.04576083256852094,
+        "135170": 0.0029550092505069656,
+        "917504": 0.06393141732746022
+      },
+      "best_mask": 135170,
+      "best_error": 0.0029550092505069656,
+      "accepted": true,
+      "search_replays": 16,
+      "unique_native_replays": 59,
+      "gradient_evaluations": 10,
+      "seconds": 0.7359417220577598,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/refit/round_2.npz",
+      "factors_sha256": "1321364f9be0465f18f15d463db65c2b896595747d90954944236e5e5318dbb3",
+      "physical_native_replays": 10,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 3,
+      "center": 135170,
+      "fit_contexts": [
+        135170,
+        135426,
+        1183746,
+        151554,
+        137218
+      ],
+      "probes": [
+        132098,
+        131202,
+        131078,
+        131082,
+        131330,
+        133122,
+        139266,
+        147458
+      ],
+      "errors": {
+        "132098": 0.0018570930309879238,
+        "131202": 0.008497721954276194,
+        "131078": 0.0029550092505069656,
+        "131082": 0.0029550092505069656,
+        "131330": 0.0029550092505069656,
+        "133122": 0.0029550092505069656,
+        "139266": 0.0029550092505069656,
+        "147458": 0.0029550092505069656
+      },
+      "best_mask": 132098,
+      "best_error": 0.0018570930309879238,
+      "accepted": true,
+      "search_replays": 24,
+      "unique_native_replays": 88,
+      "gradient_evaluations": 15,
+      "seconds": 0.8984653446823359,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/refit/round_3.npz",
+      "factors_sha256": "abe5f49656cef5935e8abe8932b9d0ad616e9cd2b1d562f1dd9e8f85b66e5e8d",
+      "physical_native_replays": 15,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 4,
+      "center": 132098,
+      "fit_contexts": [
+        132098,
+        132354,
+        1180674,
+        148482,
+        134146
+      ],
+      "probes": [
+        131264,
+        131138,
+        132224,
+        194,
+        131204,
+        131208,
+        131456,
+        133248
+      ],
+      "errors": {
+        "131264": 0.02555390345790354,
+        "131138": 0.007333358463063369,
+        "132224": 0.009067391810723337,
+        "194": 0.007828678675920691,
+        "131204": 0.0506382223984614,
+        "131208": 0.0506382223984614,
+        "131456": 0.0506382223984614,
+        "133248": 0.050638222398461205
+      },
+      "best_mask": 132098,
+      "best_error": 0.0018570930309879238,
+      "accepted": false,
+      "search_replays": 32,
+      "unique_native_replays": 115,
+      "gradient_evaluations": 20,
+      "seconds": 1.1411438127979636,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/refit/round_4.npz",
+      "factors_sha256": "499ee4c3f3a1aa9b7d3103fbc775585bb4d9555793d388eeb53a7fee3e2e9b55",
+      "physical_native_replays": 20,
+      "acceptance_metric": "native_kl"
+    }
+  ],
+  "frozen": [
+    {
+      "round": 1,
+      "center": 2097151,
+      "fit_contexts": [
+        2097151,
+        2096895,
+        1048575,
+        2080767,
+        2095103
+      ],
+      "probes": [
+        1296,
+        1168,
+        1044,
+        1048,
+        1041,
+        3088,
+        5136,
+        9232
+      ],
+      "errors": {
+        "1296": 0.06757964081732162,
+        "1168": 0.02814845333082351,
+        "1044": 0.06757964081732162,
+        "1048": 0.06757964081732162,
+        "1041": 0.047018694767036524,
+        "3088": 0.03143839611869742,
+        "5136": 0.0382389524652738,
+        "9232": 0.07903090861938525
+      },
+      "best_mask": 1168,
+      "best_error": 0.02814845333082351,
+      "accepted": true,
+      "search_replays": 8,
+      "unique_native_replays": 30,
+      "gradient_evaluations": 5,
+      "seconds": 0.48506302293390036,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/frozen/round_1.npz",
+      "factors_sha256": "caf2f3acb0e90f3b919dfff13c6bb4cdc306b6b2a8a1e82ab8573626167012b2",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 2,
+      "center": 1168,
+      "fit_contexts": [
+        2097151,
+        2096895,
+        1048575,
+        2080767,
+        2095103
+      ],
+      "probes": [
+        10368,
+        2240,
+        133248,
+        10241,
+        8384,
+        526464,
+        139392,
+        12416
+      ],
+      "errors": {
+        "10368": 0.03411896936028761,
+        "2240": 0.023775578729122587,
+        "133248": 0.050638222398461205,
+        "10241": 0.003901507966508333,
+        "8384": 0.011403016922058569,
+        "526464": 0.05057539271902518,
+        "139392": 0.050638222398461205,
+        "12416": 0.03411896936028761
+      },
+      "best_mask": 10241,
+      "best_error": 0.003901507966508333,
+      "accepted": true,
+      "search_replays": 16,
+      "unique_native_replays": 59,
+      "gradient_evaluations": 5,
+      "seconds": 0.48860756028443575,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/frozen/round_2.npz",
+      "factors_sha256": "caf2f3acb0e90f3b919dfff13c6bb4cdc306b6b2a8a1e82ab8573626167012b2",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 3,
+      "center": 10241,
+      "fit_contexts": [
+        2097151,
+        2096895,
+        1048575,
+        2080767,
+        2095103
+      ],
+      "probes": [
+        19,
+        8209,
+        81,
+        8195,
+        67,
+        1027,
+        49,
+        2065
+      ],
+      "errors": {
+        "19": 0.028528080398747234,
+        "8209": 0.005659686825975384,
+        "81": 0.002953147354328031,
+        "8195": 0.022925360298163177,
+        "67": 0.005540760455426541,
+        "1027": 0.012505534251947703,
+        "49": 0.0015526845201343335,
+        "2065": 0.007937648423022498
+      },
+      "best_mask": 49,
+      "best_error": 0.0015526845201343335,
+      "accepted": true,
+      "search_replays": 24,
+      "unique_native_replays": 88,
+      "gradient_evaluations": 5,
+      "seconds": 0.49212750419974327,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/frozen/round_3.npz",
+      "factors_sha256": "caf2f3acb0e90f3b919dfff13c6bb4cdc306b6b2a8a1e82ab8573626167012b2",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 4,
+      "center": 49,
+      "fit_contexts": [
+        2097151,
+        2096895,
+        1048575,
+        2080767,
+        2095103
+      ],
+      "probes": [
+        65584,
+        65553,
+        65569,
+        52,
+        56,
+        304,
+        1048624,
+        16432
+      ],
+      "errors": {
+        "65584": 0.0020942148666418968,
+        "65553": 0.010500305006055942,
+        "65569": 0.008285990770618838,
+        "52": 0.011002968137704626,
+        "56": 0.011002968137704626,
+        "304": 0.011002968137704626,
+        "1048624": 0.011002968137704626,
+        "16432": 0.005274418893968702
+      },
+      "best_mask": 49,
+      "best_error": 0.0015526845201343335,
+      "accepted": false,
+      "search_replays": 32,
+      "unique_native_replays": 117,
+      "gradient_evaluations": 5,
+      "seconds": 0.49554893374443054,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10008/frozen/round_4.npz",
+      "factors_sha256": "caf2f3acb0e90f3b919dfff13c6bb4cdc306b6b2a8a1e82ab8573626167012b2",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    }
+  ]
+}

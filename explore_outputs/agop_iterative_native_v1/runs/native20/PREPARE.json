@@ -1,0 +1,14 @@
+{
+  "seconds": 54.5011594677344,
+  "warmup_checks": [
+    {
+      "batch": 1,
+      "memory_equal": true,
+      "messages_equal": true,
+      "attribution_max_error": 0.0
+    }
+  ],
+  "original_config": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/configs/explain_link_prediction_wikipedia.json",
+  "trace_start": 0,
+  "full_train_neighbor_lookup": true
+}

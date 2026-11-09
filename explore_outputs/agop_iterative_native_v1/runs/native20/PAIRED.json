@@ -1,0 +1,68 @@
+{
+  "memexplainer_native": {
+    "mean_gain": 0.08818215309538517,
+    "cluster_ci95": [
+      0.04945490881314655,
+      0.13256281995390531
+    ],
+    "wins": 20,
+    "ties": 0,
+    "losses": 0,
+    "source_clusters": 10
+  },
+  "refit_r1": {
+    "mean_gain": 0.026037332683147847,
+    "cluster_ci95": [
+      0.011237801452216215,
+      0.05031105658074973
+    ],
+    "wins": 15,
+    "ties": 5,
+    "losses": 0,
+    "source_clusters": 10
+  },
+  "frozen_final": {
+    "mean_gain": -0.004329379004292902,
+    "cluster_ci95": [
+      -0.012747807079339436,
+      0.0014855632872810283
+    ],
+    "wins": 3,
+    "ties": 10,
+    "losses": 7,
+    "source_clusters": 10
+  },
+  "random8": {
+    "mean_gain": 0.03133508698980837,
+    "cluster_ci95": [
+      0.011378640112812175,
+      0.05763982182344192
+    ],
+    "wins": 19,
+    "ties": 0,
+    "losses": 1,
+    "source_clusters": 10
+  },
+  "random_refit_final_search": {
+    "mean_gain": 0.011838704032699716,
+    "cluster_ci95": [
+      0.00166780114261125,
+      0.026275232147364498
+    ],
+    "wins": 17,
+    "ties": 0,
+    "losses": 3,
+    "source_clusters": 10
+  },
+  "random_refit_final_total": {
+    "mean_gain": -0.0018722453338430307,
+    "cluster_ci95": [
+      -0.005633833140000999,
+      0.0013227743502428246
+    ],
+    "wins": 14,
+    "ties": 0,
+    "losses": 6,
+    "source_clusters": 10
+  }
+}

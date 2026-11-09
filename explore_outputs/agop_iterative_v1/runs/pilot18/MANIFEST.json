@@ -1,0 +1,830 @@
+{
+  "files": {
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_v1/run.py": "8cce702c4197409448f0d6161036164f9d1a00de3c7ffa131a30efbf52dca313",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_v1/search.py": "11d8a9501fee661989854581f9d9c348eda4e355f78fc9f6f1b4e586fc584c6b",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_v1/PROTOCOL.md": "7f36860e95c6fe7d8878bea5819b10468ffa157254310d67759732eef90506db",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/features.py": "f72e8ae85d6ed0570812bf42d08ec2e011bd52a0e4a990a6e70ead493f88606e",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/CASES.json": "f9adecedefb54898c1769a8a4900438cf7f3de69074ba1db1f726f1af3a69864",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_mem_native_v1/native.py": "8366807cdb928f0665945ceac110c9551aef85c897f41d99ab9c36ee06d117ae",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_mem_native_v1/frozen_model.pth": "1227f396bc621a2d41f590c00b1a7b5578bcc5fdc6ac7a49dadbd2008160c5ef",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/model/temporal_attention.py": "e6ea522dfc08ff559d73edffce3e45ffe93d23dade14f4eefa1b2720e24ffef1",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/model/tgn.py": "02f1ad30d03b0193d1b0baf36ac9bb51da0ca95f502c26c1a0043adadcd8942e",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/model/time_encoding.py": "73db769343d00d04eb52063ea29235e52223f2945db5210ee9260d72cb91f730",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/modules/attribution.py": "f5648fdfbdad8a13e307d174147856e65de846b0d3f9b6af2b08c372cda3dcf8",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/modules/embedding_module.py": "13db0cf12a48791a2f6b15f407701f21b09b1e6407367567035852a307bf0dcd",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/modules/memory.py": "48a79b959b3949746691ada646ee958ded69ead262b2fc01fc5043a3c41eb6f4",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/modules/memory_updater.py": "c6278bae372cb4288b3158f048bd97f4857d59f6c6e73d1fc1438b1b1839cd36",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/modules/message_aggregator.py": "1e6ed29dfacd2131e2a1c99a4557b979cc9f51ca20ba7f9f13b19bb16ee56c22",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/modules/message_function.py": "b9525a3458663f025a9effd42afc779250198a0243a7db15c386096a7c4b2c74",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/utils/attribution.py": "281875441f01779bfdcf7f11de7112eea79384a0f0f6c05f02f2f565df408a2b",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/utils/linkdata_processing.py": "937e985d547e57c4dc3172a55c7cb7a1ba953fe060e4b560c204ae3c29509d26",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/utils/memory_backtracking_trees.py": "83ab1e9ac26cce36a9be5d0c222c0786ad572259811155a8a98a0b773529703b",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/utils/prepare_river_data.py": "33ceac825751adad5be8c1461432f29aff515828cdb7f4994704ec6ec018b998",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/utils/prepare_video_data.py": "eef2326686dcf9e808749a2624e49bc1d5c8dc52823ecf69acdc9dd8d0db008c",
+    "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/tgnn_sota_comparison/sources/MemExplainer/utils/utils.py": "2a45425a1547dcc75a56da8c65440446d5a4bbf804647d7c76096bafe83360f2",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_mem_native_v1/data/ml_wikipedia.csv": "86f92cf7dc24dc7c89e7863e70e9e330f3b460392beb3fb83c059859af336986",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_mem_native_v1/data/ml_wikipedia.npy": "f601ac36dfaafdd78759d174611204a0660be70c93aa16f30edb56a7bc642b53",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_mem_native_v1/data/ml_wikipedia_node.npy": "85f2054b5fe9d76188a5bf014232c81a64b3ffedb5a146ff30e1daa71215278b",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/142396.json": "9068d179fcf75b85362f40a33a9e3f0adbb5112a80b6bc2daf937e0586396550",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/142010.json": "2697d619ab5c7576c4043adace4feb53df4a95cb8ff551dced6ab77a1b95cdab",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/142188.json": "baea543d55b56846cd08f1051603f90b01cd1955c0333e1b5cfdf22dfc9818de",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/142294.json": "211b9782a59b481c181b3aa8167a9c415c0166c2234fdae18af80bfe01770c1c",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/142011.json": "8b3c5b0b0bfaae58c9ac08d468559b946135d3a1d0246bf59508b819badf7e47",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/142142.json": "25e7dbca1f45f192b1eb40b3674ef72b8b3c9c3ff190505c687687fe2f87ca7d",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/146052.json": "82bfae4145baf1a1d6adf76144222cae54c7efa4a60063f5c4fe06ca92a87072",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/146485.json": "b316ed905aa68145b5a6601d9f48bc78551a2ce09b94a7d0590b63dec626c08f",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/146011.json": "107d7e9a93f76a2fddbd14924351e31e3cf76fde9834dd5c2fd9dfa40260dc58",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/146163.json": "84a0792027333fead340c3655fb4e35428e037898b7f72f4f17dff18f21ee504",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/146151.json": "013a1fe82fd7db246be62b518d9b6dfd4c24e29b16e742a093e5d7a44e532df4",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/146127.json": "10131b748e432360a49652516ed732aac0c2a565f4753dc2146977d71530e47b",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/150274.json": "76524ad52f7eb2de1afeeaf796161f28284cede7bfd7f9c288dcfd785425d617",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/150472.json": "3d6be6e3c58a6e5367934887d6b840a4d0d35bcda46c05ade3f2be15531617f4",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/150070.json": "433a2cf236a78ec839c1edfd5d88e7125c1d33ab52ce15d229bde7e1865a55cf",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/150337.json": "cbae701a7919c224471cc2d165f69d18679f1d87e32a8b458b50e04bc094f640",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/150201.json": "15642c8d7efce3d8d10852f3516e8c6285eb0d939038efdbd984bd26e581029c",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1/selections/150128.json": "0c66526bf4551d90037db53ad6306a76f9bf260b5407150f7946293e9f172664",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/142396.json": "57701fb03ff8429986ddf1f4f28ab0591d716e68676c30c9a073bc5d2dfe6f21",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/142010.json": "9f180439d2e8bbfe55765933d185ebced949c2c5a41b063ca7b537775245712a",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/142188.json": "a4f3f8f70f1c4b448cf95d7303942c6e0fbb94e49edee21576b89d44d309c6e4",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/142294.json": "1bfc216dfc368863884bfec421e82a947f0c4d5cfc048000c9d0f4b96a1b52bb",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/142011.json": "5a19edd7bf711cb3c7d7389b48e8b980c0c3bedecb51e52c75676f29ca7b1164",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/142142.json": "9ab5a99ad9983983e1d81e3347f7ed8d8da0c29735b78177982c8783682044f2",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/146052.json": "da8719b01add3afde8dc7582cd5332087182cc265839bf1486d7303f36172fbe",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/146485.json": "6e61da2151d15e08ebc3f1d21fa2ce60df1d670b350585468ae811d2dd8fac81",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/146011.json": "c82864b5527616c2aa23b22870f1b6b28ba625124dfa3a5d027eb7ba3aa755d6",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/146163.json": "7ba6e29557fcfb6768c816ad4bbd382929b9367fff1c29bffe5460993f578c9d",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/146151.json": "f2c5d32ffd8f08879fe16eebc7143766ff982f24764310d1c30c083cd80eca9b",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/146127.json": "5c6b760ca63928e6f62331d4cac540467e7a712e7ebecdf2cc37d463908192ea",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/150274.json": "b0421c714b505591dc1585963c574ae5eca2a976254319ff2fbb5fc1932f6b53",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/150472.json": "1a703887650c263e4154c9a53a5d078e7a731cf121874003502363076f5dc1dc",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/150070.json": "e7f1e1a5d6657455f604646c3a3128b9f93fb82ff832571830c0b4c8374ac47e",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/150337.json": "f06483dcb15581ed5bfbd49d7042a9c92cf074004247ed567d0043b66a45a15b",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/150201.json": "e0a72edad64855691a864d1e1964ae1b989a46208be8f5ccf18bcd652f1dcb27",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/old-camel/explore_outputs/agop_geometry_explainer_v1/native/150128.json": "b1230ee1eeb09129033f7c940e3b6ec9d75acb074f993d4bb1d1b397ff325a9e"
+  },
+  "cases": [
+    {
+      "id": "142396",
+      "event": 142396,
+      "source": 2409,
+      "destination": 9091,
+      "timestamp": 2355432.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        128916,
+        141098,
+        141112,
+        141169,
+        141449,
+        141453,
+        141457,
+        141484
+      ],
+      "nodes": [
+        0,
+        95,
+        287,
+        2409,
+        8309,
+        9091
+      ],
+      "fit_contexts": [
+        255,
+        191,
+        127,
+        247,
+        239
+      ],
+      "held_contexts": [
+        126,
+        221,
+        245,
+        123
+      ]
+    },
+    {
+      "id": "142010",
+      "event": 142010,
+      "source": 3325,
+      "destination": 9092,
+      "timestamp": 2346300.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        115566,
+        139216,
+        139329,
+        141152,
+        141181,
+        141185,
+        141222,
+        141946
+      ],
+      "nodes": [
+        0,
+        23,
+        1601,
+        3325,
+        4447,
+        8266,
+        9092
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        191,
+        223,
+        239
+      ],
+      "held_contexts": [
+        123,
+        249,
+        159,
+        221
+      ]
+    },
+    {
+      "id": "142188",
+      "event": 142188,
+      "source": 69,
+      "destination": 8759,
+      "timestamp": 2350655.0,
+      "stop": 142000,
+      "split": "dev",
+      "events": [
+        141912,
+        141957,
+        141965,
+        141972,
+        141974,
+        141982,
+        141984,
+        141997
+      ],
+      "nodes": [
+        0,
+        69,
+        1102,
+        7662,
+        8311,
+        8735,
+        8759
+      ],
+      "fit_contexts": [
+        255,
+        254,
+        223,
+        127,
+        239
+      ],
+      "held_contexts": [
+        249,
+        250,
+        235,
+        231
+      ]
+    },
+    {
+      "id": "142294",
+      "event": 142294,
+      "source": 5295,
+      "destination": 9109,
+      "timestamp": 2353425.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        140352,
+        140371,
+        140377,
+        140452,
+        140455,
+        140458,
+        140464,
+        140468
+      ],
+      "nodes": [
+        0,
+        5295,
+        9109
+      ],
+      "fit_contexts": [
+        255,
+        253,
+        251,
+        254,
+        191
+      ],
+      "held_contexts": [
+        215,
+        250,
+        175,
+        249
+      ]
+    },
+    {
+      "id": "142011",
+      "event": 142011,
+      "source": 2515,
+      "destination": 8405,
+      "timestamp": 2346302.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        141930,
+        141948,
+        141952,
+        141959,
+        141964,
+        141971,
+        141991,
+        141994
+      ],
+      "nodes": [
+        0,
+        2515,
+        8405
+      ],
+      "fit_contexts": [
+        255,
+        191,
+        239,
+        127,
+        254
+      ],
+      "held_contexts": [
+        252,
+        125,
+        238,
+        189
+      ]
+    },
+    {
+      "id": "142142",
+      "event": 142142,
+      "source": 642,
+      "destination": 8629,
+      "timestamp": 2348729.0,
+      "stop": 142000,
+      "split": "validation",
+      "events": [
+        136049,
+        138763,
+        139095,
+        139099,
+        139101,
+        139104,
+        140099,
+        141464
+      ],
+      "nodes": [
+        0,
+        642,
+        835,
+        1350,
+        3740,
+        4202,
+        8581,
+        8629
+      ],
+      "fit_contexts": [
+        255,
+        223,
+        254,
+        127,
+        191
+      ],
+      "held_contexts": [
+        231,
+        119,
+        215,
+        235
+      ]
+    },
+    {
+      "id": "146052",
+      "event": 146052,
+      "source": 684,
+      "destination": 8265,
+      "timestamp": 2434105.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        142128,
+        145224,
+        145484,
+        145487,
+        145514,
+        145680,
+        145721,
+        145889
+      ],
+      "nodes": [
+        0,
+        37,
+        571,
+        684,
+        1221,
+        2116,
+        4086,
+        8265,
+        8412,
+        8848
+      ],
+      "fit_contexts": [
+        255,
+        253,
+        251,
+        254,
+        247
+      ],
+      "held_contexts": [
+        126,
+        235,
+        231,
+        215
+      ]
+    },
+    {
+      "id": "146485",
+      "event": 146485,
+      "source": 775,
+      "destination": 8339,
+      "timestamp": 2444796.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        143012,
+        143018,
+        143023,
+        143030,
+        143262,
+        143264,
+        143753,
+        145757
+      ],
+      "nodes": [
+        0,
+        40,
+        685,
+        775,
+        968,
+        8339
+      ],
+      "fit_contexts": [
+        255,
+        223,
+        247,
+        251,
+        127
+      ],
+      "held_contexts": [
+        95,
+        238,
+        246,
+        126
+      ]
+    },
+    {
+      "id": "146011",
+      "event": 146011,
+      "source": 6537,
+      "destination": 8323,
+      "timestamp": 2433175.0,
+      "stop": 146000,
+      "split": "dev",
+      "events": [
+        110687,
+        110701,
+        117613,
+        120508,
+        120518,
+        120769,
+        137766,
+        145982
+      ],
+      "nodes": [
+        0,
+        6537,
+        8323
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        253,
+        239,
+        127
+      ],
+      "held_contexts": [
+        119,
+        231,
+        222,
+        250
+      ]
+    },
+    {
+      "id": "146163",
+      "event": 146163,
+      "source": 6246,
+      "destination": 8912,
+      "timestamp": 2436906.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        103018,
+        144134,
+        144212,
+        145300,
+        145344,
+        145391,
+        145784,
+        145897
+      ],
+      "nodes": [
+        0,
+        173,
+        360,
+        431,
+        3147,
+        6246,
+        6852,
+        7794,
+        8352,
+        8475,
+        8912
+      ],
+      "fit_contexts": [
+        255,
+        254,
+        191,
+        127,
+        239
+      ],
+      "held_contexts": [
+        207,
+        221,
+        189,
+        252
+      ]
+    },
+    {
+      "id": "146151",
+      "event": 146151,
+      "source": 782,
+      "destination": 8618,
+      "timestamp": 2436607.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        143705,
+        143712,
+        143724,
+        143803,
+        144893,
+        144910,
+        145327,
+        145362
+      ],
+      "nodes": [
+        0,
+        782,
+        8618
+      ],
+      "fit_contexts": [
+        255,
+        247,
+        127,
+        191,
+        251
+      ],
+      "held_contexts": [
+        111,
+        245,
+        222,
+        215
+      ]
+    },
+    {
+      "id": "146127",
+      "event": 146127,
+      "source": 1412,
+      "destination": 8352,
+      "timestamp": 2435843.0,
+      "stop": 146000,
+      "split": "validation",
+      "events": [
+        144212,
+        144678,
+        145300,
+        145391,
+        145784,
+        145888,
+        145897,
+        145899
+      ],
+      "nodes": [
+        0,
+        173,
+        360,
+        1412,
+        2252,
+        3147,
+        7794,
+        8352,
+        8455,
+        8475
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        253,
+        191,
+        223
+      ],
+      "held_contexts": [
+        250,
+        183,
+        175,
+        243
+      ]
+    },
+    {
+      "id": "150274",
+      "event": 150274,
+      "source": 6829,
+      "destination": 8299,
+      "timestamp": 2516615.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        131239,
+        148845,
+        148940,
+        149081,
+        149084,
+        149396,
+        149527,
+        149614
+      ],
+      "nodes": [
+        0,
+        466,
+        1201,
+        4077,
+        4708,
+        5481,
+        6829,
+        7926,
+        8299,
+        8315,
+        8503
+      ],
+      "fit_contexts": [
+        255,
+        191,
+        223,
+        127,
+        253
+      ],
+      "held_contexts": [
+        159,
+        119,
+        246,
+        243
+      ]
+    },
+    {
+      "id": "150472",
+      "event": 150472,
+      "source": 7961,
+      "destination": 8251,
+      "timestamp": 2521912.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        149265,
+        149400,
+        149419,
+        149463,
+        149537,
+        149641,
+        149714,
+        149883
+      ],
+      "nodes": [
+        0,
+        18,
+        69,
+        1662,
+        5553,
+        7961,
+        8251,
+        8344,
+        8348,
+        8578,
+        8938
+      ],
+      "fit_contexts": [
+        255,
+        239,
+        251,
+        253,
+        223
+      ],
+      "held_contexts": [
+        249,
+        190,
+        189,
+        119
+      ]
+    },
+    {
+      "id": "150070",
+      "event": 150070,
+      "source": 7945,
+      "destination": 8245,
+      "timestamp": 2511490.0,
+      "stop": 150000,
+      "split": "dev",
+      "events": [
+        139889,
+        139922,
+        145221,
+        145261,
+        146818,
+        147391,
+        149584,
+        149660
+      ],
+      "nodes": [
+        0,
+        41,
+        486,
+        1037,
+        2435,
+        6294,
+        7945,
+        8245,
+        8276,
+        8518,
+        8865,
+        9078,
+        9170
+      ],
+      "fit_contexts": [
+        255,
+        239,
+        247,
+        223,
+        253
+      ],
+      "held_contexts": [
+        175,
+        187,
+        243,
+        250
+      ]
+    },
+    {
+      "id": "150337",
+      "event": 150337,
+      "source": 6046,
+      "destination": 8407,
+      "timestamp": 2518100.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        141993,
+        144705,
+        149284,
+        149380,
+        149409,
+        149674,
+        149862,
+        149984
+      ],
+      "nodes": [
+        0,
+        143,
+        646,
+        1180,
+        1412,
+        6046,
+        8305,
+        8352,
+        8391,
+        8407,
+        8703
+      ],
+      "fit_contexts": [
+        255,
+        223,
+        191,
+        247,
+        239
+      ],
+      "held_contexts": [
+        63,
+        249,
+        189,
+        183
+      ]
+    },
+    {
+      "id": "150201",
+      "event": 150201,
+      "source": 1377,
+      "destination": 8503,
+      "timestamp": 2514432.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        139096,
+        143859,
+        148963,
+        149149,
+        149239,
+        149303,
+        149505,
+        149769
+      ],
+      "nodes": [
+        0,
+        57,
+        351,
+        360,
+        372,
+        375,
+        1377,
+        1803,
+        4482,
+        8280,
+        8475,
+        8503,
+        8550,
+        8688
+      ],
+      "fit_contexts": [
+        255,
+        251,
+        239,
+        254,
+        127
+      ],
+      "held_contexts": [
+        175,
+        111,
+        126,
+        231
+      ]
+    },
+    {
+      "id": "150128",
+      "event": 150128,
+      "source": 1180,
+      "destination": 8703,
+      "timestamp": 2512578.0,
+      "stop": 150000,
+      "split": "validation",
+      "events": [
+        149674,
+        149858,
+        149862,
+        149865,
+        149981,
+        149985,
+        149987,
+        149989
+      ],
+      "nodes": [
+        0,
+        143,
+        1180,
+        7938,
+        8703
+      ],
+      "fit_contexts": [
+        255,
+        247,
+        239,
+        253,
+        254
+      ],
+      "held_contexts": [
+        235,
+        238,
+        237,
+        125
+      ]
+    }
+  ],
+  "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+  "torch": "2.5.1+cu124",
+  "numpy": "2.2.6",
+  "parent": "/home/chenruizhang/.paseo/worktrees/1i2uat4y/popular-fish/explore_outputs/agop_layer_pairs_v1",
+  "rounds": 4,
+  "keep": 3,
+  "candidate_count": 8,
+  "branch": "main",
+  "outcomes_used_only_after_selection": true
+}

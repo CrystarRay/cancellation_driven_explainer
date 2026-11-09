@@ -1,0 +1,352 @@
+{
+  "memexplainer": {
+    "mask": 515,
+    "events": [
+      9875,
+      9886,
+      9985
+    ],
+    "objective": 0.003112334560249258,
+    "enumerated_subsets": 120
+  },
+  "refit": [
+    {
+      "round": 1,
+      "center": 1023,
+      "fit_contexts": [
+        1023,
+        1007,
+        1022,
+        1019,
+        991
+      ],
+      "probes": [
+        517,
+        518,
+        524,
+        532,
+        548,
+        580,
+        644,
+        772
+      ],
+      "errors": {
+        "517": -4.5797603660579966e-17,
+        "518": -4.5797603660579966e-17,
+        "524": -4.5797603660579966e-17,
+        "532": -4.5797603660579966e-17,
+        "548": -4.5797603660579966e-17,
+        "580": -4.5797603660579966e-17,
+        "644": -4.5797603660579966e-17,
+        "772": -4.5797603660579966e-17
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": true,
+      "search_replays": 8,
+      "unique_native_replays": 19,
+      "gradient_evaluations": 5,
+      "seconds": 0.23204228840768337,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/refit/round_1.npz",
+      "factors_sha256": "346f33a0971b42f93a9a0f181cb5f689a4907d3d2f013330245be883b79f8955",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 2,
+      "center": 517,
+      "fit_contexts": [
+        517,
+        533,
+        516,
+        513,
+        549
+      ],
+      "probes": [
+        515,
+        521,
+        529,
+        545,
+        577,
+        641,
+        769,
+        522
+      ],
+      "errors": {
+        "515": 0.0055674179546583505,
+        "521": 0.005008270863075558,
+        "529": 0.005008270863075558,
+        "545": 0.005008270863075558,
+        "577": 0.005008270863075558,
+        "641": 0.005008270863075558,
+        "769": 0.005008270863075558,
+        "522": 0.0055674179546583505
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": false,
+      "search_replays": 16,
+      "unique_native_replays": 37,
+      "gradient_evaluations": 10,
+      "seconds": 0.3903954513370991,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/refit/round_2.npz",
+      "factors_sha256": "b9822aaf44fefb1310ad35fbd8225347bbd2179bdd9fd1434851ba607c328a4d",
+      "physical_native_replays": 10,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 3,
+      "center": 517,
+      "fit_contexts": [
+        517,
+        533,
+        516,
+        513,
+        549
+      ],
+      "probes": [
+        530,
+        546,
+        578,
+        642,
+        770,
+        536,
+        560,
+        592
+      ],
+      "errors": {
+        "530": 0.0055674179546583505,
+        "546": 0.0055674179546583505,
+        "578": 0.0055674179546583505,
+        "642": 0.0055674179546583505,
+        "770": 0.0055674179546583505,
+        "536": 0.0025902597214376086,
+        "560": 0.0025902597214376086,
+        "592": 0.0025902597214376086
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": false,
+      "search_replays": 24,
+      "unique_native_replays": 45,
+      "gradient_evaluations": 10,
+      "seconds": 0.3936431324109435,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/refit/round_3.npz",
+      "factors_sha256": "b9822aaf44fefb1310ad35fbd8225347bbd2179bdd9fd1434851ba607c328a4d",
+      "physical_native_replays": 10,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 4,
+      "center": 517,
+      "fit_contexts": [
+        517,
+        533,
+        516,
+        513,
+        549
+      ],
+      "probes": [
+        552,
+        584,
+        648,
+        776,
+        608,
+        672,
+        800,
+        44
+      ],
+      "errors": {
+        "552": 0.0025902597214376086,
+        "584": 0.0025902597214376086,
+        "648": 0.0025902597214376086,
+        "776": 0.0025902597214376086,
+        "608": 0.0025902597214376086,
+        "672": 0.0025902597214376086,
+        "800": 0.0025902597214376086,
+        "44": 0.02185144263111158
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": false,
+      "search_replays": 32,
+      "unique_native_replays": 53,
+      "gradient_evaluations": 10,
+      "seconds": 0.3967951266095042,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/refit/round_4.npz",
+      "factors_sha256": "b9822aaf44fefb1310ad35fbd8225347bbd2179bdd9fd1434851ba607c328a4d",
+      "physical_native_replays": 10,
+      "acceptance_metric": "native_kl"
+    }
+  ],
+  "frozen": [
+    {
+      "round": 1,
+      "center": 1023,
+      "fit_contexts": [
+        1023,
+        1007,
+        1022,
+        1019,
+        991
+      ],
+      "probes": [
+        517,
+        518,
+        524,
+        532,
+        548,
+        580,
+        644,
+        772
+      ],
+      "errors": {
+        "517": -4.5797603660579966e-17,
+        "518": -4.5797603660579966e-17,
+        "524": -4.5797603660579966e-17,
+        "532": -4.5797603660579966e-17,
+        "548": -4.5797603660579966e-17,
+        "580": -4.5797603660579966e-17,
+        "644": -4.5797603660579966e-17,
+        "772": -4.5797603660579966e-17
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": true,
+      "search_replays": 8,
+      "unique_native_replays": 19,
+      "gradient_evaluations": 5,
+      "seconds": 0.2188783697783947,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/frozen/round_1.npz",
+      "factors_sha256": "346f33a0971b42f93a9a0f181cb5f689a4907d3d2f013330245be883b79f8955",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 2,
+      "center": 517,
+      "fit_contexts": [
+        1023,
+        1007,
+        1022,
+        1019,
+        991
+      ],
+      "probes": [
+        515,
+        521,
+        529,
+        545,
+        577,
+        641,
+        769,
+        522
+      ],
+      "errors": {
+        "515": 0.0055674179546583505,
+        "521": 0.005008270863075558,
+        "529": 0.005008270863075558,
+        "545": 0.005008270863075558,
+        "577": 0.005008270863075558,
+        "641": 0.005008270863075558,
+        "769": 0.005008270863075558,
+        "522": 0.0055674179546583505
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": false,
+      "search_replays": 16,
+      "unique_native_replays": 37,
+      "gradient_evaluations": 5,
+      "seconds": 0.22166984342038631,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/frozen/round_2.npz",
+      "factors_sha256": "346f33a0971b42f93a9a0f181cb5f689a4907d3d2f013330245be883b79f8955",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 3,
+      "center": 517,
+      "fit_contexts": [
+        1023,
+        1007,
+        1022,
+        1019,
+        991
+      ],
+      "probes": [
+        530,
+        546,
+        578,
+        642,
+        770,
+        536,
+        560,
+        592
+      ],
+      "errors": {
+        "530": 0.0055674179546583505,
+        "546": 0.0055674179546583505,
+        "578": 0.0055674179546583505,
+        "642": 0.0055674179546583505,
+        "770": 0.0055674179546583505,
+        "536": 0.0025902597214376086,
+        "560": 0.0025902597214376086,
+        "592": 0.0025902597214376086
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": false,
+      "search_replays": 24,
+      "unique_native_replays": 45,
+      "gradient_evaluations": 5,
+      "seconds": 0.22443837393075228,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/frozen/round_3.npz",
+      "factors_sha256": "346f33a0971b42f93a9a0f181cb5f689a4907d3d2f013330245be883b79f8955",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    },
+    {
+      "round": 4,
+      "center": 517,
+      "fit_contexts": [
+        1023,
+        1007,
+        1022,
+        1019,
+        991
+      ],
+      "probes": [
+        552,
+        584,
+        648,
+        776,
+        608,
+        672,
+        800,
+        44
+      ],
+      "errors": {
+        "552": 0.0025902597214376086,
+        "584": 0.0025902597214376086,
+        "648": 0.0025902597214376086,
+        "776": 0.0025902597214376086,
+        "608": 0.0025902597214376086,
+        "672": 0.0025902597214376086,
+        "800": 0.0025902597214376086,
+        "44": 0.02185144263111158
+      },
+      "best_mask": 517,
+      "best_error": -4.5797603660579966e-17,
+      "accepted": false,
+      "search_replays": 32,
+      "unique_native_replays": 53,
+      "gradient_evaluations": 5,
+      "seconds": 0.22711480036377907,
+      "factors": "/home/chenruizhang/projects/new_direction_for_tgnn/explore_outputs/agop_iterative_native_v1/runs/native20_kl/comparison/10003/frozen/round_4.npz",
+      "factors_sha256": "346f33a0971b42f93a9a0f181cb5f689a4907d3d2f013330245be883b79f8955",
+      "physical_native_replays": 5,
+      "acceptance_metric": "native_kl"
+    }
+  ]
+}

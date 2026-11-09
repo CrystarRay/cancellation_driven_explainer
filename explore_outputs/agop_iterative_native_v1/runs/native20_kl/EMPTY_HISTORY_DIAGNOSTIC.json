@@ -1,0 +1,151 @@
+{
+  "description": "Post-hoc diagnostic only: no selected history events; original native neighbor finder preserved. Not a keep3 competitor.",
+  "summary": {
+    "mean_kl": 0.20388172874651705,
+    "mean_probability_error": 0.22212080363984313,
+    "median_kl": 0.13869405749259883,
+    "near_zero": 0
+  },
+  "rows": [
+    {
+      "case": "10001",
+      "original_probability": 0.9507403161863097,
+      "probability_error": 0.2689759681560673,
+      "probability": 0.6817643480302424,
+      "kl": 0.2242721352384941
+    },
+    {
+      "case": "10002",
+      "original_probability": 0.7659275411336953,
+      "probability_error": 0.17024034951696831,
+      "probability": 0.595687191616727,
+      "kl": 0.0645984456548308
+    },
+    {
+      "case": "10003",
+      "original_probability": 0.8419777334561264,
+      "probability_error": 0.01037787821107472,
+      "probability": 0.8315998552450516,
+      "kl": 0.00039104141090513453
+    },
+    {
+      "case": "10004",
+      "original_probability": 0.7625557888962384,
+      "probability_error": 0.17944687769086376,
+      "probability": 0.9420026665871022,
+      "kl": 0.17353331239188366
+    },
+    {
+      "case": "10005",
+      "original_probability": 0.813679222129504,
+      "probability_error": 0.0353520569825051,
+      "probability": 0.778327165146999,
+      "kl": 0.0037729992473470586
+    },
+    {
+      "case": "10006",
+      "original_probability": 0.9883259353315985,
+      "probability_error": 0.27064488062665193,
+      "probability": 0.7176810547049466,
+      "kl": 0.27906203693572723
+    },
+    {
+      "case": "10007",
+      "original_probability": 0.7532000844600236,
+      "probability_error": 0.16818427510924683,
+      "probability": 0.5850158093507768,
+      "kl": 0.06207500909440028
+    },
+    {
+      "case": "10008",
+      "original_probability": 0.9896718455369256,
+      "probability_error": 0.188773992151275,
+      "probability": 0.8008978533856506,
+      "kl": 0.17889371866168832
+    },
+    {
+      "case": "10009",
+      "original_probability": 0.957571537731732,
+      "probability_error": 0.3497148467005061,
+      "probability": 0.6078566910312259,
+      "kl": 0.34082643799334666
+    },
+    {
+      "case": "10010",
+      "original_probability": 0.9733019997176408,
+      "probability_error": 0.2886851958708643,
+      "probability": 0.6846168038467765,
+      "kl": 0.27651915292817086
+    },
+    {
+      "case": "10011",
+      "original_probability": 0.7931119781142216,
+      "probability_error": 0.49007315323038636,
+      "probability": 0.30303882488383527,
+      "kl": 0.5117795360608233
+    },
+    {
+      "case": "10012",
+      "original_probability": 0.8920086381929375,
+      "probability_error": 0.4152611800823014,
+      "probability": 0.4767474581106361,
+      "kl": 0.38842174345738123
+    },
+    {
+      "case": "10013",
+      "original_probability": 0.8448115296960409,
+      "probability_error": 0.11216837517878153,
+      "probability": 0.7326431545172594,
+      "kl": 0.035933633087882874
+    },
+    {
+      "case": "10014",
+      "original_probability": 0.8000531598617433,
+      "probability_error": 0.6066839376217986,
+      "probability": 0.19336922223994465,
+      "kl": 0.8572481340825515
+    },
+    {
+      "case": "10015",
+      "original_probability": 0.9920566855988542,
+      "probability_error": 0.1181651432183145,
+      "probability": 0.8738915423805397,
+      "kl": 0.10385480259331399
+    },
+    {
+      "case": "10016",
+      "original_probability": 0.20131255451385177,
+      "probability_error": 0.07824959991766667,
+      "probability": 0.27956215443151844,
+      "kl": 0.016248907017833353
+    },
+    {
+      "case": "10017",
+      "original_probability": 0.46398126960513764,
+      "probability_error": 0.07384516595183155,
+      "probability": 0.5378264355569692,
+      "kl": 0.010927119455757694
+    },
+    {
+      "case": "10018",
+      "original_probability": 0.9034379600072572,
+      "probability_error": 0.15256843823258504,
+      "probability": 0.7508695217746721,
+      "kl": 0.07559328943545286
+    },
+    {
+      "case": "10019",
+      "original_probability": 0.9959755060122106,
+      "probability_error": 0.04223673575786757,
+      "probability": 0.9537387702543431,
+      "kl": 0.03333103167255488
+    },
+    {
+      "case": "10020",
+      "original_probability": 0.9438560861997861,
+      "probability_error": 0.4227680225893059,
+      "probability": 0.5210880636104802,
+      "kl": 0.4403520885099954
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+edge_mask = np.zeros(len(train_data.edge_idxs), dtype=bool)
+
+for edge_idx in select_edge_list:
+    mask_positions = np.where(train_data.edge_idxs == edge_idx)[0]
+    edge_mask[mask_positions] = True
+
+target_positions = np.where(train_data.edge_idxs == target_idx)[0]
+edge_mask[target_positions] = True
+
+if args.use_memory:
+    tgn.memory.__init_memory__()
+    tgn = set_tgn_explain_dtype(tgn, EXPLAIN_DTYPE, device)
+
+matched_edges = int(np.sum(edge_mask))
+for k in range(total_batch):
+
+    s_idx = k * args.bs
+    e_idx = min(num_instance, s_idx + args.bs)
+
+    # 获取当前batch的数据
+    sources_batch = train_data.sources[s_idx:e_idx]
+    destinations_batch = train_data.destinations[s_idx:e_idx]
+    timestamps_batch = train_data.timestamps[s_idx:e_idx]
+    edge_idxs_batch = train_data.edge_idxs[s_idx:e_idx]
+
+    # 创建当前batch的mask
+    batch_mask = edge_mask[s_idx:e_idx]
+
+    # 如果当前batch中所有边都被mask了，跳过这个batch
+    if not np.any(batch_mask):
+        continue
+
+    # 只使用未被mask的边
+    valid_indices = np.where(batch_mask)[0]
+    if len(valid_indices) == 0:
+        continue
+
+    # 获取有效的边数据
+    valid_sources = sources_batch[valid_indices]
+    valid_destinations = destinations_batch[valid_indices]
+    valid_timestamps = timestamps_batch[valid_indices]
+    valid_edge_idxs = edge_idxs_batch[valid_indices]
+
+    size = len(valid_sources)
+    _, negatives_batch = train_rand_sampler.sample(size)
+
+    if args.verbose_debug:
+        print(f"Batch {k}: Using {len(valid_indices)} out of {len(sources_batch)} edges")
+
+    # print(len(valid_destinations))
+    # print(len(valid_sources))
+    # print(len(len(valid_timestamps)))
+
+    # print(f"valid_sources length: {len(valid_sources)}")
+    # print(f"valid_destinations length: {len(valid_destinations)}")
+    # print(f"negatives_batch length: {len(negatives_batch)}")
+    # print(f"valid_timestamps length: {len(valid_timestamps)}")
+    # print(f"valid_edge_idxs length: {len(valid_edge_idxs)}")
+
+    # 使用mask后的数据重新运行compute_temporal_embeddings
+    source_node_embedding, destination_node_embedding, negative_node_embedding = tgn.compute_temporal_embeddings_without_contributions(
+        valid_sources,
+        valid_destinations,
+        negatives_batch,  # for memory update
+        valid_timestamps,
+        valid_edge_idxs,
+        n_neighbors=args.n_degree
+    )
+
+test_k = total_batch
+
+s_idx = test_k * args.bs
+e_idx = min(num_instance, s_idx + explain_number_edges)
+
+sources_batch = train_data.sources[s_idx:e_idx]
+destinations_batch = train_data.destinations[s_idx:e_idx]
+timestamps_batch = train_data.timestamps[s_idx:e_idx]
+edge_idxs_batch = train_data.edge_idxs[s_idx:e_idx]
+
+# 创建测试batch的mask
+test_batch_mask = edge_mask[s_idx:e_idx]
+target_idx_in_valid = None
+
+if np.any(test_batch_mask):
+    # 获取有效的测试边
+    valid_test_indices = np.where(test_batch_mask)[0]
+    valid_test_sources = sources_batch[valid_test_indices]
+    valid_test_destinations = destinations_batch[valid_test_indices]
+    valid_test_timestamps = timestamps_batch[valid_test_indices]
+    valid_test_edge_idxs = edge_idxs_batch[valid_test_indices]
+
+    for test_i, edge_id in enumerate(valid_test_edge_idxs):
+        # print('test_i',test_i)
+        if edge_id.item() == target_idx:
+            target_idx_in_valid = test_i
+            break
+
+    # print('valid_test_edge_idxs',valid_test_edge_idxs)
+    # print('targrt_idx',target_idx)
+
+    size = len(valid_test_sources)
+    _, negatives_batch = train_rand_sampler.sample(size)
+
+    if args.verbose_debug:
+        print(f"Test: Using {len(valid_test_indices)} out of {len(sources_batch)} edges")
+
+    # print(f"valid_sources length: {len(valid_sources)}")
+    # print(f"valid_destinations length: {len(valid_destinations)}")
+    # print(f"negatives_batch length: {len(negatives_batch)}")
+    # print(f"valid_timestamps length: {len(valid_timestamps)}")
+    # print(f"valid_edge_idxs length: {len(valid_edge_idxs)}")
+
+    pos_prob, neg_prob = tgn.compute_edge_probabilities(valid_test_sources, valid_test_destinations,
+                                                        negatives_batch,
+                                                        valid_test_timestamps, valid_test_edge_idxs,
+                                                        args.n_degree)
+    # print('target_idx_in_valid',target_idx_in_valid)
+    #
+    # print('final mask prob',pos_prob[target_idx_in_valid])
+
+    if target_idx_in_valid is not None:
+        selected_edges_pos_prob = pos_prob[target_idx_in_valid].item()
+        selected_edges_prob = binary_prob_vector(selected_edges_pos_prob)
+        selected_edges_logits = binary_logits_vector(selected_edges_pos_prob)
+        prob_kl_original_to_selected = kl_divergence(
+            total_select_edge_dict[target_idx]['original_prob'],
+            selected_edges_prob,
+        )
+        positive_prob_abs_diff = float(
+            abs(selected_edges_pos_prob - total_select_edge_dict[target_idx]['original_pos_prob'])
+        )
+        total_select_edge_dict[target_idx][f'{selection_key}_selected_edges_prob'] = selected_edges_prob
+        total_select_edge_dict[target_idx][f'{selection_key}_selected_edges_logits'] = selected_edges_logits
+        total_select_edge_dict[target_idx][f'{selection_key}_kl_original_to_selected_edges'] = prob_kl_original_to_selected
+        total_select_edge_dict[target_idx][f'{selection_key}_positive_prob_abs_diff'] = positive_prob_abs_diff
+        total_select_edge_dict[target_idx][f'{selection_key}_true_class_prob_abs_diff'] = positive_prob_abs_diff
+        total_select_edge_dict[target_idx][f'{selection_key}_matched_edges'] = matched_edges
+        print(
+            f'[stage] Selected-edge evaluation complete: target={target_idx} '
+            f'key={selection_key} matched_edges={matched_edges} '
+            f'kl={prob_kl_original_to_selected:.6f} '
+            f'positive_abs_diff={positive_prob_abs_diff:.6f}',
+            flush=True
+        )
+
+if args.use_memory:
+    tgn.memory.__init_memory__()
+    tgn = set_tgn_explain_dtype(tgn, EXPLAIN_DTYPE, device)

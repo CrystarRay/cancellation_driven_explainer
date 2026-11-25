@@ -1,0 +1,301 @@
+method,metric,dataset,model,classification,coverage
+P2,panel,wiki,TGN,Supported win,Full
+P2,panel,wiki,TGAT,Inconclusive,Full
+P2,panel,reddit,TGN,Inconclusive,Full
+P2,panel,reddit,TGAT,Supported win,Full
+P2,panel,uci,TGN,Supported loss,Full
+P2,panel,uci,TGAT,Supported loss,Full
+P4,panel,wiki,TGN,Supported win,Full
+P4,panel,wiki,TGAT,Supported win,Full
+P4,panel,reddit,TGN,Supported win,Full
+P4,panel,reddit,TGAT,Supported win,Full
+P4,panel,uci,TGN,Inconclusive,Full
+P4,panel,uci,TGAT,Supported loss,Full
+gradient_search,panel,wiki,TGN,Supported win,Full
+gradient_search,panel,wiki,TGAT,Supported win,Full
+gradient_search,panel,reddit,TGN,Supported win,Full
+gradient_search,panel,reddit,TGAT,Supported win,Full
+gradient_search,panel,uci,TGN,Inconclusive,Full
+gradient_search,panel,uci,TGAT,Supported loss,Full
+ig_search,panel,wiki,TGN,Supported win,Full
+ig_search,panel,wiki,TGAT,Supported win,Full
+ig_search,panel,reddit,TGN,Supported win,Full
+ig_search,panel,reddit,TGAT,Supported win,Full
+ig_search,panel,uci,TGN,Inconclusive,Full
+ig_search,panel,uci,TGAT,Supported loss,Full
+owen_complete_search,panel,wiki,TGN,Supported win,Full
+owen_complete_search,panel,wiki,TGAT,Supported win,Full
+owen_complete_search,panel,reddit,TGN,Supported win,Full
+owen_complete_search,panel,reddit,TGAT,Supported win,Full
+owen_complete_search,panel,uci,TGN,Inconclusive,Full
+owen_complete_search,panel,uci,TGAT,Supported loss,Full
+ablation_search,panel,wiki,TGN,Supported win,Full
+ablation_search,panel,wiki,TGAT,Supported win,Full
+ablation_search,panel,reddit,TGN,Supported win,Full
+ablation_search,panel,reddit,TGAT,Supported win,Full
+ablation_search,panel,uci,TGN,Supported loss,Full
+ablation_search,panel,uci,TGAT,Supported loss,Full
+permutation_search,panel,wiki,TGN,Supported win,Full
+permutation_search,panel,wiki,TGAT,Supported win,Full
+permutation_search,panel,reddit,TGN,Supported win,Full
+permutation_search,panel,reddit,TGAT,Supported win,Full
+permutation_search,panel,uci,TGN,Supported loss,Full
+permutation_search,panel,uci,TGAT,Supported loss,Full
+mask,panel,wiki,TGN,Supported win,Full
+mask,panel,wiki,TGAT,Supported win,Full
+mask,panel,reddit,TGN,Supported win,Full
+mask,panel,reddit,TGAT,Supported win,Full
+mask,panel,uci,TGN,Supported win,Full
+mask,panel,uci,TGAT,Supported win,Full
+gradient,panel,wiki,TGN,Supported win,Full
+gradient,panel,wiki,TGAT,Supported win,Full
+gradient,panel,reddit,TGN,Supported win,Full
+gradient,panel,reddit,TGAT,Supported win,Full
+gradient,panel,uci,TGN,Supported win,Full
+gradient,panel,uci,TGAT,Supported win,Full
+midpoint,panel,wiki,TGN,Supported win,Full
+midpoint,panel,wiki,TGAT,Supported win,Full
+midpoint,panel,reddit,TGN,Supported win,Full
+midpoint,panel,reddit,TGAT,Supported win,Full
+midpoint,panel,uci,TGN,Supported win,Full
+midpoint,panel,uci,TGAT,Supported win,Full
+ig,panel,wiki,TGN,Supported win,Full
+ig,panel,wiki,TGAT,Supported win,Full
+ig,panel,reddit,TGN,Supported win,Full
+ig,panel,reddit,TGAT,Supported win,Full
+ig,panel,uci,TGN,Supported win,Full
+ig,panel,uci,TGAT,Supported win,Full
+owen_complete,panel,wiki,TGN,Supported win,Full
+owen_complete,panel,wiki,TGAT,Supported win,Full
+owen_complete,panel,reddit,TGN,Supported win,Full
+owen_complete,panel,reddit,TGAT,Supported win,Full
+owen_complete,panel,uci,TGN,Supported win,Full
+owen_complete,panel,uci,TGAT,Supported win,Full
+ablation,panel,wiki,TGN,Supported win,Full
+ablation,panel,wiki,TGAT,Supported win,Full
+ablation,panel,reddit,TGN,Supported win,Full
+ablation,panel,reddit,TGAT,Supported win,Full
+ablation,panel,uci,TGN,Supported win,Full
+ablation,panel,uci,TGAT,Supported win,Full
+permutation,panel,wiki,TGN,Supported win,Full
+permutation,panel,wiki,TGAT,Supported win,Full
+permutation,panel,reddit,TGN,Supported win,Full
+permutation,panel,reddit,TGAT,Supported win,Full
+permutation,panel,uci,TGN,Supported win,Full
+permutation,panel,uci,TGAT,Supported win,Full
+random,panel,wiki,TGN,Supported win,Full
+random,panel,wiki,TGAT,Supported win,Full
+random,panel,reddit,TGN,Supported win,Full
+random,panel,reddit,TGAT,Supported win,Full
+random,panel,uci,TGN,Supported win,Full
+random,panel,uci,TGAT,Supported win,Full
+recency,panel,wiki,TGN,Supported win,Full
+recency,panel,wiki,TGAT,Supported win,Full
+recency,panel,reddit,TGN,Supported win,Full
+recency,panel,reddit,TGAT,Supported win,Full
+recency,panel,uci,TGN,Supported win,Full
+recency,panel,uci,TGAT,Supported win,Full
+structure,panel,wiki,TGN,Supported win,Full
+structure,panel,wiki,TGAT,Supported win,Full
+structure,panel,reddit,TGN,Supported win,Full
+structure,panel,reddit,TGAT,Supported win,Full
+structure,panel,uci,TGN,Supported win,Full
+structure,panel,uci,TGAT,Supported win,Full
+owen,panel,wiki,TGN,Inconclusive,Partial
+owen,panel,wiki,TGAT,Inconclusive,Partial
+owen,panel,reddit,TGN,Supported win,Partial
+owen,panel,reddit,TGAT,Supported win,Partial
+owen,panel,uci,TGN,Supported win,Partial
+owen,panel,uci,TGAT,Supported win,Partial
+owen_search,panel,wiki,TGN,Inconclusive,Partial
+owen_search,panel,wiki,TGAT,Inconclusive,Partial
+owen_search,panel,reddit,TGN,Inconclusive,Partial
+owen_search,panel,reddit,TGAT,Inconclusive,Partial
+owen_search,panel,uci,TGN,Inconclusive,Partial
+owen_search,panel,uci,TGAT,Inconclusive,Partial
+owen_high,panel,wiki,TGN,Inconclusive,Partial
+owen_high,panel,wiki,TGAT,Inconclusive,Partial
+owen_high,panel,reddit,TGN,Inconclusive,Partial
+owen_high,panel,reddit,TGAT,Inconclusive,Partial
+owen_high,panel,uci,TGN,Inconclusive,Partial
+owen_high,panel,uci,TGAT,Inconclusive,Partial
+owen_high_search,panel,wiki,TGN,Inconclusive,Partial
+owen_high_search,panel,wiki,TGAT,Inconclusive,Partial
+owen_high_search,panel,reddit,TGN,Inconclusive,Partial
+owen_high_search,panel,reddit,TGAT,Inconclusive,Partial
+owen_high_search,panel,uci,TGN,Inconclusive,Partial
+owen_high_search,panel,uci,TGAT,Inconclusive,Partial
+forward,panel,wiki,TGN,Inconclusive,Partial
+forward,panel,wiki,TGAT,Inconclusive,Partial
+forward,panel,reddit,TGN,Inconclusive,Partial
+forward,panel,reddit,TGAT,Inconclusive,Partial
+forward,panel,uci,TGN,Supported loss,Partial
+forward,panel,uci,TGAT,Supported loss,Partial
+forward_high,panel,wiki,TGN,Inconclusive,Partial
+forward_high,panel,wiki,TGAT,Inconclusive,Partial
+forward_high,panel,reddit,TGN,Inconclusive,Partial
+forward_high,panel,reddit,TGAT,Inconclusive,Partial
+forward_high,panel,uci,TGN,Inconclusive,Partial
+forward_high,panel,uci,TGAT,Inconclusive,Partial
+forward_complete,panel,wiki,TGN,Not comparable,Not scheduled (UCI extension)
+forward_complete,panel,wiki,TGAT,Not comparable,Not scheduled (UCI extension)
+forward_complete,panel,reddit,TGN,Not comparable,Not scheduled (UCI extension)
+forward_complete,panel,reddit,TGAT,Not comparable,Not scheduled (UCI extension)
+forward_complete,panel,uci,TGN,Supported loss,Full
+forward_complete,panel,uci,TGAT,Supported loss,Full
+backward,panel,wiki,TGN,Not completed,No completed mask
+backward,panel,wiki,TGAT,Not completed,No completed mask
+backward,panel,reddit,TGN,Not completed,No completed mask
+backward,panel,reddit,TGAT,Not completed,No completed mask
+backward,panel,uci,TGN,Supported loss,Partial
+backward,panel,uci,TGAT,Supported loss,Partial
+P2,unseen,wiki,TGN,Inconclusive,Full
+P2,unseen,wiki,TGAT,Inconclusive,Full
+P2,unseen,reddit,TGN,Inconclusive,Full
+P2,unseen,reddit,TGAT,Inconclusive,Full
+P2,unseen,uci,TGN,Supported loss,Full
+P2,unseen,uci,TGAT,Supported loss,Full
+P4,unseen,wiki,TGN,Inconclusive,Full
+P4,unseen,wiki,TGAT,Inconclusive,Full
+P4,unseen,reddit,TGN,Supported loss,Full
+P4,unseen,reddit,TGAT,Supported win,Full
+P4,unseen,uci,TGN,Inconclusive,Full
+P4,unseen,uci,TGAT,Supported loss,Full
+gradient_search,unseen,wiki,TGN,Inconclusive,Full
+gradient_search,unseen,wiki,TGAT,Inconclusive,Full
+gradient_search,unseen,reddit,TGN,Inconclusive,Full
+gradient_search,unseen,reddit,TGAT,Inconclusive,Full
+gradient_search,unseen,uci,TGN,Supported loss,Full
+gradient_search,unseen,uci,TGAT,Inconclusive,Full
+ig_search,unseen,wiki,TGN,Inconclusive,Full
+ig_search,unseen,wiki,TGAT,Inconclusive,Full
+ig_search,unseen,reddit,TGN,Inconclusive,Full
+ig_search,unseen,reddit,TGAT,Inconclusive,Full
+ig_search,unseen,uci,TGN,Supported loss,Full
+ig_search,unseen,uci,TGAT,Supported loss,Full
+owen_complete_search,unseen,wiki,TGN,Inconclusive,Full
+owen_complete_search,unseen,wiki,TGAT,Inconclusive,Full
+owen_complete_search,unseen,reddit,TGN,Inconclusive,Full
+owen_complete_search,unseen,reddit,TGAT,Inconclusive,Full
+owen_complete_search,unseen,uci,TGN,Supported loss,Full
+owen_complete_search,unseen,uci,TGAT,Supported loss,Full
+ablation_search,unseen,wiki,TGN,Inconclusive,Full
+ablation_search,unseen,wiki,TGAT,Inconclusive,Full
+ablation_search,unseen,reddit,TGN,Inconclusive,Full
+ablation_search,unseen,reddit,TGAT,Inconclusive,Full
+ablation_search,unseen,uci,TGN,Supported loss,Full
+ablation_search,unseen,uci,TGAT,Supported loss,Full
+permutation_search,unseen,wiki,TGN,Inconclusive,Full
+permutation_search,unseen,wiki,TGAT,Inconclusive,Full
+permutation_search,unseen,reddit,TGN,Inconclusive,Full
+permutation_search,unseen,reddit,TGAT,Inconclusive,Full
+permutation_search,unseen,uci,TGN,Supported loss,Full
+permutation_search,unseen,uci,TGAT,Inconclusive,Full
+mask,unseen,wiki,TGN,Supported win,Full
+mask,unseen,wiki,TGAT,Supported win,Full
+mask,unseen,reddit,TGN,Supported win,Full
+mask,unseen,reddit,TGAT,Inconclusive,Full
+mask,unseen,uci,TGN,Supported win,Full
+mask,unseen,uci,TGAT,Supported win,Full
+gradient,unseen,wiki,TGN,Inconclusive,Full
+gradient,unseen,wiki,TGAT,Inconclusive,Full
+gradient,unseen,reddit,TGN,Inconclusive,Full
+gradient,unseen,reddit,TGAT,Supported win,Full
+gradient,unseen,uci,TGN,Supported win,Full
+gradient,unseen,uci,TGAT,Inconclusive,Full
+midpoint,unseen,wiki,TGN,Inconclusive,Full
+midpoint,unseen,wiki,TGAT,Inconclusive,Full
+midpoint,unseen,reddit,TGN,Inconclusive,Full
+midpoint,unseen,reddit,TGAT,Inconclusive,Full
+midpoint,unseen,uci,TGN,Inconclusive,Full
+midpoint,unseen,uci,TGAT,Inconclusive,Full
+ig,unseen,wiki,TGN,Inconclusive,Full
+ig,unseen,wiki,TGAT,Inconclusive,Full
+ig,unseen,reddit,TGN,Inconclusive,Full
+ig,unseen,reddit,TGAT,Inconclusive,Full
+ig,unseen,uci,TGN,Inconclusive,Full
+ig,unseen,uci,TGAT,Inconclusive,Full
+owen_complete,unseen,wiki,TGN,Supported win,Full
+owen_complete,unseen,wiki,TGAT,Supported win,Full
+owen_complete,unseen,reddit,TGN,Inconclusive,Full
+owen_complete,unseen,reddit,TGAT,Supported win,Full
+owen_complete,unseen,uci,TGN,Inconclusive,Full
+owen_complete,unseen,uci,TGAT,Inconclusive,Full
+ablation,unseen,wiki,TGN,Inconclusive,Full
+ablation,unseen,wiki,TGAT,Inconclusive,Full
+ablation,unseen,reddit,TGN,Inconclusive,Full
+ablation,unseen,reddit,TGAT,Supported win,Full
+ablation,unseen,uci,TGN,Inconclusive,Full
+ablation,unseen,uci,TGAT,Inconclusive,Full
+permutation,unseen,wiki,TGN,Inconclusive,Full
+permutation,unseen,wiki,TGAT,Inconclusive,Full
+permutation,unseen,reddit,TGN,Inconclusive,Full
+permutation,unseen,reddit,TGAT,Inconclusive,Full
+permutation,unseen,uci,TGN,Supported win,Full
+permutation,unseen,uci,TGAT,Inconclusive,Full
+random,unseen,wiki,TGN,Supported win,Full
+random,unseen,wiki,TGAT,Supported win,Full
+random,unseen,reddit,TGN,Supported win,Full
+random,unseen,reddit,TGAT,Supported win,Full
+random,unseen,uci,TGN,Supported win,Full
+random,unseen,uci,TGAT,Supported win,Full
+recency,unseen,wiki,TGN,Supported win,Full
+recency,unseen,wiki,TGAT,Supported win,Full
+recency,unseen,reddit,TGN,Supported win,Full
+recency,unseen,reddit,TGAT,Supported win,Full
+recency,unseen,uci,TGN,Supported win,Full
+recency,unseen,uci,TGAT,Supported win,Full
+structure,unseen,wiki,TGN,Supported win,Full
+structure,unseen,wiki,TGAT,Supported win,Full
+structure,unseen,reddit,TGN,Supported win,Full
+structure,unseen,reddit,TGAT,Supported win,Full
+structure,unseen,uci,TGN,Supported win,Full
+structure,unseen,uci,TGAT,Supported win,Full
+owen,unseen,wiki,TGN,Inconclusive,Partial
+owen,unseen,wiki,TGAT,Inconclusive,Partial
+owen,unseen,reddit,TGN,Supported loss,Partial
+owen,unseen,reddit,TGAT,Inconclusive,Partial
+owen,unseen,uci,TGN,Inconclusive,Partial
+owen,unseen,uci,TGAT,Inconclusive,Partial
+owen_search,unseen,wiki,TGN,Inconclusive,Partial
+owen_search,unseen,wiki,TGAT,Inconclusive,Partial
+owen_search,unseen,reddit,TGN,Supported loss,Partial
+owen_search,unseen,reddit,TGAT,Supported loss,Partial
+owen_search,unseen,uci,TGN,Inconclusive,Partial
+owen_search,unseen,uci,TGAT,Inconclusive,Partial
+owen_high,unseen,wiki,TGN,Inconclusive,Partial
+owen_high,unseen,wiki,TGAT,Inconclusive,Partial
+owen_high,unseen,reddit,TGN,Inconclusive,Partial
+owen_high,unseen,reddit,TGAT,Inconclusive,Partial
+owen_high,unseen,uci,TGN,Inconclusive,Partial
+owen_high,unseen,uci,TGAT,Inconclusive,Partial
+owen_high_search,unseen,wiki,TGN,Inconclusive,Partial
+owen_high_search,unseen,wiki,TGAT,Inconclusive,Partial
+owen_high_search,unseen,reddit,TGN,Inconclusive,Partial
+owen_high_search,unseen,reddit,TGAT,Inconclusive,Partial
+owen_high_search,unseen,uci,TGN,Inconclusive,Partial
+owen_high_search,unseen,uci,TGAT,Inconclusive,Partial
+forward,unseen,wiki,TGN,Inconclusive,Partial
+forward,unseen,wiki,TGAT,Inconclusive,Partial
+forward,unseen,reddit,TGN,Inconclusive,Partial
+forward,unseen,reddit,TGAT,Inconclusive,Partial
+forward,unseen,uci,TGN,Inconclusive,Partial
+forward,unseen,uci,TGAT,Inconclusive,Partial
+forward_high,unseen,wiki,TGN,Inconclusive,Partial
+forward_high,unseen,wiki,TGAT,Inconclusive,Partial
+forward_high,unseen,reddit,TGN,Inconclusive,Partial
+forward_high,unseen,reddit,TGAT,Inconclusive,Partial
+forward_high,unseen,uci,TGN,Inconclusive,Partial
+forward_high,unseen,uci,TGAT,Inconclusive,Partial
+forward_complete,unseen,wiki,TGN,Not comparable,Not scheduled (UCI extension)
+forward_complete,unseen,wiki,TGAT,Not comparable,Not scheduled (UCI extension)
+forward_complete,unseen,reddit,TGN,Not comparable,Not scheduled (UCI extension)
+forward_complete,unseen,reddit,TGAT,Not comparable,Not scheduled (UCI extension)
+forward_complete,unseen,uci,TGN,Inconclusive,Full
+forward_complete,unseen,uci,TGAT,Inconclusive,Full
+backward,unseen,wiki,TGN,Not completed,No completed mask
+backward,unseen,wiki,TGAT,Not completed,No completed mask
+backward,unseen,reddit,TGN,Not completed,No completed mask
+backward,unseen,reddit,TGAT,Not completed,No completed mask
+backward,unseen,uci,TGN,Supported loss,Partial
+backward,unseen,uci,TGAT,Supported loss,Partial

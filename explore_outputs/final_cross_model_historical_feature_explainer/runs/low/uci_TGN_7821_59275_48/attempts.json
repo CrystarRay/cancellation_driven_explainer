@@ -1,0 +1,32 @@
+[
+ {
+  "method": "gradient",
+  "complete": true,
+  "worlds": 1,
+  "seconds": 0.0020197918638587
+ },
+ {
+  "method": "midpoint",
+  "complete": true,
+  "worlds": 1,
+  "seconds": 0.0020893821492791176
+ },
+ {
+  "method": "ig",
+  "complete": true,
+  "worlds": 16,
+  "seconds": 0.009336763061583042
+ },
+ {
+  "method": "random",
+  "complete": true,
+  "worlds": 0,
+  "seconds": 7.691420614719391e-05
+ },
+ {
+  "method": "recency",
+  "complete": true,
+  "worlds": 0,
+  "seconds": 0.0004107719287276268
+ }
+]

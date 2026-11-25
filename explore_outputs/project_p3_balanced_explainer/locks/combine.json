@@ -1,0 +1,51 @@
+{
+ "winner": "A_soft",
+ "rationale": "The two-feature move had higher tournament floor attainment. The first admission filter checked this move on retention alone.",
+ "variants": {
+  "winner": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "component": {
+   "rule": "hard",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "pair",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "combined": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "pair",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  }
+ }
+}

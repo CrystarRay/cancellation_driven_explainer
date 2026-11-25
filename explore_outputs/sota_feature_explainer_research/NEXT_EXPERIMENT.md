@@ -1,0 +1,5 @@
+# One decisive next experiment
+
+Freeze the current six-probe solver. On fresh chronological links from both datasets, before scoring any model responses, partition eligible empirical fitting donors into an optimization panel and a larger evaluation panel with verified distinct feature vectors at the candidate addresses. Stratify by observable reference diversity and donor depth. Compare the frozen method with the six-probe greedy portfolio and with Owen-guided search across a locked cost curve. Retain the same k budgets, raw features, native replay and query-cluster analysis.
+
+The primary endpoint should be held-out-donor logit retention with a prespecified absolute practical margin. Record the empty-mask logit change so weak-signal histories remain interpretable. If gains are confined to optimized replacement vectors or are smaller than the margin on both graphs, the evidence favors a panel-specific selection tool. A reproducible improvement on genuinely unseen donors would strengthen the methodological claim.

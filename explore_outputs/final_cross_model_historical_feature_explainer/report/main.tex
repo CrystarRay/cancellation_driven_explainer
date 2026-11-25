@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{17334A}\definecolor{accent}{HTML}{007E78}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#2\linewidth]{../figures/#1.pdf}\\{\small\itshape #3}\end{center}}
+\newcommand{\hd}[1]{\textcolor{accent}{\textbf{#1.}}}
+\makeatletter\let\rowfile\@@input\makeatother
+\begin{document}
+{\sffamily\small\color{accent}\bfseries TEMPORAL GRAPH LEARNING \hfill CLASS PROJECT}\par
+{\sffamily\LARGE\bfseries\color{ink} Reference-Local Historical Feature Explanation for Temporal Graph Neural Networks}\par
+\textbf{Abstract.} Which inputs of earlier interactions must a temporal link predictor retain to reproduce its present score? We test a frozen subset-search method that estimates the effect of restoring each feature at three replacement histories, then verifies a small number of exchanges by native model execution. We cross two architectures with Wikipedia and Reddit, and train two further predictors on past-only activity channels for CollegeMsg. Each dataset contributes 24 new chronological links shared across architectures. Compared with factual-gradient-guided search, reference-local search reduces mean in-panel retention error by 9.0--21.0\% in the four original-input settings, using 18 selection worlds and one backward call. We find no supported unseen-donor advantage in those four comparisons. The derived-channel task favors gradient search on UCI TGAT. These outcomes delimit where the approach is useful.
+
+\section{Why historical feature selection?}
+Suppose a model predicts that a user will edit a page. The explanation budget permits eight numbers from earlier interactions. A useful answer identifies both the event and the input coordinate of each number. Their joint ability to preserve the score can differ from their individual relevance: two large signed effects may reinforce or cancel. Here the evaluation asks what happens when the \emph{other} eligible historical inputs are replaced and the model processes the changed history.
+
+Temporal Graph Networks (TGN) update node memories from event messages and use time-dependent neighborhoods at readout \cite{rossi2020}. Temporal Graph Attention Networks (TGAT) repeatedly attend to earlier neighbors with time encodings \cite{xu2020}. A correct feature intervention must propagate through the paths that the frozen predictor actually uses. The same link and eligible addresses can therefore describe different functions in TGN and TGAT.
+
+\hd{Related work} Integrated Gradients integrates the derivative along a reference-to-input path \cite{sundararajan2017}. SHAP assigns coalition credits \cite{lundberg2017}. TGNNSHAP's feature explainer groups coordinates by event and computes hierarchical Owen credits \cite{sussek2026}. Event attribution alone cannot identify the raw coordinates. Feature-mask methods optimize a continuous representation before discretization, as in GNNExplainer's treatment of masks \cite{ying2019}. We compare rankings directly and also give several rankings access to the same subset-search wrapper.
+
+\newpage
+\section{The intervention and the frozen algorithm}
+Let $y=f_\theta(H_{<t},u,v,t)$ be the factual pre-sigmoid logit and let $C$ contain $d$ eligible addresses $(e,j)$. The keep history $x_b(S)$ retains the factual values of exactly $k$ addresses in $S$ and replaces $C\setminus S$ with donor $b$. Outside $C$ the history is factual. A removal uses $x_b(C\setminus S)$. The primary loss is
+\[
+ L(S)=\tfrac13\sum_{b\in\mathcal B}|r_b(S)|,\qquad
+ r_b(S)=f_\theta(x_b(S))-y.
+\]
+For an all-replaced history, define
+\[
+ c_{b,i}=\partial_{x_i} f_\theta(x_b(\varnothing))(x_i-b_i),\qquad
+ t_b=y-f_\theta(x_b(\varnothing)).
+\]
+Then $\sum_{i\in S}c_{b,i}-t_b$ approximates the retained residual. The signed attribution returned for a selected address is its $c_{b,i}$ for the fitting-mean reference. It estimates the initial slope of restoration. Exact finite changes and Owen values have different definitions.
+
+\fig{03_pipeline}{.95}{Figure 1. Conceptual pipeline of the frozen P6 algorithm.}
+\hd{Selection procedure}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Compute the logits and gradients of three all-replaced histories in one batched reverse call. Start with the largest $k$ fitting-mean absolute credits. Take up to 12 surrogate one-for-one swaps that improve the worst absolute predicted panel residual by more than $10^{-12}$.
+\item Replay the initializer on all three fitting references. Anchor each exchange prediction at the \emph{measured} incumbent residual. Replacing retained feature $a$ with $c$ gives $r_b(S)+c_{b,c}-c_{b,a}$.
+\item Run two native-feedback rounds. Rank one-swaps by predicted mean absolute residual. Keep up to eight unseen singles; form candidate pairs from the best 32 edit indices plus up to 24 evenly spaced enumeration indices. For each shortlisted edit retain its best later compatible partner. Rank single and double swaps together. Replay at most two unseen sets per round on all three references.
+\item Return the measured set with minimum $L$. Independently compute keep and remove logits for the three fitting and eight held-out references. Withhold these outcomes throughout selection.
+\end{enumerate}
+\hd{Complexity} Each surrogate sweep scores $k(d-k)$ one-swaps per reference. Feedback rounds sort those scores, bound double-swap proposals by the shortlist and verify at most four new masks overall. Three differentiated worlds, three initializer worlds and twelve proposal worlds total 18. Native verification adds 22. Query construction supplies the factual logit. Reverse calls and native input worlds are reported separately.
+
+\newpage
+\section{Predictors, links and feature provenance}
+Wikipedia contains 157,474 edits among 9,227 nodes; Reddit contains 672,447 posts among 10,984 nodes. Both release 172 interaction attributes derived from edit or post text using Linguistic Inquiry and Word Count (LIWC) categories \cite{kumar2019}. An address refers to the feature vector consumed by the model; the release does not supply a natural-language interpretation for each coordinate. We reuse three Wikipedia TGN Final1985 snapshots and the archived Wikipedia TGAT, Reddit TGN and Reddit TGAT snapshots.
+
+CollegeMsg contains 59,835 directed messages among 1,899 people \cite{panzarasa2009}. Each raw row contains two endpoint IDs and a Unix timestamp. We construct eight channels using earlier counts and times, documented in the appendix. The same inputs feed both architectures. Replacement holds observed messages and downstream engineered channels fixed. This is a \emph{representation intervention}. It cannot establish what deleting or changing a real message would do.
+
+\hd{Temporal protocol} The 70/15/15 timestamp cuts define fitting, validation and test. Wikipedia Final1985 keeps its archived inductive fitting exclusions. We enrolled one new structurally eligible target in each of 24 test windows per dataset and four separate validation windows. The two architectures share original inputs, reference draws and target IDs. Twelve recent events must be reachable in the common temporal neighborhood. The enrolled candidate spaces therefore emphasize active links. For original channels the nested pools are $3\times24$, $6\times48$, $6\times96$ and $12\times96$ event-coordinate combinations. UCI uses 3, 6 and 12 messages, each with eight channels. We test $k=4,8,16,32$ when $k<d$. Width changes can affect event count and coordinate count together.
+
+\hd{Model preparation} The new UCI predictors use two attention layers, two heads and ten recent neighbors. TGN additionally uses a last-message GRU and 200-event chronological updates. Seed 7821, Adam at 0.003 and three epochs were fixed in advance. Up to 32 positives per training batch receive one corrupted training destination each; all events update TGN history. Best validation AP selected epoch 3 for TGN and epoch 2 for TGAT. We kept all raw-data predictor weights fixed.
+
+\begin{center}\small\begin{tabular}{llrrrr}\toprule Dataset&Model&Snapshot&Test AUC&Test AP&Accuracy\\\midrule
+\rowfile ../tables/predictor_rows.tex 
+\bottomrule\end{tabular}\end{center}
+\textit{Table 1.} Per-checkpoint audit on 256 chronological positives and 256 corresponding corrupted destinations. Each checkpoint passed the registered 0.55 AUROC/AP threshold and responded to at least one development intervention. Archived checkpoint identifiers do not imply knowledge of the original training RNG seed.
+
+\newpage
+\section{Numerical qualification and comparison design}
+Each reference panel contains a mean of 160 sampled training rows and two empirical training donors. Eight further training-distribution donors are held out of fitting and selection. Value disjointness is checked after restriction to eligible coordinates. Different donor vectors may share individual coordinate values. Disjoint links still share past network history.
+
+\hd{Native validation} We compare all-factual and all-replaced endpoints, direct historical feature replacement, directional finite differences, and cached replay on a small and a large development game per checkpoint. The Wikipedia TGN uses the established float64 replay with its repaired attention mask. The new GRU hosts reproduce memory state transitions of the vendor message creator, queue, last-message aggregator and updater across five successive 200-event batches. Independent feature-table substitution checks TGAT without assigning recurrent depth. For each checkpoint we also take a published eight-coordinate explanation and verify eleven keep and eleven remove outputs through direct replay.
+
+\hd{A consequential gradient check} On the archived Reddit TGN a fully padded attention head adds $-10^{10}$ to all logits. In float32 the added query/key differences round away. Autograd propagated a gradient through differences that a finite intervention could not realize. The original analytic directional derivative at $d=1152$ was $-0.002677$, whereas central differences were $0.000262$--$0.000389$. A shared derivative adapter holds the constant rounded scores fixed in the backward pass while retaining value gradients, with an explicit equality assertion. Its derivative is $0.000377$; the unmodified native kernel still supplies the forward output. This qualification precedes all Reddit TGN method comparisons.
+
+\hd{Controls} We run random, recency, neighbor appearances, factual and midpoint gradients, IG16, exact singleton, differentiable mask, P2, P4 and P6. The same wrapper refines gradient, IG, singleton and adapted Owen rankings and includes their acquisition costs. The original author's feature solver is pinned and adapted to our fixed-topology and fixed-time game. We verified its exhaustive form on 256 coalitions of eight real feature players per cell. Ordinary sampling uses eight event orders and up to 192 inner draws. Forward/backward greedy score every legal edit they can complete. A single hierarchical permutation supplies a separate lower-cost approximation. A two-link high-cap diagnostic supplements the full-cohort 2,048-world acquisition limit. Incomplete outputs receive no fidelity score.
+
+\hd{Inference} Our prespecified comparator is factual gradient plus common search. For a given baseline we intersect identical query, checkpoint, width and feature-budget records. We average differences within each link, bootstrap 24 links 12,000 times and repeat with adjacent four-window blocks. We report pointwise 95\% percentile intervals. Both intervals must agree in direction for a supported label. Intervals condition on the available checkpoints; exploratory baseline tests carry no familywise error guarantee. No logit-scale mean pools datasets.
+
+\newpage
+\section{Does reference-local search transfer?}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule Setting&P6&Grad.+search&Reduction&95\% CI for difference\\\midrule
+\rowfile ../tables/primary_rows.tex 
+\bottomrule\end{tabular}\end{center}
+\textit{Table 2.} Mean fitting-panel error. Reduction uses the comparator mean as denominator. The interval is in logits, for P6 minus comparator; negative favors P6.
+
+Holding the dataset fixed reveals a fitting-panel gain on both architectures for Wikipedia and Reddit. TGAT reductions are about 21\% and 20\%; TGN reductions are about 11\% and 9\%. The registered comparison therefore survives a change of architecture on each raw dataset. The two UCI predictors give a different answer: TGAT significantly favors gradient-guided search, while the TGN interval includes zero. These results do not isolate an architecture's causal effect because snapshots, internal states and training procedures differ.
+
+\fig{20_summary}{.61}{Figure 2. Relative gain against the same search comparator. Reference transfer and fitting-panel performance differ.}
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule Setting&Worst fit&Unseen mean&Unseen tail&Signed removal&Abs. removal\\\midrule
+\rowfile ../tables/secondary_rows.tex 
+\bottomrule\end{tabular}\end{center}
+\textit{Table 3.} P6 secondary endpoints. The upper-quarter tail averages the two largest withheld errors. With $s=+1$ for $y\ge0$ and $-1$ otherwise, signed removal is $s(y-y_{\rm remove})$ on the fitting references. Absolute removal counts movement in either direction.
+
+The primary raw-data improvement did not produce any supported advantage over gradient search on unseen references. On Reddit TGAT, P6 achieves smaller fitting error but weaker signed suppression. That distinction matters when the application needs features whose removal would change the decision. On the derived UCI inputs P2 also transfers better than P6 on both architectures.
+
+\newpage
+\section{Cost, earlier evidence and failure cases}
+\hd{Attribution cost} P6 uses one backward call over three inputs, while IG16 integrates 16. A native singleton ranking evaluates each eligible coordinate. Greedy repeats comparisons after each accepted edit. Owen may spend thousands of native worlds estimating credits before the wrapper evaluates a single swap. An acquisition cap that prevents a completed ranking only establishes infeasibility at that cap. The archived P6-B benchmark did complete the adapted Owen-plus-search comparison on 16 links per dataset at widths 576 and 1,152: Wikipedia P6 0.02694 versus 0.03015, Reddit 0.26152 versus 0.35954. On archived Reddit, forward greedy attained 0.22071. These are retrospective results on a different cohort.
+
+\fig{15_runtime}{.92}{Figure 3. Fresh full-coverage methods only. Diamonds mark P6. Lines connect nondominated online time/error pairs within a setting. Axes are setting-specific.}
+\hd{Where the search can fail} The earlier pruning cohort separated initialization, feedback and proposal type. On Reddit, reverting to the factual origin increased panel error from 0.11544 to 0.22865. On Wikipedia that ablation instead reduced error from 0.03310 to 0.03092; removing native feedback raised it to 0.04705. No removal met the release's combined pruning criterion. These development ablations motivate the frozen method; new test cases did not select its components.
+
+For a concrete transfer failure, Reddit TGAT link 594697 at width 1,152 and $k=32$ has P6 held-out error 1.33521 versus P2 0.92260. This case has the largest P6--P2 held-out gap on that grid. Individual feature credits are local and the native correction uses the fitting donors. It therefore gives no guarantee for a different donor.
+
+\hd{Limitations and conclusion} Most cells have only one model snapshot. Original training logs for the pretrained QIEA snapshots are incomplete. Query windows and the number of reachable recent events restrict the population. Timings include machine contention and rely on cached data; the package separately measures first-process latency and four-request amortization. We establish a repeatable in-panel advantage over a strong search comparator on the four raw-input cells, with explicit counterexamples for donor transfer and UCI. Evidence for sparse sufficiency does not imply a globally optimal mask, exact coalition attribution or superiority across explanation objectives.
+
+\clearpage
+\section{Completing the published feature-attribution comparison}
+The 2,048-world acquisition cap often expired before producing a usable full-width author credit vector. The two-link timed pilot established that a larger cap could complete the same 8/192 calculation. We therefore added an exploratory completion study on every enrolled link and checkpoint, holding the credits, candidate pool, references, feature budgets, and search wrapper definitions fixed. This expansion was decided after viewing the primary gradient-search comparison. The higher cap pays the acquisition cost of the solver; it does not change the benchmark target.
+
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule Setting&Paired settings&P6&Owen+search&95\% CI, difference&OW worlds\\\midrule
+\rowfile ../tables/owen_rows.tex
+\bottomrule\end{tabular}\end{center}
+\textit{Table 4.} The adapted feature solver plus common search uses the fitting-mean feature game and up to 32,768 unique acquisition worlds. OW worlds include the wrapper. P6 used 18 selection worlds in each paired setting. The difference subtracts Owen-plus-search error from P6 error. Intervals resample target links within a setting.
+
+\input{../tables/owen_interpretation.tex}
+
+\hd{Greedy as a stronger oracle} With a 131,072-world ceiling, forward greedy returned complete masks across widths and budgets for the first two links of each setting (one Wikipedia TGN seed). Its paired mean error was smaller than P6's in every cell on that small panel. On Reddit TGAT, for example, greedy attained 0.31883, compared with P6's 0.36813 on precisely those settings. A single raw greedy path used up to 109,104 native worlds. The economical eight-channel UCI grid also permitted full-cohort forward greedy. Cap-limited backward paths, including those that never reached a registered cardinality, appear in the coverage and attempts tables.
+
+\hd{What transfers} The full-cohort comparisons separate the value of a feature score from the improvement caused by a search wrapper. They also document that a favorable ranking can change with the resource regime. The most defensible class-project result remains the primary four-cell improvement in fitting-panel sufficiency at a small, measured native search budget. Generalization to future predictors, all possible donors, or causal interventions on the underlying communication network would require additional evidence.
+
+\clearpage\bibliographystyle{plain}\bibliography{references}
+\clearpage\appendix\section{Baseline measurements and implementation details}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule Method&Wikipedia TGN&Wikipedia TGAT&Reddit TGN&Reddit TGAT\\\midrule
+\rowfile ../tables/raw_rows.tex \bottomrule\end{tabular}\end{center}
+\textit{Table A1.} Mean fitting-panel error. Asterisks indicate incomplete grid coverage (including high-cap, two-link references). Compare partial rows with their own paired P6 values in the supplied paired-results table. A dash denotes no completed eligible mask. The ordinary and high-cap author solver use the same 8/192 sampling policy. The caps limit native valuations.
+\clearpage\section{CollegeMsg representations}
+Before each timestamp group, compute sender previous outgoing count, receiver incoming count, sender incoming count, receiver outgoing count, directed pair count, seconds since sender last sent, seconds since receiver last received and reverse pair count. Use zero for unseen time gaps, apply $\log(1+x)$ and standardize with training statistics. All rows at a tied time see the same pre-group counts. Store the original message row ID and preserve event order. This experiment explains feature use at the model input, with subsequent engineered values held factual.
+\begin{center}\small\begin{tabular}{lrr}\toprule Method&UCI TGN&UCI TGAT\\\midrule
+\rowfile ../tables/derived_rows.tex \bottomrule\end{tabular}\end{center}
+\textit{Table A2.} Separate derived-channel game. Coverage follows Table A1.
+\end{document}

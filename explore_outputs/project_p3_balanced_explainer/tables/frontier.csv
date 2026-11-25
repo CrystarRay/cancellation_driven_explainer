@@ -1,0 +1,131 @@
+dataset,k,method,nondominated,dominators
+reddit,0,P2,True,
+reddit,0,P3,True,
+reddit,0,ablation,False,refresh
+reddit,0,gradient,True,
+reddit,0,greedy6,True,
+reddit,0,ig,True,
+reddit,0,mask_original,False,P3 matched_policy
+reddit,0,matched_policy,True,
+reddit,0,midpoint,True,
+reddit,0,owen,False,refresh
+reddit,0,project_p,True,
+reddit,0,refresh,True,
+reddit,0,static,True,
+reddit,4,P2,True,
+reddit,4,P3,True,
+reddit,4,ablation,False,midpoint
+reddit,4,gradient,False,midpoint
+reddit,4,greedy6,True,
+reddit,4,ig,False,midpoint
+reddit,4,mask_original,False,P3 matched_policy
+reddit,4,matched_policy,True,
+reddit,4,midpoint,True,
+reddit,4,owen,False,P3 midpoint
+reddit,4,project_p,True,
+reddit,4,refresh,True,
+reddit,4,static,True,
+reddit,8,P2,True,
+reddit,8,P3,True,
+reddit,8,ablation,False,P2 project_p refresh
+reddit,8,gradient,True,
+reddit,8,greedy6,True,
+reddit,8,ig,False,project_p static
+reddit,8,mask_original,False,P3 matched_policy
+reddit,8,matched_policy,True,
+reddit,8,midpoint,True,
+reddit,8,owen,False,P2 ablation project_p refresh
+reddit,8,project_p,True,
+reddit,8,refresh,False,P2
+reddit,8,static,False,project_p
+reddit,16,P2,True,
+reddit,16,P3,True,
+reddit,16,ablation,False,ig
+reddit,16,gradient,True,
+reddit,16,greedy6,True,
+reddit,16,ig,True,
+reddit,16,mask_original,False,P3 matched_policy
+reddit,16,matched_policy,True,
+reddit,16,midpoint,True,
+reddit,16,owen,True,
+reddit,16,project_p,True,
+reddit,16,refresh,True,
+reddit,16,static,True,
+reddit,32,P2,True,
+reddit,32,P3,True,
+reddit,32,ablation,False,P2
+reddit,32,gradient,True,
+reddit,32,greedy6,True,
+reddit,32,ig,False,gradient
+reddit,32,mask_original,False,P3 matched_policy
+reddit,32,matched_policy,True,
+reddit,32,midpoint,True,
+reddit,32,owen,False,P2
+reddit,32,project_p,True,
+reddit,32,refresh,True,
+reddit,32,static,True,
+wiki,0,P2,True,
+wiki,0,P3,True,
+wiki,0,ablation,True,
+wiki,0,gradient,True,
+wiki,0,greedy6,True,
+wiki,0,ig,True,
+wiki,0,mask_original,True,
+wiki,0,matched_policy,True,
+wiki,0,midpoint,True,
+wiki,0,owen,True,
+wiki,0,project_p,True,
+wiki,0,refresh,True,
+wiki,0,static,True,
+wiki,4,P2,True,
+wiki,4,P3,True,
+wiki,4,ablation,True,
+wiki,4,gradient,True,
+wiki,4,greedy6,False,static
+wiki,4,ig,True,
+wiki,4,mask_original,True,
+wiki,4,matched_policy,True,
+wiki,4,midpoint,True,
+wiki,4,owen,False,ablation gradient ig
+wiki,4,project_p,False,static
+wiki,4,refresh,False,static
+wiki,4,static,True,
+wiki,8,P2,True,
+wiki,8,P3,True,
+wiki,8,ablation,False,static
+wiki,8,gradient,True,
+wiki,8,greedy6,True,
+wiki,8,ig,False,static
+wiki,8,mask_original,True,
+wiki,8,matched_policy,True,
+wiki,8,midpoint,True,
+wiki,8,owen,False,static
+wiki,8,project_p,True,
+wiki,8,refresh,True,
+wiki,8,static,True,
+wiki,16,P2,True,
+wiki,16,P3,True,
+wiki,16,ablation,True,
+wiki,16,gradient,True,
+wiki,16,greedy6,True,
+wiki,16,ig,True,
+wiki,16,mask_original,True,
+wiki,16,matched_policy,True,
+wiki,16,midpoint,True,
+wiki,16,owen,True,
+wiki,16,project_p,True,
+wiki,16,refresh,True,
+wiki,16,static,False,greedy6
+wiki,32,P2,True,
+wiki,32,P3,True,
+wiki,32,ablation,False,P2 ig midpoint project_p refresh
+wiki,32,gradient,False,midpoint
+wiki,32,greedy6,True,
+wiki,32,ig,False,P2 project_p
+wiki,32,mask_original,False,greedy6
+wiki,32,matched_policy,True,
+wiki,32,midpoint,True,
+wiki,32,owen,False,P2 project_p
+wiki,32,project_p,True,
+wiki,32,refresh,True,
+wiki,32,static,False,P2 greedy6

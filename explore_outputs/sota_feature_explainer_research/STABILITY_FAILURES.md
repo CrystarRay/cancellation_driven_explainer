@@ -1,0 +1,7 @@
+# Reference choice, stochastic solvers and factual perturbations
+
+A reference change alters both the signed displacement and the evaluand. Mean Jaccard of fitting-mean gradient top-k sets versus the first/last empirical substitutions was 0.242/0.239 on development. The zero reference gave 0.480. A per-event nearest historical donor chosen using only the unmasked coordinates gave 0.240. This last diagnostic is a finite nearest-donor comparison, without a fitted conditional distribution. Moving factual eligible values 0.1% toward the fitting mean preserved all tested gradient rankings (Jaccard 1.0).
+
+For the author Owen adapter, a combined larger inner budget and two different sample streams on the four development queries (seed 11) gave mean top-eight overlap 1.000 and mean absolute credit difference 1.27e-05. The simultaneous budget and stream change limits attribution of the variation. Exact small games separately check numerical targets. Two initializations of a sigmoid mask averaged 0.00916 and 0.00835 after discretization. The frozen solver is deterministic. On Wikipedia a separately sourced fourth donor duplicated a registered empirical reference on eligible values for all links. Reddit had eight distinct fourth-reference tests. The measured fourth-reference discrepancy of 0.04567 on Reddit exceeds its in-panel 0.00980.
+
+[Reference overlap](tables/stability.csv) · [Reference identity checks](tables/reference_panel.csv) · [Predictor-seed subset overlap](tables/between_model_stability.csv)

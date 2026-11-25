@@ -1,0 +1,105 @@
+{
+  "limit_bytes": 10485760,
+  "local_artifacts": [
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/autonomous_tgn_feature_explainer_fex3.tar.gz.00",
+      "bytes": 33554432,
+      "sha256": "a617be80b90809fb39bd1d805db6196f27edd414e137ea202fffe6647856f94f",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/autonomous_tgn_feature_explainer_fex3.tar.gz.01",
+      "bytes": 6212669,
+      "sha256": "b39930a7cf3464c5990356119190e76b868313bcb8d55abcf561d2268ecdf681",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/project_p2_multibranch.tar.gz.00",
+      "bytes": 5752811,
+      "sha256": "e2f3f46b23038e92c8910384d5d0c2eed41af74946495af1921fb97dfe27b4b1",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/project_p3_balanced_explainer.tar.gz.00",
+      "bytes": 5917330,
+      "sha256": "078a692035a9a222d83a5d6beeb12d60b92424ab3560b8102df4f63e50afaa25",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/project_p4_sota_feature_explainer.tar.gz.00",
+      "bytes": 9460445,
+      "sha256": "c342276bb39f21c09ae10cb60e7b7784901fb13b43e948c89c2fdd126f66f688",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/project_p5_large_scale_feature_benchmark.tar.gz.00",
+      "bytes": 33554432,
+      "sha256": "d994e3037dc245ab8d23a9d2365c9671180f7b9d6a288d7e236672af6524e42d",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/project_p5_large_scale_feature_benchmark.tar.gz.01",
+      "bytes": 33554432,
+      "sha256": "ff37fa69236ccb33f7d2f90565f9697f93d85cea5d147ee2aaa4d8ed88487423",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/project_p5_large_scale_feature_benchmark.tar.gz.02",
+      "bytes": 8187089,
+      "sha256": "0d9bb2b42e8fa477c5156dbee63aedfd164682c84f38094a7d8bb13fb2c0546c",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/sota_feature_explainer_research.tar.gz.00",
+      "bytes": 23951050,
+      "sha256": "9c3f18d839c68ea1cc6b34c8d15f02469cd4bc58a0424d5812c508d8a39f71c3",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/archive/tgn_feature_explainer_fex4.tar.gz.00",
+      "bytes": 6368879,
+      "sha256": "7f88982fd1ee35f0dc018cf69e519d0228b04f3d8cf7ac64e920840cb1d45d86",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/assets/TGAT_uci.pt",
+      "bytes": 32866,
+      "sha256": "aa083bdd0db0898810c8351f1d0f1b434c72f11af328b60b9db2e2df8d8a1e84",
+      "reason": "model / serialized state"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/assets/TGN_uci.pt",
+      "bytes": 184880,
+      "sha256": "7a236db67b0db5ccee623d030705ad53e00bc53e3b808479798d095c5180d441",
+      "reason": "model / serialized state"
+    },
+    {
+      "path": "explore_outputs/final_cross_model_historical_feature_explainer/tables/measurements.csv",
+      "bytes": 15567416,
+      "sha256": "34c38a5edfbb60f528d3853ee422634a536041c5f20b906cad881496d8ccd307",
+      "reason": "over 10 MiB",
+      "published_gzip": "explore_outputs/final_cross_model_historical_feature_explainer/tables/measurements.csv.gz"
+    },
+    {
+      "path": "explore_outputs/final_historical_feature_explainer/reproducibility/evidence.tar.gz",
+      "bytes": 142158213,
+      "sha256": "744b62d257d17d700ec02c17d4f0e594e317e4903a8807f9a7d05032aff7431c",
+      "reason": "bulk evidence archive"
+    },
+    {
+      "path": "explore_outputs/project_p5_large_scale_feature_benchmark/tables/all_measurements.csv",
+      "bytes": 12723812,
+      "sha256": "c4eb8e91c21ed7b28d4ce84223849bd36262b6433d4b8036c07de3f42caa1a2e",
+      "reason": "over 10 MiB",
+      "published_gzip": "explore_outputs/project_p5_large_scale_feature_benchmark/tables/all_measurements.csv.gz"
+    },
+    {
+      "path": "explore_outputs/project_p6b_full_sota_benchmark/tables/settings.csv",
+      "bytes": 11654966,
+      "sha256": "e180ca4bb3dfe950b5cdf0b92788516f40102ae96353fd991b2ebeff90a9cf21",
+      "reason": "over 10 MiB",
+      "published_gzip": "explore_outputs/project_p6b_full_sota_benchmark/tables/settings.csv.gz"
+    }
+  ],
+  "transient_logs_or_cache_files": 328
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "method": "owen",
+  "complete": false,
+  "worlds": 2048,
+  "seconds": 0.3532163202762604
+ },
+ {
+  "method": "permutation",
+  "complete": true,
+  "worlds": 49,
+  "seconds": 0.01003459095954895
+ },
+ {
+  "method": "structure",
+  "complete": true,
+  "worlds": 0,
+  "seconds": 0.00037772301584482193
+ },
+ {
+  "method": "forward",
+  "k_reached": [
+   4,
+   8,
+   16
+  ],
+  "direction": "forward",
+  "limit": 2048,
+  "size": 17,
+  "worlds": 2040,
+  "seconds": 0.33194078877568245
+ },
+ {
+  "method": "backward",
+  "k_reached": [
+   32
+  ],
+  "direction": "backward",
+  "limit": 2048,
+  "size": 31,
+  "worlds": 2040,
+  "seconds": 0.35409911815077066
+ }
+]

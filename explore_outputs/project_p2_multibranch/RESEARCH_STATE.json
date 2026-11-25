@@ -1,0 +1,985 @@
+{
+  "G0": {
+    "decision": "ADVANCE",
+    "result": "Recomputed original 0.000936 / 0.009796; served one original query per dataset. Native finite differences passed in 10 new development contexts.",
+    "next": "six branch trials",
+    "runtime": "tables/pilot_cost.csv",
+    "numerics": "tables/reproduction.json",
+    "version": "original frozen Project P",
+    "cohorts": "locks/queries.json",
+    "budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "hypothesis": "The original solver and native histories reproduce.",
+    "dataset": "Both frozen temporal graphs, cohorts in locks/queries.json",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "objective": "Worst-panel retention, observed suppression floor, unseen mean and end-to-end cost",
+    "model_calls": "tables/pilot_cost.csv",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "See branch, tournament and pruning decisions; no excluded failed target.",
+    "revision_attempt": 0
+  },
+  "A": {
+    "decision": "BRANCH",
+    "hypothesis": "Constrain factual-class removal",
+    "version": "development A_constrained, A_pareto, A_suppression, A_weight",
+    "dataset": "5 Wikipedia and 5 Reddit links",
+    "candidates": "3 \u00d7 24 original coordinates",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "references": "25 fit patterns; 3 common score references; 8 disjoint evaluation patterns",
+    "objective": "Registered common retention and floor plus value-disjoint error",
+    "model_calls": "tables/development.csv",
+    "runtime": "tables/development.csv",
+    "numerical": "per-context qualification.json",
+    "result": [
+      {
+        "method": "A_constrained",
+        "dataset": "reddit",
+        "out": 0.0564064,
+        "inside": 0.0654652,
+        "feas": 0.8,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.0521016
+      },
+      {
+        "method": "A_constrained",
+        "dataset": "wiki",
+        "out": 0.0233878,
+        "inside": 0.0174754,
+        "feas": 0.9,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.175343
+      },
+      {
+        "method": "A_pareto",
+        "dataset": "reddit",
+        "out": 0.0547522,
+        "inside": 0.0680533,
+        "feas": 0.8,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.0523073
+      },
+      {
+        "method": "A_pareto",
+        "dataset": "wiki",
+        "out": 0.0249705,
+        "inside": 0.0196165,
+        "feas": 0.95,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.167077
+      },
+      {
+        "method": "A_suppression",
+        "dataset": "reddit",
+        "out": 0.0650106,
+        "inside": 0.1654047,
+        "feas": 0.9,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.0522655
+      },
+      {
+        "method": "A_suppression",
+        "dataset": "wiki",
+        "out": 0.0387332,
+        "inside": 0.0641851,
+        "feas": 1.0,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.1773374
+      },
+      {
+        "method": "A_weight",
+        "dataset": "reddit",
+        "out": 0.0520102,
+        "inside": 0.0524103,
+        "feas": 0.8,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.051504
+      },
+      {
+        "method": "A_weight",
+        "dataset": "wiki",
+        "out": 0.0235518,
+        "inside": 0.0191331,
+        "feas": 0.75,
+        "worlds": 40.0,
+        "maxworlds": 40,
+        "seconds": 0.1701643
+      }
+    ],
+    "revision": 0,
+    "diagnosis": "Higher suppression often costs retention",
+    "next": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Higher suppression often costs retention",
+    "revision_attempt": 0
+  },
+  "B": {
+    "decision": "REFINE",
+    "hypothesis": "Use historical replacement diversity",
+    "version": "development B_average, B_challenger, B_conditional, B_diverse, B_hard, B_mean, B_proxy, B_random5",
+    "dataset": "5 Wikipedia and 5 Reddit links",
+    "candidates": "3 \u00d7 24 original coordinates",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "references": "25 fit patterns; 3 common score references; 8 disjoint evaluation patterns",
+    "objective": "Registered common retention and floor plus value-disjoint error",
+    "model_calls": "tables/development.csv",
+    "runtime": "tables/development.csv",
+    "numerical": "per-context qualification.json",
+    "result": [
+      {
+        "method": "B_average",
+        "dataset": "reddit",
+        "out": 0.0464395,
+        "inside": 0.0142352,
+        "feas": 0.65,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0322418
+      },
+      {
+        "method": "B_average",
+        "dataset": "wiki",
+        "out": 0.0157201,
+        "inside": 0.0054728,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0998216
+      },
+      {
+        "method": "B_challenger",
+        "dataset": "reddit",
+        "out": 0.0482731,
+        "inside": 0.013384,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0280681
+      },
+      {
+        "method": "B_challenger",
+        "dataset": "wiki",
+        "out": 0.0159559,
+        "inside": 0.0052432,
+        "feas": 0.75,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0897413
+      },
+      {
+        "method": "B_conditional",
+        "dataset": "reddit",
+        "out": 0.0516265,
+        "inside": 0.1529477,
+        "feas": 0.65,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0327894
+      },
+      {
+        "method": "B_conditional",
+        "dataset": "wiki",
+        "out": 0.0156785,
+        "inside": 0.0565447,
+        "feas": 0.8,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0999045
+      },
+      {
+        "method": "B_diverse",
+        "dataset": "reddit",
+        "out": 0.049347,
+        "inside": 0.0531398,
+        "feas": 0.8,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0307943
+      },
+      {
+        "method": "B_diverse",
+        "dataset": "wiki",
+        "out": 0.0195418,
+        "inside": 0.0162284,
+        "feas": 0.8,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0979552
+      },
+      {
+        "method": "B_hard",
+        "dataset": "reddit",
+        "out": 0.0510693,
+        "inside": 0.0451874,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0322802
+      },
+      {
+        "method": "B_hard",
+        "dataset": "wiki",
+        "out": 0.0159244,
+        "inside": 0.0149002,
+        "feas": 0.8,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0984973
+      },
+      {
+        "method": "B_mean",
+        "dataset": "reddit",
+        "out": 0.0461151,
+        "inside": 0.0961407,
+        "feas": 0.7,
+        "worlds": 8.0,
+        "maxworlds": 8,
+        "seconds": 0.0226468
+      },
+      {
+        "method": "B_mean",
+        "dataset": "wiki",
+        "out": 0.0158075,
+        "inside": 0.034339,
+        "feas": 0.8,
+        "worlds": 8.0,
+        "maxworlds": 8,
+        "seconds": 0.0617413
+      },
+      {
+        "method": "B_proxy",
+        "dataset": "reddit",
+        "out": 0.0407551,
+        "inside": 0.0325277,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0347623
+      },
+      {
+        "method": "B_proxy",
+        "dataset": "wiki",
+        "out": 0.0177718,
+        "inside": 0.0114362,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.1000513
+      },
+      {
+        "method": "B_random5",
+        "dataset": "reddit",
+        "out": 0.0464398,
+        "inside": 0.0187518,
+        "feas": 0.7,
+        "worlds": 36.0,
+        "maxworlds": 36,
+        "seconds": 0.0404927
+      },
+      {
+        "method": "B_random5",
+        "dataset": "wiki",
+        "out": 0.0173973,
+        "inside": 0.0083861,
+        "feas": 0.7,
+        "worlds": 36.0,
+        "maxworlds": 36,
+        "seconds": 0.1353167
+      }
+    ],
+    "revision": 1,
+    "diagnosis": "Global proxy sacrifices common-panel fidelity; near-tied challenger tested",
+    "next": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Global proxy sacrifices common-panel fidelity; near-tied challenger tested",
+    "revision_attempt": 1
+  },
+  "C": {
+    "decision": "BRANCH",
+    "hypothesis": "Spend probes adaptively",
+    "version": "development C_conditional, C_diverse, C_three",
+    "dataset": "5 Wikipedia and 5 Reddit links",
+    "candidates": "3 \u00d7 24 original coordinates",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "references": "25 fit patterns; 3 common score references; 8 disjoint evaluation patterns",
+    "objective": "Registered common retention and floor plus value-disjoint error",
+    "model_calls": "tables/development.csv",
+    "runtime": "tables/development.csv",
+    "numerical": "per-context qualification.json",
+    "result": [
+      {
+        "method": "C_conditional",
+        "dataset": "reddit",
+        "out": 0.0480774,
+        "inside": 0.0125275,
+        "feas": 0.75,
+        "worlds": 27.85,
+        "maxworlds": 28,
+        "seconds": 0.0493914
+      },
+      {
+        "method": "C_conditional",
+        "dataset": "wiki",
+        "out": 0.016729,
+        "inside": 0.0044237,
+        "feas": 0.7,
+        "worlds": 27.55,
+        "maxworlds": 28,
+        "seconds": 0.1510912
+      },
+      {
+        "method": "C_diverse",
+        "dataset": "reddit",
+        "out": 0.0484977,
+        "inside": 0.0136496,
+        "feas": 0.65,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0322368
+      },
+      {
+        "method": "C_diverse",
+        "dataset": "wiki",
+        "out": 0.0170843,
+        "inside": 0.0052043,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0964106
+      },
+      {
+        "method": "C_three",
+        "dataset": "reddit",
+        "out": 0.049199,
+        "inside": 0.0126891,
+        "feas": 0.7,
+        "worlds": 28.0,
+        "maxworlds": 28,
+        "seconds": 0.0381181
+      },
+      {
+        "method": "C_three",
+        "dataset": "wiki",
+        "out": 0.0167563,
+        "inside": 0.0052084,
+        "feas": 0.75,
+        "worlds": 28.0,
+        "maxworlds": 28,
+        "seconds": 0.1196981
+      }
+    ],
+    "revision": 0,
+    "diagnosis": "Refresh adds a backward computation",
+    "next": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Refresh adds a backward computation",
+    "revision_attempt": 0
+  },
+  "D": {
+    "decision": "BRANCH",
+    "hypothesis": "Continuous optimization finds discrete sets",
+    "version": "development D_hybrid, D_mask",
+    "dataset": "5 Wikipedia and 5 Reddit links",
+    "candidates": "3 \u00d7 24 original coordinates",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "references": "25 fit patterns; 3 common score references; 8 disjoint evaluation patterns",
+    "objective": "Registered common retention and floor plus value-disjoint error",
+    "model_calls": "tables/development.csv",
+    "runtime": "tables/development.csv",
+    "numerical": "per-context qualification.json",
+    "result": [
+      {
+        "method": "D_hybrid",
+        "dataset": "reddit",
+        "out": 0.0492486,
+        "inside": 0.0226958,
+        "feas": 0.7,
+        "worlds": 37.0,
+        "maxworlds": 37,
+        "seconds": 0.0620589
+      },
+      {
+        "method": "D_hybrid",
+        "dataset": "wiki",
+        "out": 0.020322,
+        "inside": 0.0083273,
+        "feas": 0.6,
+        "worlds": 37.0,
+        "maxworlds": 37,
+        "seconds": 0.2135592
+      },
+      {
+        "method": "D_mask",
+        "dataset": "reddit",
+        "out": 0.0596086,
+        "inside": 0.0981372,
+        "feas": 0.5,
+        "worlds": 28.0,
+        "maxworlds": 28,
+        "seconds": 0.0543913
+      },
+      {
+        "method": "D_mask",
+        "dataset": "wiki",
+        "out": 0.0336254,
+        "inside": 0.0298693,
+        "feas": 0.6,
+        "worlds": 28.0,
+        "maxworlds": 28,
+        "seconds": 0.1848907
+      }
+    ],
+    "revision": 0,
+    "diagnosis": "Continuous mask incurs multiple gradients and rounding",
+    "next": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Continuous mask incurs multiple gradients and rounding",
+    "revision_attempt": 0
+  },
+  "E": {
+    "decision": "BRANCH",
+    "hypothesis": "Joint exchanges capture nonadditivity",
+    "version": "development E_pairs, E_random",
+    "dataset": "5 Wikipedia and 5 Reddit links",
+    "candidates": "3 \u00d7 24 original coordinates",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "references": "25 fit patterns; 3 common score references; 8 disjoint evaluation patterns",
+    "objective": "Registered common retention and floor plus value-disjoint error",
+    "model_calls": "tables/development.csv",
+    "runtime": "tables/development.csv",
+    "numerical": "per-context qualification.json",
+    "result": [
+      {
+        "method": "E_pairs",
+        "dataset": "reddit",
+        "out": 0.0470989,
+        "inside": 0.0156552,
+        "feas": 0.7,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0279114
+      },
+      {
+        "method": "E_pairs",
+        "dataset": "wiki",
+        "out": 0.0171848,
+        "inside": 0.0053655,
+        "feas": 0.75,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0973077
+      },
+      {
+        "method": "E_random",
+        "dataset": "reddit",
+        "out": 0.0493113,
+        "inside": 0.0164838,
+        "feas": 0.65,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0279365
+      },
+      {
+        "method": "E_random",
+        "dataset": "wiki",
+        "out": 0.0171857,
+        "inside": 0.005363,
+        "feas": 0.75,
+        "worlds": 22.0,
+        "maxworlds": 22,
+        "seconds": 0.0959756
+      }
+    ],
+    "revision": 0,
+    "diagnosis": "Exact interaction census and additive pair proposals compared",
+    "next": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Exact interaction census and additive pair proposals compared",
+    "revision_attempt": 0
+  },
+  "F": {
+    "decision": "BRANCH",
+    "hypothesis": "Cache/batch/stop saves replay",
+    "version": "development F_stop",
+    "dataset": "5 Wikipedia and 5 Reddit links",
+    "candidates": "3 \u00d7 24 original coordinates",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "references": "25 fit patterns; 3 common score references; 8 disjoint evaluation patterns",
+    "objective": "Registered common retention and floor plus value-disjoint error",
+    "model_calls": "tables/development.csv",
+    "runtime": "tables/development.csv",
+    "numerical": "per-context qualification.json",
+    "result": [
+      {
+        "method": "F_stop",
+        "dataset": "reddit",
+        "out": 0.049696,
+        "inside": 0.0135088,
+        "feas": 0.7,
+        "worlds": 21.1,
+        "maxworlds": 22,
+        "seconds": 0.0270468
+      },
+      {
+        "method": "F_stop",
+        "dataset": "wiki",
+        "out": 0.0169642,
+        "inside": 0.0052819,
+        "feas": 0.75,
+        "worlds": 17.8,
+        "maxworlds": 22,
+        "seconds": 0.0788298
+      }
+    ],
+    "revision": 0,
+    "diagnosis": "Stopping saves calls on already small residuals",
+    "next": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Stopping saves calls on already small residuals",
+    "revision_attempt": 0
+  },
+  "G1": {
+    "decision": "COMBINE",
+    "result": "B_average selected by registered feasibility and cost rule.",
+    "dataset": "dev",
+    "algorithms": "tables/tournament.csv",
+    "next": "G2",
+    "hypothesis": "At least one complete development variant satisfies the prespecified screen.",
+    "version": "G1",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "objective": "Worst-panel retention, observed suppression floor, unseen mean and end-to-end cost",
+    "model_calls": "tables/all_metrics.csv",
+    "runtime": "tables/all_metrics.csv",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "See branch, tournament and pruning decisions; no excluded failed target.",
+    "revision_attempt": 0
+  },
+  "G2": {
+    "decision": "PRUNE",
+    "result": "plus_both on separate combination targets. [{'component': 'stop', 'accepted': True}, {'component': 'conditional refresh', 'accepted': True}]",
+    "next": "G3",
+    "runtime": "tables/combination.csv",
+    "hypothesis": "Stopping and conditional slopes are complementary to the tournament winner.",
+    "version": "G2",
+    "dataset": "Both frozen temporal graphs, cohorts in locks/queries.json",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "objective": "Worst-panel retention, observed suppression floor, unseen mean and end-to-end cost",
+    "model_calls": "tables/all_metrics.csv",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "See branch, tournament and pruning decisions; no excluded failed target.",
+    "revision_attempt": 0
+  },
+  "G3": {
+    "decision": "FREEZE",
+    "result": "Frozen configuration full, Config(panel='common', loss='average', objective='keep', rounds=2, feedback=True, diverse=False, refresh='conditional', stop=True, mask=False, groups='none', challenger=False, proxy=False, alternate_start=True).",
+    "dataset": "4 separate pruning links per dataset",
+    "candidate_pool": "3 \u00d7 24",
+    "criteria": "PRUNING_PLAN.md",
+    "attempts": [
+      {
+        "component": "remove gradient refresh",
+        "before": "full",
+        "trial": "no_refresh",
+        "accepted": false,
+        "metrics": [
+          {
+            "dataset": "reddit",
+            "method": "no_refresh",
+            "out": 0.08653320645680647,
+            "inside": 0.03880908153951165,
+            "feas": 0.6875,
+            "worlds": 21.625,
+            "maxworlds": 22,
+            "seconds": 0.02381608518771822
+          },
+          {
+            "dataset": "wiki",
+            "method": "no_refresh",
+            "out": 0.0716971637522221,
+            "inside": 0.0091803219578181,
+            "feas": 0.75,
+            "worlds": 20.125,
+            "maxworlds": 22,
+            "seconds": 0.10568406415404748
+          }
+        ]
+      },
+      {
+        "component": "use only the fitting mean",
+        "before": "full",
+        "trial": "panel_one",
+        "accepted": false,
+        "metrics": [
+          {
+            "dataset": "reddit",
+            "method": "panel_one",
+            "out": 0.08320971805369477,
+            "inside": 0.15110389189794657,
+            "feas": 0.5625,
+            "worlds": 6.5,
+            "maxworlds": 10,
+            "seconds": 0.017777948349248576
+          },
+          {
+            "dataset": "wiki",
+            "method": "panel_one",
+            "out": 0.07406672652821844,
+            "inside": 0.020103234505317237,
+            "feas": 0.75,
+            "worlds": 7.25,
+            "maxworlds": 10,
+            "seconds": 0.08211148658301677
+          }
+        ]
+      },
+      {
+        "component": "remove final search round",
+        "before": "full",
+        "trial": "one_round",
+        "accepted": false,
+        "metrics": [
+          {
+            "dataset": "reddit",
+            "method": "one_round",
+            "out": 0.09267291880678381,
+            "inside": 0.03791121393442149,
+            "feas": 0.75,
+            "worlds": 18.625,
+            "maxworlds": 19,
+            "seconds": 0.03331058239564294
+          },
+          {
+            "dataset": "wiki",
+            "method": "one_round",
+            "out": 0.0716106297997209,
+            "inside": 0.009331135249944838,
+            "feas": 0.75,
+            "worlds": 17.5,
+            "maxworlds": 19,
+            "seconds": 0.10806401312584052
+          }
+        ]
+      },
+      {
+        "component": "remove residual correction",
+        "before": "full",
+        "trial": "no_feedback",
+        "accepted": false,
+        "metrics": [
+          {
+            "dataset": "reddit",
+            "method": "no_feedback",
+            "out": 0.09031008684542026,
+            "inside": 0.06012021377682681,
+            "feas": 0.6875,
+            "worlds": 27.25,
+            "maxworlds": 28,
+            "seconds": 0.03621437121182676
+          },
+          {
+            "dataset": "wiki",
+            "method": "no_feedback",
+            "out": 0.0707319446595307,
+            "inside": 0.0104722675075231,
+            "feas": 0.75,
+            "worlds": 25.0,
+            "maxworlds": 28,
+            "seconds": 0.17224389396142212
+          }
+        ]
+      },
+      {
+        "component": "replace signed descent by greedy initialization",
+        "before": "full",
+        "trial": "no_alternate",
+        "accepted": false,
+        "metrics": [
+          {
+            "dataset": "reddit",
+            "method": "no_alternate",
+            "out": 0.10020713048288593,
+            "inside": 0.033199410885572385,
+            "feas": 0.75,
+            "worlds": 26.5,
+            "maxworlds": 28,
+            "seconds": 0.03567031619604672
+          },
+          {
+            "dataset": "wiki",
+            "method": "no_alternate",
+            "out": 0.07378460865378803,
+            "inside": 0.011020619911623763,
+            "feas": 0.75,
+            "worlds": 23.5,
+            "maxworlds": 28,
+            "seconds": 0.14158383518224577
+          }
+        ]
+      },
+      {
+        "component": "remove conditional stopping",
+        "before": "full",
+        "trial": "no_stop",
+        "accepted": false,
+        "metrics": [
+          {
+            "dataset": "reddit",
+            "method": "no_stop",
+            "out": 0.09119158284738656,
+            "inside": 0.03274500183761115,
+            "feas": 0.6875,
+            "worlds": 27.4375,
+            "maxworlds": 28,
+            "seconds": 0.03608497470850121
+          },
+          {
+            "dataset": "wiki",
+            "method": "no_stop",
+            "out": 0.07197673476614828,
+            "inside": 0.009040397642561496,
+            "feas": 0.75,
+            "worlds": 27.25,
+            "maxworlds": 28,
+            "seconds": 0.168593373557087
+          }
+        ]
+      }
+    ],
+    "next": "G4 fresh targets",
+    "hypothesis": "A simpler operating point can preserve measured fidelity and floor attainment.",
+    "version": "G3",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "objective": "Worst-panel retention, observed suppression floor, unseen mean and end-to-end cost",
+    "model_calls": "tables/all_metrics.csv",
+    "runtime": "tables/all_metrics.csv",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "See branch, tournament and pruning decisions; no excluded failed target.",
+    "revision_attempt": 0
+  },
+  "G4": {
+    "decision": "ADVANCE",
+    "hypothesis": "Frozen selection improves balanced or reference-transfer fidelity.",
+    "version": "full",
+    "dataset": "18 Wikipedia links \u00d7 3 seeds; 14 Reddit links",
+    "candidates": "three events \u00d7 24 columns",
+    "k": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference": "3 shared in-panel, 8 value-disjoint unseen",
+    "objective": "primary balanced and secondary transfer criteria",
+    "result": [
+      {
+        "method": "final",
+        "dataset": "reddit",
+        "in_mean": 0.012593203756426,
+        "in_worst": 0.023074736552579,
+        "out_mean": 0.0529077700339257,
+        "out_worst": 0.1503919961729219,
+        "tail90": 0.107398264934974,
+        "suppression": 0.0208974349356833,
+        "minsup": -0.0557872828628335,
+        "absolute": 0.1056042292288371,
+        "signed_logit": 0.0153505649595033,
+        "feasible": 0.5535714285714286,
+        "out_suppression": 0.0027652566620547,
+        "selection_worlds": 26.821428571428573,
+        "verification_worlds": 22.0,
+        "backwards": 2.7142857142857144,
+        "differentiated": 6.142857142857143,
+        "seconds": 0.0505642623008627,
+        "verify_s": 0.0189916560290155,
+        "setup": 0.6976603308825621,
+        "rss_kib": 2237439.714285714,
+        "total_warm": 0.0695559183298782,
+        "degradation_ratio": 4.201295481058834
+      },
+      {
+        "method": "final",
+        "dataset": "wiki",
+        "in_mean": 0.0035079932053365,
+        "in_worst": 0.0073468371408176,
+        "out_mean": 0.0712949025459213,
+        "out_worst": 0.3915605979358928,
+        "tail90": 0.2044107952346135,
+        "suppression": 0.0142447217953223,
+        "minsup": -0.044705382783755,
+        "absolute": 0.067491862515643,
+        "signed_logit": 0.0141614807663873,
+        "feasible": 0.5648148148148148,
+        "out_suppression": 0.0002588555576766,
+        "selection_worlds": 23.666666666666668,
+        "verification_worlds": 22.0,
+        "backwards": 2.3703703703703702,
+        "differentiated": 5.111111111111111,
+        "seconds": 0.148927344815564,
+        "verify_s": 0.0738129773344093,
+        "setup": 0.7720931337077033,
+        "rss_kib": 1671348.0,
+        "total_warm": 0.2227403221499734,
+        "degradation_ratio": 20.32355776444026
+      }
+    ],
+    "uncertainty": "tables/paired_intervals.csv; tables/matched_intervals.csv",
+    "numerical": {
+      "mutable_keep_max_error": 1.043081283569336e-06,
+      "mutable_remove_max_error": 5.364418029785156e-07
+    },
+    "diagnosis": "Reddit unseen advantage; Wikipedia missed registered margins. No confirmation-driven revision.",
+    "revision": 0,
+    "next": "G5",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "model_calls": "tables/all_metrics.csv",
+    "runtime": "tables/all_metrics.csv",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "Reddit unseen advantage; Wikipedia missed registered margins. No confirmation-driven revision.",
+    "revision_attempt": 0
+  },
+  "G5": {
+    "decision": "COMPLETE",
+    "result": "Verified historical explanations and a Reddit-specific external-reference benefit; no shared primary win.",
+    "version": "locks/freeze.json",
+    "dataset": "both frozen model families",
+    "model_calls": "tables/test_summary.csv",
+    "runtime": "tables/throughput_{wiki,reddit}.csv",
+    "numerics": "source/check.py",
+    "next": "archived class-project release",
+    "hypothesis": "The confirmed evidence supports a scoped class-project contribution.",
+    "candidate_pool": "Three chronological donors, 24 raw coordinates per donor",
+    "feature_budget": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "reference_panel": "Common three fitting references and eight value-distinct assessment patterns",
+    "objective": "Worst-panel retention, observed suppression floor, unseen mean and end-to-end cost",
+    "numerical_checks": "tables/numerics.csv and tables/live_{wiki,reddit}.csv",
+    "failure_diagnosis": "See branch, tournament and pruning decisions; no excluded failed target.",
+    "revision_attempt": 0
+  }
+}

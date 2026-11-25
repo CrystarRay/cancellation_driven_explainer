@@ -1,0 +1,232 @@
+{
+ "chosen": "full",
+ "history": [
+  {
+   "base": "full",
+   "trial": "minus_one_round",
+   "operation": "one_round",
+   "removed": false,
+   "delta": [
+    {
+     "dataset": "reddit",
+     "in_mean": -0.0014265667026241609,
+     "in_worst": -0.0051399520598352025,
+     "out_mean": 0.0023247175849974294,
+     "out_tail": 0.0037986626848578453,
+     "suppression": -0.00544552598148583,
+     "attain": -0.125,
+     "absolute": 0.002709068047503621,
+     "worlds": -12.0,
+     "backwards": 0.0,
+     "seconds": -0.010948900016956024
+    },
+    {
+     "dataset": "wiki",
+     "in_mean": 0.00031294820897260003,
+     "in_worst": -0.0002326986036024492,
+     "out_mean": 2.550070659559575e-05,
+     "out_tail": 0.0008127257823362169,
+     "suppression": -0.0001859045981788196,
+     "attain": 0.0,
+     "absolute": 0.0003717108915043156,
+     "worlds": -12.0,
+     "backwards": 0.0,
+     "seconds": -0.03116832673549655
+    }
+   ]
+  },
+  {
+   "base": "full",
+   "trial": "minus_one_probe",
+   "operation": "one_probe",
+   "removed": false,
+   "delta": [
+    {
+     "dataset": "reddit",
+     "in_mean": -0.0004898011684417725,
+     "in_worst": 0.00016604177653790214,
+     "out_mean": 0.003712823265232146,
+     "out_tail": 0.003049239283427596,
+     "suppression": 5.8065789441265336e-05,
+     "attain": 0.0,
+     "absolute": 0.001321922056376934,
+     "worlds": -18.0,
+     "backwards": 0.0,
+     "seconds": -0.008902493165805943
+    },
+    {
+     "dataset": "wiki",
+     "in_mean": -0.0003770291198426177,
+     "in_worst": -0.00044914180128367495,
+     "out_mean": 0.0016015830344553832,
+     "out_tail": 0.005832820445324752,
+     "suppression": -0.0011326628637816742,
+     "attain": 0.0,
+     "absolute": 0.0009503382192733584,
+     "worlds": -18.0,
+     "backwards": 0.0,
+     "seconds": -0.033744501939509064
+    }
+   ]
+  },
+  {
+   "base": "full",
+   "trial": "minus_smaller_panel",
+   "operation": "smaller_panel",
+   "removed": false,
+   "delta": [
+    {
+     "dataset": "reddit",
+     "in_mean": 0.009697203990072005,
+     "in_worst": 0.02618059655651451,
+     "out_mean": -0.0048849707236513495,
+     "out_tail": -0.0021003095898777246,
+     "suppression": -7.078362007936073e-05,
+     "attain": -0.125,
+     "absolute": -0.002323247492313399,
+     "worlds": -13.0,
+     "backwards": 0.0,
+     "seconds": -0.0059258046094328234
+    },
+    {
+     "dataset": "wiki",
+     "in_mean": 0.0013152227946915743,
+     "in_worst": 0.005961552937775463,
+     "out_mean": -0.004978273865435267,
+     "out_tail": -0.011574358294160564,
+     "suppression": -0.013507281943965775,
+     "attain": 0.0,
+     "absolute": -0.0026184680360862925,
+     "worlds": -13.0,
+     "backwards": 0.0,
+     "seconds": -0.023607970040757223
+    }
+   ]
+  },
+  {
+   "base": "full",
+   "trial": "minus_no_feedback",
+   "operation": "no_feedback",
+   "removed": false,
+   "delta": [
+    {
+     "dataset": "reddit",
+     "in_mean": -0.0005860409388939621,
+     "in_worst": -0.00028186896815896034,
+     "out_mean": 0.0016942380461841822,
+     "out_tail": -0.002170110121369334,
+     "suppression": 0.0021014992768566,
+     "attain": -0.125,
+     "absolute": 0.00403578051676351,
+     "worlds": 0.0,
+     "backwards": 0.0,
+     "seconds": 0.0022960567148402403
+    },
+    {
+     "dataset": "wiki",
+     "in_mean": 0.0015446602073536132,
+     "in_worst": 0.003933093629068789,
+     "out_mean": 0.00010904592830588214,
+     "out_tail": 0.0003393312291559425,
+     "suppression": 0.001043047316401837,
+     "attain": 0.0,
+     "absolute": 0.0010162711139700964,
+     "worlds": 0.0,
+     "backwards": 0.0,
+     "seconds": 0.0044312573736533245
+    }
+   ]
+  },
+  {
+   "base": "full",
+   "trial": "minus_no_constraint",
+   "operation": "no_constraint",
+   "removed": false,
+   "delta": [
+    {
+     "dataset": "reddit",
+     "in_mean": -0.013495041988790042,
+     "in_worst": -0.025065855123102665,
+     "out_mean": -0.007666785386390998,
+     "out_tail": -0.02629009471274915,
+     "suppression": -0.011760245232532381,
+     "attain": -0.125,
+     "absolute": 0.016855943482369184,
+     "worlds": 0.0,
+     "backwards": 0.0,
+     "seconds": 0.0021284589311107924
+    },
+    {
+     "dataset": "wiki",
+     "in_mean": -0.010014401117227288,
+     "in_worst": -0.024726667974963434,
+     "out_mean": 0.004361649924138629,
+     "out_tail": 0.015294531110084109,
+     "suppression": -0.010647525191599182,
+     "attain": 0.0,
+     "absolute": 0.009581831507159824,
+     "worlds": 0.0,
+     "backwards": 0.0,
+     "seconds": 0.02535446861293164
+    }
+   ]
+  }
+ ],
+ "variants": {
+  "P3": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "unpruned": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "matched_policy": {
+   "rule": "hard",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  }
+ },
+ "code": {
+  "solver3.py": "f18cb4b7b783ae2f2bb0f749a53e0affc1e048705ff6121bc82c213e69ca0cf9",
+  "common3.py": "6cad2ba8af5f4036202470193d5d00b45b9ba80e631d8b7be66ea923ebaa288b",
+  "explainer_p3.py": "cf5edc4ababcfc6e9f8990d6bdec5138056392f8ba1ff261f1e10dcc8431f092",
+  "run3.py": "b8f9316127247f81b679efe576b3c7ca60aaf8413e898be9d0ac2557499363c5",
+  "control3.py": "ecf6d8120ced5ac6725a82ad89a366a5f94c35fc0058b01622b2f18b096c17e7"
+ },
+ "cohort_hash": "c1c5fc85dfa7efbaa181ac581b0b38a1a831ae49a6dc4783006cb94e5346590e",
+ "protocol": "6dcd415bd88031ca67ca50945014708ef00230c3005ef038f90ab43e03e0b6ee",
+ "utc": "2026-11-20T21:00:57Z"
+}

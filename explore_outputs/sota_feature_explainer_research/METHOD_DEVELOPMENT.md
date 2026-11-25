@@ -1,0 +1,5 @@
+# Development and freeze
+
+Four earlier Wikipedia links, three frozen model seeds, four feature budgets. The static solver generated six distinct surrogate masks and replayed them under all three references. It scored 0.001243 versus 0.001027 for the six-mask greedy portfolio. More optimization of a fixed local surrogate failed to close the finite-mask error. V1 preserved the probe count, used two initial guesses and anchored each subsequent exchange to actual retained logits. Its error dropped to 0.000717. Removing the correction gave 0.001137. Re-differentiating at the incumbent reached 0.000648 at higher cost. The frozen one-gradient revision met its 0.0001 development improvement rule. No second revision or confirmation-driven changes were made to the selector.
+
+The problem-selection source was authored before V0. A pandas column-name collision delayed serialization of the decision text. It was fixed and the lock persisted before confirmation. A float precision repair was later needed for the Reddit native adapter. Both deviations are recorded for audit. [Revision decision](locks/revision_plan.md) · [Freeze manifest](locks/freeze.json)

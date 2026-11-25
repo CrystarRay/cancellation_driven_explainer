@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,top=.78in,bottom=.78in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{17334A}\definecolor{accent}{HTML}{007E78}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdftitle={Efficient Historical Feature Explanation for Temporal Graph Neural Networks via Reference-Local Search}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.43em}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#2\linewidth]{../figures/#1.pdf}\\[-1pt]{\small\itshape #3\par}\end{center}}
+\newcommand{\eyebrow}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\hd}[1]{\textbf{#1}\enspace}
+\begin{document}
+\eyebrow{CLASS PROJECT \hfill TEMPORAL GRAPH EXPLANATION}
+{\raggedright\huge\color{ink}\bfseries Efficient Historical Feature Explanation for Temporal Graph Neural Networks via Reference-Local Search\par}
+\medskip
+\hd{Abstract} Which few features of past interactions preserve a temporal model's prediction when other eligible values are replaced? We study fixed-cardinality selection under native historical replay. Our frozen explainer, P6, obtains local gradients at three replacement histories, balances signed contributions, and tests exchanges against measured predictions. A retrospective benchmark compares identical pools of 576 and 1,152 raw feature addresses on Wikipedia TGN and Reddit TGAT. Across four explanation sizes, P6 reduces mean in-panel retained-logit error from 0.03015 to 0.02694 on Wikipedia and from 0.35954 to 0.26152 on Reddit relative to an adapted author feature-Owen solver followed by objective-matched search. P6 uses 18 native selection worlds. Exact forward greedy achieves lower Reddit error at much higher cost, and P2 transfers better to withheld Reddit donors. These findings support low-budget sufficiency for specified reference values.
+
+\section{Introduction}
+Consider a model scoring a possible link now. Replacing one coordinate of an earlier edge can change the message written at that time, the memory read at a later event, and finally the query logit. A frozen TGNN lets us test such changes, provided the replacement enters the original input and propagates through every affected operation. Memory-based TGN and attention-based TGAT provide two different settings for that test \cite{rossi2020,xu2020}.
+
+A user with room for eight features needs eight addresses that work \emph{together}. Even accurate individual credits can rank two features highly when their joint effect moves the retained prediction away from its target. P6 spends most of its search budget testing complete sets. We evaluate that decision against both attribution rankings and the same rankings equipped with native subset search.
+
+\section{Related work}
+Integrated Gradients (IG) integrates derivatives along a path from a reference to an observation \cite{sundararajan2017}. SHAP assigns marginal credits over coalitions \cite{lundberg2017}. TGNNSHAP groups features by historical event and uses Owen values to respect this hierarchy \cite{sussek2026}. Both an attribution ranking and a search initialized by that ranking are meaningful baselines. GNNExplainer jointly optimizes structural and feature masks for static graphs \cite{ying2019}. MemExplainer follows memory and topology to attribute historical \emph{events} \cite{liu2026}. An event score does not specify which of its raw coordinates to retain.
+
+\newpage
+\section{Historical feature selection}
+For a link query $q=(u,v,t)$, let $y=f_\theta(H_{<t},q)$ be the factual pre-sigmoid logit of a frozen predictor. A structurally enrolled set $C$ contains $d$ addresses $i=(e,j)$, with original event $e$ before $t$ and raw coordinate $j$. The output contains exactly $k$ distinct addresses $S\subset C$ and a signed local credit for each. Historical order, endpoints, timestamps, model parameters and ineligible coordinates stay factual.
+
+For a reference $b$, write $x_b(S)$ for the history that keeps $S$ and replaces $C\setminus S$. Its complement $x_b(C\setminus S)$ removes only $S$. Write $f(x)$ for the logit of the same query on the specified history. For the three-member fitting panel $\mathcal B$, define
+\[
+ r_b(S)=f(x_b(S))-y,\qquad
+ L(S)=|\mathcal B|^{-1}\sum_{b\in\mathcal B}|r_b(S)|.
+\]
+Absolute values are taken \emph{before} reference averaging. This prevents a prediction that's too high for one donor from compensating for a prediction that's too low for another. The primary task minimizes $L(S)$ under feature and computation budgets. A reference specifies the question the explanation answers. Donor shifts can change the best subset for the same unmodified prediction.
+
+\hd{Independent endpoints} With the selected set fixed, we measure its fitting-panel mean and maximum error, its mean error on eight withheld donors, and the mean of the largest two withheld errors. For $s_q=+1$ if $y\geq0$ and $-1$ otherwise, signed suppression and absolute removal are
+\[
+ C_b(S)=s_q\{y-f(x_b(C\setminus S))\},\qquad
+ A_b(S)=|y-f(x_b(C\setminus S))|.
+\]
+A positive $C_b$ means the removal weakened the factual predicted class. $A_b$ also counts movement strengthening that class. Both quantify effects on the frozen model under a declared replacement.
+
+\fig{01_pipeline}{1}{Figure 1. Conceptual pipeline. The eight withheld donor vectors enter only after the final mask is fixed.}
+
+\hd{Why select near a replacement history?} With $k=8$ and $d=1{,}152$, a keep intervention replaces 1,144 eligible values. A derivative at the factual history describes a different neighborhood from the one in which almost all eligible features have been replaced. Earlier project stages developed residual exchanges (P), adaptive reference averaging (P2), suppression-aware selection (P3) and fitting-bank initialization (P4). P5 found that the fitting-bank start lost fidelity as eligibility widened. That observation motivated the change of expansion point. Earlier cohorts supply development context only.
+
+\newpage
+\section{Reference-local search}
+The fitting mean $b_0$ and two empirical donors $b_1,b_2$ define three all-replaced histories. A batched derivative of the sum of their independent outputs yields each world's own logit and raw-input gradient. Set
+\[
+ c_{b,i}=\left.\frac{\partial f}{\partial x_i}\right|_{x_b(\varnothing)}(x_i-b_i),
+ \quad t_b=y-f(x_b(\varnothing)),\quad
+ \widehat y_b(S)=f(x_b(\varnothing))+\sum_{i\in S}c_{b,i}.
+\]
+Here $\widehat r_b(S)=\widehat y_b(S)-y$. The reported signed credit is $c_{b_0,i}$. It describes the first-order effect of beginning to restore a coordinate at the fitting-mean history. A finite singleton replacement or a coalition average answers a different attribution question.
+
+\fig{02_reference_gradient}{.69}{Figure 2. Conceptual one-coordinate slice. Curvature limits a linear extrapolation over a full replacement.}
+
+\hd{Frozen algorithm}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item Begin with the $k$ largest $|c_{b_0,i}|$. For at most 12 surrogate one-swaps, choose the edit minimizing $\max_b|\widehat r_b|$. Continue only for an improvement exceeding $10^{-12}$. Measure the resulting set on all three references.
+\item For two rounds, take the measured incumbent with smallest $L$. For edit $a\to c$, predict each new residual as $r_b(S)+c_{b,c}-c_{b,a}$. The anchor is the observed residual at this set. Slopes stay at their original reference histories.
+\item Rank the $m=k(d-k)$ one-swaps by predicted mean absolute residual. Retain up to eight unseen singles. Build a second shortlist from the 32 highest-ranked edits and up to 24 evenly spaced indices in the \emph{enumerated} swap list. For each shortlisted edit, choose its best later partner with distinct removal and addition indices, if available. Sum their signed contrasts at the same anchor.
+\item Rank these singles and doubles together. Replay the best two distinct unseen masks on all three references. Keep all measured masks eligible. Return the first minimum-loss measured set and its fitting-mean credits. Verify keep and remove separately.
+\end{enumerate}
+\hd{Cost} Selection uses $3+3+2(2)(3)=18$ forward worlds including three differentiated inputs in one reverse call. The release ceiling is 19. Verification adds $2(3+8)=22$ worlds. Context setup supplies the factual logit. With three references, each initialization step scores $O(m)$ edits. Each native-feedback round sorts $O(m)$ surrogate scores in $O(m\log m)$ time and evaluates at most $O(56^2)$ pair combinations. Native replay cost depends on the affected history even at a fixed world count.
+
+\newpage
+\section{Experimental setup}
+\hd{Predictors and enrollment} Wikipedia TGN uses three Final1985 checkpoints (seeds 11, 29 and 47), repaired attention masks, float64 evaluation, native 200-event batching and last-message GRU updates. Shared prefixes reproduce chronological history up to the relevant edits. Reddit uses one qualified float32 TGAT checkpoint with native temporal-neighbor attention. The structural candidate policy enrolls six or twelve historical events and 96 of each event's 172 raw coordinates. Each address set is identical across methods within a setting. Increasing width also increases event count. The cohort favors active links with enough eligible historical events.
+
+\hd{Cohorts and references} The retrospective study completes baselines on the previously evaluated P6 confirmation cohort. Each dataset has 16 chronological links. Two widths and $k\in\{4,8,16,32\}$ give 384 Wikipedia and 128 Reddit settings. Each fitting mean uses 160 earlier rows. The first two eligible empirical fitting donors complete the selection panel. Eight earlier empirical donor vectors are value-disjoint on the eligible coordinates and reserved for verification. The benchmark separately enrolled four additional prospective links per dataset at width 1,152 and one checkpoint per dataset. P6 component pruning used another four links per dataset.
+
+\hd{Baselines and access} Gradient, midpoint gradient, IG16, exact singleton and adapted Owen rank absolute signed credits against the fitting mean. The common wrapper gives each initializer the same factual-gradient, native-target, two-round exchange search and three-reference objective. All attribution acquisition counts toward cost. Forward greedy evaluates every legal addition under the panel objective. P2 and P4 use their released configurations. A supplemental three-reference signed-credit average controls for access to donor values.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Fitting-panel error}&\multicolumn{2}{c}{Withheld error}&\multicolumn{2}{c}{Selection worlds}\\
+Method & Wiki & Reddit & Wiki & Reddit & Wiki & Reddit\\ \midrule
+\csname @@input\endcsname ../tables/main_rows.tex 
+\bottomrule\end{tabular}\par
+\smallskip\itshape Table 1. Retrospective native logit errors, lower is better. Standalone mean selection worlds are rounded. Differentiated rows are included in these counts. Ranking and search use different information.
+\end{center}
+
+\hd{Inference} Paired differences average all seeds, widths and budgets within each link before resampling. The registered rule requires an observed difference of at least 0.001 logit and a 95\% link-bootstrap interval excluding zero. For the two primary dataset tests we report the additional 97.5\% intervals (12,000 resamples). Four-link chronological blocks provide a dependence sensitivity check. Secondary pairwise intervals are exploratory.
+
+\newpage
+\section{Results}
+\hd{Primary comparison} P6 reduced mean fitting-panel error relative to author-Owen plus search by 0.00321 logits on Wikipedia and 0.09802 on Reddit. All 16 Wikipedia links and 15 of 16 Reddit links favored P6 after within-link averaging. Adjusted intervals for P6 minus the comparator are $[-0.00502,-0.00173]$ and $[-0.16235,-0.05431]$, respectively. Chronological-block 95\% intervals also exclude zero. Across 15 prespecified panel comparisons, 13 favored P6 under the study rule on Wikipedia and 14 on Reddit. Related baselines share inputs and search rules, so these exploratory counts are descriptive.
+
+\fig{05_owen_paired}{.95}{Figure 3. Paired primary differences in logits. The intervals adjust for the two dataset tests.}
+
+\hd{What search adds} On Reddit, Owen ranking alone produced error 0.68231. Objective-matched search reduced that error to 0.35954 before the comparison with P6 at 0.26152. IG and singleton rankings also improved substantially with the same wrapper (Table 1). The scoped advantage survives a stronger baseline than one-shot ranking. P6 also has lower panel error than P2 and P4 on both datasets. Its Wikipedia lead over P2 is small in absolute units (0.00203).
+
+\fig{04_compute}{.9}{Figure 4. Mean panel error versus standalone seconds across full-coverage subset-selection methods. The line connects nondominated points on these two axes.}
+
+\hd{Resource interpretation} P6 used 18 selection worlds and one backward call over three rows. Owen plus search averaged 12,671 worlds on Wikipedia and 12,809 on Reddit, including one factual derivative for the wrapper. Mean online time (setup, selection, verification) was 2.25 versus 517.06 seconds on Wikipedia and 0.35 versus 125.23 seconds on Reddit. Charging shared preparation in full gives 8.87 versus 523.68 and 2.39 versus 127.27 seconds. These are shared-host service measurements and allocations. A cold process with prebuilt disk cache has a different timing boundary. The run ledger reports separate cold timings and reverse calls. A world count alone cannot capture either.
+
+\newpage
+\subsection*{Candidate width, transfer and removal}
+\fig{06_width}{.83}{Figure 5. Each width averages all four feature budgets. Moving from six to twelve events expands the eligible complement as well as the search space.}
+At $d=1{,}152$, mean panel error was 0.03658 versus 0.04208 on Wikipedia and 0.39909 versus 0.54928 on Reddit for P6 versus Owen plus search. P6 had the lowest pooled mean panel error among complete Wikipedia methods. Forward greedy had the lowest on Reddit (0.22071), with 19,673 worlds per explanation on average. Its Reddit improvement over P6 was 0.04081 logits (paired 95\% interval 0.02180 to 0.06386). On Wikipedia their difference was inconclusive.
+
+\fig{07_transfer}{.88}{Figure 6. The same verified mask can have substantially different retention error on the fitting panel and eight withheld donors.}
+\hd{Reference transfer} P6's mean withheld error was 0.21403 on Wikipedia and 0.65054 on Reddit. P2 improved the Reddit result to 0.61054, a paired P6 disadvantage of 0.04000 (95\% interval 0.00952 to 0.06921). P4 had the lowest complete-cohort withheld mean on Wikipedia (0.20542). P6's mean worst-two-donor errors were 0.54430 and 1.34222. In the supplementary comparison using all three donor-game credits, Owen plus search still had higher panel error than P6 (0.03049 and 0.32905), and lower mean withheld error on Reddit (0.62188).
+
+\hd{Suppression and prospective evidence} Mean signed panel suppression for P6 and Owen plus search was 0.03961 versus 0.03745 on Wikipedia and 0.30015 versus 0.39308 on Reddit. P6's mean absolute removal was larger than its signed mean on each dataset (0.22251 and 0.44169). Retention therefore describes only one aspect of dependence. On the separate four-link prospective check, panel errors for P6 versus Owen plus search were 0.06148 versus 0.0797 on Wikipedia and 0.21187 versus 0.3112 on Reddit. These small cohorts support a descriptive replication.
+
+\newpage
+\section{Ablation and a historical explanation}
+\fig{08_ablation}{.84}{Figure 7. Pruning-only cohort. Bars show variant minus full-method panel error. Positive values favor the full method.}
+Replacing signed balancing with the magnitude start raised pruning error from 0.03310 to 0.03726 on Wikipedia and from 0.11544 to 0.17128 on Reddit. A static residual gave 0.04705 and 0.14047. Limiting exchanges to singles gave 0.03403 and 0.12100. Conversely the factual-origin variant improved the Wikipedia mean, but lost substantially on Reddit. The removal rule required preservation within 0.001 panel and 0.002 unseen logits on \emph{each} dataset. No deletion passed. Final pruning saved zero worlds. An earlier development refinement had already removed the extra magnitude fallback.
+
+\fig{09_example}{.69}{Figure 8. Wikipedia query 136842, seed 11, $d=1{,}152$, $k=8$. Original event IDs and coordinate indices label the eight returned credits.}
+For event 136203, coordinate 14 has factual value 1.9533, fitting mean $-0.12457$, and local credit $+0.02867$. The query logit was 1.45753. Exact panel error fell from 0.01978 after signed initialization to 0.01129 after the first round, then to 0.01101. A double swap in the second round gave 0.01270 and lost to a single swap. On a retrospective failure case (Reddit query 625754, $d=1{,}152$, $k=32$), P6 achieved 0.03495 panel error versus 0.16963 for Owen plus search. The withheld errors reversed the ordering, 1.35555 versus 0.97727. This case was selected to illustrate transfer failure.
+
+\section{Limitations and conclusion}
+The restricted event pool, one Reddit checkpoint and shared histories limit generalization. Dataset and architecture change together. The author comparison fixes event topology and time, uses finite sampling, and evaluates a custom subset objective. The strongest result is practical: reference-local initialization and measured exchanges preserve fitting-panel predictions well with 18 selection worlds. The price of that specialization is visible in donor transfer and, on Reddit, weaker suppression than several alternatives.
+
+\clearpage
+\bibliographystyle{plain}\bibliography{references}
+\clearpage\appendix
+\section{Benchmark recovery and reproducibility}
+\hd{Replay checks} In 96 Wikipedia and 32 Reddit benchmark contexts, reverified keep and remove logits agreed with archived interventions at recorded precision. Minimum distances from withheld to fitting vectors were 0.43354 and 4.5299, respectively. On the 1,152-coordinate qualification games, the best multi-scale central-difference errors at a retained history were $1.07\times10^{-13}$ on Wikipedia and $1.42\times10^{-5}$ on Reddit. These are checks on specific native histories.\par
+
+The 8/192 feature-Owen adaptation ran on every retrospective setting. It uses eight outer event orders per valuation and up to 192 inner kernel samples per event. The pinned upstream solver function and a separate original-host example have distinct provenance. The latter returned 174 records on the author's TGAT host. On eight-coordinate native games, evaluating every outer order reproduced exhaustive Owen credits within $1.1\times10^{-15}$ on Wikipedia and $6.1\times10^{-7}$ on Reddit. This checks the interface on small games. The approximation error of full-width Owen credits remains unknown.
+
+The 550/96 extension completed width 576 on four links per dataset. Every extension attempt at 1,152 reached its 32,768-world cap without producing a full ranking. Backward greedy reached none of the four target cardinalities at its 2,048-world cap. Forward greedy completed all 512 settings. Exact singleton here means replacement of all $d$ candidates individually at the fitting mean. Each final discrete mask receives the same independent native evaluator. Caps on incomplete runs provide resource evidence only.
+
+\fig{03_main}{.9}{Figure 9. Representative search and ranking results from Table 1. Original attribution targets differ across methods.}
+The package contains frozen source and configuration, baseline-specific native outcomes, individual selected masks and credits, full timing ledgers, numerical parity checks, dataset and checkpoint references, and scripts to reconstruct tables, figures and this document. See \texttt{reproducibility/README.md} for the measurement-only build and the separate commands requiring native model assets. The paired resampling unit is a link. Repeated seeds, donors, widths and feature budgets are retained within that unit.
+\end{document}

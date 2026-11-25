@@ -1,0 +1,57 @@
+{
+  "primary": "agop_secant",
+  "other_agop_method": "agop_secant",
+  "development_target_seeds": 24,
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "k": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "secondary_subgame": "first four query IDs in batch order, eight prespecified active cells; exact two-partition Owen and flat Shapley",
+  "selection": "abs descending then event-major raw index ascending",
+  "outcomes": [
+    "absolute selected removal logit change",
+    "absolute keep-only logit error"
+  ],
+  "methods": [
+    "gradient",
+    "gradinput",
+    "distance",
+    "midpoint",
+    "ig16",
+    "ablation",
+    "owen4",
+    "agop",
+    "cov",
+    "pca",
+    "v1",
+    "agop_secant",
+    "temporal_owen",
+    "kernelshap"
+  ],
+  "baselines_locked": {
+    "tgn_feature_explainer_fex4/cohort.csv": "1edb70eec455eefb4f0c1274b79de3bd5fcc74a8b78808155d0c7ad3ea5468f9",
+    "tgn_feature_explainer_fex4/cohort_lock.json": "214def29b340ea56f084e323b44325bd499780642befd230745303e2066a2ca1",
+    "tgn_feature_explainer_fex4/BENCHMARK_PROTOCOL.md": "ab373225e482e43e255af35b0f048aefe0514405d76b59cbb5d9f92a9ac44911",
+    "tgn_feature_explainer_fex4/BASELINE_COMPATIBILITY.md": "38d6a79eb917d7a00f85e0a8798dd7ff02404e3f6dba5606fbb2af65255374d6",
+    "tgn_feature_explainer_fex4/source/agop.py": "74c5e5e373993f280f296476d8970d4950adb2c1a5a3d09397ea8fa22baabc68",
+    "tgn_feature_explainer_fex4/source/published.py": "2f675f83a4ec37eef06da6b6d8353f95212b39bb893640dc599bcfa1cd30bb1a",
+    "tgn_feature_explainer_fex4/source/harness.py": "a2bfc2933fe2e9ebf71289bb151ce2b8f55fc123c5777c967ad81aac27ba83fa",
+    "tgn_feature_explainer_fex4/source/contexts.py": "ff109d3f6a5c045caadf61b7529497f6a73f295289378673b362cff953971b9a",
+    "tgn_feature_explainer_fex4/agop/decision.json": "efc6388b577e1b42332ae1e0d7a0cc659a4f429ce6133d5dfad64af6590512ec",
+    "tgn_feature_explainer_fex4/agop/REVISION_PROTOCOL.md": "ff050d62462ad01ae13e93bd03d356df3b879a6596fb3d7578ed59fa7d08dbf9",
+    "autonomous_tgn_feature_explainer_fex3/source/run.py": "51a490a28025f2d06ce8875a0643f8d98de9ccf36f7521d70174d1a617a911eb",
+    "autonomous_tgn_feature_explainer_fex3/source/revisions.py": "5b0525acfe0ddd2f6c17e60aed120280669f122e0663f3e2f73283385ea901b5",
+    "autonomous_tgn_feature_explainer_fex3/source/model_data.py": "a58c0086a139ff4b6d02100ffc648e03627a7ac2eff0d85b43538ea752df45d2",
+    "autonomous_tgn_feature_explainer_fex3/source/subgame.py": "49c69f1345c913434bf1459e883ec3f18a0e00ec2f159d6eb39dc236ba862faf",
+    "tgn_feature_discovery_fex2/raw/seed11/geometry.npz": "d167e29341b0e7a8f9cffdb57181f284a852e68b8972fb088a55ed90bdb797c0",
+    "tgn_feature_discovery_fex2/raw/seed29/geometry.npz": "5ba354c22fab85a63d9da7ad231b0c57149eb9322e9e55e291ab2b7f1d8f29a3",
+    "tgn_feature_discovery_fex2/raw/seed47/geometry.npz": "3d4e2f40a1557e4e2596ffec2faede6072bf10db9acde28abbc479b57a8d76f5"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "G0": {
+    "message": "Frozen sources and checkpoint hashes verified. Main and prospective cohorts locked.",
+    "files": [
+      "locks/protocol.json"
+    ],
+    "utc": "2026-11-22T02:18:34Z"
+  },
+  "qualification": {
+    "message": "Native cold keep/remove and small exact feature games verified; Monte Carlo departures quantified.",
+    "files": [
+      "tables/exact.csv"
+    ],
+    "utc": "2026-11-22T02:19:36Z"
+  },
+  "benchmark": "P6-B retrospective paired baseline completion",
+  "coverage": {
+    "main": {
+      "greedy": 128,
+      "paths": 128,
+      "ig64": 128,
+      "core": 128,
+      "mixture": 128,
+      "owen": 128,
+      "medium": 128,
+      "high": 16
+    },
+    "fresh": {
+      "core": 8,
+      "owen": 8
+    }
+  },
+  "gates": {
+    "0": {
+      "status": "COMPLETE",
+      "evidence": "FROZEN_P6_AUDIT.md",
+      "objective": "Verified release hashes and original masks"
+    },
+    "1": {
+      "status": "COMPLETE",
+      "evidence": "tables/settings.csv",
+      "objective": "Full cohort of low-cost baselines"
+    },
+    "2": {
+      "status": "COMPLETE",
+      "evidence": "tables/attempts.csv",
+      "objective": "Singleton and bidirectional greedy attempts to enrolled caps"
+    },
+    "3": {
+      "status": "COMPLETE",
+      "evidence": "OWEN_QUALIFICATION.md",
+      "objective": "Supported host, exact Owen audit, full cohort and higher-budget attempts"
+    },
+    "4": {
+      "status": "COMPLETE",
+      "evidence": "OBJECTIVE_MATCHED_SEARCH.md",
+      "objective": "Common wrappers on identical targets"
+    },
+    "5": {
+      "status": "COMPLETE",
+      "evidence": "NUMERICAL_VALIDATION.md",
+      "objective": "Independent keep/remove verification for returned masks"
+    },
+    "6": {
+      "status": "COMPLETE",
+      "evidence": "STATISTICAL_COMPARISONS.md",
+      "objective": "Paired fidelity and resource analysis"
+    },
+    "7": {
+      "status": "COMPLETE",
+      "evidence": "REPORT.md",
+      "objective": "Benchmark publication and audit"
+    }
+  },
+  "updated_utc": "2026-11-22T02:59:33Z",
+  "final_validation": "Source and checkpoint fingerprints, exact cardinality, coverage, held-out reference isolation, native verification and figures checked."
+}

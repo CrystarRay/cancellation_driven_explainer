@@ -1,0 +1,5 @@
+# Frozen reference-local residual exchange
+
+The frozen method runs the all-replaced history separately for each of the fitting mean and two empirical donors. The same batched native call yields the three logits and their three input derivatives. For reference b define c[b,i] = grad_i f(x_b(empty)) times (x_i−b_i), and t[b] = y−f(x_b(empty)). Start at the k largest absolute fitting-mean credits. Apply at most 12 surrogate one-swaps to reduce the maximum absolute linear residual over the three references. The final native objective averages absolute residuals. Every measured candidate competes under that mean objective.
+
+The returned signed attribution for address (event, j) is the fitting-mean baseline gradient at the all-replaced history times the factual-minus-mean raw feature difference. It estimates the signed first-order impact of beginning to restore that coordinate. Removal is independently measured on the factual background. [Pseudocode and budget](ALGORITHM.md) · [Live examples](examples/wiki_gain.json)

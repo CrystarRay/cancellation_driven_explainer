@@ -1,0 +1,35 @@
+{
+ "choice": "winner",
+ "variants": {
+  "incumbent": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "oriented_start": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "signed",
+   "cancel": 0.0,
+   "second": true
+  }
+ }
+}

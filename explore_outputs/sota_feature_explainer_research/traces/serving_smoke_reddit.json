@@ -1,0 +1,479 @@
+{
+  "query_id": 666145,
+  "predictor_seed": 0,
+  "dataset": "reddit",
+  "reference_order": [
+    "fit mean",
+    "first empirical fitting donor",
+    "last empirical fitting donor",
+    "held-out middle donor"
+  ],
+  "objective": "minimize maximum absolute retained logit error on first three references",
+  "attribution_definition": "observed full-path gradient times factual minus reference, singleton linear estimate",
+  "selected_features": [
+    {
+      "event_id": 665500,
+      "feature_index": 63,
+      "signed_attribution": 0.0029357995525071956,
+      "signed_panel": [
+        0.0029357995525071956,
+        -0.0,
+        0.015098397698608435
+      ]
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 93,
+      "signed_attribution": 0.0002852821536908679,
+      "signed_panel": [
+        0.0002852821536908679,
+        -0.0,
+        0.0014465010780743623
+      ]
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 7,
+      "signed_attribution": -0.0008453987848209794,
+      "signed_panel": [
+        -0.0008453987848209794,
+        -0.0008621630637977438,
+        -0.0006897304564154084
+      ]
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 2,
+      "signed_attribution": 0.010233733861121365,
+      "signed_panel": [
+        0.010233733861121365,
+        0.007516874644448168,
+        0.013823239729850723
+      ]
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 38,
+      "signed_attribution": 0.010157161410323913,
+      "signed_panel": [
+        0.010157161410323913,
+        0.0,
+        0.015898165657575375
+      ]
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 13,
+      "signed_attribution": -0.005474033173699655,
+      "signed_panel": [
+        -0.005474033173699655,
+        -0.006568839808439586,
+        -0.006568839808439586
+      ]
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 95,
+      "signed_attribution": 0.00048722019531689033,
+      "signed_panel": [
+        0.00048722019531689033,
+        -0.0,
+        0.004454584614020374
+      ]
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 31,
+      "signed_attribution": -0.0044008918510917705,
+      "signed_panel": [
+        -0.0044008918510917705,
+        -0.005658289611411349,
+        0.0
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "event_id": 665500,
+      "feature_index": 48
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 122
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 63
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 160
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 93
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 7
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 59
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 45
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 156
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 72
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 56
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 51
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 117
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 136
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 137
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 21
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 145
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 39
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 83
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 81
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 118
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 112
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 79
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 76
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 106
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 27
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 98
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 87
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 26
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 135
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 2
+    },
+    {
+      "event_id": 665500,
+      "feature_index": 147
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 102
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 105
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 119
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 26
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 170
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 38
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 56
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 142
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 52
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 89
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 97
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 124
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 165
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 133
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 51
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 114
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 93
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 13
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 20
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 149
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 118
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 143
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 37
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 80
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 7
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 95
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 31
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 24
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 70
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 19
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 44
+    },
+    {
+      "event_id": 666130,
+      "feature_index": 78
+    }
+  ],
+  "prediction": 6.263277530670166,
+  "removal_effect": 0.018280982971191406,
+  "retention_error": 0.006029605865478516,
+  "keep_logits": [
+    6.2693071365356445,
+    6.268664360046387,
+    6.267010688781738,
+    6.24943208694458
+  ],
+  "signed_removals": [
+    0.018280982971191406,
+    -0.0036935806274414062,
+    0.05601024627685547
+  ],
+  "removal_probability": 3.501064173361268e-05,
+  "search_trace": [
+    [
+      [
+        30,
+        37,
+        50,
+        61,
+        23,
+        49,
+        54,
+        58
+      ],
+      [
+        6.2627272605896,
+        6.260024070739746,
+        6.22736930847168
+      ]
+    ],
+    [
+      [
+        2,
+        4,
+        30,
+        37,
+        41,
+        49,
+        57,
+        58
+      ],
+      [
+        6.267818927764893,
+        6.265636444091797,
+        6.280442714691162
+      ]
+    ],
+    [
+      [
+        4,
+        5,
+        30,
+        37,
+        41,
+        49,
+        57,
+        58
+      ],
+      [
+        6.266817092895508,
+        6.268664360046387,
+        6.252945423126221
+      ]
+    ],
+    [
+      [
+        1,
+        4,
+        30,
+        37,
+        41,
+        49,
+        57,
+        58
+      ],
+      [
+        6.264405727386475,
+        6.265636444091797,
+        6.250787258148193
+      ]
+    ],
+    [
+      [
+        2,
+        4,
+        5,
+        30,
+        37,
+        49,
+        57,
+        58
+      ],
+      [
+        6.2693071365356445,
+        6.268664360046387,
+        6.267010688781738
+      ]
+    ],
+    [
+      [
+        2,
+        4,
+        5,
+        30,
+        37,
+        41,
+        49,
+        58
+      ],
+      [
+        6.2703094482421875,
+        6.268664360046387,
+        6.274252891540527
+      ]
+    ]
+  ],
+  "runtime": 1.960127018392086,
+  "context_seconds": 1.8679135264828801,
+  "process_peak_kib": 2245468,
+  "native_forward_calls": 7,
+  "native_worlds": 29,
+  "search_worlds": 22,
+  "backward_calls": 1
+}

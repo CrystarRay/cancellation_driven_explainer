@@ -1,0 +1,80 @@
+[
+ {
+  "method": "gradient",
+  "counts": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "seconds": 0.14899097941815853,
+  "info": []
+ },
+ {
+  "method": "midpoint",
+  "counts": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "seconds": 0.22964856587350368,
+  "info": []
+ },
+ {
+  "method": "ig",
+  "counts": [
+   32,
+   8,
+   8,
+   32
+  ],
+  "seconds": 3.311664226464927,
+  "info": []
+ },
+ {
+  "method": "ablation",
+  "counts": [
+   1152,
+   96,
+   0,
+   0
+  ],
+  "seconds": 25.980666248127818,
+  "info": []
+ },
+ {
+  "method": "author8",
+  "counts": [
+   14108,
+   1217,
+   0,
+   0
+  ],
+  "seconds": 221.62068859674037,
+  "info": [
+   {
+    "outer": 8,
+    "inner": 192,
+    "cap": 32768,
+    "complete": true,
+    "completed_events": 6,
+    "event_count": 6,
+    "requests": 6135,
+    "worlds": 5600,
+    "cache_key_bytes": 72
+   },
+   {
+    "outer": 8,
+    "inner": 192,
+    "cap": 32768,
+    "complete": true,
+    "completed_events": 6,
+    "event_count": 6,
+    "requests": 8644,
+    "worlds": 8508,
+    "cache_key_bytes": 72
+   }
+  ]
+ }
+]

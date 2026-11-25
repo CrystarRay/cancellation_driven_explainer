@@ -1,0 +1,7 @@
+# Historical subset selection by measured-residual exchange
+
+Given a factual logit y, a candidate universe U and three raw-feature references, let f_b(S) denote the native logit with S retained and U minus S replaced by reference b. Choose exactly k addresses to minimize max_b |y − f_b(S)|. This is conditional on U. The method returns explicit historical addresses, the local signed estimate for each address under each reference, and exact removal and retention evaluations.
+
+Let c_bi be the full factual gradient times the factual-minus-reference displacement at address i. Compute the target contrasts t_b = y − f_b(∅). Start from the largest fitting-mean absolute credits and a second mask obtained by greedy exchange on the signed linear surrogate. After testing both, keep the better mask S. For a drop i and add j, score max_b |y − f_b(S) + c_bi − c_bj|. Evaluate the two best untested exchanges, update the incumbent and repeat once. Keep ties deterministic. The decisive operation replaces the surrogate’s predicted intercept with a measured native logit for each reference. The derivative is taken once. No predictor or explainer parameters are fitted.
+
+The signed fields characterize singleton first-order contributions. They need not sum to either the joint removal or the retained prediction. The trace preserves the separate native responses for every proposed mask. [Implementation](source/anchored_p.py) · [Executable API](source/explainer_p.py) · [Derivation](THEORY.md)

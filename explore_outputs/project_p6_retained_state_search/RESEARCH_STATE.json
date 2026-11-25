@@ -1,0 +1,140 @@
+{
+ "G0": {
+  "action": "ADVANCE",
+  "result": "Both released algorithms reproduced on small and large games. Native cold interventions, batch parity, endpoints and retained/factual derivatives passed. Cohorts and donors locked.",
+  "evidence": [
+   "locks",
+   "tables/qualification.csv"
+  ],
+  "utc": "2026-11-21T16:59:16Z"
+ },
+ "G1": {
+  "action": "ADVANCE",
+  "result": "Identical held-out swaps evaluated using factual, current, secant and ridge forecasts. Initial native losses retained separately.",
+  "evidence": [
+   "tables/diagnosis.csv",
+   "tables/initial.json"
+  ],
+  "utc": "2026-11-21T16:59:52Z"
+ },
+ "A": {
+  "action": "ADVANCE",
+  "result": "A_empty_panel had the lowest dataset-normalized native panel loss in this family (0.583 times ordinary).",
+  "evidence": [
+   "tables/dev.csv",
+   "runs/dev"
+  ],
+  "utc": "2026-11-21T17:02:55Z"
+ },
+ "B": {
+  "action": "ADVANCE",
+  "result": "B_current had the lowest dataset-normalized native panel loss in this family (0.818 times ordinary).",
+  "evidence": [
+   "tables/dev.csv",
+   "runs/dev"
+  ],
+  "utc": "2026-11-21T17:02:55Z"
+ },
+ "C": {
+  "action": "ADVANCE",
+  "result": "C_always had the lowest dataset-normalized native panel loss in this family (0.787 times ordinary).",
+  "evidence": [
+   "tables/dev.csv",
+   "runs/dev"
+  ],
+  "utc": "2026-11-21T17:02:55Z"
+ },
+ "D": {
+  "action": "ADVANCE",
+  "result": "D_double had the lowest dataset-normalized native panel loss in this family (0.872 times ordinary).",
+  "evidence": [
+   "tables/dev.csv",
+   "runs/dev"
+  ],
+  "utc": "2026-11-21T17:02:55Z"
+ },
+ "E": {
+  "action": "ADVANCE",
+  "result": "E_beam had the lowest dataset-normalized native panel loss in this family (1.010 times ordinary).",
+  "evidence": [
+   "tables/dev.csv",
+   "runs/dev"
+  ],
+  "utc": "2026-11-21T17:02:55Z"
+ },
+ "F": {
+  "action": "ADVANCE",
+  "result": "F_stop had the lowest dataset-normalized native panel loss in this family (1.005 times ordinary).",
+  "evidence": [
+   "tables/dev.csv",
+   "runs/dev"
+  ],
+  "utc": "2026-11-21T17:02:55Z"
+ },
+ "G2": {
+  "action": "ADVANCE",
+  "result": "A_empty_panel selected using separate tournament links. Standalone alternatives retained.",
+  "evidence": [
+   "locks/select.json",
+   "tables/select.csv",
+   "locks/combine.json"
+  ],
+  "utc": "2026-11-21T17:03:49Z"
+ },
+ "G3": {
+  "action": "COMBINE",
+  "result": "plus_D_double retained after comparison with standalone components; ['A_empty_panel', 'plus_D_double'] tested.",
+  "evidence": [
+   "tables/combine.csv",
+   "tables/select.csv"
+  ],
+  "utc": "2026-11-21T17:04:40Z"
+ },
+ "G4": {
+  "action": "REFINE",
+  "result": "One-start reallocation tested against incumbent. Retained one_start.",
+  "evidence": [
+   "tables/refine.csv",
+   "runs/refine"
+  ],
+  "utc": "2026-11-21T17:04:52Z"
+ },
+ "G5": {
+  "action": "PRUNE",
+  "result": "Backward elimination completed on separate links. Decisions [{'phase': 'prune', 'removed': None}].",
+  "evidence": [
+   "locks/full.json",
+   "tables/prune.csv"
+  ],
+  "utc": "2026-11-21T17:05:07Z"
+ },
+ "G6": {
+  "action": "FREEZE",
+  "result": "Source, policy, native panels, comparisons, cohorts and statistical procedure locked before G7.",
+  "evidence": [
+   "locks/freeze.json"
+  ],
+  "utc": "2026-11-21T17:05:10Z"
+ },
+ "G7": {
+  "action": "COMPLETE",
+  "result": "Native confirmation finished on 16 fresh links per dataset, four frozen checkpoints and 512 P6 selections. All returned addresses and measured panel errors passed package checks.",
+  "evidence": [
+   "tables/pairs.csv",
+   "tables/sota.csv",
+   "tables/fresh_native.csv",
+   "runs/test"
+  ],
+  "utc": "2026-11-21T17:08:05Z"
+ },
+ "G8": {
+  "action": "COMPLETE",
+  "result": "Delivered tested callable, historical IDs, native outcomes, all six branch evaluations, locked configuration, pruning, independent comparisons and twenty empirical figures.",
+  "evidence": [
+   "REPORT.md",
+   "REPRODUCE.md",
+   "tables/api_tests.csv"
+  ],
+  "utc": "2026-11-21T17:14:19Z"
+ }
+}

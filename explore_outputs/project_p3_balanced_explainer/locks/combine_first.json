@@ -1,0 +1,21 @@
+{
+ "winner": "A_soft",
+ "rationale": null,
+ "variants": {
+  "winner": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  }
+ }
+}

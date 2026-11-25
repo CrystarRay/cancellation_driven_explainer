@@ -1,0 +1,161 @@
+dataset,k,method,nondominated,dominators
+reddit,0,ablation,False,ig
+reddit,0,cost_matched_fixed,True,
+reddit,0,final,True,
+reddit,0,full,True,
+reddit,0,gradient,True,
+reddit,0,greedy6,True,
+reddit,0,ig,True,
+reddit,0,mask_optimizer,False,ablation cost_matched_fixed final full gradient greedy6 ig midpoint p_fixed40 project_p refresh static
+reddit,0,midpoint,True,
+reddit,0,owen,False,ig
+reddit,0,owen_search,False,p_fixed40
+reddit,0,p_fixed40,True,
+reddit,0,project_p,True,
+reddit,0,refresh,True,
+reddit,0,s4,False,gradient midpoint
+reddit,0,static,True,
+reddit,4,ablation,True,
+reddit,4,cost_matched_fixed,True,
+reddit,4,final,True,
+reddit,4,full,True,
+reddit,4,gradient,False,midpoint
+reddit,4,greedy6,True,
+reddit,4,ig,True,
+reddit,4,mask_optimizer,False,cost_matched_fixed final full greedy6 p_fixed40 project_p refresh static
+reddit,4,midpoint,True,
+reddit,4,owen,False,ig
+reddit,4,owen_search,True,
+reddit,4,p_fixed40,True,
+reddit,4,project_p,True,
+reddit,4,refresh,True,
+reddit,4,s4,False,gradient midpoint
+reddit,4,static,True,
+reddit,8,ablation,True,
+reddit,8,cost_matched_fixed,True,
+reddit,8,final,True,
+reddit,8,full,True,
+reddit,8,gradient,True,
+reddit,8,greedy6,True,
+reddit,8,ig,True,
+reddit,8,mask_optimizer,False,ablation cost_matched_fixed final full gradient greedy6 ig midpoint p_fixed40 project_p refresh static
+reddit,8,midpoint,True,
+reddit,8,owen,False,ig
+reddit,8,owen_search,False,final full refresh
+reddit,8,p_fixed40,True,
+reddit,8,project_p,False,cost_matched_fixed
+reddit,8,refresh,True,
+reddit,8,s4,False,gradient midpoint
+reddit,8,static,True,
+reddit,16,ablation,True,
+reddit,16,cost_matched_fixed,False,project_p
+reddit,16,final,True,
+reddit,16,full,True,
+reddit,16,gradient,True,
+reddit,16,greedy6,True,
+reddit,16,ig,True,
+reddit,16,mask_optimizer,False,ablation cost_matched_fixed final full gradient greedy6 ig midpoint p_fixed40 project_p refresh static
+reddit,16,midpoint,True,
+reddit,16,owen,False,ablation
+reddit,16,owen_search,False,final full
+reddit,16,p_fixed40,False,final full
+reddit,16,project_p,True,
+reddit,16,refresh,True,
+reddit,16,s4,False,gradient midpoint
+reddit,16,static,True,
+reddit,32,ablation,False,final full gradient
+reddit,32,cost_matched_fixed,False,project_p
+reddit,32,final,True,
+reddit,32,full,True,
+reddit,32,gradient,True,
+reddit,32,greedy6,True,
+reddit,32,ig,True,
+reddit,32,mask_optimizer,False,cost_matched_fixed final full gradient greedy6 ig midpoint p_fixed40 project_p refresh static
+reddit,32,midpoint,True,
+reddit,32,owen,False,final full
+reddit,32,owen_search,False,cost_matched_fixed final full project_p refresh
+reddit,32,p_fixed40,True,
+reddit,32,project_p,True,
+reddit,32,refresh,True,
+reddit,32,s4,False,gradient midpoint
+reddit,32,static,True,
+wiki,0,ablation,True,
+wiki,0,cost_matched_fixed,True,
+wiki,0,final,True,
+wiki,0,full,True,
+wiki,0,gradient,True,
+wiki,0,greedy6,True,
+wiki,0,ig,True,
+wiki,0,mask_optimizer,False,cost_matched_fixed final full greedy6 p_fixed40 project_p refresh static
+wiki,0,midpoint,True,
+wiki,0,owen,True,
+wiki,0,owen_search,True,
+wiki,0,p_fixed40,True,
+wiki,0,project_p,True,
+wiki,0,refresh,True,
+wiki,0,s4,True,
+wiki,0,static,True,
+wiki,4,ablation,True,
+wiki,4,cost_matched_fixed,True,
+wiki,4,final,False,cost_matched_fixed project_p
+wiki,4,full,False,cost_matched_fixed project_p
+wiki,4,gradient,True,
+wiki,4,greedy6,True,
+wiki,4,ig,True,
+wiki,4,mask_optimizer,False,p_fixed40 refresh
+wiki,4,midpoint,True,
+wiki,4,owen,False,ig midpoint
+wiki,4,owen_search,True,
+wiki,4,p_fixed40,False,refresh
+wiki,4,project_p,False,cost_matched_fixed
+wiki,4,refresh,True,
+wiki,4,s4,True,
+wiki,4,static,True,
+wiki,8,ablation,True,
+wiki,8,cost_matched_fixed,True,
+wiki,8,final,True,
+wiki,8,full,True,
+wiki,8,gradient,True,
+wiki,8,greedy6,True,
+wiki,8,ig,True,
+wiki,8,mask_optimizer,False,cost_matched_fixed final full p_fixed40 project_p refresh static
+wiki,8,midpoint,True,
+wiki,8,owen,False,ablation
+wiki,8,owen_search,True,
+wiki,8,p_fixed40,True,
+wiki,8,project_p,True,
+wiki,8,refresh,True,
+wiki,8,s4,True,
+wiki,8,static,True,
+wiki,16,ablation,True,
+wiki,16,cost_matched_fixed,True,
+wiki,16,final,True,
+wiki,16,full,True,
+wiki,16,gradient,True,
+wiki,16,greedy6,True,
+wiki,16,ig,True,
+wiki,16,mask_optimizer,False,cost_matched_fixed final full gradient greedy6 ig midpoint p_fixed40 project_p refresh static
+wiki,16,midpoint,True,
+wiki,16,owen,True,
+wiki,16,owen_search,True,
+wiki,16,p_fixed40,True,
+wiki,16,project_p,False,cost_matched_fixed
+wiki,16,refresh,True,
+wiki,16,s4,False,gradient midpoint
+wiki,16,static,False,cost_matched_fixed project_p
+wiki,32,ablation,True,
+wiki,32,cost_matched_fixed,False,project_p
+wiki,32,final,False,cost_matched_fixed project_p
+wiki,32,full,False,cost_matched_fixed project_p
+wiki,32,gradient,True,
+wiki,32,greedy6,True,
+wiki,32,ig,True,
+wiki,32,mask_optimizer,False,cost_matched_fixed final full gradient greedy6 ig midpoint p_fixed40 project_p refresh static
+wiki,32,midpoint,True,
+wiki,32,owen,True,
+wiki,32,owen_search,True,
+wiki,32,p_fixed40,True,
+wiki,32,project_p,True,
+wiki,32,refresh,True,
+wiki,32,s4,True,
+wiki,32,static,True,

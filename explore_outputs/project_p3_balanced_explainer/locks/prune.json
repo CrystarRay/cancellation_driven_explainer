@@ -1,0 +1,127 @@
+{
+ "choice": "incumbent",
+ "options": [
+  [
+   "one_round",
+   {
+    "rounds": 1
+   }
+  ],
+  [
+   "one_probe",
+   {
+    "second": false
+   }
+  ],
+  [
+   "smaller_panel",
+   {
+    "panel_size": 2
+   }
+  ],
+  [
+   "no_feedback",
+   {
+    "feedback": false
+   }
+  ],
+  [
+   "no_constraint",
+   {
+    "rule": "keep"
+   }
+  ]
+ ],
+ "variants": {
+  "full": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "minus_one_round": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 1,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "minus_one_probe": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": false
+  },
+  "minus_smaller_panel": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 2,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "minus_no_feedback": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": false,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "minus_no_constraint": {
+   "rule": "keep",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "p4": {
+  "bench4.py": "253542fcfa794764c6a66b1fe27098bfe145538687cf47b41c77b606f33d1406",
+  "supp4.py": "e3e5753b20bfbabcb4947a4944cd7dc12ede4a941a2ac8c08c6676f15ade9438",
+  "search4.py": "d88a8752c86de458a37f8fdb6c04796209c8f36f4f487cb4c178eb1370d4b759",
+  "core4.py": "cf4a69ad5959acf488fbce3f23acc06b10ec57d77180f8922fa8dc88b9dee38d",
+  "explainer4.py": "d93ae9e598b4ebe4a50460e25046228b629fef6f1fa6914f065c026b65fd01df",
+  "control4.py": "4413590aebaf1045fa87e24850be0fc74bd8728ef9556d43023ab2f0692a9c8b",
+  "runner4.py": "15778993971c06bc2f8120477aa4afe39fc9f3397f33ed0b389196d46702a12c"
+ },
+ "policy": {
+  "move": "single",
+  "calibrate": true,
+  "refresh": "never",
+  "risk": "mean",
+  "panel": "common",
+  "rounds": 2,
+  "probes": 2,
+  "start": "bank",
+  "stop": false,
+  "refs": 3,
+  "target": false,
+  "verify_start": true
+ },
+ "protocol": "d4c1ebbc55b218673725e53b6f92de4d9b21cc3aab42a1020cc2f5fba0f239e9",
+ "queries": "28c9df5bc025898c1caa500f45c6a13f5282152a112980ff707be5702cf6e186"
+}

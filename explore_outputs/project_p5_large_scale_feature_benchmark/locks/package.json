@@ -1,0 +1,28 @@
+{
+ "source": {
+  "detail5.py": "9ba3497cee49324366b7975fde8183557447c32be9d369891bb2d2067130790f",
+  "audit5.py": "2e86d80d42b63072fd5b2fc54dbe4f2c536b1300a152721172f4e35eac1290f4",
+  "analyze5.py": "62a8635e99cdf082b8ff31d9cc8c5d35b723df3997540661c00ba4272f907487",
+  "case5.py": "b46a407e508c10c469d659a6ce56519b8b40b9b584c3072fdccc58b67e483831",
+  "diag5.py": "ae55ddd8dbe26dc7b025e67da168605bfe732c4edf72da9d247a415726ece540",
+  "fig5.py": "755187dd538320f21b7c3363d9c1c100af1532f7ca77107d6c7a62834bdb3f37",
+  "census5.py": "60283a274a87bfeac3baf9cdab7c140b10382a6ac65f0a76c2d424c1ac8f3552",
+  "run5.py": "2e7f897f23d49a85b15a3a762aecead06435a311e15e31f10fce310f4f40462d",
+  "enroll5.py": "799336565c80cc242b4a8d39f3e531be7807e5124b2efe45db48488fcc6d2275",
+  "competitors5.py": "ea1dfd555dcd6832fe7f455c17cb31263113474459c1fb8d0859697db2257b5a",
+  "ig5.py": "31a37553cbec95b51cf827683316eb827203523ab9740eb4f2535da4af8afaaf",
+  "base5.py": "f444ecddd996ff3de30867784d5e5a4e47b29485581769d1e46ccedb53435342",
+  "system5.py": "a9ee738d2e5cdcde5c13648edfef3d6fb2c6de6d646504b9067184739a9a8e0c"
+ },
+ "dependencies": "61cadbc00e98f8ac5e79741df1902a5043e09b4f",
+ "versions": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "shap": "0.47.2",
+  "torch": "2.5.1+cu124",
+  "matplotlib": "3.10.9"
+ },
+ "native_world_semantics": "One batched history row, including differentiated rows",
+ "cost_policy": "Standalone charges include attribution acquisition; physical shared verification deduplicates identical masks."
+}

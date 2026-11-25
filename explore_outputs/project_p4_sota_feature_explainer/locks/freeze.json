@@ -1,0 +1,603 @@
+{
+ "configs": {
+  "P4": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": false,
+   "verify_start": true
+  },
+  "unpruned": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "matched": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "linear",
+   "stop": false,
+   "refs": 3,
+   "target": false,
+   "verify_start": true
+  },
+  "runner_up": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "tail",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "linear",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  }
+ },
+ "choice": "no_empty_replay",
+ "removals": [
+  {
+   "component": "shorter",
+   "previous": "full",
+   "candidate": "shorter",
+   "removed": false,
+   "comparisons": [
+    {
+     "ds": "wiki",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0005350828357488445,
+     "upper": 0.0009769552264418508,
+     "lo": 9.32104450558382e-05,
+     "hi": 0.0011268086783660148,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": -0.001210951388086687,
+     "upper": -2.302939508535065e-05,
+     "lo": -0.0024126095966214237,
+     "hi": -9.293179551950193e-06,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -6.0,
+     "upper": -6.0,
+     "lo": -6.0,
+     "hi": -6.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0070516715447107945,
+     "upper": 0.009439925352732331,
+     "lo": 0.0045832072695096305,
+     "hi": 0.010055499772230777,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.006794107146561146,
+     "upper": 0.009812100790441036,
+     "lo": 0.002440542913973321,
+     "hi": 0.010074997320771217,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -6.0,
+     "upper": -6.0,
+     "lo": -6.0,
+     "hi": -6.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "component": "one_probe",
+   "previous": "full",
+   "candidate": "one_probe",
+   "removed": false,
+   "comparisons": [
+    {
+     "ds": "wiki",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 5.1770236073541284e-05,
+     "upper": 0.00010038997828473258,
+     "lo": 3.1504938623499903e-06,
+     "hi": 0.00011977163404155652,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.0011566889440743624,
+     "upper": 0.002357546284339381,
+     "lo": -0.00030071087643036235,
+     "hi": 0.002614088764579087,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -9.0,
+     "upper": -9.0,
+     "lo": -9.0,
+     "hi": -9.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0002589275439580131,
+     "upper": 0.0004940181970596023,
+     "lo": 7.75853792824889e-06,
+     "hi": 0.0005100965499877774,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.0019702594727277756,
+     "upper": 0.0022278670221566876,
+     "lo": 0.0017126519232988635,
+     "hi": 0.0023613451048731526,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -8.8125,
+     "upper": -8.625,
+     "lo": -9.0,
+     "hi": -8.4375,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "component": "two_refs",
+   "previous": "full",
+   "candidate": "two_refs",
+   "removed": false,
+   "comparisons": [
+    {
+     "ds": "wiki",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0011072392167037664,
+     "upper": 0.0017364315664922937,
+     "lo": 0.00035971866445587,
+     "hi": 0.0018547597689516624,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": -0.00019190823663196724,
+     "upper": 0.0014573340917697136,
+     "lo": -0.002633652188484753,
+     "hi": 0.0020988455105884134,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -7.0,
+     "upper": -7.0,
+     "lo": -7.0,
+     "hi": -7.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.025618555645147936,
+     "upper": 0.04698241750399269,
+     "lo": 0.004254693786303187,
+     "hi": 0.05116191009680427,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": -0.0010468577966094,
+     "upper": 0.003752910532057287,
+     "lo": -0.006518714129924774,
+     "hi": 0.004424998536705974,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -6.9375,
+     "upper": -6.875,
+     "lo": -7.0,
+     "hi": -6.8125,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "component": "simple_start",
+   "previous": "full",
+   "candidate": "simple_start",
+   "removed": false,
+   "comparisons": [
+    {
+     "ds": "wiki",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": -0.0007336121779168865,
+     "upper": 6.080416961099189e-05,
+     "lo": -0.002269762707839745,
+     "hi": 8.365457469003128e-05,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.0014507463222216631,
+     "upper": 0.004407778835605776,
+     "lo": -0.0015631282414015563,
+     "hi": 0.005792067843946508,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": -0.001437830428282424,
+     "upper": 0.0025065988302230757,
+     "lo": -0.0076054284969965715,
+     "hi": 0.0036116068561871757,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.008845637552440154,
+     "upper": 0.016840729862451536,
+     "lo": -0.0013376222923398018,
+     "hi": 0.02072239480912684,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": 0.1875,
+     "upper": 0.375,
+     "lo": 0.0,
+     "hi": 0.5625,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "component": "no_anchor",
+   "previous": "full",
+   "candidate": "no_anchor",
+   "removed": false,
+   "comparisons": [
+    {
+     "ds": "wiki",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": -0.00030990865628240344,
+     "upper": 0.0006374971950308882,
+     "lo": -0.0019838989532834595,
+     "hi": 0.0006861579536953538,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.000822010599030519,
+     "upper": 0.0036636074628136625,
+     "lo": -0.002129585917825137,
+     "hi": 0.005169724702427093,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0060563683509826695,
+     "upper": 0.008422657847404496,
+     "lo": 0.003451426823933926,
+     "hi": 0.008661309878031414,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.0023781592026352796,
+     "upper": 0.004036678001284585,
+     "lo": 0.00045713875442742087,
+     "hi": 0.004286039620637894,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    }
+   ]
+  },
+  {
+   "component": "no_empty_replay",
+   "previous": "full",
+   "candidate": "no_empty_replay",
+   "removed": true,
+   "comparisons": [
+    {
+     "ds": "wiki",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -3.0,
+     "upper": -3.0,
+     "lo": -3.0,
+     "hi": -3.0,
+     "n": 4
+    },
+    {
+     "ds": "wiki",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "panel",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "unseen",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "worlds",
+     "baseline": "full",
+     "mean": -3.0,
+     "upper": -3.0,
+     "lo": -3.0,
+     "hi": -3.0,
+     "n": 4
+    },
+    {
+     "ds": "reddit",
+     "metric": "backwards",
+     "baseline": "full",
+     "mean": 0.0,
+     "upper": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 4
+    }
+   ]
+  }
+ ],
+ "source": {
+  "bench4.py": "253542fcfa794764c6a66b1fe27098bfe145538687cf47b41c77b606f33d1406",
+  "supp4.py": "e3e5753b20bfbabcb4947a4944cd7dc12ede4a941a2ac8c08c6676f15ade9438",
+  "search4.py": "d88a8752c86de458a37f8fdb6c04796209c8f36f4f487cb4c178eb1370d4b759",
+  "core4.py": "cf4a69ad5959acf488fbce3f23acc06b10ec57d77180f8922fa8dc88b9dee38d",
+  "explainer4.py": "d93ae9e598b4ebe4a50460e25046228b629fef6f1fa6914f065c026b65fd01df",
+  "control4.py": "4413590aebaf1045fa87e24850be0fc74bd8728ef9556d43023ab2f0692a9c8b",
+  "runner4.py": "15778993971c06bc2f8120477aa4afe39fc9f3397f33ed0b389196d46702a12c"
+ },
+ "protocol": "1d0c5e1a3b6532c2d82cea0778aee83c2cbfbbeedb4ee479c5e96f4c91d3efef",
+ "cohorts": "508bfe5b735065976c829c61e68cf45879813f719ff07769ee96661d6379d69f",
+ "utc": "2026-11-21T15:57:57Z"
+}

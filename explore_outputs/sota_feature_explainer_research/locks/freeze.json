@@ -1,0 +1,48 @@
+{
+  "method": "anchored",
+  "metrics": {
+    "anchored": 0.00071745322506448,
+    "backward_greedy": 0.0008831219443951686,
+    "exact_greedy": 0.0033668812377529787,
+    "gradient_avg": 0.0021569765606866648,
+    "gradient_rank": 0.002017319762390535,
+    "greedy6": 0.001026758647239117,
+    "ig_avg": 0.002514240711388748,
+    "ig_rank": 0.0025051016443467184,
+    "kernelshap_avg": 0.0023793006314959926,
+    "kernelshap_rank": 0.002405567787031422,
+    "mask": 0.009138122816133456,
+    "midpoint_avg": 0.001992085948194528,
+    "midpoint_rank": 0.0020024873788797703,
+    "midpoint_search": 0.0012084655857711416,
+    "owen_avg": 0.002582839721080189,
+    "owen_rank": 0.0024733129900904732,
+    "owen_search": 0.0010417097932911381,
+    "random": 0.008096292803569804,
+    "relinearize": 0.000647602918608177,
+    "s4": 0.010206152990434857,
+    "singletons_avg": 0.002127904933326774,
+    "singletons_rank": 0.002134839618677027,
+    "static": 0.0012425773815893744,
+    "uncorrected": 0.0011369794352290763
+  },
+  "criteria": {
+    "chosen": "multi-reference sparse sufficiency",
+    "spec": "4cc268671ae6314ca99ae0efb22c49f076d560d87387504289a8b991771ec5ac",
+    "wiki": "b12bbac654c00605a4ab701c8abdb905733ba539eed86914c84e1fe2194c2b09",
+    "donors": "7de676d419821107096f570b0249c55bb1cd784f5fbd8be387052866e59ee719",
+    "budget": "6 scored masks \u00d7 3 reference worlds plus independent verification",
+    "selection": "v1 if lower development primary error than v0 by >=0.0001 else v0",
+    "meaningful_logit_gain": 0.001
+  },
+  "source": {
+    "selection_p.py": "d315d9cf180d09420b7c15c8508f16c29c332c22501134cc71a0b2a7a94e9e12",
+    "anchored_p.py": "322d86c6839209b192a47bd8155ea43ceae854f8583d005e0d0802560a9e6941",
+    "game_p.py": "f1d8c3c691850d5617db578cdf4eecd99baf0bcca5ce044c2fbee01642e9737d",
+    "benchmark_p.py": "cbc4f5a997f2662a5fea36b3a20cddfdb71ff366299265dd439251af61793a9a",
+    "reddit_p.py": "98589c20067124a575b203135a083589790d8c73a327338cf2482a436e43609b"
+  },
+  "reddit": "f8322a8bbc07e73e4f7bd2718e2d0b9200ae1d32a069e42978fbc5614217c3d9",
+  "wiki": "b12bbac654c00605a4ab701c8abdb905733ba539eed86914c84e1fe2194c2b09",
+  "scope": "complete finite native logit; worst of three references; six candidate masks; fourth untouched until verification"
+}

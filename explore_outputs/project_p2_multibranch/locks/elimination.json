@@ -1,0 +1,170 @@
+[
+  {
+    "component": "remove gradient refresh",
+    "before": "full",
+    "trial": "no_refresh",
+    "accepted": false,
+    "metrics": [
+      {
+        "dataset": "reddit",
+        "method": "no_refresh",
+        "out": 0.08653320645680647,
+        "inside": 0.03880908153951165,
+        "feas": 0.6875,
+        "worlds": 21.625,
+        "maxworlds": 22,
+        "seconds": 0.02381608518771822
+      },
+      {
+        "dataset": "wiki",
+        "method": "no_refresh",
+        "out": 0.0716971637522221,
+        "inside": 0.0091803219578181,
+        "feas": 0.75,
+        "worlds": 20.125,
+        "maxworlds": 22,
+        "seconds": 0.10568406415404748
+      }
+    ]
+  },
+  {
+    "component": "use only the fitting mean",
+    "before": "full",
+    "trial": "panel_one",
+    "accepted": false,
+    "metrics": [
+      {
+        "dataset": "reddit",
+        "method": "panel_one",
+        "out": 0.08320971805369477,
+        "inside": 0.15110389189794657,
+        "feas": 0.5625,
+        "worlds": 6.5,
+        "maxworlds": 10,
+        "seconds": 0.017777948349248576
+      },
+      {
+        "dataset": "wiki",
+        "method": "panel_one",
+        "out": 0.07406672652821844,
+        "inside": 0.020103234505317237,
+        "feas": 0.75,
+        "worlds": 7.25,
+        "maxworlds": 10,
+        "seconds": 0.08211148658301677
+      }
+    ]
+  },
+  {
+    "component": "remove final search round",
+    "before": "full",
+    "trial": "one_round",
+    "accepted": false,
+    "metrics": [
+      {
+        "dataset": "reddit",
+        "method": "one_round",
+        "out": 0.09267291880678381,
+        "inside": 0.03791121393442149,
+        "feas": 0.75,
+        "worlds": 18.625,
+        "maxworlds": 19,
+        "seconds": 0.03331058239564294
+      },
+      {
+        "dataset": "wiki",
+        "method": "one_round",
+        "out": 0.0716106297997209,
+        "inside": 0.009331135249944838,
+        "feas": 0.75,
+        "worlds": 17.5,
+        "maxworlds": 19,
+        "seconds": 0.10806401312584052
+      }
+    ]
+  },
+  {
+    "component": "remove residual correction",
+    "before": "full",
+    "trial": "no_feedback",
+    "accepted": false,
+    "metrics": [
+      {
+        "dataset": "reddit",
+        "method": "no_feedback",
+        "out": 0.09031008684542026,
+        "inside": 0.06012021377682681,
+        "feas": 0.6875,
+        "worlds": 27.25,
+        "maxworlds": 28,
+        "seconds": 0.03621437121182676
+      },
+      {
+        "dataset": "wiki",
+        "method": "no_feedback",
+        "out": 0.0707319446595307,
+        "inside": 0.0104722675075231,
+        "feas": 0.75,
+        "worlds": 25.0,
+        "maxworlds": 28,
+        "seconds": 0.17224389396142212
+      }
+    ]
+  },
+  {
+    "component": "replace signed descent by greedy initialization",
+    "before": "full",
+    "trial": "no_alternate",
+    "accepted": false,
+    "metrics": [
+      {
+        "dataset": "reddit",
+        "method": "no_alternate",
+        "out": 0.10020713048288593,
+        "inside": 0.033199410885572385,
+        "feas": 0.75,
+        "worlds": 26.5,
+        "maxworlds": 28,
+        "seconds": 0.03567031619604672
+      },
+      {
+        "dataset": "wiki",
+        "method": "no_alternate",
+        "out": 0.07378460865378803,
+        "inside": 0.011020619911623763,
+        "feas": 0.75,
+        "worlds": 23.5,
+        "maxworlds": 28,
+        "seconds": 0.14158383518224577
+      }
+    ]
+  },
+  {
+    "component": "remove conditional stopping",
+    "before": "full",
+    "trial": "no_stop",
+    "accepted": false,
+    "metrics": [
+      {
+        "dataset": "reddit",
+        "method": "no_stop",
+        "out": 0.09119158284738656,
+        "inside": 0.03274500183761115,
+        "feas": 0.6875,
+        "worlds": 27.4375,
+        "maxworlds": 28,
+        "seconds": 0.03608497470850121
+      },
+      {
+        "dataset": "wiki",
+        "method": "no_stop",
+        "out": 0.07197673476614828,
+        "inside": 0.009040397642561496,
+        "feas": 0.75,
+        "worlds": 27.25,
+        "maxworlds": 28,
+        "seconds": 0.168593373557087
+      }
+    ]
+  }
+]

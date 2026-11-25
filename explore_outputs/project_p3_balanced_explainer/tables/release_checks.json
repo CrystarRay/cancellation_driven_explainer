@@ -1,0 +1,21 @@
+{
+ "checks": [
+  "frozen code hashes",
+  "disjoint P2 and P3 queries",
+  "disjoint donor-ID buckets across stages",
+  "call and cardinality checks",
+  "P2 published summary"
+ ],
+ "original_p2": {
+  "reddit": {
+   "in_worst": 0.023074736552579,
+   "out_mean": 0.0529077700339257,
+   "feasible": 0.5535714285714286
+  },
+  "wiki": {
+   "in_worst": 0.0073468371408176,
+   "out_mean": 0.0712949025459213,
+   "feasible": 0.5648148148148148
+  }
+ }
+}

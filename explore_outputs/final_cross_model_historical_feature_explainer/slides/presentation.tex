@@ -1,0 +1,80 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=13.333in,paperheight=7.5in,left=.68in,right=.68in,top=.49in,bottom=.45in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,graphicx,xcolor,amsmath,amssymb,booktabs,hyperref}
+\definecolor{ink}{HTML}{17334A}\definecolor{teal}{HTML}{007E78}\definecolor{ochre}{HTML}{A55919}
+\hypersetup{pdftitle={Reference-Local Historical Feature Explanation for Temporal Graph Neural Networks}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\raggedright
+\newcounter{frameidx}
+\newcommand{\slide}[2]{\ifnum\value{frameidx}>0\newpage\fi\stepcounter{frameidx}\sffamily\color{ink}\fontsize{14}{17}\selectfont{\color{teal}\bfseries #1\hfill\theframeidx\,/\,15}\par\vspace{.08in}{\color{teal}\rule{\linewidth}{1.15pt}}\par\vspace{.21in}{\fontsize{33}{37}\selectfont\bfseries #2\par}\vspace{.24in}\fontsize{21}{27}\selectfont}
+\newcommand{\key}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\graph}[2]{\begin{center}\includegraphics[width=#2\linewidth,height=3.8in,keepaspectratio]{../figures/#1.pdf}\end{center}}
+\newcommand{\lineitem}[2]{\key{#1}\par #2\par\vspace{.23in}}
+\newcommand{\aside}[1]{\par\vspace{.12in}{\fontsize{17}{21}\selectfont #1\par}}
+\begin{document}
+\slide{TEMPORAL GRAPH LEARNING}{Reference-Local Historical Feature Explanation for Temporal Graph Neural Networks}
+\vspace{.32in}
+Which historical feature values can a frozen temporal graph predictor keep while replacing the rest?\par
+\vfill\key{Two architectures. Three datasets. Two intervention games.}\par
+
+\slide{QUESTION}{An explanation has a historical address}
+\lineitem{Wikipedia link 134346}{For one frozen TGN prediction, retain eight of 1,152 eligible inputs.}
+\lineitem{Event 134341, coordinate 5}{Its factual value is 2.089; its fitting-mean replacement is $-0.060$.}
+\aside{One number can enter a message, change a later memory, and influence the current prediction.}
+
+\slide{PREDICTORS}{Two paths from an old input to today's score}
+\graph{02_architecture}{1}
+\aside{TGN carries memory across interaction batches. TGAT follows time-respecting attention neighborhoods. Each replacement passes through the model that made the prediction.}
+
+\slide{DATA}{Six settings answer two kinds of question}
+\graph{01_matrix}{.98}
+\aside{Wikipedia and Reddit supply 172 released interaction channels. UCI supplies endpoints and time. Its eight past-only activity channels define a separate representation experiment.}
+
+\slide{OBJECTIVE}{Attribution and subset selection}
+\lineitem{Attribution}{IG follows an input path; feature Owen averages marginal contributions within an event hierarchy.}
+\lineitem{Sparse selection}{Choose exactly $k$ addresses. Keep their factual values and measure how closely the resulting logit matches the original.}
+\aside{We test credit rankings directly and after the same native search wrapper.}
+
+\slide{METHOD}{Start where most coordinates will be replaced}
+\graph{04_gradient}{.77}
+\aside{$c_{b,i}=g_{b,i}(x_i-b_i)$. The local derivative times the restoration distance estimates the initial contribution of restoring feature $i$.}
+
+\slide{METHOD}{Balance signed effects before native replay}
+\lineitem{Three target contrasts}{Take a gradient in each fully replaced history. Estimate how much logit each candidate would restore.}
+\lineitem{Exactly $k$ addresses}{Start from the largest fitting-mean magnitudes. Exchange coordinates in the linear model to bring each reference closer to its target.}
+\aside{The returned signed credit refers to the fitting-mean history.}
+
+\slide{METHOD}{Measure the error, then propose an exchange}
+\begin{center}\includegraphics[width=.88\linewidth,height=3.75in,keepaspectratio]{search_focus.pdf}\end{center}
+\aside{Each round starts from the best measured set. It tests up to two new proposals on three references, including bounded double swaps.}
+
+\slide{VERIFICATION}{Freeze the mask before asking about donors}
+\graph{03_pipeline}{1}
+\aside{Keep and remove are replayed on three fitting references and eight withheld donors. A small keep error and strong signed suppression answer different questions.}
+
+\slide{DESIGN}{Compare the same links and feature addresses}
+\lineitem{24 fresh links per dataset}{Architectures share queries, candidate pools and donor values. Three Wikipedia TGN seeds stay in the same link cluster.}
+\lineitem{Four raw widths}{72, 288, 576 and 1,152 candidate coordinates. Keep 4, 8, 16 or 32. UCI has 24, 48 or 96 eligible derived inputs.}
+\aside{The primary comparison is P6 versus factual-gradient-guided search.}
+
+\slide{RESULTS}{The fitting-panel gain repeats in four raw settings}
+\graph{10_model_gain}{.79}
+\aside{Mean retained-logit error falls by 9.0--21.0\% versus gradient-guided search. UCI TGAT favors the comparator; UCI TGN is inconclusive.}
+
+\slide{EFFICIENCY}{Count the backward pass and the replay}
+\begin{center}\includegraphics[width=.88\linewidth,height=3.75in,keepaspectratio]{compute_focus.pdf}\end{center}
+\aside{P6 uses 18 selection worlds, one backward call over three inputs, and 22 verification worlds. Cold loading and shared context add to user-visible latency.}
+
+\slide{BASELINES}{What stronger competitors tell us}
+\lineitem{Adapted feature Owen}{\input{../tables/owen_slide.tex}}
+\lineitem{Forward greedy}{On the new two-link high-cap panel it has lower mean fitting error than P6 in every cell. Its largest raw paths exceed 100,000 native worlds.}
+\aside{Two links give a descriptive high-cost comparison. Full-cohort and partial-cap results are labeled separately.}
+
+\slide{LIMITS}{Held-out reference values change the answer}
+\graph{19_failure}{.87}
+\aside{On this Reddit TGAT case the eight-donor mean is 1.335 for P6 and 0.923 for P2. This is the largest observed gap on that grid.}
+
+\slide{CONCLUSION}{A scoped result across two model families}
+\lineitem{Four raw-input settings}{Reference-local search improves in-panel sparse retention against the registered gradient-search comparator.}
+\lineitem{Two derived-input settings}{UCI tests the use of past-only activity channels. The same advantage does not reproduce here.}
+\aside{Independent donor transfer, simultaneous suppression, and arbitrary historical events remain separate research questions.}
+\end{document}

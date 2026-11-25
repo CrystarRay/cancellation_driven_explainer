@@ -1,0 +1,28 @@
+{
+  "new_method": false,
+  "criteria": [
+    false,
+    false,
+    false
+  ],
+  "hashes": {
+    "RESEARCH_QUESTION.md": "e550c274c323cc8bc7af72ccbc133e858ce77857dfe376ad4573e4cedc64fda3",
+    "locks/donors.json": "e81e4533a4d038d8597d17539e81582d6802d19a2c03cea7eb7fc8b5a84a5b70",
+    "locks/panels.json": "6e7e0e09f530ce5977ff98677321bcf78df05331b7742c56b78d7ea9e48e5b6b",
+    "locks/dev_seals.json": "63dfcf8b8d03500b66bf14b7281212148c1f3b619692b5d0396c6e6ae33f737e",
+    "locks/query_census.json": "1ebd63a39353df2efd5f06741b64f7a7a58a3475b1ca16c0bb0aa2c48b22d9c0",
+    "locks/broad_replay.json": "c2b973bb7fad698f799c76ad87a74138d23aa72422487de2481372fa1286e76e",
+    "audit/registration.md": "012065ba9e9c62d56304b474723ae3f3fda62e2da7e2c23836698919bda1851e",
+    "source/workload.py": "924704c7300ae826d7ba3360edbbc34eb97ef3672dd1aef0851375e7a19e1c15",
+    "source/measure.py": "3e2b809d882a54ae49e47e9778576d7b79abb32c57f202e96baf365376752c3b",
+    "source/native_h1.py": "b2ac0e0b567f0ac61ca81ba5329144f27cd2a1acc68502cedc5782d77429211f",
+    "source/gate.py": "b8db98702b5b4a12567b3cc016061306c2c26b4d027cf967323b5e6e5c141b3f",
+    "tables/dev_gate.csv": "5616e855d443c55011ed0dba3faf91fa53ad6d305f198f6a5987e768ec652fe5",
+    "runs/dev/135863/seed11/cross/exact.npz": "548f792256b47145a0087d2047c9f93999924d168a2d636fa93a298610746ac7",
+    "runs/dev/135863/seed11/deep/exact.npz": "df8cd4d3e1ffef69909f18afa27ffcbf62376d6b48929f9ed7f413db625482b8",
+    "runs/dev/135863/seed11/proximal/exact.npz": "e1453f60a3d57d651be0aef69343622646b3df68d8f209868385ce2273e51c3b",
+    "runs/dev/139854/seed11/cross/exact.npz": "cc01c39441200e04a11517cc9b06f904e0113512d0ceecb7c24731c56e2a29f9",
+    "runs/dev/139854/seed11/deep/exact.npz": "04cd161f3c4244c9a64d0deb7bdce2b5d8597693c61ab797c626a3796182cb5b",
+    "runs/dev/139854/seed11/proximal/exact.npz": "3d4036008ecd725be4344c491e0e58828ad32b4e22925c7187e3579a08064bdf"
+  }
+}

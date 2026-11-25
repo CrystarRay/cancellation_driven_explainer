@@ -1,0 +1,102 @@
+{
+ "winner": "D_bank",
+ "alternative": "D_tail",
+ "component": [
+  "A_double",
+  "move"
+ ],
+ "configs": {
+  "incumbent": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "component": {
+   "move": "double",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "linear",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "combined": {
+   "move": "double",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  }
+ },
+ "ranking": [
+  [
+   0.005379409618255087,
+   21.90625,
+   0.0927695206418638,
+   "D_bank"
+  ],
+  [
+   0.005525131448619499,
+   21.8125,
+   0.0914402254501828,
+   "D_tail"
+  ],
+  [
+   0.00556477100844864,
+   21.8125,
+   0.09700791574954101,
+   "B_ridge"
+  ],
+  [
+   0.0056119261843916995,
+   21.8125,
+   0.09836498574526095,
+   "control"
+  ],
+  [
+   0.005673389933436103,
+   19.1875,
+   0.08771576950033241,
+   "E_stop"
+  ],
+  [
+   0.006501163420833704,
+   15.8125,
+   0.07914185459315821,
+   "E_short"
+  ],
+  [
+   0.009796122975009449,
+   21.8125,
+   0.10067906713169114,
+   "B_static"
+  ],
+  [
+   0.024631371044935707,
+   7.9375,
+   0.07175318503226198,
+   "D_meanonly"
+  ]
+ ]
+}

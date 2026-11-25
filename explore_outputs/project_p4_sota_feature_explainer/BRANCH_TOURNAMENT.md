@@ -1,0 +1,94 @@
+# Held-out development tournament
+
+Four selection links per dataset were held apart from initial development. Screen new candidates at ≤32 selection worlds and ≤4 backwards, requiring unseen error within 0.002 of the common control on each dataset. Rank the survivors by pooled panel error, using worlds and latency to resolve ties. D_bank won. D_tail was the alternative. Double swaps and trust-based proposals sometimes had better panel retention, but exceeded the unseen tolerance. Attribution methods and historical baselines remained external comparators. The frozen selection logic records each candidate’s eligibility and measured statistics.
+
+| dataset | method | panel | unseen | worlds | backwards |
+| --- | --- | --- | --- | --- | --- |
+| reddit | A_adapt | 0.00684155 | 0.048346 | 22 | 1 |
+| reddit | A_beam | 0.00728328 | 0.0456103 | 22 | 1 |
+| reddit | A_double | 0.00558491 | 0.0435575 | 22 | 1 |
+| reddit | B_current | 0.00734383 | 0.0448261 | 28 | 3 |
+| reddit | B_ridge | 0.00714852 | 0.0465453 | 22 | 1 |
+| reddit | B_static | 0.0139021 | 0.0464357 | 22 | 1 |
+| reddit | B_trust | 0.00484623 | 0.0422028 | 22 | 1 |
+| reddit | B_uncertainty | 0.00799943 | 0.0493302 | 22 | 1 |
+| reddit | C_hybrid | 0.01759 | 0.049622 | 34 | 4 |
+| reddit | C_project | 0.0632467 | 0.0626742 | 28 | 4 |
+| reddit | C_prox | 0.0606945 | 0.0618933 | 28 | 4 |
+| reddit | C_seed2 | 0.058002 | 0.0582564 | 28 | 4 |
+| reddit | D_bank | 0.00673273 | 0.0393366 | 21.8125 | 1 |
+| reddit | D_conditional | 0.0353483 | 0.0461469 | 21.8125 | 1 |
+| reddit | D_diverse | 0.0363049 | 0.0419039 | 22 | 1 |
+| reddit | D_hard | 0.02896 | 0.0467157 | 22 | 1 |
+| reddit | D_meanonly | 0.0394127 | 0.0424352 | 7.9375 | 1 |
+| reddit | D_random | 0.0297726 | 0.0460162 | 22 | 1 |
+| reddit | D_tail | 0.00676612 | 0.0464123 | 22 | 1 |
+| reddit | D_worst | 0.00843537 | 0.0511075 | 22 | 1 |
+| reddit | E_fast | 0.0212794 | 0.0395161 | 1 | 1 |
+| reddit | E_short | 0.00866339 | 0.0478046 | 16 | 1 |
+| reddit | E_stop | 0.00731594 | 0.0477351 | 20.125 | 1 |
+| reddit | P | 0.00843537 | 0.0511075 | 22 | 1 |
+| reddit | P2 | 0.00744713 | 0.0449761 | 25.1875 | 2.6875 |
+| reddit | P3 | 0.0232584 | 0.0493596 | 40 | 1 |
+| reddit | ablation | 0.0363297 | 0.0431942 | 72 | 0 |
+| reddit | control | 0.00728206 | 0.0476511 | 22 | 1 |
+| reddit | gradient | 0.0381586 | 0.042525 | 1 | 1 |
+| reddit | ig | 0.0347053 | 0.0437201 | 16 | 4 |
+| reddit | kernel | 0.0344901 | 0.0412174 | 162 | 0 |
+| reddit | mask | 0.0761137 | 0.082201 | 28 | 4 |
+| reddit | midpoint | 0.0377601 | 0.0459296 | 1 | 1 |
+| reddit | owen | 0.0360643 | 0.0430168 | 1160 | 0 |
+| reddit | owen_panel | 0.00592923 | 0.0416476 | 2991 | 0 |
+| reddit | refresh | 0.00799416 | 0.0481357 | 28 | 3 |
+| reddit | wrap_ablation | 0.00703124 | 0.0477174 | 94 | 1 |
+| reddit | wrap_gradient | 0.00728206 | 0.0476511 | 22 | 1 |
+| reddit | wrap_ig | 0.00621858 | 0.0414335 | 38 | 5 |
+| reddit | wrap_kernel | 0.00685448 | 0.0440269 | 184 | 1 |
+| reddit | wrap_midpoint | 0.00688489 | 0.0424472 | 23 | 2 |
+| reddit | wrap_owen | 0.00739616 | 0.0449039 | 1182 | 1 |
+| wiki | A_adapt | 0.00392562 | 0.0608437 | 21.625 | 1 |
+| wiki | A_beam | 0.0039784 | 0.0607953 | 21.625 | 1 |
+| wiki | A_double | 0.0026319 | 0.0633402 | 21.625 | 1 |
+| wiki | B_current | 0.0035549 | 0.0611293 | 27.625 | 3 |
+| wiki | B_ridge | 0.00398102 | 0.0583435 | 21.625 | 1 |
+| wiki | B_static | 0.00569015 | 0.0574832 | 21.625 | 1 |
+| wiki | B_trust | 0.00262463 | 0.0636128 | 21.625 | 1 |
+| wiki | B_uncertainty | 0.00385864 | 0.0619022 | 21.625 | 1 |
+| wiki | C_hybrid | 0.0106288 | 0.0818705 | 34 | 4 |
+| wiki | C_project | 0.0461833 | 0.0966994 | 28 | 4 |
+| wiki | C_prox | 0.0458912 | 0.0967681 | 28 | 4 |
+| wiki | C_seed2 | 0.0407416 | 0.0906208 | 28 | 4 |
+| wiki | D_bank | 0.00402609 | 0.058701 | 22 | 1 |
+| wiki | D_conditional | 0.00700994 | 0.0630042 | 21.625 | 1 |
+| wiki | D_diverse | 0.0191857 | 0.0640288 | 22 | 1 |
+| wiki | D_hard | 0.018761 | 0.0607709 | 22 | 1 |
+| wiki | D_meanonly | 0.00985003 | 0.058604 | 7.9375 | 1 |
+| wiki | D_random | 0.017443 | 0.0607477 | 21.8125 | 1 |
+| wiki | D_tail | 0.00428414 | 0.0580576 | 21.625 | 1 |
+| wiki | D_worst | 0.00490837 | 0.0584819 | 21.625 | 1 |
+| wiki | E_fast | 0.0133151 | 0.0611893 | 1 | 1 |
+| wiki | E_short | 0.00433893 | 0.0593641 | 15.625 | 1 |
+| wiki | E_stop | 0.00403084 | 0.0576311 | 18.25 | 1 |
+| wiki | P | 0.00398204 | 0.0615889 | 22 | 1 |
+| wiki | P2 | 0.00359195 | 0.0609325 | 24.25 | 2.375 |
+| wiki | P3 | 0.00963458 | 0.068296 | 40 | 1 |
+| wiki | ablation | 0.0134505 | 0.0591468 | 72 | 0 |
+| wiki | control | 0.00394179 | 0.0578349 | 21.625 | 1 |
+| wiki | gradient | 0.0136464 | 0.0587314 | 1 | 1 |
+| wiki | ig | 0.013568 | 0.0605345 | 16 | 4 |
+| wiki | kernel | 0.0131609 | 0.0651988 | 162 | 0 |
+| wiki | mask | 0.0375011 | 0.0916423 | 28 | 4 |
+| wiki | midpoint | 0.0136147 | 0.0607258 | 1 | 1 |
+| wiki | owen | 0.0130296 | 0.0604847 | 1160 | 0 |
+| wiki | owen_panel | 0.00399805 | 0.0572902 | 1937.31 | 0 |
+| wiki | refresh | 0.00409589 | 0.062658 | 28 | 3 |
+| wiki | wrap_ablation | 0.00387326 | 0.060396 | 93.8125 | 1 |
+| wiki | wrap_gradient | 0.00394179 | 0.0578349 | 21.625 | 1 |
+| wiki | wrap_ig | 0.00397059 | 0.0616143 | 38 | 5 |
+| wiki | wrap_kernel | 0.00386747 | 0.0622506 | 184 | 1 |
+| wiki | wrap_midpoint | 0.00396179 | 0.0616268 | 23 | 2 |
+| wiki | wrap_owen | 0.00393482 | 0.0607139 | 1182 | 1 |
+
+[locks/combine.json](locks/combine.json)
+
+[figures/13_tournament.png](figures/13_tournament.png)

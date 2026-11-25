@@ -1,0 +1,66 @@
+{
+ "cold_to_first": 3.03111004922539,
+ "per_query_amortized": 0.9974578227847815,
+ "initialization_s": 2.7765755457803607,
+ "measurements": [
+  {
+   "query": 134346,
+   "context_s": 0.07120084017515182,
+   "selection_s": 0.10603238735347986,
+   "total_online_s": 0.25453450344502926,
+   "selection_worlds": 18,
+   "verification_worlds": 22,
+   "process_peak_kib": 1418396
+  },
+  {
+   "query": 135331,
+   "context_s": 0.055982569232583046,
+   "selection_s": 0.1387042161077261,
+   "total_online_s": 0.301008015871048,
+   "selection_worlds": 18,
+   "verification_worlds": 22,
+   "process_peak_kib": 1441012
+  },
+  {
+   "query": 136316,
+   "context_s": 0.05856979452073574,
+   "selection_s": 0.16843284480273724,
+   "total_online_s": 0.3727022223174572,
+   "selection_worlds": 18,
+   "verification_worlds": 22,
+   "process_peak_kib": 1472224
+  },
+  {
+   "query": 137301,
+   "context_s": 0.05645997077226639,
+   "selection_s": 0.13223908841609955,
+   "total_online_s": 0.2850110037252307,
+   "selection_worlds": 18,
+   "verification_worlds": 22,
+   "process_peak_kib": 1482208
+  }
+ ],
+ "ig": [
+  {
+   "steps": 4,
+   "sum": -0.25443006415470326,
+   "residual": 0.020322347430553167
+  },
+  {
+   "steps": 8,
+   "sum": -0.2766210189348026,
+   "residual": 0.001868607349546192
+  },
+  {
+   "steps": 16,
+   "sum": -0.2772863323418483,
+   "residual": 0.0025339207565918676
+  },
+  {
+   "steps": 32,
+   "sum": -0.2764602310109709,
+   "residual": 0.001707819425714463
+  }
+ ],
+ "delta": -0.27475241158525643
+}

@@ -19,3 +19,28 @@ In that environment, run the following from this directory to explain the exampl
 ```sh
 ./run.sh source/explainer6.py reddit 583726 --seed 0 -k 8 -d 1152 --out /tmp/reloswap_583726.json
 ```
+
+## Published project materials
+
+The figures can be regenerated on a CPU from stored measurements. The main cross-model study uses a different cohort from the earlier P6-B retrospective comparison. Each study has its own tables and native verification records.
+
+| Material | Entry point |
+|---|---|
+| Frozen method, ablations and initial confirmation | [P6 report](REPORT.md) |
+| Full baseline benchmark on the original confirmation cohort | [P6-B report](../project_p6b_full_sota_benchmark/REPORT.md) |
+| Fresh cross-model benchmark and supplemental UCI evaluation | [Cross-model report](../final_cross_model_historical_feature_explainer/report/report.pdf) |
+| Final presentation and speaker notes | [Slides](../final_cross_model_historical_feature_explainer/slides/presentation.pdf) · [Script](../final_cross_model_historical_feature_explainer/slides/speaker_script.md) |
+| Earlier two-model class-project package | [Summary and reproducibility guide](../final_historical_feature_explainer/reproducibility/README.md) |
+| ReLoSwap presentation figures | [PNG and PDF downloads](../../research_figures/p6_experiments/FIGURE_INDEX.md) |
+
+The Git release includes native numerical outputs, selected masks, reference and checkpoint manifests, source code, reports and reproducibility materials from Project P through P6-B and both final project packages. Reusable supporting code and qualification records are included from FEX3, FEX4, H0 and H1. Model weights, bulk archives and individual uncompressed files above 10 MiB stay local. The [local-file inventory](LOCAL_ONLY_FILES.json) gives the exact paths, sizes, hashes and compressed ledger equivalents. The original historical release checksums describe the full research workspace including external assets.
+
+To restore the three original CSV ledgers for scripts that open them by exact filename, run from the **repository root**:
+
+```sh
+gzip -dk explore_outputs/final_cross_model_historical_feature_explainer/tables/measurements.csv.gz
+gzip -dk explore_outputs/project_p6b_full_sota_benchmark/tables/settings.csv.gz
+gzip -dk explore_outputs/project_p5_large_scale_feature_benchmark/tables/all_measurements.csv.gz
+```
+
+To regenerate the plots from native outputs, run `python research_figures/p6_experiments/extract.py` followed by `python research_figures/p6_experiments/plot.py`. The extraction uses saved model outputs and does not load predictor weights.

@@ -1,0 +1,271 @@
+{
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "methods": [
+    "gradinput",
+    "midpoint",
+    "ig",
+    "ablation",
+    "temporal_owen",
+    "kernelshap",
+    "agop"
+  ],
+  "budgets": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "games": [
+    [
+      135863,
+      "direct",
+      [
+        135859
+      ]
+    ],
+    [
+      135863,
+      "short",
+      [
+        135178
+      ]
+    ],
+    [
+      135863,
+      "medium",
+      [
+        134431
+      ]
+    ],
+    [
+      135863,
+      "long",
+      [
+        133957
+      ]
+    ],
+    [
+      135863,
+      "mixed",
+      [
+        135783
+      ]
+    ],
+    [
+      139854,
+      "direct",
+      [
+        137533
+      ]
+    ],
+    [
+      139854,
+      "short",
+      [
+        139849
+      ]
+    ],
+    [
+      139854,
+      "medium",
+      [
+        138320
+      ]
+    ],
+    [
+      139854,
+      "long",
+      [
+        138141
+      ]
+    ],
+    [
+      139854,
+      "mixed",
+      [
+        138114
+      ]
+    ],
+    [
+      143858,
+      "direct",
+      [
+        141689
+      ]
+    ],
+    [
+      143858,
+      "short",
+      [
+        142862
+      ]
+    ],
+    [
+      143858,
+      "medium",
+      [
+        142302
+      ]
+    ],
+    [
+      143858,
+      "long",
+      [
+        142228
+      ]
+    ],
+    [
+      143858,
+      "mixed",
+      [
+        143835
+      ]
+    ],
+    [
+      147864,
+      "direct",
+      [
+        145926
+      ]
+    ],
+    [
+      147864,
+      "short",
+      [
+        146500
+      ]
+    ],
+    [
+      147864,
+      "medium",
+      [
+        147135
+      ]
+    ],
+    [
+      147864,
+      "long",
+      [
+        145789
+      ]
+    ],
+    [
+      147864,
+      "mixed",
+      [
+        145647
+      ]
+    ],
+    [
+      151863,
+      "direct",
+      [
+        151859
+      ]
+    ],
+    [
+      151863,
+      "short",
+      [
+        150765
+      ]
+    ],
+    [
+      151863,
+      "medium",
+      [
+        150825
+      ]
+    ],
+    [
+      151863,
+      "long",
+      [
+        151114
+      ]
+    ],
+    [
+      151863,
+      "mixed",
+      [
+        149660
+      ]
+    ],
+    [
+      155663,
+      "direct",
+      [
+        155379
+      ]
+    ],
+    [
+      155663,
+      "short",
+      [
+        155608
+      ]
+    ],
+    [
+      155663,
+      "medium",
+      [
+        155011
+      ]
+    ],
+    [
+      155663,
+      "long",
+      [
+        154016
+      ]
+    ],
+    [
+      155663,
+      "mixed",
+      [
+        153695
+      ]
+    ],
+    [
+      135863,
+      "two",
+      [
+        135859,
+        133957
+      ]
+    ],
+    [
+      139854,
+      "two",
+      [
+        137533,
+        138141
+      ]
+    ]
+  ],
+  "hashes": {
+    "PROTOCOL.md": "d65d3c26396bfc6ab06adbd5e1ea368b43c10fbcadf810bc6bc557a9973db94f",
+    "cohort.csv": "4431eccb59be724c7e20c2d4a6726d822b63cfaaece0ac8ab1992ec62b8ae3ea",
+    "locks/cohort.json": "9f36cc3acb5dfbbabf92bc6a3df447483c32c7a24e354cacb1bb9b26a0e59660",
+    "locks/ig.json": "97142cce019e6acbeea9cf7c7b1fb8115800c9331594024166a553af4c301d26",
+    "locks/dev_selections.json": "c3609e73aaf0f884399893b6b833add297e88bf31b3406b340e07ccea9db110a",
+    "audit/registration.md": "fc28d8719527203c92a9a570bad472e82fec30628e61db172b8db37a7e51e78a",
+    "source/benchmark.py": "69ba4b98ba221a1af2935a7936723da0f62deb047da8f06fed1f53fef409f493",
+    "source/execute.py": "041a3e8a253a46e18ed55c8ddb461e1f1f51accd8c9d4eba18eac9d25ceef914",
+    "source/native_h0.py": "45b9182f813a8582be5cf6d6f6748ee2e7fd83006543f5f14f4041deda9721c1",
+    "audit/curvature_dev_11.csv": "3bdef2ba4c4e1edbb9a50c84786587de1a319530871f56580b76c4d3a353b865",
+    "audit/altref_dev_11.csv": "5237c1576212c0ec33b4085783c43a5071c8eb457ac20dc5661df587652799fd",
+    "audit/native_dev_11.csv": "ca04f7b7ec34f1da8e722a7ca9f8850bec6d5a1c84b71b498f0c24d6db44ab00",
+    "audit/exact_dev_11.csv": "aba7ef6e0cb8cd92f1587023b8adf1fa14da77aba19acb7eb4485d0fe14f0e94",
+    "../tgn_feature_discovery_fex2/raw/seed11/geometry.npz": "d167e29341b0e7a8f9cffdb57181f284a852e68b8972fb088a55ed90bdb797c0",
+    "../tgn_feature_discovery_fex2/raw/seed29/geometry.npz": "5ba354c22fab85a63d9da7ad231b0c57149eb9322e9e55e291ab2b7f1d8f29a3",
+    "../tgn_feature_discovery_fex2/raw/seed47/geometry.npz": "3d4e2f40a1557e4e2596ffec2faede6072bf10db9acde28abbc479b57a8d76f5",
+    "../historical_feature_explainer_fex1/seed11/geometry.npz": "2b0b948947b79bd572f2988a3c0fc8f79a97ff9de96866ebf5b59ee490183886",
+    "../historical_feature_explainer_fex1/seed29/geometry.npz": "33f08e8414fccacf689841d0f1754d3d6d0997c4946643deccc9824858562757",
+    "../historical_feature_explainer_fex1/seed47/geometry.npz": "405d1c34c523b0e1d72f123de4d4b7c6b4ce649d620f9338b5b0654f5a8764cd"
+  }
+}

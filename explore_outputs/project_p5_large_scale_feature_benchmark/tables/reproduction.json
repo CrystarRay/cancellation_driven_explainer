@@ -1,0 +1,386 @@
+[
+ {
+  "dataset": "wiki",
+  "method": "P4",
+  "query": 144936,
+  "seconds": 1.9015789218246937,
+  "features": [
+   {
+    "event_id": 144851,
+    "feature_index": 41,
+    "factual_value": -0.1237501576204664,
+    "fit_mean": -0.06383454762094201,
+    "signed_attribution": 0.0016210704177788632
+   },
+   {
+    "event_id": 144851,
+    "feature_index": 74,
+    "factual_value": -0.14752621216599365,
+    "fit_mean": -0.034929070333470355,
+    "signed_attribution": 0.002595146680211204
+   },
+   {
+    "event_id": 144851,
+    "feature_index": 54,
+    "factual_value": -0.12752756276266453,
+    "fit_mean": -0.035513157404876185,
+    "signed_attribution": 0.0019925411955785755
+   },
+   {
+    "event_id": 144851,
+    "feature_index": 31,
+    "factual_value": -0.12955636214877805,
+    "fit_mean": -0.03220178927777591,
+    "signed_attribution": 0.0039768815042885795
+   },
+   {
+    "event_id": 144851,
+    "feature_index": 111,
+    "factual_value": -0.05569964677168386,
+    "fit_mean": 0.0797705886441544,
+    "signed_attribution": 0.005806762782404124
+   },
+   {
+    "event_id": 144755,
+    "feature_index": 10,
+    "factual_value": -0.8289422351811994,
+    "fit_mean": -0.0473113197012746,
+    "signed_attribution": -0.011778192334495329
+   },
+   {
+    "event_id": 144755,
+    "feature_index": 5,
+    "factual_value": -0.6365350572101984,
+    "fit_mean": -0.04959447568286836,
+    "signed_attribution": -0.009149161074970946
+   },
+   {
+    "event_id": 144755,
+    "feature_index": 89,
+    "factual_value": -0.2899387873796747,
+    "fit_mean": 0.06781947810617077,
+    "signed_attribution": 0.0020503496002209085
+   }
+  ]
+ },
+ {
+  "dataset": "wiki",
+  "method": "P2",
+  "query": 140355,
+  "seconds": 0.2372147710993886,
+  "features": [
+   {
+    "event_id": 140348,
+    "feature_index": 18,
+    "factual": -0.23081790479919367,
+    "fitting_mean": 0.10101258894181228,
+    "signed_attribution": -0.004520715940320458
+   },
+   {
+    "event_id": 140348,
+    "feature_index": 56,
+    "factual": -0.09904575386608952,
+    "fitting_mean": 0.14199789507747995,
+    "signed_attribution": 0.005540473828379726
+   },
+   {
+    "event_id": 140348,
+    "feature_index": 57,
+    "factual": -0.11245650703204295,
+    "fitting_mean": 0.09355259353792346,
+    "signed_attribution": 0.006409824176733153
+   },
+   {
+    "event_id": 140348,
+    "feature_index": 62,
+    "factual": -0.13007721458933488,
+    "fitting_mean": 0.02189136886298413,
+    "signed_attribution": -0.003397318883213637
+   },
+   {
+    "event_id": 140344,
+    "feature_index": 18,
+    "factual": -0.23081790479919367,
+    "fitting_mean": 0.10101258894181228,
+    "signed_attribution": -0.0037055384992054075
+   },
+   {
+    "event_id": 140344,
+    "feature_index": 62,
+    "factual": -0.13007721458933488,
+    "fitting_mean": 0.02189136886298413,
+    "signed_attribution": -0.0020722052922308295
+   },
+   {
+    "event_id": 139852,
+    "feature_index": 14,
+    "factual": -0.4384915823230451,
+    "fitting_mean": 0.009969342305067134,
+    "signed_attribution": -0.0013380221608679226
+   },
+   {
+    "event_id": 139852,
+    "feature_index": 100,
+    "factual": -0.2659222212735881,
+    "fitting_mean": 0.042714540760883164,
+    "signed_attribution": 0.011257579494848808
+   }
+  ]
+ },
+ {
+  "dataset": "wiki",
+  "method": "P3",
+  "query": 143165,
+  "seconds": 0.2842524256557226,
+  "features": [
+   {
+    "event_id": 143120,
+    "feature_index": 20,
+    "factual_value": -0.03145804048773891,
+    "fitting_mean": 0.11961900115051904,
+    "signed_attribution": 0.0005784092780993145
+   },
+   {
+    "event_id": 143120,
+    "feature_index": 92,
+    "factual_value": 0.7232614713013882,
+    "fitting_mean": -0.08866610264422595,
+    "signed_attribution": -0.004598693412453713
+   },
+   {
+    "event_id": 143120,
+    "feature_index": 17,
+    "factual_value": -0.7662408927971791,
+    "fitting_mean": -0.048365076235055614,
+    "signed_attribution": -0.0017764120818822675
+   },
+   {
+    "event_id": 143120,
+    "feature_index": 159,
+    "factual_value": -0.09981603841888737,
+    "fitting_mean": -0.04766002759960712,
+    "signed_attribution": 0.000806917599527668
+   },
+   {
+    "event_id": 143118,
+    "feature_index": 3,
+    "factual_value": -0.38192565634125597,
+    "fitting_mean": -0.004100876385154959,
+    "signed_attribution": -0.0007434571883361872
+   },
+   {
+    "event_id": 143118,
+    "feature_index": 87,
+    "factual_value": -0.1152861673876069,
+    "fitting_mean": -0.0720125690717101,
+    "signed_attribution": -0.000207101905542208
+   },
+   {
+    "event_id": 143118,
+    "feature_index": 96,
+    "factual_value": -0.5597856033618803,
+    "fitting_mean": 0.08359533739618637,
+    "signed_attribution": 0.005392559074238019
+   },
+   {
+    "event_id": 132215,
+    "feature_index": 100,
+    "factual_value": -0.2659222212735881,
+    "fitting_mean": -0.08955835725389011,
+    "signed_attribution": 0.004197377810083405
+   }
+  ]
+ },
+ {
+  "dataset": "reddit",
+  "method": "P4",
+  "query": 605754,
+  "seconds": 0.0941098565235734,
+  "features": [
+   {
+    "event_id": 605672,
+    "feature_index": 26,
+    "factual_value": -0.26979318261146545,
+    "fit_mean": 0.13537995237857103,
+    "signed_attribution": 0.01309455885503509
+   },
+   {
+    "event_id": 605672,
+    "feature_index": 44,
+    "factual_value": -0.1479286402463913,
+    "fit_mean": -0.01613287813961506,
+    "signed_attribution": -0.012866052921525317
+   },
+   {
+    "event_id": 605672,
+    "feature_index": 46,
+    "factual_value": -0.2775722146034241,
+    "fit_mean": -0.15040487386286258,
+    "signed_attribution": -0.013827003907388275
+   },
+   {
+    "event_id": 604009,
+    "feature_index": 37,
+    "factual_value": 1.44477379322052,
+    "fit_mean": 0.019139095721766353,
+    "signed_attribution": -0.029208915533770027
+   },
+   {
+    "event_id": 604009,
+    "feature_index": 70,
+    "factual_value": 3.9223384857177734,
+    "fit_mean": -0.014093354716897011,
+    "signed_attribution": -0.09846466697197043
+   },
+   {
+    "event_id": 604009,
+    "feature_index": 12,
+    "factual_value": 0.14812295138835907,
+    "fit_mean": 0.07754681254245951,
+    "signed_attribution": -0.002130783439695161
+   },
+   {
+    "event_id": 605452,
+    "feature_index": 11,
+    "factual_value": -0.07234791666269302,
+    "fit_mean": 0.03983271871693432,
+    "signed_attribution": 0.0029948937908908023
+   },
+   {
+    "event_id": 605452,
+    "feature_index": 70,
+    "factual_value": -0.1674608290195465,
+    "fit_mean": -0.014093354716897011,
+    "signed_attribution": -0.005766093033312858
+   }
+  ]
+ },
+ {
+  "dataset": "reddit",
+  "method": "P2",
+  "query": 587619,
+  "seconds": 0.07605329342186451,
+  "features": [
+   {
+    "event_id": 584112,
+    "feature_index": 71,
+    "factual": -0.7587514519691467,
+    "fitting_mean": 0.020378654543310403,
+    "signed_attribution": 0.021502508972276332
+   },
+   {
+    "event_id": 584112,
+    "feature_index": 161,
+    "factual": 0.08765798062086105,
+    "fitting_mean": 0.33136847699061034,
+    "signed_attribution": 0.0016231322090554188
+   },
+   {
+    "event_id": 584112,
+    "feature_index": 38,
+    "factual": -0.47182098031044006,
+    "fitting_mean": -0.023579315282404423,
+    "signed_attribution": -0.008432673203727419
+   },
+   {
+    "event_id": 584112,
+    "feature_index": 21,
+    "factual": -0.08434803783893585,
+    "fitting_mean": 0.043597092293202876,
+    "signed_attribution": -0.0026731557058000165
+   },
+   {
+    "event_id": 584112,
+    "feature_index": 76,
+    "factual": 1.6420358419418335,
+    "fitting_mean": -0.044693471491336824,
+    "signed_attribution": -0.06780891663742432
+   },
+   {
+    "event_id": 587443,
+    "feature_index": 77,
+    "factual": 1.5627964735031128,
+    "fitting_mean": -0.056914642453193665,
+    "signed_attribution": 0.10299828277245382
+   },
+   {
+    "event_id": 587443,
+    "feature_index": 9,
+    "factual": -0.5861154794692993,
+    "fitting_mean": 0.0061946742236614226,
+    "signed_attribution": 0.020928597821801558
+   },
+   {
+    "event_id": 583662,
+    "feature_index": 20,
+    "factual": -0.02731965482234955,
+    "fitting_mean": 0.040078518493101,
+    "signed_attribution": 0.0008314395495375176
+   }
+  ]
+ },
+ {
+  "dataset": "reddit",
+  "method": "P3",
+  "query": 596311,
+  "seconds": 0.08824071660637856,
+  "features": [
+   {
+    "event_id": 590519,
+    "feature_index": 153,
+    "factual_value": -0.11307716369628906,
+    "fitting_mean": -0.05673276111483574,
+    "signed_attribution": 0.0004034442645381144
+   },
+   {
+    "event_id": 590519,
+    "feature_index": 171,
+    "factual_value": -0.1279635727405548,
+    "fitting_mean": -0.03486304637044668,
+    "signed_attribution": 0.000583773705238945
+   },
+   {
+    "event_id": 590519,
+    "feature_index": 8,
+    "factual_value": 0.9286835193634033,
+    "fitting_mean": 0.09995006369426847,
+    "signed_attribution": 0.006986050471023396
+   },
+   {
+    "event_id": 590519,
+    "feature_index": 109,
+    "factual_value": 0.05174968019127846,
+    "fitting_mean": -0.09113387744873762,
+    "signed_attribution": -0.0006590614992994502
+   },
+   {
+    "event_id": 590519,
+    "feature_index": 91,
+    "factual_value": 1.105334997177124,
+    "fitting_mean": -0.06583067863248289,
+    "signed_attribution": -0.0032090336568439477
+   },
+   {
+    "event_id": 596304,
+    "feature_index": 5,
+    "factual_value": -0.15363934636116028,
+    "fitting_mean": -0.050122690186253746,
+    "signed_attribution": 0.0007562458585635259
+   },
+   {
+    "event_id": 596304,
+    "feature_index": 108,
+    "factual_value": 0.09788145124912262,
+    "fitting_mean": -0.10363796399906278,
+    "signed_attribution": -0.00015078632631917663
+   },
+   {
+    "event_id": 588768,
+    "feature_index": 128,
+    "factual_value": -0.02303987927734852,
+    "fitting_mean": -0.014025555900298059,
+    "signed_attribution": -5.35907977040364e-05
+   }
+  ]
+ }
+]

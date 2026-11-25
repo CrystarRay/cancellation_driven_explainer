@@ -1,0 +1,92 @@
+[
+  {
+    "dataset": "Wikipedia TGN",
+    "role": "checkpoint seed 11",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/0id739ap/puny-hound/explore_outputs/agop_early_training_v1/checkpoints/normal_11/step_001985.pt",
+    "sha256": "10ed80226036d16abfd0f80d41091dd79b7b9ad0b5b7e5e9faeef4e29767d486",
+    "bytes": 148573490,
+    "release_hash_compared": true,
+    "packaged": false
+  },
+  {
+    "dataset": "Wikipedia TGN",
+    "role": "checkpoint seed 29",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/0id739ap/puny-hound/explore_outputs/agop_early_training_v1/checkpoints/normal_29/step_001985.pt",
+    "sha256": "1c7f585fb704f43c881f58b572f0ae005f90e0e22c6e7363b8d11e820630434c",
+    "bytes": 148573682,
+    "release_hash_compared": true,
+    "packaged": false
+  },
+  {
+    "dataset": "Wikipedia TGN",
+    "role": "checkpoint seed 47",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/0id739ap/puny-hound/explore_outputs/agop_early_training_v1/checkpoints/normal_47/step_001985.pt",
+    "sha256": "c4a99f31b91370909b1ae5174d6210530b45a197a8051ced899ccd8085569a25",
+    "bytes": 148573682,
+    "release_hash_compared": true,
+    "packaged": false
+  },
+  {
+    "dataset": "Reddit TGAT",
+    "role": "checkpoint",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/operation-aware-results-clean/QIEA-TGX/TGNNmodels/xgraph/models/checkpoints/tgat_reddit_best.pth",
+    "sha256": "e96e296bdcbec31b0af5f8830ea8811626161b896d16f4ef7a74cf2ae3cf91dd",
+    "bytes": 9968987,
+    "release_hash_compared": true,
+    "packaged": false
+  },
+  {
+    "dataset": "Wikipedia TGN",
+    "role": "events.csv",
+    "original_path": "/home/chenruizhang/projects/new_direction_for_tgnn/assets/wikipedia/events.csv",
+    "sha256": "86f92cf7dc24dc7c89e7863e70e9e330f3b460392beb3fb83c059859af336986",
+    "bytes": 5308737,
+    "release_hash_compared": false,
+    "packaged": false
+  },
+  {
+    "dataset": "Wikipedia TGN",
+    "role": "edge_features.npy",
+    "original_path": "/home/chenruizhang/projects/new_direction_for_tgnn/assets/wikipedia/edge_features.npy",
+    "sha256": "f601ac36dfaafdd78759d174611204a0660be70c93aa16f30edb56a7bc642b53",
+    "bytes": 216685728,
+    "release_hash_compared": false,
+    "packaged": false
+  },
+  {
+    "dataset": "Wikipedia TGN",
+    "role": "node_features.npy",
+    "original_path": "/home/chenruizhang/projects/new_direction_for_tgnn/assets/wikipedia/node_features.npy",
+    "sha256": "85f2054b5fe9d76188a5bf014232c81a64b3ffedb5a146ff30e1daa71215278b",
+    "bytes": 12697856,
+    "release_hash_compared": false,
+    "packaged": false
+  },
+  {
+    "dataset": "Reddit TGAT",
+    "role": "ml_reddit.csv",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/operation-aware-results-clean/QIEA-TGX/TGNNmodels/xgraph/models/ext/tgat/processed/ml_reddit.csv",
+    "sha256": "7758befcc2041e8960e74fa5cc380dc55caf19271158a49f79284a54e2b07757",
+    "bytes": 25525928,
+    "release_hash_compared": true,
+    "packaged": false
+  },
+  {
+    "dataset": "Reddit TGAT",
+    "role": "ml_reddit.npy",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/operation-aware-results-clean/QIEA-TGX/TGNNmodels/xgraph/models/ext/tgat/processed/ml_reddit.npy",
+    "sha256": "ea64e989e9ad6f37a3bea3d92d12daa8a67ae7e0a7f14f8a40babb3b90b4189e",
+    "bytes": 925288576,
+    "release_hash_compared": true,
+    "packaged": false
+  },
+  {
+    "dataset": "Reddit TGAT",
+    "role": "ml_reddit_node.npy",
+    "original_path": "/home/chenruizhang/.paseo/worktrees/operation-aware-results-clean/QIEA-TGX/TGNNmodels/xgraph/models/ext/tgat/processed/ml_reddit_node.npy",
+    "sha256": "127667fd600581a97d3ae444124d2670018b57c02cc4b8ff6034fbd2abb9bc97",
+    "bytes": 15115488,
+    "release_hash_compared": false,
+    "packaged": false
+  }
+]

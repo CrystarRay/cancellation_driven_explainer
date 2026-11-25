@@ -1,0 +1,1616 @@
+{
+ "wiki": {
+  "fresh_ids": true,
+  "changed_panel_values_disjoint": true,
+  "links": 24,
+  "overlapping_candidate_event_pairs": 0,
+  "pairs": 276,
+  "max_shared": 0,
+  "reference_distances": [
+   {
+    "dataset": "wiki",
+    "query": 134346,
+    "d": 72,
+    "rms_displacement": 0.6159980009425522
+   },
+   {
+    "dataset": "wiki",
+    "query": 134346,
+    "d": 288,
+    "rms_displacement": 0.6160192766140169
+   },
+   {
+    "dataset": "wiki",
+    "query": 134346,
+    "d": 576,
+    "rms_displacement": 0.6487249782266239
+   },
+   {
+    "dataset": "wiki",
+    "query": 134346,
+    "d": 1152,
+    "rms_displacement": 0.6487249782266239
+   },
+   {
+    "dataset": "wiki",
+    "query": 135331,
+    "d": 72,
+    "rms_displacement": 1.1087413353240705
+   },
+   {
+    "dataset": "wiki",
+    "query": 135331,
+    "d": 288,
+    "rms_displacement": 0.8286190314968065
+   },
+   {
+    "dataset": "wiki",
+    "query": 135331,
+    "d": 576,
+    "rms_displacement": 0.8012309580120008
+   },
+   {
+    "dataset": "wiki",
+    "query": 135331,
+    "d": 1152,
+    "rms_displacement": 0.8012309580120008
+   },
+   {
+    "dataset": "wiki",
+    "query": 136316,
+    "d": 72,
+    "rms_displacement": 0.8404910523636593
+   },
+   {
+    "dataset": "wiki",
+    "query": 136316,
+    "d": 288,
+    "rms_displacement": 0.8288844891223276
+   },
+   {
+    "dataset": "wiki",
+    "query": 136316,
+    "d": 576,
+    "rms_displacement": 0.8502357393149467
+   },
+   {
+    "dataset": "wiki",
+    "query": 136316,
+    "d": 1152,
+    "rms_displacement": 0.8502357393149467
+   },
+   {
+    "dataset": "wiki",
+    "query": 137301,
+    "d": 72,
+    "rms_displacement": 0.8610990907763011
+   },
+   {
+    "dataset": "wiki",
+    "query": 137301,
+    "d": 288,
+    "rms_displacement": 0.764213556848046
+   },
+   {
+    "dataset": "wiki",
+    "query": 137301,
+    "d": 576,
+    "rms_displacement": 0.7375102166094181
+   },
+   {
+    "dataset": "wiki",
+    "query": 137301,
+    "d": 1152,
+    "rms_displacement": 0.7367277158553148
+   },
+   {
+    "dataset": "wiki",
+    "query": 138287,
+    "d": 72,
+    "rms_displacement": 1.7242416468181445
+   },
+   {
+    "dataset": "wiki",
+    "query": 138287,
+    "d": 288,
+    "rms_displacement": 1.5028168556028998
+   },
+   {
+    "dataset": "wiki",
+    "query": 138287,
+    "d": 576,
+    "rms_displacement": 1.4142769830832662
+   },
+   {
+    "dataset": "wiki",
+    "query": 138287,
+    "d": 1152,
+    "rms_displacement": 1.4101597196654772
+   },
+   {
+    "dataset": "wiki",
+    "query": 139271,
+    "d": 72,
+    "rms_displacement": 1.359545673199036
+   },
+   {
+    "dataset": "wiki",
+    "query": 139271,
+    "d": 288,
+    "rms_displacement": 1.0860152981634281
+   },
+   {
+    "dataset": "wiki",
+    "query": 139271,
+    "d": 576,
+    "rms_displacement": 1.0898337018883841
+   },
+   {
+    "dataset": "wiki",
+    "query": 139271,
+    "d": 1152,
+    "rms_displacement": 1.0898337018883841
+   },
+   {
+    "dataset": "wiki",
+    "query": 140255,
+    "d": 72,
+    "rms_displacement": 0.435532773929742
+   },
+   {
+    "dataset": "wiki",
+    "query": 140255,
+    "d": 288,
+    "rms_displacement": 0.380098343818253
+   },
+   {
+    "dataset": "wiki",
+    "query": 140255,
+    "d": 576,
+    "rms_displacement": 0.37823691547770083
+   },
+   {
+    "dataset": "wiki",
+    "query": 140255,
+    "d": 1152,
+    "rms_displacement": 0.3760450980128846
+   },
+   {
+    "dataset": "wiki",
+    "query": 141239,
+    "d": 72,
+    "rms_displacement": 7.090667224966184
+   },
+   {
+    "dataset": "wiki",
+    "query": 141239,
+    "d": 288,
+    "rms_displacement": 6.216520537900333
+   },
+   {
+    "dataset": "wiki",
+    "query": 141239,
+    "d": 576,
+    "rms_displacement": 6.33387908287138
+   },
+   {
+    "dataset": "wiki",
+    "query": 141239,
+    "d": 1152,
+    "rms_displacement": 6.4152193553886585
+   },
+   {
+    "dataset": "wiki",
+    "query": 142223,
+    "d": 72,
+    "rms_displacement": 0.7859044345627446
+   },
+   {
+    "dataset": "wiki",
+    "query": 142223,
+    "d": 288,
+    "rms_displacement": 0.6904520617908827
+   },
+   {
+    "dataset": "wiki",
+    "query": 142223,
+    "d": 576,
+    "rms_displacement": 0.7519376272358279
+   },
+   {
+    "dataset": "wiki",
+    "query": 142223,
+    "d": 1152,
+    "rms_displacement": 0.7623831901521076
+   },
+   {
+    "dataset": "wiki",
+    "query": 143207,
+    "d": 72,
+    "rms_displacement": 5.17994897358507
+   },
+   {
+    "dataset": "wiki",
+    "query": 143207,
+    "d": 288,
+    "rms_displacement": 5.525919390368442
+   },
+   {
+    "dataset": "wiki",
+    "query": 143207,
+    "d": 576,
+    "rms_displacement": 5.628696800957588
+   },
+   {
+    "dataset": "wiki",
+    "query": 143207,
+    "d": 1152,
+    "rms_displacement": 5.597588574132992
+   },
+   {
+    "dataset": "wiki",
+    "query": 144191,
+    "d": 72,
+    "rms_displacement": 0.44676608488083824
+   },
+   {
+    "dataset": "wiki",
+    "query": 144191,
+    "d": 288,
+    "rms_displacement": 0.5532702487206721
+   },
+   {
+    "dataset": "wiki",
+    "query": 144191,
+    "d": 576,
+    "rms_displacement": 0.5903563013105803
+   },
+   {
+    "dataset": "wiki",
+    "query": 144191,
+    "d": 1152,
+    "rms_displacement": 0.5869305175236696
+   },
+   {
+    "dataset": "wiki",
+    "query": 145175,
+    "d": 72,
+    "rms_displacement": 0.4976022161683315
+   },
+   {
+    "dataset": "wiki",
+    "query": 145175,
+    "d": 288,
+    "rms_displacement": 0.5128772581094726
+   },
+   {
+    "dataset": "wiki",
+    "query": 145175,
+    "d": 576,
+    "rms_displacement": 0.5081992826586004
+   },
+   {
+    "dataset": "wiki",
+    "query": 145175,
+    "d": 1152,
+    "rms_displacement": 0.5081992826586004
+   },
+   {
+    "dataset": "wiki",
+    "query": 146159,
+    "d": 72,
+    "rms_displacement": 0.933094988726934
+   },
+   {
+    "dataset": "wiki",
+    "query": 146159,
+    "d": 288,
+    "rms_displacement": 0.7777986103189941
+   },
+   {
+    "dataset": "wiki",
+    "query": 146159,
+    "d": 576,
+    "rms_displacement": 0.8050297810892993
+   },
+   {
+    "dataset": "wiki",
+    "query": 146159,
+    "d": 1152,
+    "rms_displacement": 0.8047824506366865
+   },
+   {
+    "dataset": "wiki",
+    "query": 147143,
+    "d": 72,
+    "rms_displacement": 0.5401468657419466
+   },
+   {
+    "dataset": "wiki",
+    "query": 147143,
+    "d": 288,
+    "rms_displacement": 0.46436907764202145
+   },
+   {
+    "dataset": "wiki",
+    "query": 147143,
+    "d": 576,
+    "rms_displacement": 0.46691071307866694
+   },
+   {
+    "dataset": "wiki",
+    "query": 147143,
+    "d": 1152,
+    "rms_displacement": 0.46422060772787577
+   },
+   {
+    "dataset": "wiki",
+    "query": 148127,
+    "d": 72,
+    "rms_displacement": 0.6939967067307709
+   },
+   {
+    "dataset": "wiki",
+    "query": 148127,
+    "d": 288,
+    "rms_displacement": 0.7129179193886237
+   },
+   {
+    "dataset": "wiki",
+    "query": 148127,
+    "d": 576,
+    "rms_displacement": 0.7026528106079245
+   },
+   {
+    "dataset": "wiki",
+    "query": 148127,
+    "d": 1152,
+    "rms_displacement": 0.7026528106079245
+   },
+   {
+    "dataset": "wiki",
+    "query": 149111,
+    "d": 72,
+    "rms_displacement": 2.114737223576107
+   },
+   {
+    "dataset": "wiki",
+    "query": 149111,
+    "d": 288,
+    "rms_displacement": 2.895338847101861
+   },
+   {
+    "dataset": "wiki",
+    "query": 149111,
+    "d": 576,
+    "rms_displacement": 2.9071689128336176
+   },
+   {
+    "dataset": "wiki",
+    "query": 149111,
+    "d": 1152,
+    "rms_displacement": 2.884436869462476
+   },
+   {
+    "dataset": "wiki",
+    "query": 150095,
+    "d": 72,
+    "rms_displacement": 1.2144758317021451
+   },
+   {
+    "dataset": "wiki",
+    "query": 150095,
+    "d": 288,
+    "rms_displacement": 1.3714492394548636
+   },
+   {
+    "dataset": "wiki",
+    "query": 150095,
+    "d": 576,
+    "rms_displacement": 1.3552988506203167
+   },
+   {
+    "dataset": "wiki",
+    "query": 150095,
+    "d": 1152,
+    "rms_displacement": 1.3514414536017099
+   },
+   {
+    "dataset": "wiki",
+    "query": 151079,
+    "d": 72,
+    "rms_displacement": 1.8273709118639896
+   },
+   {
+    "dataset": "wiki",
+    "query": 151079,
+    "d": 288,
+    "rms_displacement": 1.3969991502281311
+   },
+   {
+    "dataset": "wiki",
+    "query": 151079,
+    "d": 576,
+    "rms_displacement": 1.4713120287627437
+   },
+   {
+    "dataset": "wiki",
+    "query": 151079,
+    "d": 1152,
+    "rms_displacement": 1.4682868854481441
+   },
+   {
+    "dataset": "wiki",
+    "query": 152063,
+    "d": 72,
+    "rms_displacement": 0.6415047764169798
+   },
+   {
+    "dataset": "wiki",
+    "query": 152063,
+    "d": 288,
+    "rms_displacement": 0.6434349223563726
+   },
+   {
+    "dataset": "wiki",
+    "query": 152063,
+    "d": 576,
+    "rms_displacement": 0.6734989416015517
+   },
+   {
+    "dataset": "wiki",
+    "query": 152063,
+    "d": 1152,
+    "rms_displacement": 0.6720334088655991
+   },
+   {
+    "dataset": "wiki",
+    "query": 153047,
+    "d": 72,
+    "rms_displacement": 0.3582049131904139
+   },
+   {
+    "dataset": "wiki",
+    "query": 153047,
+    "d": 288,
+    "rms_displacement": 0.38960560322930454
+   },
+   {
+    "dataset": "wiki",
+    "query": 153047,
+    "d": 576,
+    "rms_displacement": 0.44056086696390045
+   },
+   {
+    "dataset": "wiki",
+    "query": 153047,
+    "d": 1152,
+    "rms_displacement": 0.4369625756352319
+   },
+   {
+    "dataset": "wiki",
+    "query": 154031,
+    "d": 72,
+    "rms_displacement": 0.7433719294719061
+   },
+   {
+    "dataset": "wiki",
+    "query": 154031,
+    "d": 288,
+    "rms_displacement": 0.7712694136062477
+   },
+   {
+    "dataset": "wiki",
+    "query": 154031,
+    "d": 576,
+    "rms_displacement": 0.7362117434121032
+   },
+   {
+    "dataset": "wiki",
+    "query": 154031,
+    "d": 1152,
+    "rms_displacement": 0.7321022959229092
+   },
+   {
+    "dataset": "wiki",
+    "query": 155015,
+    "d": 72,
+    "rms_displacement": 1.0019322214796291
+   },
+   {
+    "dataset": "wiki",
+    "query": 155015,
+    "d": 288,
+    "rms_displacement": 0.9577504852900007
+   },
+   {
+    "dataset": "wiki",
+    "query": 155015,
+    "d": 576,
+    "rms_displacement": 1.0115674910035344
+   },
+   {
+    "dataset": "wiki",
+    "query": 155015,
+    "d": 1152,
+    "rms_displacement": 1.0115674910035344
+   },
+   {
+    "dataset": "wiki",
+    "query": 156000,
+    "d": 72,
+    "rms_displacement": 0.7702973286268971
+   },
+   {
+    "dataset": "wiki",
+    "query": 156000,
+    "d": 288,
+    "rms_displacement": 0.7291897536383025
+   },
+   {
+    "dataset": "wiki",
+    "query": 156000,
+    "d": 576,
+    "rms_displacement": 0.7673249739066471
+   },
+   {
+    "dataset": "wiki",
+    "query": 156000,
+    "d": 1152,
+    "rms_displacement": 0.7673249739066471
+   },
+   {
+    "dataset": "wiki",
+    "query": 156983,
+    "d": 72,
+    "rms_displacement": 0.5774698292353296
+   },
+   {
+    "dataset": "wiki",
+    "query": 156983,
+    "d": 288,
+    "rms_displacement": 0.6317521650891949
+   },
+   {
+    "dataset": "wiki",
+    "query": 156983,
+    "d": 576,
+    "rms_displacement": 0.6282650382194929
+   },
+   {
+    "dataset": "wiki",
+    "query": 156983,
+    "d": 1152,
+    "rms_displacement": 0.6264360240380575
+   }
+  ]
+ },
+ "reddit": {
+  "fresh_ids": true,
+  "changed_panel_values_disjoint": true,
+  "links": 24,
+  "overlapping_candidate_event_pairs": 0,
+  "pairs": 276,
+  "max_shared": 0,
+  "reference_distances": [
+   {
+    "dataset": "reddit",
+    "query": 573682,
+    "d": 72,
+    "rms_displacement": 1.0682846051883594
+   },
+   {
+    "dataset": "reddit",
+    "query": 573682,
+    "d": 288,
+    "rms_displacement": 0.9234923615577866
+   },
+   {
+    "dataset": "reddit",
+    "query": 573682,
+    "d": 576,
+    "rms_displacement": 0.917730310337164
+   },
+   {
+    "dataset": "reddit",
+    "query": 573682,
+    "d": 1152,
+    "rms_displacement": 0.9233901156710017
+   },
+   {
+    "dataset": "reddit",
+    "query": 577885,
+    "d": 72,
+    "rms_displacement": 0.6872748917608261
+   },
+   {
+    "dataset": "reddit",
+    "query": 577885,
+    "d": 288,
+    "rms_displacement": 0.6975127887144548
+   },
+   {
+    "dataset": "reddit",
+    "query": 577885,
+    "d": 576,
+    "rms_displacement": 0.7081393278749717
+   },
+   {
+    "dataset": "reddit",
+    "query": 577885,
+    "d": 1152,
+    "rms_displacement": 0.7163358564441842
+   },
+   {
+    "dataset": "reddit",
+    "query": 582088,
+    "d": 72,
+    "rms_displacement": 0.6689332676964018
+   },
+   {
+    "dataset": "reddit",
+    "query": 582088,
+    "d": 288,
+    "rms_displacement": 0.6955718592423912
+   },
+   {
+    "dataset": "reddit",
+    "query": 582088,
+    "d": 576,
+    "rms_displacement": 0.6974963973076366
+   },
+   {
+    "dataset": "reddit",
+    "query": 582088,
+    "d": 1152,
+    "rms_displacement": 0.694722022141827
+   },
+   {
+    "dataset": "reddit",
+    "query": 586292,
+    "d": 72,
+    "rms_displacement": 0.7363069175991673
+   },
+   {
+    "dataset": "reddit",
+    "query": 586292,
+    "d": 288,
+    "rms_displacement": 0.7165292171035527
+   },
+   {
+    "dataset": "reddit",
+    "query": 586292,
+    "d": 576,
+    "rms_displacement": 0.7621535391626174
+   },
+   {
+    "dataset": "reddit",
+    "query": 586292,
+    "d": 1152,
+    "rms_displacement": 0.7621535391626174
+   },
+   {
+    "dataset": "reddit",
+    "query": 590496,
+    "d": 72,
+    "rms_displacement": 0.5570432089402495
+   },
+   {
+    "dataset": "reddit",
+    "query": 590496,
+    "d": 288,
+    "rms_displacement": 0.6752311362241921
+   },
+   {
+    "dataset": "reddit",
+    "query": 590496,
+    "d": 576,
+    "rms_displacement": 0.6830414858872231
+   },
+   {
+    "dataset": "reddit",
+    "query": 590496,
+    "d": 1152,
+    "rms_displacement": 0.6813204807212475
+   },
+   {
+    "dataset": "reddit",
+    "query": 594697,
+    "d": 72,
+    "rms_displacement": 0.5461390978678115
+   },
+   {
+    "dataset": "reddit",
+    "query": 594697,
+    "d": 288,
+    "rms_displacement": 0.604734021063351
+   },
+   {
+    "dataset": "reddit",
+    "query": 594697,
+    "d": 576,
+    "rms_displacement": 0.5971201386620856
+   },
+   {
+    "dataset": "reddit",
+    "query": 594697,
+    "d": 1152,
+    "rms_displacement": 0.5971201386620856
+   },
+   {
+    "dataset": "reddit",
+    "query": 598900,
+    "d": 72,
+    "rms_displacement": 0.6351289112725031
+   },
+   {
+    "dataset": "reddit",
+    "query": 598900,
+    "d": 288,
+    "rms_displacement": 0.7170375187546238
+   },
+   {
+    "dataset": "reddit",
+    "query": 598900,
+    "d": 576,
+    "rms_displacement": 0.7083607400193548
+   },
+   {
+    "dataset": "reddit",
+    "query": 598900,
+    "d": 1152,
+    "rms_displacement": 0.7063105155356265
+   },
+   {
+    "dataset": "reddit",
+    "query": 603103,
+    "d": 72,
+    "rms_displacement": 1.2302802684608036
+   },
+   {
+    "dataset": "reddit",
+    "query": 603103,
+    "d": 288,
+    "rms_displacement": 1.128738338721135
+   },
+   {
+    "dataset": "reddit",
+    "query": 603103,
+    "d": 576,
+    "rms_displacement": 1.1097773216648688
+   },
+   {
+    "dataset": "reddit",
+    "query": 603103,
+    "d": 1152,
+    "rms_displacement": 1.1097773216648688
+   },
+   {
+    "dataset": "reddit",
+    "query": 607306,
+    "d": 72,
+    "rms_displacement": 0.9214034303170474
+   },
+   {
+    "dataset": "reddit",
+    "query": 607306,
+    "d": 288,
+    "rms_displacement": 1.0660222376242823
+   },
+   {
+    "dataset": "reddit",
+    "query": 607306,
+    "d": 576,
+    "rms_displacement": 1.0351143782947005
+   },
+   {
+    "dataset": "reddit",
+    "query": 607306,
+    "d": 1152,
+    "rms_displacement": 1.0351143782947005
+   },
+   {
+    "dataset": "reddit",
+    "query": 611509,
+    "d": 72,
+    "rms_displacement": 0.8604194831598582
+   },
+   {
+    "dataset": "reddit",
+    "query": 611509,
+    "d": 288,
+    "rms_displacement": 1.055658278966886
+   },
+   {
+    "dataset": "reddit",
+    "query": 611509,
+    "d": 576,
+    "rms_displacement": 1.0406409100407452
+   },
+   {
+    "dataset": "reddit",
+    "query": 611509,
+    "d": 1152,
+    "rms_displacement": 1.0377001009219966
+   },
+   {
+    "dataset": "reddit",
+    "query": 615712,
+    "d": 72,
+    "rms_displacement": 0.8091291926835826
+   },
+   {
+    "dataset": "reddit",
+    "query": 615712,
+    "d": 288,
+    "rms_displacement": 0.8438551414889897
+   },
+   {
+    "dataset": "reddit",
+    "query": 615712,
+    "d": 576,
+    "rms_displacement": 0.8169258397339395
+   },
+   {
+    "dataset": "reddit",
+    "query": 615712,
+    "d": 1152,
+    "rms_displacement": 0.8169258397339395
+   },
+   {
+    "dataset": "reddit",
+    "query": 619915,
+    "d": 72,
+    "rms_displacement": 0.9677126834324445
+   },
+   {
+    "dataset": "reddit",
+    "query": 619915,
+    "d": 288,
+    "rms_displacement": 0.8300236862482492
+   },
+   {
+    "dataset": "reddit",
+    "query": 619915,
+    "d": 576,
+    "rms_displacement": 0.8491164456636231
+   },
+   {
+    "dataset": "reddit",
+    "query": 619915,
+    "d": 1152,
+    "rms_displacement": 0.8491164456636231
+   },
+   {
+    "dataset": "reddit",
+    "query": 624118,
+    "d": 72,
+    "rms_displacement": 1.0377909304788697
+   },
+   {
+    "dataset": "reddit",
+    "query": 624118,
+    "d": 288,
+    "rms_displacement": 1.1371691672807123
+   },
+   {
+    "dataset": "reddit",
+    "query": 624118,
+    "d": 576,
+    "rms_displacement": 1.1035359873197497
+   },
+   {
+    "dataset": "reddit",
+    "query": 624118,
+    "d": 1152,
+    "rms_displacement": 1.0995517050380594
+   },
+   {
+    "dataset": "reddit",
+    "query": 628321,
+    "d": 72,
+    "rms_displacement": 0.779819635743766
+   },
+   {
+    "dataset": "reddit",
+    "query": 628321,
+    "d": 288,
+    "rms_displacement": 0.7695314972642798
+   },
+   {
+    "dataset": "reddit",
+    "query": 628321,
+    "d": 576,
+    "rms_displacement": 0.7654399763921588
+   },
+   {
+    "dataset": "reddit",
+    "query": 628321,
+    "d": 1152,
+    "rms_displacement": 0.7634134591033755
+   },
+   {
+    "dataset": "reddit",
+    "query": 632524,
+    "d": 72,
+    "rms_displacement": 0.8784106693548053
+   },
+   {
+    "dataset": "reddit",
+    "query": 632524,
+    "d": 288,
+    "rms_displacement": 0.83530253295475
+   },
+   {
+    "dataset": "reddit",
+    "query": 632524,
+    "d": 576,
+    "rms_displacement": 0.8528311558880596
+   },
+   {
+    "dataset": "reddit",
+    "query": 632524,
+    "d": 1152,
+    "rms_displacement": 0.8528311558880596
+   },
+   {
+    "dataset": "reddit",
+    "query": 636727,
+    "d": 72,
+    "rms_displacement": 0.7283555452332122
+   },
+   {
+    "dataset": "reddit",
+    "query": 636727,
+    "d": 288,
+    "rms_displacement": 0.8494509313469121
+   },
+   {
+    "dataset": "reddit",
+    "query": 636727,
+    "d": 576,
+    "rms_displacement": 0.8686459949272568
+   },
+   {
+    "dataset": "reddit",
+    "query": 636727,
+    "d": 1152,
+    "rms_displacement": 0.8636781602319069
+   },
+   {
+    "dataset": "reddit",
+    "query": 640930,
+    "d": 72,
+    "rms_displacement": 0.8518122853024392
+   },
+   {
+    "dataset": "reddit",
+    "query": 640930,
+    "d": 288,
+    "rms_displacement": 0.740093316409565
+   },
+   {
+    "dataset": "reddit",
+    "query": 640930,
+    "d": 576,
+    "rms_displacement": 0.7806068087145576
+   },
+   {
+    "dataset": "reddit",
+    "query": 640930,
+    "d": 1152,
+    "rms_displacement": 0.7798454045299145
+   },
+   {
+    "dataset": "reddit",
+    "query": 645133,
+    "d": 72,
+    "rms_displacement": 0.7448471675543766
+   },
+   {
+    "dataset": "reddit",
+    "query": 645133,
+    "d": 288,
+    "rms_displacement": 0.783684100878168
+   },
+   {
+    "dataset": "reddit",
+    "query": 645133,
+    "d": 576,
+    "rms_displacement": 0.7820180118803699
+   },
+   {
+    "dataset": "reddit",
+    "query": 645133,
+    "d": 1152,
+    "rms_displacement": 0.7859595705359874
+   },
+   {
+    "dataset": "reddit",
+    "query": 649336,
+    "d": 72,
+    "rms_displacement": 0.8040233739794267
+   },
+   {
+    "dataset": "reddit",
+    "query": 649336,
+    "d": 288,
+    "rms_displacement": 0.856842502400388
+   },
+   {
+    "dataset": "reddit",
+    "query": 649336,
+    "d": 576,
+    "rms_displacement": 0.834923011689429
+   },
+   {
+    "dataset": "reddit",
+    "query": 649336,
+    "d": 1152,
+    "rms_displacement": 0.8420834943398026
+   },
+   {
+    "dataset": "reddit",
+    "query": 653539,
+    "d": 72,
+    "rms_displacement": 0.8647629637316385
+   },
+   {
+    "dataset": "reddit",
+    "query": 653539,
+    "d": 288,
+    "rms_displacement": 0.9859898707580456
+   },
+   {
+    "dataset": "reddit",
+    "query": 653539,
+    "d": 576,
+    "rms_displacement": 0.9418597025369438
+   },
+   {
+    "dataset": "reddit",
+    "query": 653539,
+    "d": 1152,
+    "rms_displacement": 0.9418597025369438
+   },
+   {
+    "dataset": "reddit",
+    "query": 657741,
+    "d": 72,
+    "rms_displacement": 0.7830375648793154
+   },
+   {
+    "dataset": "reddit",
+    "query": 657741,
+    "d": 288,
+    "rms_displacement": 0.7160930341180494
+   },
+   {
+    "dataset": "reddit",
+    "query": 657741,
+    "d": 576,
+    "rms_displacement": 0.6920896065079885
+   },
+   {
+    "dataset": "reddit",
+    "query": 657741,
+    "d": 1152,
+    "rms_displacement": 0.7044153946547898
+   },
+   {
+    "dataset": "reddit",
+    "query": 661943,
+    "d": 72,
+    "rms_displacement": 0.8732532006648226
+   },
+   {
+    "dataset": "reddit",
+    "query": 661943,
+    "d": 288,
+    "rms_displacement": 0.9355135113702833
+   },
+   {
+    "dataset": "reddit",
+    "query": 661943,
+    "d": 576,
+    "rms_displacement": 0.9334227327345124
+   },
+   {
+    "dataset": "reddit",
+    "query": 661943,
+    "d": 1152,
+    "rms_displacement": 0.9291133883164806
+   },
+   {
+    "dataset": "reddit",
+    "query": 666145,
+    "d": 72,
+    "rms_displacement": 0.7178043610030858
+   },
+   {
+    "dataset": "reddit",
+    "query": 666145,
+    "d": 288,
+    "rms_displacement": 0.6339286993558861
+   },
+   {
+    "dataset": "reddit",
+    "query": 666145,
+    "d": 576,
+    "rms_displacement": 0.6143411721541986
+   },
+   {
+    "dataset": "reddit",
+    "query": 666145,
+    "d": 1152,
+    "rms_displacement": 0.6152929928480168
+   },
+   {
+    "dataset": "reddit",
+    "query": 670347,
+    "d": 72,
+    "rms_displacement": 0.8932393046156916
+   },
+   {
+    "dataset": "reddit",
+    "query": 670347,
+    "d": 288,
+    "rms_displacement": 0.9397419080499827
+   },
+   {
+    "dataset": "reddit",
+    "query": 670347,
+    "d": 576,
+    "rms_displacement": 0.9317918861340952
+   },
+   {
+    "dataset": "reddit",
+    "query": 670347,
+    "d": 1152,
+    "rms_displacement": 0.9317918861340952
+   }
+  ]
+ },
+ "uci": {
+  "fresh_ids": true,
+  "changed_panel_values_disjoint": true,
+  "links": 24,
+  "overlapping_candidate_event_pairs": 0,
+  "pairs": 276,
+  "max_shared": 0,
+  "reference_distances": [
+   {
+    "dataset": "uci",
+    "query": 51047,
+    "d": 24,
+    "rms_displacement": 0.9805213438030481
+   },
+   {
+    "dataset": "uci",
+    "query": 51047,
+    "d": 48,
+    "rms_displacement": 0.9805213438030481
+   },
+   {
+    "dataset": "uci",
+    "query": 51047,
+    "d": 96,
+    "rms_displacement": 0.9805213438030481
+   },
+   {
+    "dataset": "uci",
+    "query": 51421,
+    "d": 24,
+    "rms_displacement": 1.0314758090404936
+   },
+   {
+    "dataset": "uci",
+    "query": 51421,
+    "d": 48,
+    "rms_displacement": 1.0314758090404936
+   },
+   {
+    "dataset": "uci",
+    "query": 51421,
+    "d": 96,
+    "rms_displacement": 1.0314758090404936
+   },
+   {
+    "dataset": "uci",
+    "query": 51795,
+    "d": 24,
+    "rms_displacement": 1.0906967361773623
+   },
+   {
+    "dataset": "uci",
+    "query": 51795,
+    "d": 48,
+    "rms_displacement": 1.0906967361773623
+   },
+   {
+    "dataset": "uci",
+    "query": 51795,
+    "d": 96,
+    "rms_displacement": 1.0906967361773623
+   },
+   {
+    "dataset": "uci",
+    "query": 52169,
+    "d": 24,
+    "rms_displacement": 1.0002079828550314
+   },
+   {
+    "dataset": "uci",
+    "query": 52169,
+    "d": 48,
+    "rms_displacement": 1.0002079828550314
+   },
+   {
+    "dataset": "uci",
+    "query": 52169,
+    "d": 96,
+    "rms_displacement": 1.0002079828550314
+   },
+   {
+    "dataset": "uci",
+    "query": 52543,
+    "d": 24,
+    "rms_displacement": 0.8972061689627144
+   },
+   {
+    "dataset": "uci",
+    "query": 52543,
+    "d": 48,
+    "rms_displacement": 0.8972061689627144
+   },
+   {
+    "dataset": "uci",
+    "query": 52543,
+    "d": 96,
+    "rms_displacement": 0.8972061689627144
+   },
+   {
+    "dataset": "uci",
+    "query": 52917,
+    "d": 24,
+    "rms_displacement": 0.8366962758170706
+   },
+   {
+    "dataset": "uci",
+    "query": 52917,
+    "d": 48,
+    "rms_displacement": 0.8366962758170706
+   },
+   {
+    "dataset": "uci",
+    "query": 52917,
+    "d": 96,
+    "rms_displacement": 0.8366962758170706
+   },
+   {
+    "dataset": "uci",
+    "query": 53291,
+    "d": 24,
+    "rms_displacement": 0.7413326830105686
+   },
+   {
+    "dataset": "uci",
+    "query": 53291,
+    "d": 48,
+    "rms_displacement": 0.7413326830105686
+   },
+   {
+    "dataset": "uci",
+    "query": 53291,
+    "d": 96,
+    "rms_displacement": 0.7413326830105686
+   },
+   {
+    "dataset": "uci",
+    "query": 53665,
+    "d": 24,
+    "rms_displacement": 0.9743119805896591
+   },
+   {
+    "dataset": "uci",
+    "query": 53665,
+    "d": 48,
+    "rms_displacement": 0.9743119805896591
+   },
+   {
+    "dataset": "uci",
+    "query": 53665,
+    "d": 96,
+    "rms_displacement": 0.9743119805896591
+   },
+   {
+    "dataset": "uci",
+    "query": 54039,
+    "d": 24,
+    "rms_displacement": 0.8361012412654182
+   },
+   {
+    "dataset": "uci",
+    "query": 54039,
+    "d": 48,
+    "rms_displacement": 0.8361012412654182
+   },
+   {
+    "dataset": "uci",
+    "query": 54039,
+    "d": 96,
+    "rms_displacement": 0.8361012412654182
+   },
+   {
+    "dataset": "uci",
+    "query": 54413,
+    "d": 24,
+    "rms_displacement": 1.033620853822618
+   },
+   {
+    "dataset": "uci",
+    "query": 54413,
+    "d": 48,
+    "rms_displacement": 1.033620853822618
+   },
+   {
+    "dataset": "uci",
+    "query": 54413,
+    "d": 96,
+    "rms_displacement": 1.033620853822618
+   },
+   {
+    "dataset": "uci",
+    "query": 54787,
+    "d": 24,
+    "rms_displacement": 1.2031027493166604
+   },
+   {
+    "dataset": "uci",
+    "query": 54787,
+    "d": 48,
+    "rms_displacement": 1.2031027493166604
+   },
+   {
+    "dataset": "uci",
+    "query": 54787,
+    "d": 96,
+    "rms_displacement": 1.2031027493166604
+   },
+   {
+    "dataset": "uci",
+    "query": 55161,
+    "d": 24,
+    "rms_displacement": 0.9407878415866076
+   },
+   {
+    "dataset": "uci",
+    "query": 55161,
+    "d": 48,
+    "rms_displacement": 0.9407878415866076
+   },
+   {
+    "dataset": "uci",
+    "query": 55161,
+    "d": 96,
+    "rms_displacement": 0.9407878415866076
+   },
+   {
+    "dataset": "uci",
+    "query": 55535,
+    "d": 24,
+    "rms_displacement": 0.9327397159729026
+   },
+   {
+    "dataset": "uci",
+    "query": 55535,
+    "d": 48,
+    "rms_displacement": 0.9327397159729026
+   },
+   {
+    "dataset": "uci",
+    "query": 55535,
+    "d": 96,
+    "rms_displacement": 0.9327397159729026
+   },
+   {
+    "dataset": "uci",
+    "query": 55909,
+    "d": 24,
+    "rms_displacement": 1.0239024308418985
+   },
+   {
+    "dataset": "uci",
+    "query": 55909,
+    "d": 48,
+    "rms_displacement": 1.0239024308418985
+   },
+   {
+    "dataset": "uci",
+    "query": 55909,
+    "d": 96,
+    "rms_displacement": 1.0239024308418985
+   },
+   {
+    "dataset": "uci",
+    "query": 56283,
+    "d": 24,
+    "rms_displacement": 1.0920589135228538
+   },
+   {
+    "dataset": "uci",
+    "query": 56283,
+    "d": 48,
+    "rms_displacement": 1.0920589135228538
+   },
+   {
+    "dataset": "uci",
+    "query": 56283,
+    "d": 96,
+    "rms_displacement": 1.0920589135228538
+   },
+   {
+    "dataset": "uci",
+    "query": 56657,
+    "d": 24,
+    "rms_displacement": 0.9933991152685222
+   },
+   {
+    "dataset": "uci",
+    "query": 56657,
+    "d": 48,
+    "rms_displacement": 0.9933991152685222
+   },
+   {
+    "dataset": "uci",
+    "query": 56657,
+    "d": 96,
+    "rms_displacement": 0.9933991152685222
+   },
+   {
+    "dataset": "uci",
+    "query": 57031,
+    "d": 24,
+    "rms_displacement": 1.0108313192600467
+   },
+   {
+    "dataset": "uci",
+    "query": 57031,
+    "d": 48,
+    "rms_displacement": 1.0108313192600467
+   },
+   {
+    "dataset": "uci",
+    "query": 57031,
+    "d": 96,
+    "rms_displacement": 1.0108313192600467
+   },
+   {
+    "dataset": "uci",
+    "query": 57405,
+    "d": 24,
+    "rms_displacement": 0.8907555419859688
+   },
+   {
+    "dataset": "uci",
+    "query": 57405,
+    "d": 48,
+    "rms_displacement": 0.8907555419859688
+   },
+   {
+    "dataset": "uci",
+    "query": 57405,
+    "d": 96,
+    "rms_displacement": 0.8907555419859688
+   },
+   {
+    "dataset": "uci",
+    "query": 57779,
+    "d": 24,
+    "rms_displacement": 0.9419362379477025
+   },
+   {
+    "dataset": "uci",
+    "query": 57779,
+    "d": 48,
+    "rms_displacement": 0.9419362379477025
+   },
+   {
+    "dataset": "uci",
+    "query": 57779,
+    "d": 96,
+    "rms_displacement": 0.9419362379477025
+   },
+   {
+    "dataset": "uci",
+    "query": 58153,
+    "d": 24,
+    "rms_displacement": 0.9420538141977307
+   },
+   {
+    "dataset": "uci",
+    "query": 58153,
+    "d": 48,
+    "rms_displacement": 0.9420538141977307
+   },
+   {
+    "dataset": "uci",
+    "query": 58153,
+    "d": 96,
+    "rms_displacement": 0.9420538141977307
+   },
+   {
+    "dataset": "uci",
+    "query": 58527,
+    "d": 24,
+    "rms_displacement": 1.2605261705122224
+   },
+   {
+    "dataset": "uci",
+    "query": 58527,
+    "d": 48,
+    "rms_displacement": 1.2605261705122224
+   },
+   {
+    "dataset": "uci",
+    "query": 58527,
+    "d": 96,
+    "rms_displacement": 1.2605261705122224
+   },
+   {
+    "dataset": "uci",
+    "query": 58901,
+    "d": 24,
+    "rms_displacement": 0.7716995310817413
+   },
+   {
+    "dataset": "uci",
+    "query": 58901,
+    "d": 48,
+    "rms_displacement": 0.7716995310817413
+   },
+   {
+    "dataset": "uci",
+    "query": 58901,
+    "d": 96,
+    "rms_displacement": 0.7716995310817413
+   },
+   {
+    "dataset": "uci",
+    "query": 59275,
+    "d": 24,
+    "rms_displacement": 1.0432298618187317
+   },
+   {
+    "dataset": "uci",
+    "query": 59275,
+    "d": 48,
+    "rms_displacement": 1.0432298618187317
+   },
+   {
+    "dataset": "uci",
+    "query": 59275,
+    "d": 96,
+    "rms_displacement": 1.0432298618187317
+   },
+   {
+    "dataset": "uci",
+    "query": 59649,
+    "d": 24,
+    "rms_displacement": 0.9769497116151611
+   },
+   {
+    "dataset": "uci",
+    "query": 59649,
+    "d": 48,
+    "rms_displacement": 0.9769497116151611
+   },
+   {
+    "dataset": "uci",
+    "query": 59649,
+    "d": 96,
+    "rms_displacement": 0.9769497116151611
+   }
+  ]
+ }
+}

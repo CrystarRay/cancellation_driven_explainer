@@ -1,0 +1,221 @@
+dataset,k,method,front,dominators
+wiki,0,P,False,matched wrap_gradient
+wiki,0,P2,True,
+wiki,0,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+wiki,0,P4,False,matched
+wiki,0,ablation,False,P2 matched refresh runner_up wrap_gradient
+wiki,0,gradient,True,
+wiki,0,ig,False,P2 gradient matched runner_up wrap_gradient wrap_midpoint
+wiki,0,kernel,False,P2 matched refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+wiki,0,mask,False,P P2 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+wiki,0,matched,True,
+wiki,0,midpoint,True,
+wiki,0,owen,False,P P2 ablation gradient ig kernel matched midpoint refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+wiki,0,owen_panel,True,
+wiki,0,refresh,False,P2 wrap_gradient
+wiki,0,runner_up,False,wrap_gradient
+wiki,0,unpruned,False,P4 matched wrap_gradient
+wiki,0,wrap_ablation,False,P2
+wiki,0,wrap_gradient,True,
+wiki,0,wrap_ig,False,P2 matched wrap_midpoint
+wiki,0,wrap_kernel,False,P2 matched wrap_ig wrap_midpoint
+wiki,0,wrap_midpoint,True,
+wiki,0,wrap_owen,False,P2 matched wrap_ig wrap_kernel wrap_midpoint
+wiki,4,P,True,
+wiki,4,P2,False,wrap_gradient wrap_midpoint
+wiki,4,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+wiki,4,P4,False,matched
+wiki,4,ablation,True,
+wiki,4,gradient,True,
+wiki,4,ig,False,P
+wiki,4,kernel,False,P ablation ig refresh
+wiki,4,mask,False,P P2 matched refresh runner_up wrap_gradient wrap_midpoint
+wiki,4,matched,True,
+wiki,4,midpoint,True,
+wiki,4,owen,False,P ablation refresh
+wiki,4,owen_panel,True,
+wiki,4,refresh,False,P
+wiki,4,runner_up,False,wrap_gradient
+wiki,4,unpruned,False,P4 matched wrap_gradient
+wiki,4,wrap_ablation,False,wrap_ig wrap_midpoint
+wiki,4,wrap_gradient,True,
+wiki,4,wrap_ig,True,
+wiki,4,wrap_kernel,False,wrap_ig
+wiki,4,wrap_midpoint,True,
+wiki,4,wrap_owen,False,wrap_midpoint
+wiki,8,P,False,P4 runner_up wrap_gradient
+wiki,8,P2,True,
+wiki,8,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+wiki,8,P4,True,
+wiki,8,ablation,False,P2 P4 refresh runner_up unpruned wrap_gradient wrap_midpoint
+wiki,8,gradient,True,
+wiki,8,ig,False,P P2 P4 runner_up unpruned wrap_gradient wrap_midpoint
+wiki,8,kernel,False,P P2 P4 ablation gradient ig midpoint refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+wiki,8,mask,False,P P2 P3 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+wiki,8,matched,True,
+wiki,8,midpoint,True,
+wiki,8,owen,False,P P2 P4 ablation gradient ig kernel midpoint refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+wiki,8,owen_panel,True,
+wiki,8,refresh,False,wrap_midpoint
+wiki,8,runner_up,True,
+wiki,8,unpruned,False,P4
+wiki,8,wrap_ablation,False,refresh wrap_gradient wrap_midpoint
+wiki,8,wrap_gradient,True,
+wiki,8,wrap_ig,False,P2 refresh wrap_gradient wrap_midpoint
+wiki,8,wrap_kernel,False,P2 refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+wiki,8,wrap_midpoint,True,
+wiki,8,wrap_owen,False,P2 refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+wiki,16,P,False,matched wrap_gradient
+wiki,16,P2,False,matched
+wiki,16,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+wiki,16,P4,False,matched
+wiki,16,ablation,False,P P2 P4 gradient matched refresh runner_up unpruned wrap_gradient wrap_midpoint
+wiki,16,gradient,True,
+wiki,16,ig,False,P P2 gradient matched midpoint runner_up wrap_gradient wrap_midpoint
+wiki,16,kernel,False,P P2 matched refresh runner_up wrap_gradient
+wiki,16,mask,False,P P2 P3 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+wiki,16,matched,True,
+wiki,16,midpoint,False,gradient
+wiki,16,owen,False,P P2 gradient kernel matched refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+wiki,16,owen_panel,True,
+wiki,16,refresh,False,P2 matched runner_up
+wiki,16,runner_up,False,matched
+wiki,16,unpruned,False,P4 matched
+wiki,16,wrap_ablation,False,P2 matched refresh runner_up wrap_gradient
+wiki,16,wrap_gradient,False,matched
+wiki,16,wrap_ig,False,P2 matched refresh runner_up
+wiki,16,wrap_kernel,False,P2 matched refresh runner_up
+wiki,16,wrap_midpoint,False,matched
+wiki,16,wrap_owen,False,P2 matched refresh runner_up wrap_kernel
+wiki,32,P,False,P4 matched
+wiki,32,P2,True,
+wiki,32,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+wiki,32,P4,False,matched
+wiki,32,ablation,False,P2 matched wrap_gradient
+wiki,32,gradient,True,
+wiki,32,ig,False,P2 matched wrap_gradient wrap_midpoint
+wiki,32,kernel,False,P2 ig matched midpoint refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+wiki,32,mask,False,P P2 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+wiki,32,matched,True,
+wiki,32,midpoint,True,
+wiki,32,owen,False,P2 ablation gradient ig kernel matched midpoint refresh runner_up wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+wiki,32,owen_panel,True,
+wiki,32,refresh,False,P2
+wiki,32,runner_up,False,matched
+wiki,32,unpruned,False,P4 matched runner_up
+wiki,32,wrap_ablation,False,P2 matched
+wiki,32,wrap_gradient,False,matched
+wiki,32,wrap_ig,True,
+wiki,32,wrap_kernel,False,P2 wrap_ig wrap_midpoint
+wiki,32,wrap_midpoint,True,
+wiki,32,wrap_owen,False,wrap_ig wrap_midpoint
+reddit,0,P,False,P4 matched wrap_gradient
+reddit,0,P2,False,P4 unpruned
+reddit,0,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+reddit,0,P4,True,
+reddit,0,ablation,False,P P2 P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,0,gradient,True,
+reddit,0,ig,False,P P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,0,kernel,False,P P2 P4 ig matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,0,mask,False,P P2 P3 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+reddit,0,matched,True,
+reddit,0,midpoint,True,
+reddit,0,owen,False,P P2 P4 matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+reddit,0,owen_panel,False,matched
+reddit,0,refresh,False,P P2 P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,0,runner_up,False,P4 matched wrap_gradient
+reddit,0,unpruned,False,P4
+reddit,0,wrap_ablation,False,P4 unpruned
+reddit,0,wrap_gradient,False,P4 matched
+reddit,0,wrap_ig,False,P2 P4 matched unpruned
+reddit,0,wrap_kernel,False,P2 P4 matched unpruned wrap_ablation
+reddit,0,wrap_midpoint,False,P4 matched unpruned
+reddit,0,wrap_owen,False,P2 P4 matched unpruned wrap_ablation
+reddit,4,P,True,
+reddit,4,P2,False,matched runner_up
+reddit,4,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+reddit,4,P4,False,matched
+reddit,4,ablation,False,P P2 P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,4,gradient,True,
+reddit,4,ig,False,P P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,4,kernel,False,P P2 P4 matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,4,mask,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+reddit,4,matched,True,
+reddit,4,midpoint,True,
+reddit,4,owen,False,P P2 P4 ig matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+reddit,4,owen_panel,False,runner_up
+reddit,4,refresh,False,P runner_up
+reddit,4,runner_up,True,
+reddit,4,unpruned,False,P4 matched runner_up
+reddit,4,wrap_ablation,False,runner_up wrap_gradient wrap_ig
+reddit,4,wrap_gradient,True,
+reddit,4,wrap_ig,False,runner_up wrap_gradient
+reddit,4,wrap_kernel,False,runner_up
+reddit,4,wrap_midpoint,False,P matched runner_up wrap_gradient
+reddit,4,wrap_owen,False,runner_up wrap_ablation wrap_gradient wrap_ig
+reddit,8,P,False,P4 matched wrap_gradient
+reddit,8,P2,False,P4 unpruned
+reddit,8,P3,False,P P2 P4 matched refresh runner_up unpruned wrap_gradient wrap_midpoint
+reddit,8,P4,True,
+reddit,8,ablation,False,P P2 P4 gradient matched refresh runner_up unpruned wrap_gradient wrap_midpoint
+reddit,8,gradient,True,
+reddit,8,ig,False,P P4 gradient matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,8,kernel,False,P P2 P4 matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,8,mask,False,P P2 P3 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+reddit,8,matched,True,
+reddit,8,midpoint,False,gradient
+reddit,8,owen,False,P P2 P4 matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+reddit,8,owen_panel,True,
+reddit,8,refresh,False,P2 P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,8,runner_up,False,P4 wrap_gradient
+reddit,8,unpruned,False,P4
+reddit,8,wrap_ablation,False,P4 unpruned
+reddit,8,wrap_gradient,True,
+reddit,8,wrap_ig,False,P4 unpruned wrap_midpoint
+reddit,8,wrap_kernel,False,P4 unpruned
+reddit,8,wrap_midpoint,False,P4 unpruned
+reddit,8,wrap_owen,False,P4 unpruned wrap_ablation wrap_kernel
+reddit,16,P,False,P4 matched wrap_gradient
+reddit,16,P2,True,
+reddit,16,P3,False,P P2 P4 gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+reddit,16,P4,True,
+reddit,16,ablation,False,P2 P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,16,gradient,True,
+reddit,16,ig,False,P4 matched runner_up unpruned wrap_gradient wrap_midpoint
+reddit,16,kernel,False,P P2 P4 ig matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,16,mask,False,P P2 P3 P4 ablation gradient ig matched midpoint runner_up unpruned wrap_gradient wrap_midpoint
+reddit,16,matched,True,
+reddit,16,midpoint,True,
+reddit,16,owen,False,P2 P4 matched runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,16,owen_panel,False,P2 P4 matched unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint wrap_owen
+reddit,16,refresh,False,P2 P4 matched runner_up unpruned wrap_gradient wrap_ig wrap_midpoint
+reddit,16,runner_up,False,P4 matched wrap_gradient
+reddit,16,unpruned,False,P4
+reddit,16,wrap_ablation,True,
+reddit,16,wrap_gradient,False,matched
+reddit,16,wrap_ig,False,P4 matched unpruned
+reddit,16,wrap_kernel,False,P2 P4 matched runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,16,wrap_midpoint,False,matched
+reddit,16,wrap_owen,False,P4 unpruned wrap_ablation
+reddit,32,P,False,P4 matched
+reddit,32,P2,False,matched
+reddit,32,P3,False,P P2 P4 gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+reddit,32,P4,False,matched
+reddit,32,ablation,False,P P2 P4 matched refresh unpruned wrap_gradient
+reddit,32,gradient,True,
+reddit,32,ig,False,P P4 matched unpruned wrap_gradient
+reddit,32,kernel,False,P P2 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_midpoint
+reddit,32,mask,False,P P2 P3 P4 ablation gradient ig matched midpoint refresh runner_up unpruned wrap_gradient wrap_midpoint
+reddit,32,matched,True,
+reddit,32,midpoint,True,
+reddit,32,owen,False,P P2 P4 ig matched refresh runner_up unpruned wrap_ablation wrap_gradient wrap_ig wrap_kernel wrap_midpoint
+reddit,32,owen_panel,False,P4 matched unpruned
+reddit,32,refresh,True,
+reddit,32,runner_up,False,P4 matched wrap_gradient
+reddit,32,unpruned,False,P4 matched
+reddit,32,wrap_ablation,False,P2 P4 matched refresh unpruned
+reddit,32,wrap_gradient,False,P4 matched
+reddit,32,wrap_ig,False,P2 P4 matched refresh unpruned
+reddit,32,wrap_kernel,False,P2 P4 matched unpruned
+reddit,32,wrap_midpoint,False,P4 matched unpruned
+reddit,32,wrap_owen,False,P2 P4 matched refresh unpruned

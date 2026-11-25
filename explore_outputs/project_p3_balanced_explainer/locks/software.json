@@ -1,0 +1,27 @@
+{
+ "python": "3.10.20",
+ "torch": "2.5.1+cu124",
+ "numpy": "2.2.6",
+ "pandas": "2.3.3",
+ "python_path": "/home/chenruizhang/.conda/envs/TemGX/bin/python",
+ "git_head": "61cadbc00e98f8ac5e79741df1902a5043e09b4f",
+ "prior_sources": {
+  "base.py": "59a6a024e85f86ec186349ba7f91ac2b02b9173c235fcc610e8db14fb9dd363c",
+  "figures.py": "f83c734c75da30e88b722efb8013f7283a88d8f6ce5ea3ca91af0c9e743db4d0",
+  "prune_freeze.py": "42af592eecd6ee3be57350331d1e0254e2af6628651d5ca4df90b502dc1f96e8",
+  "diagnostics.py": "09c60fcd73082b69df62943b80baeb884e47c9723f57a36743c563e338b7b840",
+  "check.py": "99bda8aecf72fa59e9af594a541a83d85da5b27994e340739f10fe5fdeea55ac",
+  "release.py": "9ec6ae35a55975ee09b36ef873f34de86f9b95bde7a29ed18f086c019a25f9ab",
+  "controller.py": "ea7fa991d510ffb2bfb52c9a378f19985dad19cd8693b77d1f17780be0dc1d3d",
+  "runner_p2.py": "e1edcbed304ef36521f5256904f6612273201fc03c174cbc919159575098376c",
+  "search.py": "62baba44944b5470a147324af52c66c86e3f071656d62f1d9e53aa47539823f5",
+  "allocation.py": "79dcb4f030daf13ab6fcdda299c5d479e73f06f55984d1f77cc58161ee21bfd2",
+  "matched.py": "7c31c3a38862ee7cda45a78896b7d9f49a7f06441c2155d048c0becf82c1d7be",
+  "extra.py": "0474c916f45f190be59bead8d5416cd1188239de0f4d49abf88ea63ccdb83501",
+  "foundation.py": "1ee79e233abe262dba778540213dd5985453c9041b2cdc48ecf94ef2dddedca9",
+  "throughput.py": "bf60be23fefcbb668af37fe4a4031caeeec5fdfad047d6869f01e279971029b5",
+  "explainer_p2.py": "3effe010765d31c714749d74a2394911c2e40badc26433a829607020ac2ebc5e",
+  "report.py": "a2094dc51a2361242a540bd138f12f867403a3d64b4494770210c07ae8fd7184",
+  "analyze.py": "fc32146562eaf1b9be29ba0bf2e2a048765c4858e3f422b0f856875648440175"
+ }
+}

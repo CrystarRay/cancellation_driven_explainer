@@ -1,0 +1,9 @@
+{
+  "chosen": "multi-reference sparse sufficiency",
+  "spec": "4cc268671ae6314ca99ae0efb22c49f076d560d87387504289a8b991771ec5ac",
+  "wiki": "b12bbac654c00605a4ab701c8abdb905733ba539eed86914c84e1fe2194c2b09",
+  "donors": "7de676d419821107096f570b0249c55bb1cd784f5fbd8be387052866e59ee719",
+  "budget": "6 scored masks \u00d7 3 reference worlds plus independent verification",
+  "selection": "v1 if lower development primary error than v0 by >=0.0001 else v0",
+  "meaningful_logit_gain": 0.001
+}

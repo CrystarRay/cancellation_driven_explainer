@@ -1,0 +1,22 @@
+{
+ "python": "3.10.20",
+ "platform": "Linux-5.14.0-687.42.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "packages": {
+  "shap": "0.47.2",
+  "torch": "2.5.1+cu124",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "matplotlib": "3.10.9",
+  "scipy": "1.15.3",
+  "scikit-learn": "1.7.2"
+ },
+ "repo": "61cadbc00e98f8ac5e79741df1902a5043e09b4f",
+ "frozen_selector": {
+  "search6.py": "c061c60d3d6a9f33f332980ce1833ee4dbd59a603112c49cd4cc428a883a012d",
+  "common6.py": "9c2f424f4dcc535291918e5a2e7d37894245b4ca92545e80a0bc8c9ef4e4b890",
+  "bench6.py": "5ffb84cbe2bcb990764a0a3f3d8c4f0b52f780f34ac57bebe6d2cd6fddc371a0",
+  "explainer6.py": "be4c8a48b295e7f6f88c9881b5ecfe81a02d68c60038c248a67d6784071e280d",
+  "final6.py": "8b98765dcff2105fc9c416b02e2a3d2b55265fa6568be23d32e603fb5dca3a17"
+ },
+ "prior_archive_sha256": "744b62d257d17d700ec02c17d4f0e594e317e4903a8807f9a7d05032aff7431c"
+}

@@ -1,0 +1,100 @@
+{
+  "winner": "B_average",
+  "configs": {
+    "starting": {
+      "panel": "common",
+      "loss": "average",
+      "objective": "keep",
+      "rounds": 2,
+      "feedback": true,
+      "diverse": false,
+      "refresh": "never",
+      "stop": false,
+      "mask": false,
+      "groups": "none",
+      "challenger": false,
+      "proxy": false,
+      "alternate_start": true
+    },
+    "stop_alone": {
+      "panel": "common",
+      "loss": "worst",
+      "objective": "keep",
+      "rounds": 2,
+      "feedback": true,
+      "diverse": false,
+      "refresh": "never",
+      "stop": true,
+      "mask": false,
+      "groups": "none",
+      "challenger": false,
+      "proxy": false,
+      "alternate_start": true
+    },
+    "refresh_alone": {
+      "panel": "common",
+      "loss": "worst",
+      "objective": "keep",
+      "rounds": 2,
+      "feedback": true,
+      "diverse": false,
+      "refresh": "conditional",
+      "stop": false,
+      "mask": false,
+      "groups": "none",
+      "challenger": false,
+      "proxy": false,
+      "alternate_start": true
+    },
+    "plus_stop": {
+      "panel": "common",
+      "loss": "average",
+      "objective": "keep",
+      "rounds": 2,
+      "feedback": true,
+      "diverse": false,
+      "refresh": "never",
+      "stop": true,
+      "mask": false,
+      "groups": "none",
+      "challenger": false,
+      "proxy": false,
+      "alternate_start": true
+    },
+    "plus_refresh": {
+      "panel": "common",
+      "loss": "average",
+      "objective": "keep",
+      "rounds": 2,
+      "feedback": true,
+      "diverse": false,
+      "refresh": "conditional",
+      "stop": false,
+      "mask": false,
+      "groups": "none",
+      "challenger": false,
+      "proxy": false,
+      "alternate_start": true
+    },
+    "plus_both": {
+      "panel": "common",
+      "loss": "average",
+      "objective": "keep",
+      "rounds": 2,
+      "feedback": true,
+      "diverse": false,
+      "refresh": "conditional",
+      "stop": true,
+      "mask": false,
+      "groups": "none",
+      "challenger": false,
+      "proxy": false,
+      "alternate_start": true
+    }
+  },
+  "order": [
+    "stop",
+    "conditional refresh"
+  ],
+  "criterion": "Stop retained at acceptable quality and saved calls; refresh retained only with >2% unseen gain and acceptable inside/floor relative to previous accepted combination."
+}

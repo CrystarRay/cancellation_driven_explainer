@@ -1,0 +1,11 @@
+# V1 · Midpoint gradient constrained by observed event contrasts
+
+## Registration before candidate evaluation
+
+The completed development baselines show similar group faithfulness for midpoint and IG16, but the mean absolute discrepancy against the exact outer-event Owen total was 0.02443 logit for midpoint, 0.01441 for IG16 and numerical zero for balanced permutation Owen. The four-permutation estimate required about 3.1 seconds per two-event context. We test whether a single midpoint derivative plus fixed whole-event contrasts can retain inexpensive within-event explanation fidelity while making the signed totals consistent across event and feature levels.
+
+Let d_e be the observed minus reference vector of event e. Let h_e be its subvector of the joint midpoint gradient. Evaluate the fixed two-event game at four corners (two for a single event). Its event total b_e is the average signed gain of inserting all its raw features when the other event is held at its reference and when it is held at its observed features. Event identities and timestamps remain present at every corner. In each event solve min ||w_e−h_e||² subject to d_eᵀw_e=b_e. The unique closest slope for nonzero d_e is w_e=h_e+d_e(b_e−h_eᵀd_e)/||d_e||². Return the signed cell score A(e,j)=d_ej w_ej. A zero-displacement event gets zero credit. Rank the absolute scores with the benchmark budget and tie-break.
+
+This is a minimum-change secant correction in standardized dataset coordinates. Its event sums are an enforced numerical identity. It does not imply exact discrete Owen values for individual coordinates. Large coordinates can absorb residuals from unmodeled interactions. Every context requires one reverse pass and a fixed two- or four-row forward batch, independent of the number of columns. The corners are explanatory inputs fixed in advance. They cannot be chosen adaptively or used to evaluate alternate candidate top-k sets.
+
+Apply the prespecified screening thresholds against IG16 and report comparisons with plain midpoint, ablation and Owen. Require event-sum residual <1e−9 and finite scores. Failure ends this revision. A meaningful advantage over plain midpoint would need independent evidence of more accurate cell allocation or improved finite fidelity; efficiency relative to IG alone does not establish novelty.

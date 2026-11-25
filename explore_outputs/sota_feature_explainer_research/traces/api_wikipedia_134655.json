@@ -1,0 +1,479 @@
+{
+  "query_id": 134655,
+  "predictor_seed": 11,
+  "dataset": "wikipedia",
+  "reference_order": [
+    "fit mean",
+    "first empirical fitting donor",
+    "last empirical fitting donor",
+    "held-out middle donor"
+  ],
+  "objective": "minimize maximum absolute retained logit error on first three references",
+  "attribution_definition": "observed full-path gradient times factual minus reference, singleton linear estimate",
+  "selected_features": [
+    {
+      "event_id": 123398,
+      "feature_index": 15,
+      "signed_attribution": -0.000806825038377318,
+      "signed_panel": [
+        -0.000806825038377318,
+        -0.0015846933318286462,
+        -0.0015846933318286462
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 2,
+      "signed_attribution": 0.0005257043783822462,
+      "signed_panel": [
+        0.0005257043783822462,
+        0.0011361563944323049,
+        0.0011361563944323049
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 58,
+      "signed_attribution": -0.0003538951031936543,
+      "signed_panel": [
+        -0.0003538951031936543,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 3,
+      "signed_attribution": 0.0019925229262607886,
+      "signed_panel": [
+        0.0019925229262607886,
+        0.00243066046348263,
+        0.00243066046348263
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 0,
+      "signed_attribution": 0.000529051988464719,
+      "signed_panel": [
+        0.000529051988464719,
+        -0.001004920956333584,
+        -0.001004920956333584
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 21,
+      "signed_attribution": 0.0016742385273750134,
+      "signed_panel": [
+        0.0016742385273750134,
+        -0.00032756840752989365,
+        -0.00032756840752989365
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 11,
+      "signed_attribution": -0.0010011976281381282,
+      "signed_panel": [
+        -0.0010011976281381282,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 37,
+      "signed_attribution": -0.0005539519399459449,
+      "signed_panel": [
+        -0.0005539519399459449,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "event_id": 123398,
+      "feature_index": 4
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 88
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 15
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 147
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 141
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 12
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 92
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 2
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 118
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 58
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 3
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 28
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 13
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 7
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 69
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 134
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 16
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 41
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 0
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 135
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 78
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 115
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 33
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 128
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 21
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 86
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 145
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 81
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 121
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 11
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 37
+    },
+    {
+      "event_id": 123398,
+      "feature_index": 80
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 94
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 91
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 164
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 87
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 76
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 37
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 61
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 101
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 63
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 158
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 113
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 161
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 53
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 32
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 155
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 30
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 127
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 1
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 128
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 19
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 112
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 48
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 72
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 38
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 160
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 117
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 108
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 44
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 81
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 28
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 49
+    },
+    {
+      "event_id": 131616,
+      "feature_index": 80
+    }
+  ],
+  "prediction": 2.016125940959894,
+  "removal_effect": 0.0018653724560602214,
+  "retention_error": 0.00030353522036064007,
+  "keep_logits": [
+    2.016300743322834,
+    2.0164229851868107,
+    2.016429476180255,
+    2.016429476180255
+  ],
+  "signed_removals": [
+    0.0018653724560602214,
+    0.00038584960734722173,
+    0.00038584960734722173
+  ],
+  "removal_probability": 0.0001935943162499898,
+  "search_trace": [
+    [
+      [
+        10,
+        24,
+        29,
+        2,
+        5,
+        30,
+        18,
+        7
+      ],
+      [
+        2.0158179139828185,
+        2.0164229851868107,
+        2.016429476180255
+      ]
+    ],
+    [
+      [
+        2,
+        5,
+        7,
+        10,
+        18,
+        22,
+        24,
+        29
+      ],
+      [
+        2.016042303507759,
+        2.01566798832478,
+        2.0156743670482506
+      ]
+    ],
+    [
+      [
+        2,
+        5,
+        7,
+        10,
+        18,
+        24,
+        29,
+        39
+      ],
+      [
+        2.016450280036636,
+        2.0164227446966145,
+        2.016428875753364
+      ]
+    ],
+    [
+      [
+        2,
+        7,
+        9,
+        10,
+        18,
+        24,
+        29,
+        30
+      ],
+      [
+        2.016300743322834,
+        2.0164229851868107,
+        2.016429476180255
+      ]
+    ],
+    [
+      [
+        2,
+        5,
+        7,
+        9,
+        10,
+        18,
+        24,
+        29
+      ],
+      [
+        2.016091251365628,
+        2.0164229851868107,
+        2.016429476180255
+      ]
+    ],
+    [
+      [
+        2,
+        6,
+        7,
+        10,
+        18,
+        24,
+        29,
+        30
+      ],
+      [
+        2.016482062706431,
+        2.0164229851868107,
+        2.016429476180255
+      ]
+    ]
+  ],
+  "runtime": 1.992434799671173,
+  "context_seconds": 1.9356350917369127,
+  "process_peak_kib": 1389984,
+  "native_forward_calls": 7,
+  "native_worlds": 29,
+  "search_worlds": 22,
+  "backward_calls": 1
+}

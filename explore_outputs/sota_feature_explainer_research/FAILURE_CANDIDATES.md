@@ -1,0 +1,15 @@
+# Failure candidates at the problem-selection gate
+
+Four earlier Wikipedia query identities, three frozen checkpoints, two donor events each. Repeated references, seeds, feature pairs and budgets share the same query. Discovery measurements were descriptive. Their role was to prioritize a follow-up. The separate confirmation sample provides paired uncertainty for the selected problem.
+
+| Family and affected objective | Measured development finding | Competing explanation, controls and decision |
+|---|---|---|
+| Sparse retention from an attribution ranking | Exact eight-player Owen ranking had 0.000227 mean retained-logit error at k=4. The optimum was 0.000083 and native forward greedy 0.000115 on the fitting-mean game. | The author solver passes a small-game check. Its allocation has a distinct mathematical purpose. Reject a claim of incorrect Owen credit. Investigate the direct discrete selection objective. |
+| Existing sparse optimizers | Across 64 cells and four budgets, magnitude ranking had 0.00202 worst-panel error. Two mask starts scored 0.00916 and 0.00835, signed greedy 0.00479. | Hard-cardinality and multi-reference residuals matter. Smooth masks and single forward decisions can miss good discrete sets. Test signed swaps against greedy portfolios, full native greedy and exact validation. Candidate selected. |
+| Historical interaction | Mean absolute cross-event interaction ≈7e−8; within-event ≈1.2e−5 in exhaustive games. | Available H1 measurements and exact pairs do not justify prioritizing a general interaction estimator. Other histories can behave differently. |
+| Recurrent coverage | Isolated direct and recurrent effects averaged 0.002675 and 0.001585 in magnitude. | Full native replay recovers both. Partial evaluation is a benchmark hazard. An author-method coverage failure was not demonstrated. |
+| Reference and sampling | Switching from mean to empirical replacements changed rankings considerably. Three-reference signed greedy improved on one-reference greedy by ≈0.00092 logits. | These are different games; reference sensitivity alone is expected. Make the panel explicit in the optimization objective. |
+| Scale | Cached ablation at two fixed donors increased from 0.0234 s for 16 cells to 0.0757 s for 64. | Single gradient is cheaper for local estimates. Subset selection requires evidence beyond simply making fewer calls. Cap the verification budget. |
+| Cross-model recovery | Reused independent planted synthetic h10 results favor ablation with 92.4% pair recovery. | Reject using synthetic recovery as a new-method motivation. Preserve an independent real dataset and architecture for transfer. |
+
+The limited absolute magnitudes on Wikipedia were known before confirmation. No population claim, causal label or assertion that a competing method fails its own definition was needed. Exact cases, per-query breakdowns, a practical margin and an unseen-graph transfer test protect against prioritizing noise. [Pre-confirmation decision](SELECTED_RESEARCH_PROBLEM.md) · [All six branch decisions](RESEARCH_STATE.json)

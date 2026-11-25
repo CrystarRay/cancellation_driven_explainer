@@ -1,0 +1,1556 @@
+{
+ "G0": {
+  "decision": "ADVANCE",
+  "hypothesis": "Native replay, signed derivatives and original P2 selection reproduce.",
+  "result": "Both archived examples reproduced exactly. New native parity and gradient checks passed.",
+  "next": "six development families",
+  "metrics": [
+   {
+    "dataset": "wiki",
+    "query": 140355,
+    "new_query": 125129,
+    "k": 8,
+    "native_parity": 9.769962616701378e-15,
+    "p2_error": 0.006365492106358062,
+    "p2_seconds": 1.5917335031554103,
+    "serial": 0.031960722990334034,
+    "batch": 0.016814252361655235,
+    "batch_diff": 2.6645352591003757e-15,
+    "factual_error": 1.2434497875801753e-14,
+    "fd_error": 4.3834026686173644e-11,
+    "world_s": 0.005842740647494793,
+    "gradient_s": 0.010906505398452282
+   },
+   {
+    "dataset": "reddit",
+    "query": 587619,
+    "new_query": 500431,
+    "k": 8,
+    "native_parity": 0.0,
+    "p2_error": 0.01681312918663025,
+    "p2_seconds": 0.07415477279573679,
+    "serial": 0.017059387639164925,
+    "batch": 0.006448837928473949,
+    "batch_diff": 9.5367431640625e-07,
+    "factual_error": 0.0,
+    "fd_error": 2.4485527307450614e-05,
+    "world_s": 0.0029910029843449593,
+    "gradient_s": 0.005415276624262333
+   }
+  ],
+  "cohorts": "locks/cohorts.json",
+  "retry": 0,
+  "cohort": {
+   "wiki": [
+    125129
+   ],
+   "reddit": [
+    500431
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "source/solver3.py and preserved per-phase locks",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 1,
+  "motivation": "Native replay, signed derivatives and original P2 selection reproduce.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "See the linked measurements and branch brief"
+ },
+ "A": {
+  "decision": "ADVANCE",
+  "hypothesis": "Joint keep/remove selection",
+  "result": "5 policies measured on identical development queries.",
+  "next": "selection cohort",
+  "metrics": [
+   {
+    "dataset": "reddit",
+    "method": "A_hard",
+    "in_mean": 0.054157590866088824,
+    "in_worst": 0.12042319774627681,
+    "out_mean": 0.06993731260299678,
+    "out_tail": 0.14969797730445858,
+    "suppression": 0.042519013086954716,
+    "attain": 0.8,
+    "absolute": 0.05843302408854162,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.08006463418714699
+   },
+   {
+    "dataset": "reddit",
+    "method": "A_keep",
+    "in_mean": 0.0044832309087117,
+    "in_worst": 0.00915141105651851,
+    "out_mean": 0.08278729319572445,
+    "out_tail": 0.1770152866840362,
+    "suppression": -0.010267817974090557,
+    "attain": 0.2,
+    "absolute": 0.09160771767298377,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.07029833975248036
+   },
+   {
+    "dataset": "reddit",
+    "method": "A_pareto",
+    "in_mean": 0.040999114513397154,
+    "in_worst": 0.10406807661056514,
+    "out_mean": 0.07624945491552347,
+    "out_tail": 0.17983961701393122,
+    "suppression": 0.028884148597717263,
+    "attain": 0.5,
+    "absolute": 0.06991004943847653,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.0821779723744839
+   },
+   {
+    "dataset": "reddit",
+    "method": "A_retention_first",
+    "in_mean": 0.007249895731608015,
+    "in_worst": 0.015859663486480654,
+    "out_mean": 0.07788756191730495,
+    "out_tail": 0.17123262882232662,
+    "suppression": -0.005311191082000733,
+    "attain": 0.2,
+    "absolute": 0.0898616512616475,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.08134610052220519
+   },
+   {
+    "dataset": "reddit",
+    "method": "A_soft",
+    "in_mean": 0.039923580487569124,
+    "in_worst": 0.10081475973129268,
+    "out_mean": 0.06836871802806851,
+    "out_tail": 0.15225210189819333,
+    "suppression": 0.03130347331364949,
+    "attain": 0.5,
+    "absolute": 0.0593379696210225,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.08182821641676123
+   },
+   {
+    "dataset": "wiki",
+    "method": "A_hard",
+    "in_mean": 0.05509457233456816,
+    "in_worst": 0.09890838435643724,
+    "out_mean": 0.10792916492203326,
+    "out_tail": 0.28089502812420686,
+    "suppression": 0.02768553303378376,
+    "attain": 0.8,
+    "absolute": 0.027843547159727235,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.21739897569641467
+   },
+   {
+    "dataset": "wiki",
+    "method": "A_keep",
+    "in_mean": 0.0014971689533914553,
+    "in_worst": 0.0028353021823088694,
+    "out_mean": 0.066672181068662,
+    "out_tail": 0.22053153778567106,
+    "suppression": -0.020217727139899087,
+    "attain": 0.4,
+    "absolute": 0.06863812126154122,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.2430406565777957
+   },
+   {
+    "dataset": "wiki",
+    "method": "A_pareto",
+    "in_mean": 0.029313979230411367,
+    "in_worst": 0.0665082057050026,
+    "out_mean": 0.09344768540153225,
+    "out_tail": 0.2627545850316043,
+    "suppression": 0.009056158785384405,
+    "attain": 0.4,
+    "absolute": 0.0600433854565092,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.13348411503247912
+   },
+   {
+    "dataset": "wiki",
+    "method": "A_retention_first",
+    "in_mean": 0.0016150122504579075,
+    "in_worst": 0.0036316145840819595,
+    "out_mean": 0.06973014395435721,
+    "out_tail": 0.2238145800585479,
+    "suppression": -0.019377945647421443,
+    "attain": 0.4,
+    "absolute": 0.06895386613920187,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.15200228365138171
+   },
+   {
+    "dataset": "wiki",
+    "method": "A_soft",
+    "in_mean": 0.03864599976152741,
+    "in_worst": 0.08181876377292174,
+    "out_mean": 0.09231904128203358,
+    "out_tail": 0.2595094283219475,
+    "suppression": 0.01044696557130742,
+    "attain": 0.6,
+    "absolute": 0.04361209850470656,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.17127909748814996
+   }
+  ],
+  "cohorts": "locks/cohorts.json / dev",
+  "calls": "runs/dev/*/metrics.csv",
+  "numerics": "tables/qualification.json",
+  "uncertainty": "Exploratory across five links per dataset",
+  "retry": 0,
+  "version": "source/solver3.py and preserved per-phase locks",
+  "cohort": {
+   "wiki": [
+    126190,
+    127251,
+    128313,
+    129373,
+    130434
+   ],
+   "reddit": [
+    506071,
+    511711,
+    517351,
+    522991,
+    528631
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Joint keep/remove selection",
+  "baseline": "Project P2 and within-family variants",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/dev_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 33588,
+   "standalone_selection_seconds": 97.99569879937914,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "B": {
+  "decision": "REJECT",
+  "hypothesis": "Opposing signed singleton effects",
+  "result": "Signed singleton adjustment failed the prespecified replication criterion.",
+  "next": "selection cohort",
+  "metrics": [
+   {
+    "dataset": "reddit",
+    "outcome": "unseen",
+    "beta": -0.022551838182299867,
+    "low": -0.02988195363452701,
+    "high": -0.014470283778183749,
+    "n": 5
+   },
+   {
+    "dataset": "reddit",
+    "outcome": "removal",
+    "beta": -0.07374512664304153,
+    "low": -0.10690895604129198,
+    "high": -0.040506950621977456,
+    "n": 5
+   },
+   {
+    "dataset": "reddit",
+    "outcome": "nonadd",
+    "beta": -0.001832203462883298,
+    "low": -0.007862018850544076,
+    "high": 0.0023323287073190595,
+    "n": 5
+   },
+   {
+    "dataset": "wiki",
+    "outcome": "unseen",
+    "beta": -0.047266953884693916,
+    "low": -0.10775072417131022,
+    "high": -0.010298795057627454,
+    "n": 5
+   },
+   {
+    "dataset": "wiki",
+    "outcome": "removal",
+    "beta": -0.005792222804322419,
+    "low": -0.018063361112037164,
+    "high": 0.006026098672410078,
+    "n": 5
+   },
+   {
+    "dataset": "wiki",
+    "outcome": "nonadd",
+    "beta": -8.748612008708807e-05,
+    "low": -0.0008561942647463186,
+    "high": 0.0005773564581648228,
+    "n": 5
+   }
+  ],
+  "cohorts": "locks/cohorts.json / dev",
+  "calls": "runs/dev/*/metrics.csv",
+  "numerics": "tables/qualification.json",
+  "uncertainty": "Exploratory across five links per dataset",
+  "retry": 0,
+  "version": "source/solver3.py and preserved per-phase locks",
+  "cohort": {
+   "wiki": [
+    126190,
+    127251,
+    128313,
+    129373,
+    130434
+   ],
+   "reddit": [
+    506071,
+    511711,
+    517351,
+    522991,
+    528631
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Opposing signed singleton effects",
+  "baseline": "Project P2 and within-family variants",
+  "diagnosis": "Positive cancellation/transfer association failed",
+  "measured_performance": "tables/dev_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 33588,
+   "standalone_selection_seconds": 97.99569879937914,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "C": {
+  "decision": "ADVANCE",
+  "hypothesis": "Empirical reference-risk transport",
+  "result": "6 policies measured on identical development queries.",
+  "next": "selection cohort",
+  "metrics": [
+   {
+    "dataset": "reddit",
+    "method": "C_conditional",
+    "in_mean": 0.054094568888346316,
+    "in_worst": 0.09174468517303462,
+    "out_mean": 0.07280930578708644,
+    "out_tail": 0.15300109386444088,
+    "suppression": 0.026036262512206997,
+    "attain": 0.6,
+    "absolute": 0.058423852920532184,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.07496439013630148
+   },
+   {
+    "dataset": "reddit",
+    "method": "C_cvar",
+    "in_mean": 0.058334000905354774,
+    "in_worst": 0.12636144161224364,
+    "out_mean": 0.06926067322492595,
+    "out_tail": 0.14809724688529963,
+    "suppression": 0.043765723705291706,
+    "attain": 0.8,
+    "absolute": 0.059679734706878616,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.07657559639774258
+   },
+   {
+    "dataset": "reddit",
+    "method": "C_diverse",
+    "in_mean": 0.04631918271382644,
+    "in_worst": 0.08271595239639279,
+    "out_mean": 0.07190192043781275,
+    "out_tail": 0.16184973716735834,
+    "suppression": 0.032627109686533595,
+    "attain": 0.3,
+    "absolute": 0.0739393830299377,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.0721548775210976
+   },
+   {
+    "dataset": "reddit",
+    "method": "C_max",
+    "in_mean": 0.05982459783554073,
+    "in_worst": 0.1283962249755859,
+    "out_mean": 0.06958314627408976,
+    "out_tail": 0.15178607106208797,
+    "suppression": 0.04299259583155311,
+    "attain": 0.8,
+    "absolute": 0.058906606833140016,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.07535577556118364
+   },
+   {
+    "dataset": "reddit",
+    "method": "C_population",
+    "in_mean": 0.05776641368865963,
+    "in_worst": 0.12599508762359618,
+    "out_mean": 0.06902924180030819,
+    "out_tail": 0.14732866287231441,
+    "suppression": 0.0435481786727905,
+    "attain": 0.8,
+    "absolute": 0.0594621896743774,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.08052575103938575
+   },
+   {
+    "dataset": "reddit",
+    "method": "C_random",
+    "in_mean": 0.06140694220860795,
+    "in_worst": 0.10461887121200557,
+    "out_mean": 0.08368482887744899,
+    "out_tail": 0.18346009254455561,
+    "suppression": 0.03284223079681395,
+    "attain": 0.5,
+    "absolute": 0.06435263156890865,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.07259693788364527
+   },
+   {
+    "dataset": "wiki",
+    "method": "C_conditional",
+    "in_mean": 0.05548168276392368,
+    "in_worst": 0.09980855551190768,
+    "out_mean": 0.09252910691426096,
+    "out_tail": 0.22465292268243578,
+    "suppression": 0.02876503259146796,
+    "attain": 0.65,
+    "absolute": 0.029212363416171665,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.1347966266330331
+   },
+   {
+    "dataset": "wiki",
+    "method": "C_cvar",
+    "in_mean": 0.0559419931671463,
+    "in_worst": 0.10062633433636073,
+    "out_mean": 0.09261240545277073,
+    "out_tail": 0.23165945586433292,
+    "suppression": 0.027359694542837893,
+    "attain": 0.8,
+    "absolute": 0.0275080311783814,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.1367945263162255
+   },
+   {
+    "dataset": "wiki",
+    "method": "C_diverse",
+    "in_mean": 0.05978862702125626,
+    "in_worst": 0.10741835945837301,
+    "out_mean": 0.11702369591021629,
+    "out_tail": 0.2796993621390115,
+    "suppression": 0.03221867894603997,
+    "attain": 0.55,
+    "absolute": 0.03227545796082514,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.1421010056510567
+   },
+   {
+    "dataset": "wiki",
+    "method": "C_max",
+    "in_mean": 0.05585886251594372,
+    "in_worst": 0.10013331153327124,
+    "out_mean": 0.10010741681264937,
+    "out_tail": 0.2517604452967926,
+    "suppression": 0.029031552678403277,
+    "attain": 0.8,
+    "absolute": 0.02917812132361683,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.1239512043073773
+   },
+   {
+    "dataset": "wiki",
+    "method": "C_population",
+    "in_mean": 0.056129927125922095,
+    "in_worst": 0.10163897219854212,
+    "out_mean": 0.10703593689931523,
+    "out_tail": 0.2814822285888442,
+    "suppression": 0.02842773793857075,
+    "attain": 0.8,
+    "absolute": 0.028577584565993304,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.11803889935836191
+   },
+   {
+    "dataset": "wiki",
+    "method": "C_random",
+    "in_mean": 0.06164375666345752,
+    "in_worst": 0.11070694094765984,
+    "out_mean": 0.10902373954399788,
+    "out_tail": 0.2677253309750767,
+    "suppression": 0.03525002611473312,
+    "attain": 0.7,
+    "absolute": 0.035620159955031525,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.14490350782871242
+   }
+  ],
+  "cohorts": "locks/cohorts.json / dev",
+  "calls": "runs/dev/*/metrics.csv",
+  "numerics": "tables/qualification.json",
+  "uncertainty": "Exploratory across five links per dataset",
+  "retry": 0,
+  "version": "source/solver3.py and preserved per-phase locks",
+  "cohort": {
+   "wiki": [
+    126190,
+    127251,
+    128313,
+    129373,
+    130434
+   ],
+   "reddit": [
+    506071,
+    511711,
+    517351,
+    522991,
+    528631
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Empirical reference-risk transport",
+  "baseline": "Project P2 and within-family variants",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/dev_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 33588,
+   "standalone_selection_seconds": 97.99569879937914,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "D": {
+  "decision": "ADVANCE",
+  "hypothesis": "Discrete search and local slope alternatives",
+  "result": "5 policies measured on identical development queries.",
+  "next": "selection cohort",
+  "metrics": [
+   {
+    "dataset": "reddit",
+    "method": "D_beam",
+    "in_mean": 0.05591565370559688,
+    "in_worst": 0.11851695775985713,
+    "out_mean": 0.0737820446491241,
+    "out_tail": 0.1631142914295196,
+    "suppression": 0.0462088863054911,
+    "attain": 0.75,
+    "absolute": 0.05403753519058223,
+    "worlds": 39.7,
+    "backwards": 1.0,
+    "seconds": 0.07491135578602548
+   },
+   {
+    "dataset": "reddit",
+    "method": "D_conditional",
+    "in_mean": 0.04715571800867712,
+    "in_worst": 0.11033452749252315,
+    "out_mean": 0.06682588756084437,
+    "out_tail": 0.14993103146553036,
+    "suppression": 0.03738737503687538,
+    "attain": 0.75,
+    "absolute": 0.06664959987004594,
+    "worlds": 29.5,
+    "backwards": 1.5,
+    "seconds": 0.0620358667336404
+   },
+   {
+    "dataset": "reddit",
+    "method": "D_pair",
+    "in_mean": 0.06175082524617509,
+    "in_worst": 0.1275080323219299,
+    "out_mean": 0.0777289897203445,
+    "out_tail": 0.16321395039558406,
+    "suppression": 0.050600127379099503,
+    "attain": 0.85,
+    "absolute": 0.051865986982981324,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.07050446695648128
+   },
+   {
+    "dataset": "reddit",
+    "method": "D_refresh",
+    "in_mean": 0.04659261306126908,
+    "in_worst": 0.10570677518844598,
+    "out_mean": 0.06709343492984766,
+    "out_tail": 0.1507895171642303,
+    "suppression": 0.038227188587188696,
+    "attain": 0.75,
+    "absolute": 0.06748941342035926,
+    "worlds": 31.0,
+    "backwards": 2.0,
+    "seconds": 0.06836490747518834
+   },
+   {
+    "dataset": "reddit",
+    "method": "D_ridge",
+    "in_mean": 0.054147179921468044,
+    "in_worst": 0.1204172849655151,
+    "out_mean": 0.06993731260299678,
+    "out_tail": 0.14969797730445858,
+    "suppression": 0.04252011775970456,
+    "attain": 0.8,
+    "absolute": 0.05843412876129146,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.0724540322553366
+   },
+   {
+    "dataset": "wiki",
+    "method": "D_beam",
+    "in_mean": 0.0549392464649362,
+    "in_worst": 0.09868311029686606,
+    "out_mean": 0.08590314509469502,
+    "out_tail": 0.2122879988528231,
+    "suppression": 0.02756848738072788,
+    "attain": 0.8,
+    "absolute": 0.027727641430658322,
+    "worlds": 39.4,
+    "backwards": 1.0,
+    "seconds": 0.12767918985337015
+   },
+   {
+    "dataset": "wiki",
+    "method": "D_conditional",
+    "in_mean": 0.04616779655919493,
+    "in_worst": 0.07955828073992069,
+    "out_mean": 0.10157185026103019,
+    "out_tail": 0.2779893108278325,
+    "suppression": 0.02268360974137822,
+    "attain": 0.45,
+    "absolute": 0.03139865259031593,
+    "worlds": 30.4,
+    "backwards": 1.8,
+    "seconds": 0.1198738176375627
+   },
+   {
+    "dataset": "wiki",
+    "method": "D_pair",
+    "in_mean": 0.05302442564253772,
+    "in_worst": 0.09264617727697849,
+    "out_mean": 0.11077487694107435,
+    "out_tail": 0.2866628198133405,
+    "suppression": 0.022237719744018218,
+    "attain": 0.8,
+    "absolute": 0.022241033933466433,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.13692758977413172
+   },
+   {
+    "dataset": "wiki",
+    "method": "D_refresh",
+    "in_mean": 0.045907785136207406,
+    "in_worst": 0.07895611316338462,
+    "out_mean": 0.10323645111190598,
+    "out_tail": 0.28205653235333916,
+    "suppression": 0.022152426495740028,
+    "attain": 0.45,
+    "absolute": 0.03086746934467774,
+    "worlds": 31.0,
+    "backwards": 2.0,
+    "seconds": 0.11467491611838336
+   },
+   {
+    "dataset": "wiki",
+    "method": "D_ridge",
+    "in_mean": 0.055100987092907415,
+    "in_worst": 0.09890702678568995,
+    "out_mean": 0.1085755215359383,
+    "out_tail": 0.28505601064968733,
+    "suppression": 0.02769785191121606,
+    "attain": 0.8,
+    "absolute": 0.027857056658472424,
+    "worlds": 40.0,
+    "backwards": 1.0,
+    "seconds": 0.13730244608595962
+   }
+  ],
+  "cohorts": "locks/cohorts.json / dev",
+  "calls": "runs/dev/*/metrics.csv",
+  "numerics": "tables/qualification.json",
+  "uncertainty": "Exploratory across five links per dataset",
+  "retry": 0,
+  "version": "source/solver3.py and preserved per-phase locks",
+  "cohort": {
+   "wiki": [
+    126190,
+    127251,
+    128313,
+    129373,
+    130434
+   ],
+   "reddit": [
+    506071,
+    511711,
+    517351,
+    522991,
+    528631
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Discrete search and local slope alternatives",
+  "baseline": "Project P2 and within-family variants",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/dev_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 33588,
+   "standalone_selection_seconds": 97.99569879937914,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "E": {
+  "decision": "ADVANCE",
+  "hypothesis": "Projected balanced historical masks",
+  "result": "3 policies measured on identical development queries.",
+  "next": "selection cohort",
+  "metrics": [
+   {
+    "dataset": "reddit",
+    "method": "E_hybrid",
+    "in_mean": 0.06896397272745765,
+    "in_worst": 0.1415177702903747,
+    "out_mean": 0.09325922727584834,
+    "out_tail": 0.2019745290279388,
+    "suppression": 0.053344515959421746,
+    "attain": 0.75,
+    "absolute": 0.05991364717483516,
+    "worlds": 40.0,
+    "backwards": 3.0,
+    "seconds": 0.09331770003773268
+   },
+   {
+    "dataset": "reddit",
+    "method": "E_mask",
+    "in_mean": 0.08227231502532954,
+    "in_worst": 0.14542016983032222,
+    "out_mean": 0.10147469937801357,
+    "out_tail": 0.21297459006309505,
+    "suppression": 0.04824492931365966,
+    "attain": 0.55,
+    "absolute": 0.0834492683410644,
+    "worlds": 28.0,
+    "backwards": 3.0,
+    "seconds": 0.07656321865506466
+   },
+   {
+    "dataset": "reddit",
+    "method": "E_seed2",
+    "in_mean": 0.07840437889099117,
+    "in_worst": 0.14101283550262447,
+    "out_mean": 0.09795036911964412,
+    "out_tail": 0.20263155102729793,
+    "suppression": 0.039718516667683924,
+    "attain": 0.55,
+    "absolute": 0.09512077967325842,
+    "worlds": 28.0,
+    "backwards": 3.0,
+    "seconds": 0.07724034986458714
+   },
+   {
+    "dataset": "wiki",
+    "method": "E_hybrid",
+    "in_mean": 0.05131384732781402,
+    "in_worst": 0.08427763994884584,
+    "out_mean": 0.12013507469571816,
+    "out_tail": 0.3260879877961913,
+    "suppression": 0.020657702828744663,
+    "attain": 0.5,
+    "absolute": 0.028182513225054516,
+    "worlds": 40.0,
+    "backwards": 3.0,
+    "seconds": 0.1676912209950387
+   },
+   {
+    "dataset": "wiki",
+    "method": "E_mask",
+    "in_mean": 0.05358307818341933,
+    "in_worst": 0.08197653380344816,
+    "out_mean": 0.12369595084446978,
+    "out_tail": 0.3220247416279922,
+    "suppression": 0.01506776688012255,
+    "attain": 0.45,
+    "absolute": 0.05962355491928047,
+    "worlds": 28.0,
+    "backwards": 3.0,
+    "seconds": 0.1336721777450293
+   },
+   {
+    "dataset": "wiki",
+    "method": "E_seed2",
+    "in_mean": 0.05622019731193891,
+    "in_worst": 0.08518184993514513,
+    "out_mean": 0.11574795976575744,
+    "out_tail": 0.2961358379389928,
+    "suppression": 0.010228992275077418,
+    "attain": 0.4,
+    "absolute": 0.05567362490016116,
+    "worlds": 28.0,
+    "backwards": 3.0,
+    "seconds": 0.13135168300941583
+   }
+  ],
+  "cohorts": "locks/cohorts.json / dev",
+  "calls": "runs/dev/*/metrics.csv",
+  "numerics": "tables/qualification.json",
+  "uncertainty": "Exploratory across five links per dataset",
+  "retry": 0,
+  "version": "source/solver3.py and preserved per-phase locks",
+  "cohort": {
+   "wiki": [
+    126190,
+    127251,
+    128313,
+    129373,
+    130434
+   ],
+   "reddit": [
+    506071,
+    511711,
+    517351,
+    522991,
+    528631
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Projected balanced historical masks",
+  "baseline": "Project P2 and within-family variants",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/dev_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 33588,
+   "standalone_selection_seconds": 97.99569879937914,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "F": {
+  "decision": "ADVANCE",
+  "hypothesis": "Batching and adaptive allocation",
+  "result": "2 policies measured on identical development queries.",
+  "next": "selection cohort",
+  "metrics": [
+   {
+    "dataset": "reddit",
+    "method": "F_disagreement",
+    "in_mean": 0.05426844358444209,
+    "in_worst": 0.12339202165603633,
+    "out_mean": 0.07136955112218853,
+    "out_tail": 0.15108652710914608,
+    "suppression": 0.04182230234146115,
+    "attain": 0.8,
+    "absolute": 0.058010208606719925,
+    "worlds": 37.0,
+    "backwards": 1.0,
+    "seconds": 0.06542707607150075
+   },
+   {
+    "dataset": "reddit",
+    "method": "F_stop",
+    "in_mean": 0.054157590866088824,
+    "in_worst": 0.12042319774627681,
+    "out_mean": 0.06993731260299678,
+    "out_tail": 0.14969797730445858,
+    "suppression": 0.042519013086954716,
+    "attain": 0.8,
+    "absolute": 0.05843302408854162,
+    "worlds": 39.4,
+    "backwards": 1.0,
+    "seconds": 0.06906869150698179
+   },
+   {
+    "dataset": "wiki",
+    "method": "F_disagreement",
+    "in_mean": 0.05524473478348666,
+    "in_worst": 0.09946654006310661,
+    "out_mean": 0.1095392333627961,
+    "out_tail": 0.2880729421417115,
+    "suppression": 0.02803848531438564,
+    "attain": 0.8,
+    "absolute": 0.028197639364316084,
+    "worlds": 37.9,
+    "backwards": 1.0,
+    "seconds": 0.11962679098360236
+   },
+   {
+    "dataset": "wiki",
+    "method": "F_stop",
+    "in_mean": 0.055098810061776596,
+    "in_worst": 0.098920909198697,
+    "out_mean": 0.10792916492203326,
+    "out_tail": 0.28089502812420686,
+    "suppression": 0.027685240546220957,
+    "attain": 0.8,
+    "absolute": 0.02784325467216443,
+    "worlds": 38.8,
+    "backwards": 1.0,
+    "seconds": 0.11938983416184779
+   }
+  ],
+  "cohorts": "locks/cohorts.json / dev",
+  "calls": "runs/dev/*/metrics.csv",
+  "numerics": "tables/qualification.json",
+  "uncertainty": "Exploratory across five links per dataset",
+  "retry": 0,
+  "version": "source/solver3.py and preserved per-phase locks",
+  "cohort": {
+   "wiki": [
+    126190,
+    127251,
+    128313,
+    129373,
+    130434
+   ],
+   "reddit": [
+    506071,
+    511711,
+    517351,
+    522991,
+    528631
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Batching and adaptive allocation",
+  "baseline": "Project P2 and within-family variants",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/dev_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 33588,
+   "standalone_selection_seconds": 97.99569879937914,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G1": {
+  "decision": "COMBINE",
+  "hypothesis": "Different search strategies improve distinct fidelity endpoints.",
+  "result": "A_soft ranked first among new policies. The first retention-based screen admitted no complement.",
+  "next": "component comparison",
+  "reference": "PROTOCOL.md",
+  "metrics": "tables/tournament_summary.csv",
+  "cost": "tables/tournament_ranking.csv",
+  "cohort": {
+   "wiki": [
+    131495,
+    132556,
+    133617,
+    134678
+   ],
+   "reddit": [
+    534271,
+    539911,
+    545551,
+    551191
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "source/solver3.py and preserved per-phase locks",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Different search strategies improve distinct fidelity endpoints.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/tournament_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 26793,
+   "standalone_selection_seconds": 97.38180470746008,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G2.screen": {
+  "decision": "REPAIR",
+  "hypothesis": "A complement can improve suppression while costing retention.",
+  "result": "The initial screen tested two-feature moves on the wrong endpoint for this rationale. Preserved first combination and refinement runs.",
+  "next": "three-arm component comparison",
+  "retry": 1,
+  "cohort": {
+   "wiki": [
+    135739,
+    136800,
+    137861
+   ],
+   "reddit": [
+    556831,
+    562471,
+    568111
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "source/solver3.py and preserved per-phase locks",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 1,
+  "motivation": "A complement can improve suppression while costing retention.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/combine_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 3987,
+   "standalone_selection_seconds": 10.162309025414284,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G2": {
+  "decision": "REFINE",
+  "hypothesis": "Distinct single-component strengths transfer when combined.",
+  "result": "The repaired three-arm comparison rejected soft search plus double swaps.",
+  "next": "bounded refinement",
+  "metrics": "tables/combine_summary.csv",
+  "cohort": {
+   "wiki": [
+    135739,
+    136800,
+    137861
+   ],
+   "reddit": [
+    556831,
+    562471,
+    568111
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "source/solver3.py and preserved per-phase locks",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Distinct single-component strengths transfer when combined.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "Double exchanges failed incremental comparison",
+  "measured_performance": "tables/combine_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 3987,
+   "standalone_selection_seconds": 10.162309025414284,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G3": {
+  "decision": "PRUNE",
+  "hypothesis": "A target-oriented start addresses floor violations.",
+  "result": "Retained incumbent after native development comparison. Registered 5 ordered pruning operations.",
+  "next": "backward elimination",
+  "metrics": "tables/refine_summary.csv",
+  "cohort": {
+   "wiki": [
+    135739,
+    136800,
+    137861
+   ],
+   "reddit": [
+    556831,
+    562471,
+    568111
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "source/solver3.py and preserved per-phase locks",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "A target-oriented start addresses floor violations.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "Target-oriented start failed acceptance",
+  "measured_performance": "tables/refine_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 3033,
+   "standalone_selection_seconds": 9.524405713193115,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G4": {
+  "decision": "PRUNE",
+  "hypothesis": "Simpler candidates preserve the registered development tradeoff.",
+  "result": "Final policy full. Accepted 0 of 5 removals.",
+  "next": "freeze",
+  "details": [
+   {
+    "base": "full",
+    "trial": "minus_one_round",
+    "operation": "one_round",
+    "removed": false,
+    "delta": [
+     {
+      "dataset": "reddit",
+      "in_mean": -0.0014265667026241609,
+      "in_worst": -0.0051399520598352025,
+      "out_mean": 0.0023247175849974294,
+      "out_tail": 0.0037986626848578453,
+      "suppression": -0.00544552598148583,
+      "attain": -0.125,
+      "absolute": 0.002709068047503621,
+      "worlds": -12.0,
+      "backwards": 0.0,
+      "seconds": -0.010948900016956024
+     },
+     {
+      "dataset": "wiki",
+      "in_mean": 0.00031294820897260003,
+      "in_worst": -0.0002326986036024492,
+      "out_mean": 2.550070659559575e-05,
+      "out_tail": 0.0008127257823362169,
+      "suppression": -0.0001859045981788196,
+      "attain": 0.0,
+      "absolute": 0.0003717108915043156,
+      "worlds": -12.0,
+      "backwards": 0.0,
+      "seconds": -0.03116832673549655
+     }
+    ]
+   },
+   {
+    "base": "full",
+    "trial": "minus_one_probe",
+    "operation": "one_probe",
+    "removed": false,
+    "delta": [
+     {
+      "dataset": "reddit",
+      "in_mean": -0.0004898011684417725,
+      "in_worst": 0.00016604177653790214,
+      "out_mean": 0.003712823265232146,
+      "out_tail": 0.003049239283427596,
+      "suppression": 5.8065789441265336e-05,
+      "attain": 0.0,
+      "absolute": 0.001321922056376934,
+      "worlds": -18.0,
+      "backwards": 0.0,
+      "seconds": -0.008902493165805943
+     },
+     {
+      "dataset": "wiki",
+      "in_mean": -0.0003770291198426177,
+      "in_worst": -0.00044914180128367495,
+      "out_mean": 0.0016015830344553832,
+      "out_tail": 0.005832820445324752,
+      "suppression": -0.0011326628637816742,
+      "attain": 0.0,
+      "absolute": 0.0009503382192733584,
+      "worlds": -18.0,
+      "backwards": 0.0,
+      "seconds": -0.033744501939509064
+     }
+    ]
+   },
+   {
+    "base": "full",
+    "trial": "minus_smaller_panel",
+    "operation": "smaller_panel",
+    "removed": false,
+    "delta": [
+     {
+      "dataset": "reddit",
+      "in_mean": 0.009697203990072005,
+      "in_worst": 0.02618059655651451,
+      "out_mean": -0.0048849707236513495,
+      "out_tail": -0.0021003095898777246,
+      "suppression": -7.078362007936073e-05,
+      "attain": -0.125,
+      "absolute": -0.002323247492313399,
+      "worlds": -13.0,
+      "backwards": 0.0,
+      "seconds": -0.0059258046094328234
+     },
+     {
+      "dataset": "wiki",
+      "in_mean": 0.0013152227946915743,
+      "in_worst": 0.005961552937775463,
+      "out_mean": -0.004978273865435267,
+      "out_tail": -0.011574358294160564,
+      "suppression": -0.013507281943965775,
+      "attain": 0.0,
+      "absolute": -0.0026184680360862925,
+      "worlds": -13.0,
+      "backwards": 0.0,
+      "seconds": -0.023607970040757223
+     }
+    ]
+   },
+   {
+    "base": "full",
+    "trial": "minus_no_feedback",
+    "operation": "no_feedback",
+    "removed": false,
+    "delta": [
+     {
+      "dataset": "reddit",
+      "in_mean": -0.0005860409388939621,
+      "in_worst": -0.00028186896815896034,
+      "out_mean": 0.0016942380461841822,
+      "out_tail": -0.002170110121369334,
+      "suppression": 0.0021014992768566,
+      "attain": -0.125,
+      "absolute": 0.00403578051676351,
+      "worlds": 0.0,
+      "backwards": 0.0,
+      "seconds": 0.0022960567148402403
+     },
+     {
+      "dataset": "wiki",
+      "in_mean": 0.0015446602073536132,
+      "in_worst": 0.003933093629068789,
+      "out_mean": 0.00010904592830588214,
+      "out_tail": 0.0003393312291559425,
+      "suppression": 0.001043047316401837,
+      "attain": 0.0,
+      "absolute": 0.0010162711139700964,
+      "worlds": 0.0,
+      "backwards": 0.0,
+      "seconds": 0.0044312573736533245
+     }
+    ]
+   },
+   {
+    "base": "full",
+    "trial": "minus_no_constraint",
+    "operation": "no_constraint",
+    "removed": false,
+    "delta": [
+     {
+      "dataset": "reddit",
+      "in_mean": -0.013495041988790042,
+      "in_worst": -0.025065855123102665,
+      "out_mean": -0.007666785386390998,
+      "out_tail": -0.02629009471274915,
+      "suppression": -0.011760245232532381,
+      "attain": -0.125,
+      "absolute": 0.016855943482369184,
+      "worlds": 0.0,
+      "backwards": 0.0,
+      "seconds": 0.0021284589311107924
+     },
+     {
+      "dataset": "wiki",
+      "in_mean": -0.010014401117227288,
+      "in_worst": -0.024726667974963434,
+      "out_mean": 0.004361649924138629,
+      "out_tail": 0.015294531110084109,
+      "suppression": -0.010647525191599182,
+      "attain": 0.0,
+      "absolute": 0.009581831507159824,
+      "worlds": 0.0,
+      "backwards": 0.0,
+      "seconds": 0.02535446861293164
+     }
+    ]
+   }
+  ],
+  "cohort": {
+   "wiki": [
+    138922,
+    139983,
+    141044,
+    142105
+   ],
+   "reddit": [
+    573751,
+    579391,
+    585031,
+    590671
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "source/solver3.py and preserved per-phase locks",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Simpler candidates preserve the registered development tradeoff.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "Five removals exceeded tolerances",
+  "measured_performance": "tables/prune_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 7772,
+   "standalone_selection_seconds": 18.125026870518916,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G5": {
+  "decision": "FREEZE",
+  "hypothesis": "The released selector is identical to the pruning decision.",
+  "result": "Sealed the callable, right-sized matched decision-rule control and service-time thresholds before opening confirmation.",
+  "next": "fresh native confirmation",
+  "frozen_at": "2026-11-20T21:00:57Z",
+  "algorithm": {
+   "rule": "soft",
+   "risk": "mean",
+   "panel": "common",
+   "bank": false,
+   "feedback": true,
+   "rounds": 2,
+   "move": "single",
+   "stop": false,
+   "panel_size": 3,
+   "fresh": "never",
+   "init": "greedy",
+   "cancel": 0.0,
+   "second": true
+  },
+  "cohort": {
+   "wiki": [
+    138922,
+    139983,
+    141044,
+    142105
+   ],
+   "reddit": [
+    573751,
+    579391,
+    585031,
+    590671
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "locks/freeze.json",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "The released selector is identical to the pruning decision.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "Exploratory within-development variation",
+  "diagnosis": "See the linked measurements and branch brief",
+  "measured_performance": "tables/prune_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 7772,
+   "standalone_selection_seconds": 18.125026870518916,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G6": {
+  "decision": "ADVANCE",
+  "hypothesis": "Balanced gains survive fresh chronological queries.",
+  "result": "Verified all 224 primary query\u2013seed\u2013budget combinations across 28 fresh links. Wider scope reported separately.",
+  "next": "scientific synthesis",
+  "cohort": {
+   "wiki": [
+    143165,
+    144226,
+    145285,
+    146345,
+    147405,
+    148465,
+    149526,
+    150585,
+    151645,
+    152705,
+    153765,
+    154825,
+    155885,
+    156945
+   ],
+   "reddit": [
+    596311,
+    601951,
+    607591,
+    613231,
+    618871,
+    624511,
+    630151,
+    635791,
+    641431,
+    647071,
+    652711,
+    658350,
+    663989,
+    669628
+   ]
+  },
+  "baseline": "tables/test_summary.csv",
+  "uncertainty": "tables/paired.csv",
+  "numerics": "tables/independent_mutable_*.json",
+  "cost": "tables/verification_costs.csv",
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "locks/freeze.json",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "Balanced gains survive fresh chronological queries.",
+  "diagnosis": "Primary balanced endpoint failed on both models",
+  "measured_performance": "tables/test_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 339334,
+   "standalone_selection_seconds": 1213.3629500437528,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ },
+ "G7": {
+  "decision": "COMPLETE",
+  "hypothesis": "A complete historical explainer can yield a measured suppression operating point.",
+  "result": "The released callable and 19 figures document a replicated suppression gain and failure of the primary balanced endpoint.",
+  "next": "bounded study complete",
+  "metrics": "REPORT.md",
+  "cohort": {
+   "wiki": [
+    143165,
+    144226,
+    145285,
+    146345,
+    147405,
+    148465,
+    149526,
+    150585,
+    151645,
+    152705,
+    153765,
+    154825,
+    155885,
+    156945
+   ],
+   "reddit": [
+    596311,
+    601951,
+    607591,
+    613231,
+    618871,
+    624511,
+    630151,
+    635791,
+    641431,
+    647071,
+    652711,
+    658350,
+    663989,
+    669628
+   ]
+  },
+  "feature_budgets": [
+   4,
+   8,
+   16,
+   32
+  ],
+  "references": "Fit-only bank of 25; common verification panel 0,1,2 and eight withheld vectors",
+  "candidate_scope": "72 original coordinates over three historical events",
+  "version": "locks/freeze.json",
+  "numerical_validation": "tables/qualification.json",
+  "retry_count": 0,
+  "motivation": "A complete historical explainer can yield a measured suppression operating point.",
+  "baseline": "Project P2 and within-family variants",
+  "uncertainty": "tables/paired.csv",
+  "diagnosis": "Retention and suppression conflicted",
+  "measured_performance": "tables/test_summary.csv",
+  "phase_compute": {
+   "logical_standalone_worlds": 339334,
+   "standalone_selection_seconds": 1213.3629500437528,
+   "scope": "Whole phase, shared across branches and k. Includes repeated standalone attribution accounting."
+  }
+ }
+}

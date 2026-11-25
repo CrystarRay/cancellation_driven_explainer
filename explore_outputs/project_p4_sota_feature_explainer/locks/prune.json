@@ -1,0 +1,141 @@
+{
+ "choice": "base",
+ "operations": [
+  [
+   "shorter",
+   {
+    "rounds": 1
+   }
+  ],
+  [
+   "one_probe",
+   {
+    "probes": 1
+   }
+  ],
+  [
+   "two_refs",
+   {
+    "refs": 2
+   }
+  ],
+  [
+   "simple_start",
+   {
+    "start": "linear"
+   }
+  ],
+  [
+   "no_anchor",
+   {
+    "calibrate": false
+   }
+  ],
+  [
+   "no_empty_replay",
+   {
+    "target": false
+   }
+  ]
+ ],
+ "configs": {
+  "full": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "shorter": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 1,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "one_probe": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 1,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "two_refs": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 2,
+   "target": true,
+   "verify_start": true
+  },
+  "simple_start": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "linear",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "no_anchor": {
+   "move": "single",
+   "calibrate": false,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "no_empty_replay": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": false,
+   "verify_start": true
+  }
+ }
+}

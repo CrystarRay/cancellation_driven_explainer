@@ -1,0 +1,49 @@
+[
+ {
+  "method": "gradient",
+  "complete": true,
+  "worlds": 1,
+  "seconds": 0.02833659201860428
+ },
+ {
+  "method": "midpoint",
+  "complete": true,
+  "worlds": 1,
+  "seconds": 0.02648887410759926
+ },
+ {
+  "method": "ig",
+  "complete": true,
+  "worlds": 16,
+  "seconds": 0.16247890796512365
+ },
+ {
+  "method": "random",
+  "complete": true,
+  "worlds": 0,
+  "seconds": 0.00026882439851760864
+ },
+ {
+  "method": "recency",
+  "complete": true,
+  "worlds": 0,
+  "seconds": 0.004522089846432209
+ },
+ {
+  "method": "panel_stability",
+  "selected": [
+   5,
+   33,
+   81,
+   87,
+   134,
+   149,
+   184,
+   199
+  ],
+  "jaccard": 0.7777777777777778,
+  "repeat_equal": true,
+  "warm_repeat_s": 0.11467267107218504,
+  "alternate_s": 0.11507258098572493
+ }
+]

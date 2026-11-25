@@ -1,0 +1,18 @@
+{
+ "winner": "one_start",
+ "policy": {
+  "origin": "empty_panel",
+  "target": "native",
+  "start": "signed",
+  "calibration": "none",
+  "refresh": "never",
+  "moves": "double",
+  "portfolio": false,
+  "beam": false,
+  "stop": false,
+  "only_primary": true,
+  "anchor": true,
+  "rounds": 2,
+  "budget": 19
+ }
+}

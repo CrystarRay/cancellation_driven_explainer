@@ -1,0 +1,5 @@
+# What CollegeMsg can explain
+
+The inspected SNAP file has exactly 59,835 rows, three fields, 1,899 participants and no message text, weight, or per-message explanatory vector. Row number gives the preserved original message ID. A zero row used for batching carries no explanatory role. Both models qualify for a **derived representation intervention**.
+
+For message u→v at t, channels 0–7 are previous outgoing count of u, incoming count of v, incoming count of u, outgoing count of v, directed count u→v, elapsed seconds since u last sent, elapsed seconds since v last received, and directed count v→u. Counts and last times use strictly earlier timestamps. A missing gap is zero. Apply log(1+x), then training-channel mean/standard-deviation scaling. Tied messages read the same pre-group state. The intervention replaces an existing predictor input while counts, timestamps and later derived inputs stay fixed. It answers how the fitted predictor uses the representation. Changing or deleting a historical message would define a different game. Width is 3, 6 or 12 messages × eight channels, with k strictly below width. The UCI results are presented separately.

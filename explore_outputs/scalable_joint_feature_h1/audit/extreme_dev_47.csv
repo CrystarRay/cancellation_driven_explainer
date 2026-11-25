@@ -1,0 +1,5 @@
+query,seed,split,mode,case,events,native,compact,compact_error,seconds,first_batch,commits,stateful_native
+135863,47,dev,extreme,observed,"[22, 4422]",9.609311225961212,,,1.9715809794142842,0,526,0
+135863,47,dev,extreme,earliest,"[22, 4422]",9.608164163924144,,,1.9348162058740854,0,526,0
+135863,47,dev,extreme,max_min_depth,"[22, 4422]",9.609309095325353,,,1.8938239691779017,0,526,0
+135863,47,dev,extreme,both,"[22, 4422]",9.60816266949369,,,1.8883741600438952,0,526,0

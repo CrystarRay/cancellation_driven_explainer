@@ -1,0 +1,34 @@
+{
+ "accepted": "incumbent",
+ "configs": {
+  "base": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "bank",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  },
+  "repair": {
+   "move": "single",
+   "calibrate": true,
+   "refresh": "never",
+   "risk": "mean",
+   "panel": "common",
+   "rounds": 2,
+   "probes": 2,
+   "start": "robust",
+   "stop": false,
+   "refs": 3,
+   "target": true,
+   "verify_start": true
+  }
+ },
+ "observed_gap": 0.044563842015080506
+}

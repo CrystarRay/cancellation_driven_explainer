@@ -1,0 +1,7 @@
+# Numerical stability of historical feature explanations
+
+For the first two chronological confirmation queries, perturb each selected event-feature vector toward a deterministically chosen earlier fitting vector. The combined L2 step is at most 0.03. Recompute every explanation under the same fixed reference, coalition draws and historical retrieval. All query/seed/level checks passed the 0.01 logit-preservation threshold; the largest absolute change was 0.00172 or smaller. This measures numerical robustness within the supplied representation. It supplies no validated text-level meaning-preserving edit.
+
+At two events, mean top-k Jaccard was 0.9833 for V1 and midpoint, and 1.0000 for IG16, sampled Owen and ablation. V1's mean signed-score cosine was 0.999998. At one event V1's overlap was 0.9951. Most sets did not change, and two query identities give little power to distinguish methods. No stability advantage is supported. Reusing the same Owen paths controls estimator randomness; separate half-sample comparisons yielded median relative disagreement of 0.063 for the two-event Owen approximation over all confirmation targets. That diagnostic is the norm of the half-difference between the two antithetic-pair estimates divided by the norm of their pooled estimate. It is not a calibrated standard error.
+
+[Stability by target](tables/stability_by_query.csv) · [Coalition sampling diagnostic](tables/owen_sampling.csv)

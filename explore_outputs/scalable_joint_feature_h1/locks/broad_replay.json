@@ -1,0 +1,107 @@
+{
+  "design": "One uniform draw per query from all recurrent-only events at or above the 90th minimum-depth percentile, excluding existing main and extremal panel donors. No compute-based filtering. Use two largest raw fitting-reference distances of that deep event and the largest of the enrolled direct donor. Enumerate all eight observed-background removal groups; compare serial and four-row batched calls, in that order. No attribution fitting. Both development queries at seed 11, all four confirmation queries at all seeds. Warm native forward budget 180 s per game, checking at batch boundaries.",
+  "games": [
+    {
+      "query": 135863,
+      "split": "dev",
+      "deep": 18690,
+      "direct": 132311,
+      "min_depth": 30,
+      "max_depth": 278,
+      "threshold": 28,
+      "sampling_population": 2766,
+      "structural_updates": 14345,
+      "active_commits": 411,
+      "deep_cols": [
+        3,
+        57
+      ],
+      "direct_col": 110
+    },
+    {
+      "query": 139854,
+      "split": "dev",
+      "deep": 674,
+      "direct": 62723,
+      "min_depth": 35,
+      "max_depth": 192,
+      "threshold": 27,
+      "sampling_population": 3207,
+      "structural_updates": 5176,
+      "active_commits": 267,
+      "deep_cols": [
+        57,
+        73
+      ],
+      "direct_col": 14
+    },
+    {
+      "query": 142071,
+      "split": "test",
+      "deep": 14167,
+      "direct": 37572,
+      "min_depth": 29,
+      "max_depth": 164,
+      "threshold": 24,
+      "sampling_population": 3293,
+      "structural_updates": 4732,
+      "active_commits": 215,
+      "deep_cols": [
+        3,
+        57
+      ],
+      "direct_col": 110
+    },
+    {
+      "query": 146466,
+      "split": "test",
+      "deep": 30566,
+      "direct": 126773,
+      "min_depth": 37,
+      "max_depth": 54,
+      "threshold": 26,
+      "sampling_population": 3140,
+      "structural_updates": 149,
+      "active_commits": 69,
+      "deep_cols": [
+        18,
+        20
+      ],
+      "direct_col": 89
+    },
+    {
+      "query": 150855,
+      "split": "test",
+      "deep": 107201,
+      "direct": 149649,
+      "min_depth": 37,
+      "max_depth": 70,
+      "threshold": 29,
+      "sampling_population": 3268,
+      "structural_updates": 147,
+      "active_commits": 85,
+      "deep_cols": [
+        57,
+        73
+      ],
+      "direct_col": 89
+    },
+    {
+      "query": 155254,
+      "split": "test",
+      "deep": 94943,
+      "direct": 97421,
+      "min_depth": 25,
+      "max_depth": 101,
+      "threshold": 22,
+      "sampling_population": 3793,
+      "structural_updates": 1560,
+      "active_commits": 152,
+      "deep_cols": [
+        3,
+        57
+      ],
+      "direct_col": 57
+    }
+  ]
+}

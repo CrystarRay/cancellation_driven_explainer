@@ -1,0 +1,7 @@
+# Outcome B · Partial progress
+
+For inexpensive discovery of a few influential raw features under the measured replacement protocol, use the reference-scaled midpoint gradient as the baseline to beat. When an application requires both a signed event total and feature credits summing to that total, V1 is a usable inexpensive option. Report its declared reference, actual event IDs and signed cells. For decisions requiring the most accurate individual coalition-game allocations, the sampled Owen comparator was strongest in the small exact subgames; establish sampling convergence before making that claim in the full game.
+
+The constrained midpoint calculation is elementary projection onto a measured secant, and hierarchical event-feature attribution already has published precedents. The evidence does not justify a novel TGNN feature-explainer paper. Preserve the shared-path replay, signed-cell API, qualified benchmark and negative ranking result.
+
+The single strongest next experiment would freeze V1 and the same baselines on a fresh temporal task with controlled multi-commit history, a finite planted feature interaction with known signed effects, and event-specific references. Prespecify exact small-game credit and finite removal/retention at matched runtime against a converged event-grouped Owen estimator. This would directly test whether V1's inexpensive hierarchy remains useful where recurrent dependencies last longer than one batch.

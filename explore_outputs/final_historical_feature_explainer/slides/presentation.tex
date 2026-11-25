@@ -1,0 +1,104 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=13.333in,paperheight=7.5in,left=.68in,right=.68in,top=.49in,bottom=.45in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,graphicx,xcolor,amsmath,amssymb,booktabs,hyperref}
+\definecolor{ink}{HTML}{17334A}\definecolor{teal}{HTML}{007E78}\definecolor{ochre}{HTML}{A55919}
+\hypersetup{pdftitle={Efficient Historical Feature Explanation for Temporal Graph Neural Networks via Reference-Local Search}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\raggedright
+\newcounter{frameidx}
+\newcommand{\slide}[2]{\ifnum\value{frameidx}>0\newpage\fi\stepcounter{frameidx}\sffamily\color{ink}\fontsize{14}{17}\selectfont{\color{teal}\bfseries #1\hfill\theframeidx\,/\,15}\par\vspace{.08in}{\color{teal}\rule{\linewidth}{1.15pt}}\par\vspace{.21in}{\fontsize{33}{37}\selectfont\bfseries #2\par}\vspace{.24in}\fontsize{21}{27}\selectfont}
+\newcommand{\key}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\graph}[2]{\begin{center}\includegraphics[width=#2\linewidth,height=3.8in,keepaspectratio]{../figures/#1.pdf}\end{center}}
+\newcommand{\lineitem}[2]{\key{#1}\par #2\par\vspace{.23in}}
+\newcommand{\aside}[1]{\par\vspace{.12in}{\fontsize{17}{21}\selectfont #1\par}}
+\begin{document}
+\slide{TEMPORAL GRAPH LEARNING}{Efficient Historical Feature Explanation for Temporal Graph Neural Networks via Reference-Local Search}
+\vspace{.32in}
+Which few raw features of past interactions can preserve a link prediction?\par
+\vfill
+\key{Class project}\par Frozen P6 explainer and P6-B benchmark
+
+\slide{EXPLANATION UNIT}{A historical feature has an address}
+\lineitem{Query 136842 on Wikipedia}{The model scores a link using the interactions it has already seen.}
+\lineitem{Event 136203, coordinate 14}{The factual input at this address is 1.9533. Its fitting-mean replacement is $-0.12457$.}
+\lineitem{The question}{If we can keep just eight raw coordinates, which eight together preserve the original prediction?}
+
+\slide{FROZEN PREDICTORS}{An edit must travel through the model's history}
+\begin{minipage}[t]{.47\linewidth}\key{Wikipedia TGN}\par\medskip
+Past event feature\\$\downarrow$\\Message and memory update\\$\downarrow$\\Query readout and logit
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}\key{Reddit TGAT}\par\medskip
+Past event feature\\$\downarrow$\\Temporal-neighbor attention\\$\downarrow$\\Query readout and logit
+\end{minipage}
+\vfill\aside{Conceptual pathways. Each intervention preserves event identities, timestamps and the predictor's native computation.}
+
+\slide{EVALUATION}{Keep a set, then measure the prediction}
+\lineitem{Keep}{Preserve exactly $k$ eligible coordinates. Replace the eligible complement with a declared reference $b$.}
+\[
+   L(S)=\tfrac13\sum_{b=1}^3\left|\,f(x_b(S))-y\,\right|
+\]
+\lineitem{Primary endpoint}{Smaller average logit error means the retained features better preserve the factual prediction $y$.}
+\aside{Removal replaces the selected coordinates instead. Positive signed suppression means removal weakens the factual predicted class.}
+
+\slide{COMPARATORS}{Credit assignment and sparse selection}
+\lineitem{Integrated Gradients}{Accumulates feature derivatives along a path from a reference to the factual input.}
+\lineitem{Feature Owen}{Distributes prediction credit across features in coalitions grouped by historical event.}
+\lineitem{Objective-matched comparison}{Rank by each method's credits, then give its initialization the common native search wrapper. Charge both attribution and search.}
+
+\slide{METHOD}{Estimate effects where restoration begins}
+\graph{02_reference_gradient}{.71}
+\[
+c_{b,i}=\left.\frac{\partial f}{\partial x_i}\right|_{x_b(\varnothing)}(x_i-b_i),
+\qquad t_b=y-f(x_b(\varnothing)).
+\]
+\aside{Three all-replaced histories give three signed estimates per address and three target contrasts.}
+
+\slide{METHOD}{Let native measurements guide the swaps}
+\lineitem{1. Balance the start}{Choose $k$ coordinates whose summed credits approach the three targets. Replay this set.}
+\lineitem{2. Correct the starting prediction}{From the measured residual $r_b(S)$, predict a swap with $r_b(S)+c_{b,\mathrm{add}}-c_{b,\mathrm{drop}}$.}
+\lineitem{3. Spend two rounds on exact replay}{Rank single and bounded double swaps. Test two masks per round. Return the measured set with lowest mean error.}
+
+\slide{VERIFIED EXAMPLE}{Eight coordinates preserve one Wikipedia prediction}
+\begin{minipage}[c]{.62\linewidth}\includegraphics[width=\linewidth]{../figures/09_example.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{.335\linewidth}
+\key{Factual logit}\\1.45753\par\medskip
+\key{Native panel error}\\Start \hfill 0.01978\\Round 1 \hfill 0.01129\\Round 2 \hfill 0.01101
+\end{minipage}
+\vfill\aside{Query 136842, seed 11. The eight bars are fitting-mean local credits. Keep and remove are separately verified on 11 reference vectors after selection.}
+
+\slide{EXPERIMENT}{512 paired settings across 32 links}
+\begin{minipage}[t]{.46\linewidth}
+\lineitem{Wikipedia TGN}{16 links, three frozen checkpoints.}
+\lineitem{Reddit TGAT}{16 links, one frozen checkpoint.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\lineitem{Identical eligibility}{576 or 1,152 raw addresses. Keep 4, 8, 16 or 32.}
+\lineitem{Donor separation}{Three fitting references for selection. Eight withheld donors for transfer.}
+\end{minipage}
+\vfill\aside{Retrospective completion on P6's original confirmation links. Paired intervals resample links, keeping widths, budgets and seeds together.}
+
+\slide{PRIMARY COMPARISON}{Lower in-panel error than feature Owen plus search}
+\graph{05_owen_paired}{.94}
+\key{Wikipedia}\quad 0.02694 vs.\ 0.03015\hfill\key{Reddit}\quad 0.26152 vs.\ 0.35954\par
+\aside{P6 first in each pair. Negative differences favor P6. Bars give dataset-adjusted 97.5\% link-bootstrap intervals. The comparator adapts the author solver to the common feature game.}
+
+\slide{BASELINES}{At high width, forward greedy leads on Reddit}
+\graph{06_width}{.92}
+\aside{P6 had the lowest pooled Wikipedia panel error. Reddit forward greedy reached 0.22071 versus P6's 0.26152. P6 improved over P2 and P4 on the fitting panel of both datasets.}
+
+\slide{COMPUTATION}{What does one explanation cost?}
+\graph{04_compute}{.88}
+\aside{P6 used 18 selection worlds, including three differentiated together in one backward call. With preparation charged in full, P6 took 8.87 s on Wikipedia and 2.39 s on Reddit. Owen plus search took 523.68 s and 127.27 s.}
+
+\slide{COMPONENT ANALYSIS}{What happened when we removed components?}
+\graph{08_ablation}{.92}
+\aside{Separate pruning links. A static residual increased error on both datasets. The factual-gradient origin helped Wikipedia and hurt Reddit. No deletion met the two-dataset preservation rule. Final pruning saved zero worlds.}
+
+\slide{LIMITATIONS}{A subset can fit its three reference values}
+\graph{07_transfer}{.92}
+\aside{On eight withheld Reddit donors, mean error was 0.65054 for P6 and 0.61054 for P2. P6 also had weaker signed Reddit suppression than Owen plus search, 0.30015 versus 0.39308.}
+
+\slide{CONCLUSION}{Native feedback makes a small search budget useful}
+\lineitem{What the experiment supports}{Reference-local gradients and measured swaps gave low in-panel error at large candidate widths, with 18 selection worlds.}
+\lineitem{Where another method wins}{Forward greedy bought better Reddit retention with more evaluations. P2 transferred better to withheld Reddit donors.}
+\lineitem{Scope}{Two frozen model--dataset pairs, structurally enrolled events, and a specified replacement game. The evidence supports efficient sparse sufficiency in this setting.}
+\end{document}

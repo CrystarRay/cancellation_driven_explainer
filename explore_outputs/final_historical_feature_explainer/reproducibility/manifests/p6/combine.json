@@ -1,0 +1,36 @@
+{
+ "best": "A_empty_panel",
+ "initbest": "A_empty_panel",
+ "methods": {
+  "A_empty_panel": {
+   "origin": "empty_panel",
+   "target": "native",
+   "start": "signed",
+   "calibration": "none",
+   "refresh": "never",
+   "moves": "single",
+   "portfolio": false,
+   "beam": false,
+   "stop": false,
+   "only_primary": false,
+   "anchor": true,
+   "rounds": 2,
+   "budget": 19
+  },
+  "plus_D_double": {
+   "origin": "empty_panel",
+   "target": "native",
+   "start": "signed",
+   "calibration": "none",
+   "refresh": "never",
+   "moves": "double",
+   "portfolio": false,
+   "beam": false,
+   "stop": false,
+   "only_primary": false,
+   "anchor": true,
+   "rounds": 2,
+   "budget": 19
+  }
+ }
+}

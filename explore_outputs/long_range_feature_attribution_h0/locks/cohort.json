@@ -1,0 +1,103 @@
+{
+  "lookback": 12,
+  "excluded": [
+    {
+      "path": "temporal_sensitivity_sota_v1/queries.csv",
+      "sha256": "1d7e50e267892398da413ea34bc319bd682eb99845c8d037f6c2cd31991c053b"
+    },
+    {
+      "path": "temporal_sensitivity_sota_v1/extra_queries.csv",
+      "sha256": "5fb3be1d313d41863bd44b43c4565ded7063e204427e90c509a1379ca53a016d"
+    },
+    {
+      "path": "temporal_agop_longitudinal_cases/wikipedia_cases.csv",
+      "sha256": "d70f3500e530db0619aa701aaac27fdbbf5da706dcf05e98e528611b3cd56c81"
+    },
+    {
+      "path": "event_by_event_dynamic_agop/CASE_MANIFEST.csv",
+      "sha256": "4fa8af02c0452c9dd33d43bd30635e20861022316ea14a89611d013fef35974d"
+    },
+    {
+      "path": "agop_jacobian_mechanism_p0/NEW_ANCHORS.csv",
+      "sha256": "daf8ea35eaffa383b358cea1539601603565ac496def764b7b96440bdcad7e27"
+    },
+    {
+      "path": "agop_jacobian_mechanism_p0/FIT_POOL.csv",
+      "sha256": "938a22765528da26e168c10d8424f2b71230f2d63a4b8a67c4caa184cb752b9e"
+    },
+    {
+      "path": "temporal_gradient_reorganization_q0/FIT_POOL.csv",
+      "sha256": "938a22765528da26e168c10d8424f2b71230f2d63a4b8a67c4caa184cb752b9e"
+    },
+    {
+      "path": "temporal_gradient_reorganization_q0/TRANSITION_MANIFEST.csv",
+      "sha256": "1ec4830fc77abb7eefdda8457c6e721cb0f8661fba23145a36fc9831e08252d9"
+    },
+    {
+      "path": "oneshot_agop_backtracking_t0/runs/11/FIT_QUERIES.csv",
+      "sha256": "8e5e00454e966fce8d43588e5e7100fa055ed59e37221e6421e06d846106d1c8"
+    },
+    {
+      "path": "temporal_gradient_reorganization_q0/NEW_ANCHORS.csv",
+      "sha256": "11854e945402bc402d1e92d5daba3ab7dd56e345b4f3c7bb25acbb6fd1325c56"
+    },
+    {
+      "path": "agop_weight_geometry_r0/COHORT.csv",
+      "sha256": "3e46cb864ffbaf8304a8b688bdf2240dfec565f7c354dd73285e7d252afe261f"
+    },
+    {
+      "path": "gradient_selection_v1/cohort.csv",
+      "sha256": "75add35033410816dbde24a9f1beeaed4c3b000b174a16277c335b7921b52a06"
+    },
+    {
+      "path": "gate_conditioned_geometry_r0/seed11/observations.csv",
+      "sha256": "372010a43d48190c4d5e64f16aef81c57d07f65a80979d4cf6ce577141aacb61"
+    },
+    {
+      "path": "gate_conditioned_geometry_r0/pilot/observations.csv",
+      "sha256": "76b471e59c88fb852d5e3b9de703f00f1e9b36e8aaaa6721bd381457fc4813a2"
+    },
+    {
+      "path": "tgn_feature_explainer_fex0/cohort.csv",
+      "sha256": "4c6ae7a84d95f3c3f76ffd37dcdea6e802105a6e6b5a4f7e7f5b75778953c359"
+    },
+    {
+      "path": "historical_feature_explainer_fex1/cohort.csv",
+      "sha256": "ae1283cff10f3abe3af9b9b3bb5ee6fa8f7a3bc56657b2afd17a6446bfe91ec1"
+    },
+    {
+      "path": "tgn_feature_discovery_fex2/cohort.csv",
+      "sha256": "f716afed0d103568bf5fd9f62880bf788f3e9eead4b703a51fae9fb14ab3cb32"
+    },
+    {
+      "path": "autonomous_tgn_feature_explainer_fex3/cohort.csv",
+      "sha256": "052e7592411c0e879b3c7c6dd82c19baf14b6aef7cf45b90e3c0fca95343856c"
+    },
+    {
+      "path": "tgn_feature_explainer_fex4/cohort.csv",
+      "sha256": "1edb70eec455eefb4f0c1274b79de3bd5fcc74a8b78808155d0c7ad3ea5468f9"
+    },
+    {
+      "path": "tgn_feature_explainer_fex4/cross_batch/qualification.csv",
+      "sha256": "1f41e0fbece1e7c83ae478e00dbd82b79198eea3441b87c3e3fafed1501652a5"
+    },
+    {
+      "path": "shared_predictive_subspace_s1/fit_queries.csv",
+      "sha256": "e82a0e6ec12cfa61031269d0399b94863abffbd33662fb36a08811ce8facc0df"
+    },
+    {
+      "path": "shared_predictive_subspace_s1/dev_queries.csv",
+      "sha256": "b54e03088f964ada52e8ab3c9a97dbe73ca5f968beba73e7f3beb80e63456d19"
+    },
+    {
+      "path": "shared_predictive_subspace_s1/test_queries.csv",
+      "sha256": "90d0d5d39b546030babc641724721c8c2ae7ccec4b00d050311560ffa0d4c74b"
+    }
+  ],
+  "excluded_event_count": 4188,
+  "cohort_sha256": "4431eccb59be724c7e20c2d4a6726d822b63cfaaece0ac8ab1992ec62b8ae3ea",
+  "query_screen": "9496604c719bcf96cd52be718d3ad11c9ea4ff4f2704a6d5fb540dd59a2ff30b",
+  "inventory": "f6141f0798c6a562ac4a1289019153931db83aaab1336ffd4b25a39dc221ca5a",
+  "design": "5742ce87170b44a22c606b77788e6861504aac9c85c17641b3a40762760a7042",
+  "seconds": 0.9188861437141895
+}

@@ -1,0 +1,3 @@
+# A discriminating next experiment
+
+Test whether one additional native keep evaluation on a randomly held-back fitting donor predicts when the ordinary and bank-initialized solvers disagree on future references. Register the donor distribution, a fixed ceiling equal to the existing total budget, selection between the two masks, and a no-diagnostic control that spends the same world on an extra exchange. Measure panel loss, unseen upper-tail loss, suppression and actual end-to-end latency on more independent temporal blocks. The present results motivate this from the large unseen-versus-panel error and the strong same-cost ordinary initializer.

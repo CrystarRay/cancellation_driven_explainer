@@ -1,0 +1,82 @@
+[
+  {
+    "dataset": "wiki",
+    "model": "TGN",
+    "seed": 11,
+    "query": 134346,
+    "d": 1152,
+    "k": 8,
+    "seconds": 6.548957092687488,
+    "peak_mib": 1373.953125
+  },
+  {
+    "dataset": "wiki",
+    "model": "TGN",
+    "seed": 29,
+    "query": 134346,
+    "d": 1152,
+    "k": 8,
+    "seconds": 7.066681901924312,
+    "peak_mib": 1382.9765625
+  },
+  {
+    "dataset": "wiki",
+    "model": "TGN",
+    "seed": 47,
+    "query": 134346,
+    "d": 1152,
+    "k": 8,
+    "seconds": 6.813062511384487,
+    "peak_mib": 1389.66796875
+  },
+  {
+    "dataset": "wiki",
+    "model": "TGAT",
+    "seed": 0,
+    "query": 134346,
+    "d": 1152,
+    "k": 8,
+    "seconds": 3.978491864167154,
+    "peak_mib": 1000.47265625
+  },
+  {
+    "dataset": "reddit",
+    "model": "TGN",
+    "seed": 0,
+    "query": 573682,
+    "d": 1152,
+    "k": 8,
+    "seconds": 13.964037487283349,
+    "peak_mib": 3064.68359375
+  },
+  {
+    "dataset": "reddit",
+    "model": "TGAT",
+    "seed": 0,
+    "query": 573682,
+    "d": 1152,
+    "k": 8,
+    "seconds": 5.691555932164192,
+    "peak_mib": 2236.43359375
+  },
+  {
+    "dataset": "uci",
+    "model": "TGN",
+    "seed": 7821,
+    "query": 51047,
+    "d": 96,
+    "k": 8,
+    "seconds": 4.526931516826153,
+    "peak_mib": 632.50390625
+  },
+  {
+    "dataset": "uci",
+    "model": "TGAT",
+    "seed": 7821,
+    "query": 51047,
+    "d": 96,
+    "k": 8,
+    "seconds": 4.8170800637453794,
+    "peak_mib": 632.91796875
+  }
+]

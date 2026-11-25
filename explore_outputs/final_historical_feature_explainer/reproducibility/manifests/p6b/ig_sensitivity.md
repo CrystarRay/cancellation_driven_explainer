@@ -1,0 +1,3 @@
+# Quadrature sensitivity supplement
+
+The protocol comparator is still 16 Gauss–Legendre nodes. On the qualification link at width 144 the Reddit completeness residual was 0.00230 logit for an endpoint difference of 0.03214. To quantify numerical integration sensitivity at full widths, repeat the frozen IG formula at 64 nodes with the identical ranking and common wrapper. Record both residuals and the absolute change of the credit vector. This is supplementary. All 128 registered contexts are enrolled, logical and wall costs are charged, and the study's primary test, main IG16 comparator, majority roster and cohorts remain fixed.

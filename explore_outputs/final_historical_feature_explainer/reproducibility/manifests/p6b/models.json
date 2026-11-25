@@ -1,0 +1,41 @@
+{
+ "wikipedia": {
+  "11": {
+   "path": "/home/chenruizhang/.paseo/worktrees/0id739ap/puny-hound/explore_outputs/agop_early_training_v1/checkpoints/normal_11/step_001985.pt",
+   "sha256": "10ed80226036d16abfd0f80d41091dd79b7b9ad0b5b7e5e9faeef4e29767d486",
+   "precision": "repaired-mask full-float64",
+   "step": 1985
+  },
+  "29": {
+   "path": "/home/chenruizhang/.paseo/worktrees/0id739ap/puny-hound/explore_outputs/agop_early_training_v1/checkpoints/normal_29/step_001985.pt",
+   "sha256": "1c7f585fb704f43c881f58b572f0ae005f90e0e22c6e7363b8d11e820630434c",
+   "precision": "repaired-mask full-float64",
+   "step": 1985
+  },
+  "47": {
+   "path": "/home/chenruizhang/.paseo/worktrees/0id739ap/puny-hound/explore_outputs/agop_early_training_v1/checkpoints/normal_47/step_001985.pt",
+   "sha256": "c4a99f31b91370909b1ae5174d6210530b45a197a8051ced899ccd8085569a25",
+   "precision": "repaired-mask full-float64",
+   "step": 1985
+  }
+ },
+ "reddit": {
+  "path": "/home/chenruizhang/.paseo/worktrees/operation-aware-results-clean/QIEA-TGX/TGNNmodels/xgraph/models/checkpoints/tgat_reddit_best.pth",
+  "sha256": "e96e296bdcbec31b0af5f8830ea8811626161b896d16f4ef7a74cf2ae3cf91dd",
+  "native_precision": "float32",
+  "source_commit": "8793d95bacd39881ca66ca45cdea90b1c272968f",
+  "dataset_hashes": {
+   "model": "e96e296bdcbec31b0af5f8830ea8811626161b896d16f4ef7a74cf2ae3cf91dd",
+   "queries": "f8322a8bbc07e73e4f7bd2718e2d0b9200ae1d32a069e42978fbc5614217c3d9",
+   "config": "1615b81bf8ea5082f36fe6fedaa1a5d06ca8849c994b2347fd7dd530058a1be7",
+   "data_index": "7758befcc2041e8960e74fa5cc380dc55caf19271158a49f79284a54e2b07757",
+   "data_raw": "ea64e989e9ad6f37a3bea3d92d12daa8a67ae7e0a7f14f8a40babb3b90b4189e"
+  }
+ },
+ "main_repo_head": "61cadbc00e98f8ac5e79741df1902a5043e09b4f",
+ "shared_cache": "scalable_joint_feature_h1/contexts",
+ "host": "Linux-5.14.0-687.42.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+ "torch": "2.5.1+cu124",
+ "numpy": "2.2.6"
+}

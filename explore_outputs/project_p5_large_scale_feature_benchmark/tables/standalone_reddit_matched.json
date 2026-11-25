@@ -1,0 +1,30 @@
+[
+ {
+  "dataset": "reddit",
+  "method": "matched",
+  "query": 531354,
+  "run": "cold",
+  "prepare_s": 2.605875459499657,
+  "select_s": 0.13039182778447866,
+  "verify_s": 0.04196798522025347,
+  "elapsed": 2.7782352725043893,
+  "worlds": 19,
+  "back": 1,
+  "peak_kib": 2239676,
+  "panel": 0.6013861497243246
+ },
+ {
+  "dataset": "reddit",
+  "method": "matched",
+  "query": 531354,
+  "run": "repeat",
+  "prepare_s": 0.01934117916971445,
+  "select_s": 0.0599434282630682,
+  "verify_s": 0.03930980619043112,
+  "elapsed": 0.11859441362321377,
+  "worlds": 19,
+  "back": 1,
+  "peak_kib": 2239676,
+  "panel": 0.6013861497243246
+ }
+]

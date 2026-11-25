@@ -1,0 +1,30 @@
+[
+ {
+  "dataset": "wiki",
+  "method": "matched",
+  "query": 130944,
+  "run": "cold",
+  "prepare_s": 8.158802573569119,
+  "select_s": 0.17600373923778534,
+  "verify_s": 0.12113866303116083,
+  "elapsed": 8.455944975838065,
+  "worlds": 19,
+  "back": 1,
+  "peak_kib": 1404464,
+  "panel": 0.061775686773407536
+ },
+ {
+  "dataset": "wiki",
+  "method": "matched",
+  "query": 130944,
+  "run": "repeat",
+  "prepare_s": 0.004132836125791073,
+  "select_s": 0.17020809929817915,
+  "verify_s": 0.11897453293204308,
+  "elapsed": 0.2933154683560133,
+  "worlds": 19,
+  "back": 1,
+  "peak_kib": 1404464,
+  "panel": 0.061775686773407536
+ }
+]

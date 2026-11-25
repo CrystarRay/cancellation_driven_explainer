@@ -1,0 +1,45 @@
+dataset,method,status,links,settings,expected,widths,budgets,original,official_reproduction,native_adapter,exact_game_qualification,reason
+wiki,ig64,FULL,16,384,384,"576,1152","4,8,16,32",ig64,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,gradient,FULL,16,384,384,"576,1152","4,8,16,32",gradient,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,midpoint,FULL,16,384,384,"576,1152","4,8,16,32",midpoint,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,ig,FULL,16,384,384,"576,1152","4,8,16,32",ig,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,ablation,FULL,16,384,384,"576,1152","4,8,16,32",ablation,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,kernel,FULL,16,384,384,"576,1152","4,8,16,32",KernelSHAP,Pinned SHAP library,160 coalition samples on native flat game,"Numerical endpoints, repeat seeds; no full-size exact oracle",Full paired coverage
+wiki,random_top,FULL,16,384,384,"576,1152","4,8,16,32",random_top,Sanity ranking,Seeded structural or random order,Identity and cardinality checks,Full paired coverage
+wiki,structural,FULL,16,384,384,"576,1152","4,8,16,32",structural,Sanity ranking,Seeded structural or random order,Identity and cardinality checks,Full paired coverage
+wiki,recency,FULL,16,384,384,"576,1152","4,8,16,32",recency,Sanity ranking,Seeded structural or random order,Identity and cardinality checks,Full paired coverage
+wiki,author8,FULL,16,384,384,"576,1152","4,8,16,32",TGNNSHAP feature Owen,Original-host example reproduced,"Author feature solver + common native valuation, outer 8 / inner 192",Exhaustive 8-cell control + stochastic convergence,Full paired coverage
+wiki,author550,PARTIAL,4,16,384,576,"4,8,16,32",TGNNSHAP feature Owen,Original-host example reproduced,"Author feature solver + common native valuation, outer 550 / inner 96",Exhaustive 8-cell control + stochastic convergence,Registered four-link extension and 32768-world cap
+wiki,perm1,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,perm2,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,perm4,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,panel_gradient,FULL,16,384,384,"576,1152","4,8,16,32",gradient,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,panel_midpoint,FULL,16,384,384,"576,1152","4,8,16,32",midpoint,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,panel_ig,FULL,16,384,384,"576,1152","4,8,16,32",ig,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,panel_ablation,FULL,16,384,384,"576,1152","4,8,16,32",ablation,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,panel_author8,FULL,16,384,384,"576,1152","4,8,16,32",TGNNSHAP feature Owen,Original-host example reproduced,"Author feature solver + common native valuation, outer 8 / inner 192",Exhaustive 8-cell control + stochastic convergence,Full paired coverage
+wiki,P6,FULL,16,384,384,"576,1152","4,8,16,32",P6,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,P2,FULL,16,384,384,"576,1152","4,8,16,32",P2,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,P4,FULL,16,384,384,"576,1152","4,8,16,32",P4,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,ordinary,FULL,16,384,384,"576,1152","4,8,16,32",ordinary,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,IG3_exchange,FULL,16,384,384,"576,1152","4,8,16,32",IG3_exchange,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,signed_balance,FULL,16,384,384,"576,1152","4,8,16,32",signed_balance,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,mask,FULL,16,384,384,"576,1152","4,8,16,32",mask,Prior project implementation,Released native selection procedure,Release checks and native verification,Full paired coverage
+wiki,forward,FULL,16,384,384,"576,1152","4,8,16,32",Native forward greedy,Direct objective baseline,Complete legal neighbors per step,Objective and hard cardinality checked on returned sets,Full paired coverage
+wiki,backward,INFEASIBLE,0,0,384,,,Native backward greedy,Direct objective baseline,Complete legal neighbors per step,Objective and hard cardinality checked on returned sets,2048-world cap reached before target k
+wiki,perm_guided,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,wrap_ig64,FULL,16,384,384,"576,1152","4,8,16,32",ig64,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_gradient,FULL,16,384,384,"576,1152","4,8,16,32",gradient,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_midpoint,FULL,16,384,384,"576,1152","4,8,16,32",midpoint,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_ig,FULL,16,384,384,"576,1152","4,8,16,32",ig,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_ablation,FULL,16,384,384,"576,1152","4,8,16,32",ablation,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_author8,FULL,16,384,384,"576,1152","4,8,16,32",TGNNSHAP feature Owen,Original-host example reproduced,"Author feature solver + common native valuation, outer 8 / inner 192",Exhaustive 8-cell control + stochastic convergence,Full paired coverage
+wiki,wrap_author550,PARTIAL,4,16,384,576,"4,8,16,32",TGNNSHAP feature Owen,Original-host example reproduced,"Author feature solver + common native valuation, outer 550 / inner 96",Exhaustive 8-cell control + stochastic convergence,Registered four-link extension and 32768-world cap
+wiki,wrap_perm1,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,wrap_perm2,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,wrap_perm4,FULL,16,384,384,"576,1152","4,8,16,32",Hierarchical permutation Owen,Independent approximation,Complete event-block permutations on common game,Exact 8-cell reference,Full paired coverage
+wiki,wrap_panel_gradient,FULL,16,384,384,"576,1152","4,8,16,32",gradient,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_panel_midpoint,FULL,16,384,384,"576,1152","4,8,16,32",midpoint,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_panel_ig,FULL,16,384,384,"576,1152","4,8,16,32",ig,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_panel_ablation,FULL,16,384,384,"576,1152","4,8,16,32",ablation,General-purpose method,Native original historical features,Endpoint/gradient or finite replacement checks,Full paired coverage
+wiki,wrap_panel_author8,FULL,16,384,384,"576,1152","4,8,16,32",TGNNSHAP feature Owen,Original-host example reproduced,"Author feature solver + common native valuation, outer 8 / inner 192",Exhaustive 8-cell control + stochastic convergence,Full paired coverage

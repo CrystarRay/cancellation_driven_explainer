@@ -1,0 +1,15 @@
+{
+  "seed": 29,
+  "query": 142071,
+  "split": "test",
+  "mode": "panel",
+  "checkpoint": "1c7f585fb704f43c881f58b572f0ae005f90e0e22c6e7363b8d11e820630434c",
+  "parameter_hash": "0bc0a601c09bb78beaa7aba520f408de8efd89d9cc5098b27e85bce182ceb911",
+  "max_logit_error": 8.881784197001252e-16,
+  "analytical": -8.64912250081849e-05,
+  "central": -8.649123639514754e-05,
+  "fd_error": 1.1386962634743134e-11,
+  "qualified": true,
+  "total_seconds": 12.380845185369253,
+  "max_rss_kib": 1964212
+}

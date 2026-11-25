@@ -1,0 +1,24 @@
+{
+  "sha256": "1edb70eec455eefb4f0c1274b79de3bd5fcc74a8b78808155d0c7ad3ea5468f9",
+  "development": "Reuse the eight FEX3 development queries and dependency snapshots.",
+  "confirmation": "Partition valid test batch numbers into 12 chronological blocks. Cycle from the middle within a block, preferring previously unsampled batches. Select the first positive target with a strictly earlier committed batch and both endpoints having distinct last-event IDs there. Exclude prior registered target endpoint pairs, query IDs, and donor IDs. No measured outcome was accessed.",
+  "registries": {
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/temporal_sensitivity_sota_v1/queries.csv": "1d7e50e267892398da413ea34bc319bd682eb99845c8d037f6c2cd31991c053b",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/temporal_sensitivity_sota_v1/extra_queries.csv": "5fb3be1d313d41863bd44b43c4565ded7063e204427e90c509a1379ca53a016d",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/temporal_agop_longitudinal_cases/wikipedia_cases.csv": "d70f3500e530db0619aa701aaac27fdbbf5da706dcf05e98e528611b3cd56c81",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/event_by_event_dynamic_agop/CASE_MANIFEST.csv": "4fa8af02c0452c9dd33d43bd30635e20861022316ea14a89611d013fef35974d",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/agop_jacobian_mechanism_p0/NEW_ANCHORS.csv": "daf8ea35eaffa383b358cea1539601603565ac496def764b7b96440bdcad7e27",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/agop_jacobian_mechanism_p0/FIT_POOL.csv": "938a22765528da26e168c10d8424f2b71230f2d63a4b8a67c4caa184cb752b9e",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/temporal_gradient_reorganization_q0/FIT_POOL.csv": "938a22765528da26e168c10d8424f2b71230f2d63a4b8a67c4caa184cb752b9e",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/temporal_gradient_reorganization_q0/TRANSITION_MANIFEST.csv": "1ec4830fc77abb7eefdda8457c6e721cb0f8661fba23145a36fc9831e08252d9",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/oneshot_agop_backtracking_t0/runs/11/FIT_QUERIES.csv": "8e5e00454e966fce8d43588e5e7100fa055ed59e37221e6421e06d846106d1c8",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/agop_weight_geometry_r0/COHORT.csv": "3e46cb864ffbaf8304a8b688bdf2240dfec565f7c354dd73285e7d252afe261f",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/gradient_selection_v1/cohort.csv": "75add35033410816dbde24a9f1beeaed4c3b000b174a16277c335b7921b52a06",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/gate_conditioned_geometry_r0/seed11/observations.csv": "372010a43d48190c4d5e64f16aef81c57d07f65a80979d4cf6ce577141aacb61",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/gate_conditioned_geometry_r0/pilot/observations.csv": "76b471e59c88fb852d5e3b9de703f00f1e9b36e8aaaa6721bd381457fc4813a2",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/tgn_feature_explainer_fex0/cohort.csv": "4c6ae7a84d95f3c3f76ffd37dcdea6e802105a6e6b5a4f7e7f5b75778953c359",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/historical_feature_explainer_fex1/cohort.csv": "ae1283cff10f3abe3af9b9b3bb5ee6fa8f7a3bc56657b2afd17a6446bfe91ec1",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/tgn_feature_discovery_fex2/cohort.csv": "f716afed0d103568bf5fd9f62880bf788f3e9eead4b703a51fae9fb14ab3cb32",
+    "/home/chenruizhang/.paseo/worktrees/1i2uat4y/filthy-moose/explore_outputs/autonomous_tgn_feature_explainer_fex3/cohort.csv": "052e7592411c0e879b3c7c6dd82c19baf14b6aef7cf45b90e3c0fca95343856c"
+  }
+}
